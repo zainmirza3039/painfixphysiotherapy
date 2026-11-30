@@ -122,6 +122,7 @@ export function doctorProfileHead(doc: TeamMember) {
                 description: `Online-only video physiotherapy consultations. Based in ${doc.city || "Pakistan"}; no physical clinic at this location.`,
               }
             : {
+                description: metaDescription,
                 areaServed: { "@type": "City", name: "Multan" },
                 address: {
                   "@type": "PostalAddress",

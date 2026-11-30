@@ -32,3 +32,9 @@ test("public physiotherapist structured data uses Person rather than Physician",
   assert.doesNotMatch(source, /"@type": onlineOnly \? "Person" : "Physician"/);
   assert.doesNotMatch(source, /medicalSpecialty: "Physiotherapy"/);
 });
+
+test("clinician Person schema includes the same description used in page metadata", async () => {
+  const source = await readFile(new URL("src/lib/doctor-seo.ts", repo), "utf8");
+  assert.match(source, /description: metaDescription/);
+  assert.match(source, /meta: pageMeta\(\{[\s\S]*?description: metaDescription/);
+});
