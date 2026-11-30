@@ -94,25 +94,28 @@ export function CityServices() {
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link
-                to="/book-appointment"
+              <a
+                href="/book-appointment?city=multan&service=clinic"
                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-white px-4 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
               >
-                Book an appointment <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link
-                to="/home-visit"
+                Book clinic visit <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href="/book-appointment?city=multan&service=home_visit"
                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-white/35 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:border-secondary hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
-                <Home className="h-4 w-4" aria-hidden="true" /> Home physiotherapy
-              </Link>
+                <Home className="h-4 w-4" aria-hidden="true" /> Request home visit
+              </a>
             </div>
           </div>
 
           <div>
             <h3 className="font-heading text-xl font-semibold text-white sm:text-2xl">
-              Physiotherapy and rehabilitation services
+              Clinic and home physiotherapy
             </h3>
+            <p className="mt-2 text-sm font-semibold text-[#00A859]">
+              Physiotherapy and rehabilitation services in Multan
+            </p>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-primary-foreground/70">
               Explore the conditions and recovery needs assessed by the PainFix team. The right
               treatment depends on your clinical assessment; not every technique is suitable for
