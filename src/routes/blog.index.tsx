@@ -170,6 +170,36 @@ function BlogIndex() {
                 >
                   Sports injury recovery and return to sport
                 </a>
+                <a
+                  href="/blog/improve-athletic-performance-physiotherapy"
+                  className="font-semibold text-primary underline underline-offset-4"
+                >
+                  Physiotherapy for athletic performance
+                </a>
+                <a
+                  href="/blog/kamar-dard-vs-sciatica-slipped-disc-nishaniyan"
+                  className="font-semibold text-primary underline underline-offset-4"
+                >
+                  Back pain, sciatica and slipped disc differences
+                </a>
+                <a
+                  href="/blog/office-back-pain-movement-breaks-multan"
+                  className="font-semibold text-primary underline underline-offset-4"
+                >
+                  Office back pain and movement breaks
+                </a>
+                <a
+                  href="/blog/physiotherapy-for-elderly"
+                  className="font-semibold text-primary underline underline-offset-4"
+                >
+                  Physiotherapy for older adults
+                </a>
+                <a
+                  href="/blog/postnatal-physiotherapy"
+                  className="font-semibold text-primary underline underline-offset-4"
+                >
+                  Postnatal physiotherapy and recovery
+                </a>
               </div>
               <p className="mt-4 text-sm text-muted-foreground">
                 Looking for supervised care?{" "}
