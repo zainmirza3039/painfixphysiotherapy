@@ -3,7 +3,8 @@ import { ArrowUpRight, Clock3, Home, MapPin, Phone } from "lucide-react";
 const carePathways = [
   {
     title: "Back pain, neck pain and sciatica",
-    description: "Assessment and rehabilitation for spinal pain, stiffness and symptoms travelling into an arm or leg.",
+    description:
+      "Assessment and rehabilitation for spinal pain, stiffness and symptoms travelling into an arm or leg.",
     links: [
       { label: "Back pain", to: "/conditions/back-pain" },
       { label: "Sciatica", to: "/conditions/sciatica" },
@@ -11,7 +12,8 @@ const carePathways = [
   },
   {
     title: "Knee, shoulder and joint conditions",
-    description: "Care for joint pain, restricted movement, arthritis-related symptoms and shoulder stiffness.",
+    description:
+      "Care for joint pain, restricted movement, arthritis-related symptoms and shoulder stiffness.",
     links: [
       { label: "Knee pain", to: "/conditions/knee-pain" },
       { label: "Shoulder pain", to: "/conditions/shoulder-pain" },
@@ -19,22 +21,35 @@ const carePathways = [
   },
   {
     title: "Sports injuries",
-    description: "Progressive rehabilitation after common sports injuries, sprains and activity-related strains.",
-    links: [{ label: "Sports injury rehabilitation", to: "/conditions/sports-injuries" }],
+    description:
+      "Progressive rehabilitation after common sports injuries, sprains and activity-related strains.",
+    links: [
+      { label: "Sports injury rehabilitation", to: "/conditions/sports-injuries" },
+    ],
   },
   {
     title: "Stroke and neurological rehabilitation",
-    description: "Functional rehabilitation focused on mobility, balance, walking and everyday activities after stroke.",
-    links: [{ label: "Stroke rehabilitation", to: "/conditions/stroke-rehabilitation" }],
+    description:
+      "Functional rehabilitation focused on mobility, balance, walking and everyday activities after stroke.",
+    links: [
+      { label: "Stroke rehabilitation", to: "/conditions/stroke-rehabilitation" },
+    ],
   },
   {
     title: "Post-surgical and fracture rehabilitation",
-    description: "A staged return to movement and function, guided by the procedure, healing stage and medical precautions.",
-    links: [{ label: "Post-surgical rehabilitation", to: "/conditions/post-surgical-rehabilitation" }],
+    description:
+      "A staged return to movement and function, guided by the procedure, healing stage and medical precautions.",
+    links: [
+      {
+        label: "Post-surgical rehabilitation",
+        to: "/conditions/post-surgical-rehabilitation",
+      },
+    ],
   },
   {
     title: "Home physiotherapy in Multan",
-    description: "Request an assessment at home when travelling to the clinic is difficult. Visits depend on your address and appointment availability.",
+    description:
+      "Request an assessment at home when travelling to the clinic is difficult. Visits depend on your address and appointment availability.",
     links: [{ label: "Home visit service", to: "/home-visit" }],
   },
 ] as const;
@@ -68,7 +83,10 @@ export function CityServices() {
             <div className="mt-6 space-y-3 border-y border-white/20 py-5 text-sm text-primary-foreground/85">
               <p className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-secondary" aria-hidden="true" />
-                <span>Usman Raja Market, near Khair Ul Maarif School, Shalimar Colony, Multan, Punjab, Pakistan.</span>
+                <span>
+                  Usman Raja Market, near Khair Ul Maarif School, Shalimar Colony, Multan, Punjab,
+                  Pakistan.
+                </span>
               </p>
               <p className="flex items-start gap-3">
                 <Clock3 className="mt-0.5 h-4 w-4 shrink-0 text-secondary" aria-hidden="true" />
@@ -76,13 +94,20 @@ export function CityServices() {
               </p>
               <p className="flex items-start gap-3">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-secondary" aria-hidden="true" />
-                <a href="tel:+923143039582" className="underline decoration-white/40 underline-offset-4 hover:text-white">
+                <a
+                  href="tel:+923143039582"
+                  className="underline decoration-white/40 underline-offset-4 hover:text-white"
+                >
                   0314-3039582
                 </a>
               </p>
             </div>
 
-            <p lang="ur" dir="rtl" className="mt-6 text-right text-sm leading-8 text-primary-foreground/85">
+            <p
+              lang="ur"
+              dir="rtl"
+              className="mt-6 text-right text-sm leading-8 text-primary-foreground/85"
+            >
               پین فکس فزیوتھراپی کلینک شالیمار کالونی، ملتان میں واقع ہے۔ یہاں کمر اور گردن کے درد،
               عرق النساء، گھٹنوں اور جوڑوں کے مسائل، کھیلوں کی چوٹوں، فالج کے بعد بحالی اور آپریشن
               کے بعد فزیوتھراپی کے لیے معائنہ اور علاج فراہم کیا جاتا ہے۔ گھر پر فزیوتھراپی کی سہولت
@@ -134,7 +159,8 @@ export function CityServices() {
                         href={item.to}
                         className="inline-flex items-center gap-1 text-sm font-semibold text-white underline decoration-secondary underline-offset-4 transition-colors hover:text-secondary"
                       >
-                        {item.label} <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        {item.label}{" "}
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                     ))}
                   </div>
