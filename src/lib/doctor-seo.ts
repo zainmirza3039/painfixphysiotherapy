@@ -62,7 +62,6 @@ export function doctorProfileHead(doc: TeamMember) {
           },
           name: doc.fullName,
           alternateName: doc.name,
-          description: metaDescription,
           url,
           ...(image ? { image } : {}),
           jobTitle: isZainProfile ? "Founder & Head Physiotherapist" : doc.role,
@@ -123,6 +122,7 @@ export function doctorProfileHead(doc: TeamMember) {
                 description: `Online-only video physiotherapy consultations. Based in ${doc.city || "Pakistan"}; no physical clinic at this location.`,
               }
             : {
+                description: metaDescription,
                 areaServed: { "@type": "City", name: "Multan" },
                 address: {
                   "@type": "PostalAddress",
