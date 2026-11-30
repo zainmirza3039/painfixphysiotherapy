@@ -87,4 +87,62 @@ Disallow: /admin
 Disallow: /auth
 Disallow: /reset-password
 
+# Temporary OpenSEO audit routing: skip the 49 URLs already covered by the 50-page crawl.
+# This group applies only to OpenSEO-Audit; Google and other search/AI crawlers are unaffected.
+# Remove this block after the uncrawled URL audit is complete.
+User-agent: OpenSEO-Audit
+Allow: /
+Disallow: /admin
+Disallow: /auth
+Disallow: /reset-password
+Disallow: /about
+Disallow: /blog
+Disallow: /book-appointment
+Disallow: /certificates
+Disallow: /clinical-resources
+Disallow: /conditions
+Disallow: /contact
+Disallow: /dr-fatima-iqbal-dpt-multan
+Disallow: /dr-jalal-ud-din-pt-multan
+Disallow: /dr-zain-ul-abideen-pt-multan
+Disallow: /fitness
+Disallow: /fitness/30-day-mobility
+Disallow: /fitness/4-week-weight-management
+Disallow: /fitness-assessment
+Disallow: /fitness/back-pain-recovery
+Disallow: /fitness/cool-down-guide
+Disallow: /fitness/corrective-exercise-programme
+Disallow: /fitness/cricket-athlete-programme
+Disallow: /fitness/football-athlete-programme
+Disallow: /fitness/general-fitness-coaching
+Disallow: /fitness/gym-injury-prevention
+Disallow: /fitness/home-workout-programme
+Disallow: /fitness/mobility-flexibility
+Disallow: /fitness/office-worker-fitness
+Disallow: /fitness/online-fitness-coaching
+Disallow: /fitness-rehabilitation
+Disallow: /fitness-resources
+Disallow: /fitness/return-to-sport-rehabilitation
+Disallow: /fitness/runners-programme
+Disallow: /fitness/senior-fitness
+Disallow: /fitness/senior-fitness-programme
+Disallow: /fitness/strength-conditioning
+Disallow: /fitness/warm-up-guide
+Disallow: /fitness/weight-management-programme
+Disallow: /gallery
+Disallow: /health-calculators
+Disallow: /home-visit
+Disallow: /internships
+Disallow: /internships/clinical-physiotherapy-internship
+Disallow: /membership
+Disallow: /our-team
+Disallow: /privacy
+Disallow: /services
+Disallow: /services/electrotherapy
+Disallow: /services/exercise-therapy
+Disallow: /services/manual-therapy
+Disallow: /services/sports-rehabilitation
+Disallow: /success-stories
+Disallow: /terms
+
 Sitemap: https://painfixphysiotherapy.com/sitemap.xml
