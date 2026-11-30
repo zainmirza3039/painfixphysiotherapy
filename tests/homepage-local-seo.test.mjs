@@ -73,7 +73,7 @@ test("Multan clinic section provides accurate local details, Urdu context and li
     "Usman Raja Market",
     "0314-3039582",
     "Monday–Saturday, 11:00 AM–4:00 PM",
-    "lang=\"ur\" dir=\"rtl\"",
+    'lang="ur" dir="rtl"',
     "پین فکس فزیوتھراپی کلینک",
   ]) {
     assert.ok(local.includes(phrase), "Missing local clinic information: " + phrase);
