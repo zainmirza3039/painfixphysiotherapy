@@ -366,7 +366,7 @@ function BlogArticle() {
                   <ul className="mt-4 grid gap-4 sm:grid-cols-2">
                     {items.map((item) => (
                       <li key={item.href}>
-                        <Link to={item.href} className="font-semibold text-primary underline underline-offset-4">{item.title}</Link>
+                        <a href={item.href} className="font-semibold text-primary underline underline-offset-4">{item.title}</a>
                         <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
                       </li>
                     ))}
