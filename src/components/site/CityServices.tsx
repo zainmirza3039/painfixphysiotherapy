@@ -23,17 +23,13 @@ const carePathways = [
     title: "Sports injuries",
     description:
       "Progressive rehabilitation after common sports injuries, sprains and activity-related strains.",
-    links: [
-      { label: "Sports injury rehabilitation", to: "/conditions/sports-injuries" },
-    ],
+    links: [{ label: "Sports injury rehabilitation", to: "/conditions/sports-injuries" }],
   },
   {
     title: "Stroke and neurological rehabilitation",
     description:
       "Functional rehabilitation focused on mobility, balance, walking and everyday activities after stroke.",
-    links: [
-      { label: "Stroke rehabilitation", to: "/conditions/stroke-rehabilitation" },
-    ],
+    links: [{ label: "Stroke rehabilitation", to: "/conditions/stroke-rehabilitation" }],
   },
   {
     title: "Post-surgical and fracture rehabilitation",
@@ -159,8 +155,7 @@ export function CityServices() {
                         href={item.to}
                         className="inline-flex items-center gap-1 text-sm font-semibold text-white underline decoration-secondary underline-offset-4 transition-colors hover:text-secondary"
                       >
-                        {item.label}{" "}
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        {item.label} <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                     ))}
                   </div>
