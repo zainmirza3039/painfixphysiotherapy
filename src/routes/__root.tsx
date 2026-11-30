@@ -84,13 +84,15 @@ const GA4_SCRIPT = `(function () {
     var link = target.closest("a[href]");
     if (!link) return;
     var href = link.getAttribute("href") || "";
-    var leadMethod = "";
-    if (/^tel:/i.test(href)) leadMethod = "phone";
-    else if (href.includes("wa.me") || href.includes("api.whatsapp.com")) leadMethod = "whatsapp";
+    var contactMethod = "";
+    if (/^tel:/i.test(href)) contactMethod = "phone";
+    else if (href.includes("wa.me") || href.includes("api.whatsapp.com")) contactMethod = "whatsapp";
 
-    if (leadMethod) {
-      window.gtag("event", "generate_lead", {
-        lead_method: leadMethod,
+    // A click starts contact intent; it does not prove that a call connected or
+    // that a WhatsApp message was sent. Keep it separate from submitted leads.
+    if (contactMethod) {
+      window.gtag("event", "contact_click", {
+        contact_method: contactMethod,
         page_path: window.location.pathname,
         transport_type: "beacon"
       });
