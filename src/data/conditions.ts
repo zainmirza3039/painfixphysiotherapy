@@ -634,7 +634,7 @@ export const conditions: Condition[] = [
     title: "Balance Disorders",
     summary: "Improve stability, reduce dizziness and lower your risk of falls.",
     icon: "🌀",
-    metaTitle: "Balance Disorder Treatment in Multan | Physiotherapy — PainFix",
+    metaTitle: "Balance Disorders in Multan | PainFix Physio",
     metaDescription:
       "Balance and dizziness physiotherapy in Multan. Improve stability, reduce fall risk and regain confidence with targeted balance rehabilitation at PainFix.",
     intro: [
