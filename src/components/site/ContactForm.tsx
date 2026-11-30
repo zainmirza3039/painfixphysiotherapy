@@ -34,6 +34,15 @@ export function ContactForm() {
         message: values.message.trim(),
       });
       if (error) throw error;
+      const analyticsWindow = window as Window & {
+        gtag?: (command: string, eventName: string, params: Record<string, string>) => void;
+      };
+      analyticsWindow.gtag?.("event", "generate_lead", {
+        lead_method: "contact_form",
+        lead_type: "website_contact",
+        page_path: window.location.pathname,
+        transport_type: "beacon",
+      });
       toast.success(c.success);
       setValues({ name: "", email: "", phone: "", message: "" });
       setSubmitted(true);
