@@ -130,6 +130,20 @@ function BlogIndex() {
             ))}
           </div>
 
+          {!query && (
+            <section className="mx-auto mt-10 max-w-5xl rounded-xl border border-border bg-surface p-6" aria-labelledby="popular-clinical-pathways">
+              <h2 id="popular-clinical-pathways" className="font-heading text-xl font-bold text-foreground">Explore Clinical Guides</h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Start with a focused guide, then follow related service and condition pages for practical next steps.</p>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                <Link to="/blog/is-hijama-safe-benefits-and-precautions" className="font-semibold text-primary underline underline-offset-4">Hijama safety, risks and precautions</Link>
+                <Link to="/blog/can-physiotherapy-avoid-surgery" className="font-semibold text-primary underline underline-offset-4">When physiotherapy may help avoid surgery</Link>
+                <Link to="/blog/acl-rehabilitation" className="font-semibold text-primary underline underline-offset-4">ACL rehabilitation after surgery</Link>
+                <Link to="/blog/sports-injury-recovery" className="font-semibold text-primary underline underline-offset-4">Sports injury recovery and return to sport</Link>
+              </div>
+              <p className="mt-4 text-sm text-muted-foreground">Looking for supervised care? <Link to="/services" className="font-semibold text-primary underline underline-offset-4">Explore PainFix physiotherapy services</Link>.</p>
+            </section>
+          )}
+
           {/* Featured (hidden while searching) */}
           {!query && featured.length > 0 && (
             <div className="mt-14">
