@@ -21,7 +21,8 @@ const featuredConditions: FeaturedCondition[] = [
     conditionSlug: "back-pain",
     title: "Lower Back Pain",
     description:
-      "Assessment and rehabilitation for back pain, stiffness and movement-related limitations.",
+      "Assessment and rehabilitation for back pain, stiffness and movement-related limitations in Multan.",
+    action: "Back pain treatment in Multan",
   },
   {
     conditionSlug: "neck-pain",
@@ -164,7 +165,7 @@ export function Conditions() {
                       {featured.description}
                     </p>
                     <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary transition-colors group-hover:text-secondary sm:text-sm">
-                      Learn More
+                      {featured.action ?? "Learn More"}
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </span>
                   </div>
