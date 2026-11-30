@@ -48,12 +48,12 @@ export const blogCategories: BlogCategory[] = [
   {
     slug: "back-pain",
     name: "Back Pain",
-    description: "Evidence-based guidance on relieving and preventing back pain.",
+    description: "Evidence-based back pain advice, treatment options and practical ways to reduce recurrence.",
   },
   {
     slug: "neck-pain",
     name: "Neck Pain",
-    description: "Understand and treat neck pain, tech neck and cervical problems.",
+    description: "Guidance on neck pain, tech neck, cervical symptoms and physiotherapy-led recovery.",
   },
   {
     slug: "sciatica",
@@ -73,7 +73,7 @@ export const blogCategories: BlogCategory[] = [
   {
     slug: "sports-injuries",
     name: "Sports Injuries",
-    description: "Rehab and safe return to sport after injury.",
+    description: "Sports injury rehabilitation advice, recovery stages and safe return-to-sport guidance.",
   },
   {
     slug: "stroke-rehabilitation",
@@ -88,7 +88,7 @@ export const blogCategories: BlogCategory[] = [
   {
     slug: "exercise-therapy",
     name: "Exercise Therapy",
-    description: "Therapeutic exercise programmes that build lasting strength.",
+    description: "Physiotherapy exercise advice for building strength, improving mobility and supporting recovery.",
   },
   {
     slug: "manual-therapy",
@@ -138,7 +138,7 @@ export const blogCategories: BlogCategory[] = [
   {
     slug: "patient-education",
     name: "Patient Education",
-    description: "Answers to the questions patients ask us most.",
+    description: "Clear answers to common physiotherapy questions about symptoms, treatment and recovery.",
   },
   {
     slug: "hijama",
@@ -1878,7 +1878,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "balance-disorders-fall-prevention",
     title: "Balance Disorders and Fall Prevention",
-    seoTitle: "Balance Disorders & Fall Prevention | Physiotherapy — PainFix",
+    seoTitle: "Balance Disorders & Fall Prevention | PainFix",
     metaDescription:
       "Balance problems increase the risk of falls, especially in older adults. Learn how physiotherapy improves balance, strength and confidence to prevent falls.",
     category: "elderly-care",
@@ -2160,7 +2160,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "electrotherapy-in-physiotherapy",
     title: "Electrotherapy in Physiotherapy: TENS, Ultrasound and More",
-    seoTitle: "Electrotherapy in Physiotherapy | TENS & Ultrasound — PainFix",
+    seoTitle: "Electrotherapy: TENS & Ultrasound | PainFix",
     metaDescription:
       "TENS, ultrasound and interferential therapy: uses, evidence limitations and precautions for physiotherapy patients.",
     category: "electrotherapy",
