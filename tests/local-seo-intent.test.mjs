@@ -274,11 +274,11 @@ test("kamar dard symptoms article aligns its search snippet with the existing sy
   assert.notEqual(start, -1);
   const end = source.indexOf("\n  },", start);
   const article = source.slice(start, end);
-  assert.match(article, /seoTitle: "Kamar Dard Symptoms & Causes: Kab Serious Hota Hai\? \| PainFix"/);
   assert.match(
     article,
-    /metaDescription:[\s\S]*Kamar dard ki wajah, symptoms aur red flags/,
+    /seoTitle: "Kamar Dard Symptoms & Causes: Kab Serious Hota Hai\? \| PainFix"/,
   );
+  assert.match(article, /metaDescription:[\s\S]*Kamar dard ki wajah, symptoms aur red flags/);
   assert.match(article, /updated: "2026-12-01"/);
   assert.match(article, /medicalReviewerKey: "JD"/);
 });
