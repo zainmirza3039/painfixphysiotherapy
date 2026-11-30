@@ -130,6 +130,59 @@ function BlogIndex() {
             ))}
           </div>
 
+          {!query && (
+            <section
+              className="mx-auto mt-10 max-w-5xl rounded-xl border border-border bg-surface p-6"
+              aria-labelledby="popular-clinical-pathways"
+            >
+              <h2
+                id="popular-clinical-pathways"
+                className="font-heading text-xl font-bold text-foreground"
+              >
+                Explore Clinical Guides
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Start with a focused guide, then follow related service and condition pages for
+                practical next steps.
+              </p>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                <a
+                  href="/blog/is-hijama-safe-benefits-and-precautions"
+                  className="font-semibold text-primary underline underline-offset-4"
+                >
+                  Hijama safety, risks and precautions
+                </a>
+                <a
+                  href="/blog/can-physiotherapy-avoid-surgery"
+                  className="font-semibold text-primary underline underline-offset-4"
+                >
+                  When physiotherapy may help avoid surgery
+                </a>
+                <a
+                  href="/blog/acl-rehabilitation"
+                  className="font-semibold text-primary underline underline-offset-4"
+                >
+                  ACL rehabilitation after surgery
+                </a>
+                <a
+                  href="/blog/sports-injury-recovery"
+                  className="font-semibold text-primary underline underline-offset-4"
+                >
+                  Sports injury recovery and return to sport
+                </a>
+              </div>
+              <p className="mt-4 text-sm text-muted-foreground">
+                Looking for supervised care?{" "}
+                <a
+                  href="/services"
+                  className="font-semibold text-primary underline underline-offset-4"
+                >
+                  Explore PainFix physiotherapy services
+                </a>
+                .
+              </p>
+            </section>
+          )}
           {/* Featured (hidden while searching) */}
           {!query && featured.length > 0 && (
             <div className="mt-14">
