@@ -26,15 +26,15 @@ test("GA4 excludes private routes and sends query-free SPA page views", async ()
 
 test("GA4 records phone and WhatsApp clicks as contact intent, not submitted leads", async () => {
   const source = await readFile(new URL("src/routes/__root.tsx", repo), "utf8");
-  assert.match(source, /window\.gtag\\("event", "contact_click"/);
+  assert.match(source, /window\.gtag\("event", "contact_click"/);
   assert.match(source, /contact_method: contactMethod/);
-  assert.match(source, /href\.includes\\("wa\.me"\\)/);
-  assert.match(source, /href\.includes\\("api\.whatsapp\.com"\\)/);
+  assert.match(source, /href\.includes\("wa\.me"\)/);
+  assert.match(source, /href\.includes\("api\.whatsapp\.com"\)/);
   assert.match(source, /appointment_cta_click/);
   assert.match(source, /appointment_details_ready/);
-  assert.doesNotMatch(source, /window\.gtag\\("event", "generate_lead"/);
+  assert.doesNotMatch(source, /window\.gtag\("event", "generate_lead"/);
   assert.match(source, /transport_type: "beacon"/);
-  assert.doesNotMatch(source, /form\.elements|FormData\\(form\\)|event\.target\.value/);
+  assert.doesNotMatch(source, /form\.elements|FormData\(form\)|event\.target\.value/);
 });
 
 test("home-visit lead is recorded only after the request is successfully created", async () => {
