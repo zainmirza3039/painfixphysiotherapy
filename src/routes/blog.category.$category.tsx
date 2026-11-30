@@ -40,7 +40,7 @@ export const Route = createFileRoute("/blog/category/$category")({
     return {
       meta: [
         ...pageMeta({
-          title: `${category.name} Articles | Physiotherapy Blog — PainFix Multan`,
+          title: `${category.name} | PainFix Blog`,
           description: category.description,
           path,
         }),
