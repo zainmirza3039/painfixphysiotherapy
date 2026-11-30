@@ -34,14 +34,14 @@ test("broad physiotherapist landing URL redirects home while booking stays on it
 
 test("homepage search snippet describes the real clinic location and care scope", async () => {
   const route = await read("src/routes/index.tsx");
-  const description = route.match(/const DESCRIPTION =\\s*"([^"]+)"/);
+  const description = route.match(/const DESCRIPTION =\s*"([^"]+)"/);
   assert.ok(description, "homepage description should be declared once");
   assert.equal(
     description[1],
     "PainFix Physiotherapy Clinic in Shalimar Colony, Multan offers DPT-led assessment and rehabilitation for back, neck, joint and movement problems.",
   );
   assert.ok(description[1].length <= 160, "homepage description should remain concise");
-  assert.match(route, /\\{ property: "og:description", content: DESCRIPTION \\}/);
-  assert.match(route, /\\{ name: "twitter:description", content: DESCRIPTION \\}/);
+  assert.match(route, /\{ property: "og:description", content: DESCRIPTION \}/);
+  assert.match(route, /\{ name: "twitter:description", content: DESCRIPTION \}/);
   assert.match(route, /rel: "canonical"/);
 });
