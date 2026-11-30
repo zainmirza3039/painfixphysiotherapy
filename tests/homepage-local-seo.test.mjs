@@ -63,6 +63,8 @@ test("homepage links priority condition keywords to their own dedicated conditio
     );
   }
   assert.ok(conditions.includes('to="/conditions/$slug"'));
+  assert.ok(conditions.includes('action: "Back pain treatment in Multan"'));
+  assert.ok(conditions.includes("movement-related limitations in Multan"));
 });
 
 test("Multan clinic section provides accurate local details, Urdu context and links to real care pathways", () => {
