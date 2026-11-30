@@ -65,7 +65,7 @@ test("existing condition keyword ownership and canonical route remain unchanged"
   for (const [slug, title] of [
     ["back-pain", "Back Pain Treatment in Multan | Physiotherapy — PainFix"],
     ["sciatica", "Sciatica Treatment in Multan | Physiotherapy — PainFix"],
-    ["frozen-shoulder", "Frozen Shoulder Treatment in Multan | Physiotherapy — PainFix"],
+    ["frozen-shoulder", "Frozen Shoulder in Multan | PainFix Physiotherapy"],
     ["knee-pain", "Knee Pain Treatment in Multan | Physiotherapy — PainFix"],
     ["slipped-disc", "Slipped Disc Treatment in Multan | Physiotherapy — PainFix"],
     ["stroke-rehabilitation", "Stroke Rehabilitation in Multan | Physiotherapy — PainFix"],

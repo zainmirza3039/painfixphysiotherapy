@@ -21,6 +21,31 @@ test("all titles identified by the November technical audit are within 60 charac
   }
 });
 
+test("titles flagged by the 30 November crawl are concise", async () => {
+  const blog = await read("src/data/blog.ts");
+  const conditions = await read("src/data/conditions.ts");
+  const services = await read("src/data/services.ts");
+  const categoryRoute = await read("src/routes/blog.category.$category.tsx");
+
+  for (const [source, title] of [
+    [blog, "Balance Disorders & Fall Prevention | PainFix"],
+    [blog, "Electrotherapy: TENS & Ultrasound | PainFix"],
+    [conditions, "Frozen Shoulder in Multan | PainFix Physiotherapy"],
+    [conditions, "Plantar Fasciitis in Multan | PainFix Physiotherapy"],
+    [conditions, "Balance Disorders in Multan | PainFix Physio"],
+    [conditions, "Post-Surgical Rehab in Multan | PainFix Physio"],
+    [services, "Pain Management in Multan | PainFix Physiotherapy"],
+    [services, "Post-Surgical Rehab in Multan | PainFix Physio"],
+    [services, "Posture Assessment in Multan | PainFix Physio"],
+    [services, "Stroke Rehabilitation in Multan | PainFix Physio"],
+  ]) {
+    assert.ok(source.includes(title), "Missing concise title: " + title);
+    assert.ok(title.length <= 60, "Title exceeds 60 characters: " + title);
+  }
+
+  assert.ok(categoryRoute.includes("title: `${category.name} | PainFix Blog`,"));
+});
+
 test("the primary homepage title remains unchanged by secondary-page snippet cleanup", async () => {
   const homepage = await read("src/routes/index.tsx");
   assert.ok(homepage.includes('const TITLE = "Best Physiotherapist in Multan | PainFix Clinic"'));

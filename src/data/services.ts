@@ -404,7 +404,7 @@ export const services: Service[] = [
     shortTitle: "Post-Surgical Rehab",
     icon: ShieldPlus,
     tagline: "Guided recovery to help you heal fully after surgery",
-    metaTitle: "Post Surgical Rehabilitation in Multan | Post-Op Physio — PainFix",
+    metaTitle: "Post-Surgical Rehab in Multan | PainFix Physio",
     metaDescription:
       "Post-surgical rehabilitation in Multan after orthopaedic surgery. Restore strength, mobility and daily function with physiotherapy at PainFix.",
     overview: [
@@ -471,7 +471,7 @@ export const services: Service[] = [
     shortTitle: "Stroke Rehab",
     icon: Brain,
     tagline: "Neurological rehabilitation to rebuild movement and independence",
-    metaTitle: "Stroke Rehabilitation in Multan | Neuro Physiotherapy — PainFix",
+    metaTitle: "Stroke Rehabilitation in Multan | PainFix Physio",
     metaDescription:
       "Stroke rehabilitation in Multan. Specialised neuro-physiotherapy to restore movement, balance and independence after stroke. Clinic and home visits at PainFix.",
     overview: [
@@ -539,7 +539,7 @@ export const services: Service[] = [
     shortTitle: "Pain Management",
     icon: Activity,
     tagline: "Lasting relief through evidence-based, drug-free physiotherapy",
-    metaTitle: "Pain Management in Multan | Chronic Pain Physiotherapy — PainFix",
+    metaTitle: "Pain Management in Multan | PainFix Physiotherapy",
     metaDescription:
       "Physiotherapy-led pain management in Multan for acute and persistent pain, focused on function, movement and individual goals at PainFix.",
     overview: [
@@ -599,7 +599,7 @@ export const services: Service[] = [
     shortTitle: "Posture & Ergonomics",
     icon: PersonStanding,
     tagline: "Correct posture and workspace habits to prevent pain",
-    metaTitle: "Posture & Ergonomic Assessment in Multan — PainFix Physiotherapy",
+    metaTitle: "Posture Assessment in Multan | PainFix Physio",
     metaDescription:
       "Posture and ergonomic assessment in Multan. Identify and correct posture and workplace habits that cause pain. Practical, personalized advice at PainFix.",
     overview: [

@@ -208,7 +208,7 @@ export const conditions: Condition[] = [
     title: "Frozen Shoulder",
     summary: "Restore movement and reduce the stiffness of a frozen shoulder.",
     icon: "💪",
-    metaTitle: "Frozen Shoulder Treatment in Multan | Physiotherapy — PainFix",
+    metaTitle: "Frozen Shoulder in Multan | PainFix Physiotherapy",
     metaDescription:
       "Frozen shoulder treatment in Multan. Restore shoulder movement and relieve stiffness and pain with expert physiotherapy at PainFix.",
     intro: [
@@ -391,7 +391,7 @@ export const conditions: Condition[] = [
     title: "Plantar Fasciitis",
     summary: "Relieve stubborn heel and arch pain and walk comfortably again.",
     icon: "🦶",
-    metaTitle: "Plantar Fasciitis Treatment in Multan | Physiotherapy — PainFix",
+    metaTitle: "Plantar Fasciitis in Multan | PainFix Physiotherapy",
     metaDescription:
       "Plantar fasciitis treatment in Multan. Relieve heel pain and restore comfortable walking with targeted physiotherapy at PainFix.",
     intro: [
@@ -634,7 +634,7 @@ export const conditions: Condition[] = [
     title: "Balance Disorders",
     summary: "Improve stability, reduce dizziness and lower your risk of falls.",
     icon: "🌀",
-    metaTitle: "Balance Disorder Treatment in Multan | Physiotherapy — PainFix",
+    metaTitle: "Balance Disorders in Multan | PainFix Physio",
     metaDescription:
       "Balance and dizziness physiotherapy in Multan. Improve stability, reduce fall risk and regain confidence with targeted balance rehabilitation at PainFix.",
     intro: [
@@ -695,7 +695,7 @@ export const conditions: Condition[] = [
     title: "Post Surgical Rehabilitation",
     summary: "Restore strength, movement and function safely after surgery.",
     icon: "🩹",
-    metaTitle: "Post Surgical Rehabilitation in Multan | Physiotherapy — PainFix",
+    metaTitle: "Post-Surgical Rehab in Multan | PainFix Physio",
     metaDescription:
       "Post-surgical rehabilitation in Multan. Recover strength, movement and function after surgery with safe, guided physiotherapy at PainFix.",
     intro: [
