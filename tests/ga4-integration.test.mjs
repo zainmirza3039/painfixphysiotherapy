@@ -46,3 +46,14 @@ test("home-visit lead is recorded only after the request is successfully created
   assert.match(source, /lead_type: "home_visit"/);
   assert.doesNotMatch(source, /values\.full_name.*gtag|values\.phone.*gtag/);
 });
+
+test("website contact lead is recorded only after the contact submission succeeds", async () => {
+  const source = await readFile(new URL("src/components/site/ContactForm.tsx", repo), "utf8");
+  const insert = source.indexOf('supabase.from("contact_submissions").insert');
+  const event = source.indexOf('analyticsWindow.gtag?.("event", "generate_lead"');
+  assert.ok(insert >= 0 && event > insert);
+  assert.match(source, /lead_method: "contact_form"/);
+  assert.match(source, /lead_type: "website_contact"/);
+  assert.match(source, /page_path: window.location.pathname/);
+  assert.doesNotMatch(source, /values\.(?:name|email|phone|message).*gtag/);
+});
