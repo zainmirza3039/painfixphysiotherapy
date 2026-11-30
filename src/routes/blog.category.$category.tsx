@@ -130,11 +130,11 @@ function BlogCategoryPage() {
                 Articles in {category.name}
               </h2>
               <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {posts.map((p, i) => (
-                <Reveal key={p.slug} anim="up" delay={i * 60}>
-                  <BlogCard post={p} />
-                </Reveal>
-              ))}
+                {posts.map((p, i) => (
+                  <Reveal key={p.slug} anim="up" delay={i * 60}>
+                    <BlogCard post={p} />
+                  </Reveal>
+                ))}
               </div>
             </>
           )}
