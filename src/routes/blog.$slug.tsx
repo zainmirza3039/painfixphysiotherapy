@@ -408,8 +408,7 @@ function BlogArticle() {
                   },
                   {
                     title: "Physiotherapy and Surgery",
-                    description:
-                      "Understand when conservative rehabilitation may be appropriate.",
+                    description: "Understand when conservative rehabilitation may be appropriate.",
                     href: "/blog/can-physiotherapy-avoid-surgery",
                   },
                 ],
