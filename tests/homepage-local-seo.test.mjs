@@ -65,6 +65,35 @@ test("homepage links priority condition keywords to their own dedicated conditio
   assert.ok(conditions.includes('to="/conditions/$slug"'));
 });
 
+test("Multan clinic section provides accurate local details, Urdu context and links to real care pathways", () => {
+  const local = normalize(source("components/site/CityServices.tsx"));
+  for (const phrase of [
+    "Physiotherapy Clinic in Multan",
+    "Shalimar Colony, Multan",
+    "Usman Raja Market",
+    "0314-3039582",
+    "Monday–Saturday, 11:00 AM–4:00 PM",
+    "lang=\"ur\" dir=\"rtl\"",
+    "پین فکس فزیوتھراپی کلینک",
+  ]) {
+    assert.ok(local.includes(phrase), "Missing local clinic information: " + phrase);
+  }
+  for (const slug of [
+    "/conditions/back-pain",
+    "/conditions/sciatica",
+    "/conditions/knee-pain",
+    "/conditions/shoulder-pain",
+    "/conditions/sports-injuries",
+    "/conditions/stroke-rehabilitation",
+    "/conditions/post-surgical-rehabilitation",
+    "/home-visit",
+  ]) {
+    assert.ok(local.includes(slug), "Missing local pathway link: " + slug);
+  }
+  assert.ok(!local.includes("patients treated"));
+  assert.ok(!local.includes("number of reviews"));
+});
+
 test("dedicated condition pages retain canonical metadata and are included through the sitemap data", () => {
   const route = source("routes/conditions.$slug.tsx");
   const sitemap = source("routes/sitemap[.]xml.ts");
