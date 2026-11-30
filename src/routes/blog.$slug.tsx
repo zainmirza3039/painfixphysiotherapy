@@ -336,38 +336,106 @@ function BlogArticle() {
             )}
 
             {(() => {
-              const resources: Record<string, { title: string; description: string; href: string }[]> = {
+              const resources: Record<
+                string,
+                { title: string; description: string; href: string }[]
+              > = {
                 "is-hijama-safe-benefits-and-precautions": [
-                  { title: "Hijama (Cupping Therapy) at PainFix", description: "Review suitability screening, hygiene and aftercare.", href: "/services/hijama-cupping-therapy" },
-                  { title: "What Is Hijama? A Practical Guide", description: "Understand cupping approaches and what a session involves.", href: "/blog/what-is-hijama-cupping-therapy" },
-                  { title: "Pain Management Physiotherapy", description: "Explore physiotherapy options for persistent muscle and joint pain.", href: "/services/pain-management" },
+                  {
+                    title: "Hijama (Cupping Therapy) at PainFix",
+                    description: "Review suitability screening, hygiene and aftercare.",
+                    href: "/services/hijama-cupping-therapy",
+                  },
+                  {
+                    title: "What Is Hijama? A Practical Guide",
+                    description: "Understand cupping approaches and what a session involves.",
+                    href: "/blog/what-is-hijama-cupping-therapy",
+                  },
+                  {
+                    title: "Pain Management Physiotherapy",
+                    description:
+                      "Explore physiotherapy options for persistent muscle and joint pain.",
+                    href: "/services/pain-management",
+                  },
                 ],
                 "can-physiotherapy-avoid-surgery": [
-                  { title: "ACL Rehabilitation After Surgery", description: "Understand criteria-based recovery after ACL reconstruction.", href: "/blog/acl-rehabilitation" },
-                  { title: "Knee Pain and Physiotherapy", description: "Explore assessment and conservative management options.", href: "/conditions/knee-pain" },
-                  { title: "Exercise Therapy", description: "See how progressive exercise is adapted during rehabilitation.", href: "/services/exercise-therapy" },
+                  {
+                    title: "ACL Rehabilitation After Surgery",
+                    description: "Understand criteria-based recovery after ACL reconstruction.",
+                    href: "/blog/acl-rehabilitation",
+                  },
+                  {
+                    title: "Knee Pain and Physiotherapy",
+                    description: "Explore assessment and conservative management options.",
+                    href: "/conditions/knee-pain",
+                  },
+                  {
+                    title: "Exercise Therapy",
+                    description: "See how progressive exercise is adapted during rehabilitation.",
+                    href: "/services/exercise-therapy",
+                  },
                 ],
                 "acl-rehabilitation": [
-                  { title: "Sports Injury Recovery", description: "Review the stages of injury rehabilitation and return to sport.", href: "/blog/sports-injury-recovery" },
-                  { title: "Sports Rehabilitation at PainFix", description: "Explore supervised strength, agility and return-to-sport rehabilitation.", href: "/services/sports-rehabilitation" },
-                  { title: "Post-Surgical Rehabilitation", description: "Learn how rehabilitation follows the operation and surgeon's protocol.", href: "/services/post-surgical-rehabilitation" },
+                  {
+                    title: "Sports Injury Recovery",
+                    description: "Review the stages of injury rehabilitation and return to sport.",
+                    href: "/blog/sports-injury-recovery",
+                  },
+                  {
+                    title: "Sports Rehabilitation at PainFix",
+                    description:
+                      "Explore supervised strength, agility and return-to-sport rehabilitation.",
+                    href: "/services/sports-rehabilitation",
+                  },
+                  {
+                    title: "Post-Surgical Rehabilitation",
+                    description:
+                      "Learn how rehabilitation follows the operation and surgeon's protocol.",
+                    href: "/services/post-surgical-rehabilitation",
+                  },
                 ],
                 "sports-injury-recovery": [
-                  { title: "ACL Rehabilitation After Surgery", description: "Read a knee-ligament-specific rehabilitation guide.", href: "/blog/acl-rehabilitation" },
-                  { title: "Sports Rehabilitation at PainFix", description: "Explore sport-specific assessment, loading and return-to-play planning.", href: "/services/sports-rehabilitation" },
-                  { title: "Physiotherapy and Surgery", description: "Understand when conservative rehabilitation may be appropriate.", href: "/blog/can-physiotherapy-avoid-surgery" },
+                  {
+                    title: "ACL Rehabilitation After Surgery",
+                    description: "Read a knee-ligament-specific rehabilitation guide.",
+                    href: "/blog/acl-rehabilitation",
+                  },
+                  {
+                    title: "Sports Rehabilitation at PainFix",
+                    description:
+                      "Explore sport-specific assessment, loading and return-to-play planning.",
+                    href: "/services/sports-rehabilitation",
+                  },
+                  {
+                    title: "Physiotherapy and Surgery",
+                    description:
+                      "Understand when conservative rehabilitation may be appropriate.",
+                    href: "/blog/can-physiotherapy-avoid-surgery",
+                  },
                 ],
               };
               const items = resources[post.slug] ?? [];
               if (!items.length) return null;
               return (
-                <nav className="mt-10 rounded-xl border border-border bg-surface p-6" aria-label="Related clinical guides and services">
-                  <h2 className="font-heading text-xl font-bold text-foreground">Related clinical guides and services</h2>
+                <nav
+                  className="mt-10 rounded-xl border border-border bg-surface p-6"
+                  aria-label="Related clinical guides and services"
+                >
+                  <h2 className="font-heading text-xl font-bold text-foreground">
+                    Related clinical guides and services
+                  </h2>
                   <ul className="mt-4 grid gap-4 sm:grid-cols-2">
                     {items.map((item) => (
                       <li key={item.href}>
-                        <a href={item.href} className="font-semibold text-primary underline underline-offset-4">{item.title}</a>
-                        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
+                        <a
+                          href={item.href}
+                          className="font-semibold text-primary underline underline-offset-4"
+                        >
+                          {item.title}
+                        </a>
+                        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                          {item.description}
+                        </p>
                       </li>
                     ))}
                   </ul>
