@@ -156,15 +156,59 @@ function FitnessHub() {
       <section className="py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-wider text-secondary">Clinical guidance</p>
-            <h2 className="mt-2 font-heading text-2xl font-extrabold text-foreground sm:text-3xl">Fitness, injury prevention and rehabilitation</h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Fitness training and clinical rehabilitation have different starting points. If you are recovering from injury or surgery, begin with condition-specific guidance and an assessment before progressing to general training.</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-secondary">
+              Clinical guidance
+            </p>
+            <h2 className="mt-2 font-heading text-2xl font-extrabold text-foreground sm:text-3xl">
+              Fitness, injury prevention and rehabilitation
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              Fitness training and clinical rehabilitation have different starting points. If you
+              are recovering from injury or surgery, begin with condition-specific guidance and an
+              assessment before progressing to general training.
+            </p>
           </div>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <a href="/blog/sports-injury-recovery" className="rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary"><h3 className="font-heading font-bold text-foreground">Sports Injury Recovery</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Graded loading, strength restoration and return-to-sport decisions.</p></a>
-            <a href="/blog/acl-rehabilitation" className="rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary"><h3 className="font-heading font-bold text-foreground">ACL Rehabilitation</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Postoperative milestones and criteria-informed return to pivoting sport.</p></a>
-            <a href="/blog/can-physiotherapy-avoid-surgery" className="rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary"><h3 className="font-heading font-bold text-foreground">Physiotherapy Before Surgery</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">When conservative rehabilitation may be appropriate and when referral is needed.</p></a>
-            <a href="/services/sports-rehabilitation" className="rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary"><h3 className="font-heading font-bold text-foreground">Sports Rehabilitation Service</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Supervised, sport-specific rehabilitation at PainFix.</p></a>
+            <a
+              href="/blog/sports-injury-recovery"
+              className="rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary"
+            >
+              <h3 className="font-heading font-bold text-foreground">Sports Injury Recovery</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Graded loading, strength restoration and return-to-sport decisions.
+              </p>
+            </a>
+            <a
+              href="/blog/acl-rehabilitation"
+              className="rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary"
+            >
+              <h3 className="font-heading font-bold text-foreground">ACL Rehabilitation</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Postoperative milestones and criteria-informed return to pivoting sport.
+              </p>
+            </a>
+            <a
+              href="/blog/can-physiotherapy-avoid-surgery"
+              className="rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary"
+            >
+              <h3 className="font-heading font-bold text-foreground">
+                Physiotherapy Before Surgery
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                When conservative rehabilitation may be appropriate and when referral is needed.
+              </p>
+            </a>
+            <a
+              href="/services/sports-rehabilitation"
+              className="rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary"
+            >
+              <h3 className="font-heading font-bold text-foreground">
+                Sports Rehabilitation Service
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Supervised, sport-specific rehabilitation at PainFix.
+              </p>
+            </a>
           </div>
         </div>
       </section>
