@@ -43,7 +43,7 @@ test("titles flagged by the 30 November crawl are concise", async () => {
     assert.ok(title.length <= 60, "Title exceeds 60 characters: " + title);
   }
 
-  assert.ok(categoryRoute.includes('title: `${category.name} | PainFix Blog`,'));
+  assert.ok(categoryRoute.includes("title: `${category.name} | PainFix Blog`,"));
 });
 
 test("the primary homepage title remains unchanged by secondary-page snippet cleanup", async () => {
