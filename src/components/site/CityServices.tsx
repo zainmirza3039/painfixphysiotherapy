@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Clock3, Home, MapPin, Phone } from "lucide-react";
 
 const carePathways = [
@@ -130,13 +129,13 @@ export function CityServices() {
                   </p>
                   <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
                     {pathway.links.map((item) => (
-                      <Link
+                      <a
                         key={item.to}
-                        to={item.to}
+                        href={item.to}
                         className="inline-flex items-center gap-1 text-sm font-semibold text-white underline decoration-secondary underline-offset-4 transition-colors hover:text-secondary"
                       >
                         {item.label} <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </Link>
+                      </a>
                     ))}
                   </div>
                 </li>
