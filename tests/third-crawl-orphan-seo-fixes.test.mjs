@@ -32,6 +32,8 @@ test("remaining audited article titles stay within 60 characters", () => {
 test("sitemap response is cached at the CDN with stale-while-revalidate", () => {
   const sitemap = read("routes/sitemap[.]xml.ts");
   assert.ok(
-    sitemap.includes('"Cache-Control": "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400"'),
+    sitemap.includes(
+      '"Cache-Control": "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400"',
+    ),
   );
 });
