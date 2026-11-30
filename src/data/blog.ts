@@ -48,12 +48,14 @@ export const blogCategories: BlogCategory[] = [
   {
     slug: "back-pain",
     name: "Back Pain",
-    description: "Evidence-based back pain advice, treatment options and practical ways to reduce recurrence.",
+    description:
+      "Evidence-based back pain advice, treatment options and practical ways to reduce recurrence.",
   },
   {
     slug: "neck-pain",
     name: "Neck Pain",
-    description: "Guidance on neck pain, tech neck, cervical symptoms and physiotherapy-led recovery.",
+    description:
+      "Guidance on neck pain, tech neck, cervical symptoms and physiotherapy-led recovery.",
   },
   {
     slug: "sciatica",
@@ -73,7 +75,8 @@ export const blogCategories: BlogCategory[] = [
   {
     slug: "sports-injuries",
     name: "Sports Injuries",
-    description: "Sports injury rehabilitation advice, recovery stages and safe return-to-sport guidance.",
+    description:
+      "Sports injury rehabilitation advice, recovery stages and safe return-to-sport guidance.",
   },
   {
     slug: "stroke-rehabilitation",
@@ -88,7 +91,8 @@ export const blogCategories: BlogCategory[] = [
   {
     slug: "exercise-therapy",
     name: "Exercise Therapy",
-    description: "Physiotherapy exercise advice for building strength, improving mobility and supporting recovery.",
+    description:
+      "Physiotherapy exercise advice for building strength, improving mobility and supporting recovery.",
   },
   {
     slug: "manual-therapy",
@@ -138,7 +142,8 @@ export const blogCategories: BlogCategory[] = [
   {
     slug: "patient-education",
     name: "Patient Education",
-    description: "Clear answers to common physiotherapy questions about symptoms, treatment and recovery.",
+    description:
+      "Clear answers to common physiotherapy questions about symptoms, treatment and recovery.",
   },
   {
     slug: "hijama",
