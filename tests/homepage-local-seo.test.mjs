@@ -14,13 +14,11 @@ test("homepage keeps the primary Multan physiotherapist keyword and canonical UR
   assert.ok(hero.includes('home-hero__accent">Multan.'));
 });
 
-test("homepage metadata covers the clinic and core treatment-intent cluster without keyword stuffing", () => {
+test("homepage metadata identifies PainFix, its Shalimar Colony location and treatment scope", () => {
   const home = source("routes/index.tsx");
-  assert.ok(home.includes("PainFix Physiotherapy Clinic in Multan"));
-  assert.ok(home.includes("Physiotherapy near you"));
-  assert.ok(home.includes("back pain and rehab"));
-  assert.ok(home.includes("DPT-led care in Shalimar Colony"));
-  assert.ok(home.includes("Book a clinic or home visit"));
+  assert.ok(home.includes("PainFix Physiotherapy Clinic in Shalimar Colony, Multan"));
+  assert.ok(home.includes("DPT-led assessment and rehabilitation"));
+  assert.ok(home.includes("back, neck, joint and movement problems"));
 });
 
 test("homepage hero keeps the primary local heading, booking actions and clinic context", () => {
