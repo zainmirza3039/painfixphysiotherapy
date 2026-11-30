@@ -2412,7 +2412,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "physiotherapy-for-elderly",
     title: "Physiotherapy for the Elderly: Staying Mobile and Independent",
-    seoTitle: "Physiotherapy for the Elderly | Mobility & Independence — PainFix",
+    seoTitle: "Physiotherapy for Older Adults | PainFix",
     metaDescription:
       "Physiotherapy helps older adults maintain strength, mobility and independence, improve balance and reduce falls risk in Multan.",
     category: "elderly-care",
@@ -2492,7 +2492,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "improve-athletic-performance-physiotherapy",
     title: "Improve Athletic Performance with Physiotherapy",
-    seoTitle: "Improve Athletic Performance | Sports Physiotherapy — PainFix",
+    seoTitle: "Improve Athletic Performance | Sports Physio — PainFix",
     metaDescription:
       "Physiotherapy isn't just for injuries. Learn how sports physiotherapy improves strength, movement and resilience to boost performance and prevent injury.",
     category: "sports-performance",
@@ -2826,7 +2826,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "what-is-hijama-cupping-therapy",
     title: "What Is Hijama (Cupping Therapy)? A Simple, Honest Guide",
-    seoTitle: "What Is Hijama (Cupping Therapy)? Benefits & Safety — PainFix",
+    seoTitle: "What Is Hijama? Benefits & Safety | PainFix",
     metaDescription:
       "Hijama (cupping therapy): what a session involves, possible uses and when to avoid it. A clear guide from PainFix, Multan.",
     category: "hijama",
