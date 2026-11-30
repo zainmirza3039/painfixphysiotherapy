@@ -62,6 +62,7 @@ export function doctorProfileHead(doc: TeamMember) {
           },
           name: doc.fullName,
           alternateName: doc.name,
+          description: metaDescription,
           url,
           ...(image ? { image } : {}),
           jobTitle: isZainProfile ? "Founder & Head Physiotherapist" : doc.role,
