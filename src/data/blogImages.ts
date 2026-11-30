@@ -102,6 +102,11 @@ export function getBlogVisual(category: string, uploadedImage?: string, slug?: s
       alt: "Featured image for this PainFix physiotherapy article",
     };
   }
-  if (slug === "acl-rehabilitation") return { src: conditionImages["knee-pain"], alt: "Medical illustration of the knee joint for ACL rehabilitation education" };
+  if (slug === "acl-rehabilitation") {
+    return {
+      src: conditionImages["knee-pain"],
+      alt: "Medical illustration of the knee joint for ACL rehabilitation education",
+    };
+  }
   return categoryVisuals[category] ?? defaultVisual;
 }
