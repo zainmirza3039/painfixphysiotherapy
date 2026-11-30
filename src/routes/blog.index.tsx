@@ -126,7 +126,7 @@ function BlogIndex() {
                 className="rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-foreground/80 transition-colors hover:border-primary hover:text-primary"
               >
                 {c.name}
-              </a>
+              </Link>
             ))}
           </div>
 
@@ -135,12 +135,12 @@ function BlogIndex() {
               <h2 id="popular-clinical-pathways" className="font-heading text-xl font-bold text-foreground">Explore Clinical Guides</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Start with a focused guide, then follow related service and condition pages for practical next steps.</p>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                <a href="/blog/is-hijama-safe-benefits-and-precautions" className="font-semibold text-primary underline underline-offset-4">Hijama safety, risks and precautions</Link>
-                <a href="/blog/can-physiotherapy-avoid-surgery" className="font-semibold text-primary underline underline-offset-4">When physiotherapy may help avoid surgery</Link>
-                <a href="/blog/acl-rehabilitation" className="font-semibold text-primary underline underline-offset-4">ACL rehabilitation after surgery</Link>
-                <a href="/blog/sports-injury-recovery" className="font-semibold text-primary underline underline-offset-4">Sports injury recovery and return to sport</Link>
+                <a href="/blog/is-hijama-safe-benefits-and-precautions" className="font-semibold text-primary underline underline-offset-4">Hijama safety, risks and precautions</a>
+                <a href="/blog/can-physiotherapy-avoid-surgery" className="font-semibold text-primary underline underline-offset-4">When physiotherapy may help avoid surgery</a>
+                <a href="/blog/acl-rehabilitation" className="font-semibold text-primary underline underline-offset-4">ACL rehabilitation after surgery</a>
+                <a href="/blog/sports-injury-recovery" className="font-semibold text-primary underline underline-offset-4">Sports injury recovery and return to sport</a>
               </div>
-              <p className="mt-4 text-sm text-muted-foreground">Looking for supervised care? <a href="/services" className="font-semibold text-primary underline underline-offset-4">Explore PainFix physiotherapy services</Link>.</p>
+              <p className="mt-4 text-sm text-muted-foreground">Looking for supervised care? <a href="/services" className="font-semibold text-primary underline underline-offset-4">Explore PainFix physiotherapy services</a>.</p>
             </section>
           )}
 
