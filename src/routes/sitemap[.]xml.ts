@@ -65,7 +65,10 @@ export const Route = createFileRoute("/sitemap.xml")({
         for (const post of dbPosts.filter((p) => !staticSlugs.has(p.slug) && p.category)) {
           categoryPostCounts.set(post.category!, (categoryPostCounts.get(post.category!) ?? 0) + 1);
         }
-        const latestBlogUpdate = [...blogPosts.map((post) => post.updated), ...dbPosts.map((post) => post.updated_at)]
+        const latestBlogUpdate = [
+          ...blogPosts.map((post) => post.updated),
+          ...dbPosts.map((post) => post.updated_at),
+        ]
           .filter(Boolean)
           .map((date) => date.slice(0, 10))
           .sort()
