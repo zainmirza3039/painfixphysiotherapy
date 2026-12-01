@@ -4,12 +4,12 @@ import test from "node:test";
 
 const source = (path) => readFileSync(new URL("../src/" + path, import.meta.url), "utf8");
 
-test("Dr Zain profile metadata directly answers the clinician-name search intent", () => {
+test("Dr Zain profile metadata targets clinician-name and local physiotherapist search intent", () => {
   const seo = source("lib/doctor-seo.ts");
-  assert.ok(seo.includes('"Dr. Zain Ul Abideen PT | PainFix Multan"'));
+  assert.ok(seo.includes('"Dr. Zain Ul Abideen PT | Physiotherapist in Multan"'));
   assert.ok(
     seo.includes(
-      '"Meet Dr. Zain Ul Abideen PT, Founder & Head Physiotherapist at PainFix in Multan. Explore his clinical focus, treatment approach and appointment details."',
+      '"Meet Dr. Zain Ul Abideen PT, Founder & Head Physiotherapist at PainFix Physiotherapy Clinic in Multan. Learn about his DPT qualification, manual therapy and musculoskeletal and sports rehabilitation services."',
     ),
   );
   assert.ok(!seo.includes("? doc.profile.metaTitle ||"));
