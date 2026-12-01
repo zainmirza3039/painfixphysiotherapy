@@ -38,6 +38,8 @@ test("Dr Zain's public identity separates PT display suffix, clinical role, and 
   assert.doesNotMatch(homeTeam, /Dr\. Zain Ul Abideen, DPT/);
   assert.match(view, /normalizeZainName/);
   assert.match(schema, /Dr\. Zain Ul Abideen PT \| PainFix Multan/);
+  assert.match(schema, /Dr\. Jalal Ud Din PT \| DPT Physiotherapist in Multan/);
+  assert.match(schema, /Dr\. Jalal Ud Din PT is a Doctor of Physical Therapy \(DPT\)/);
   assert.match(schema, /jobTitle: isZainProfile \? "Founder & Head Physiotherapist" : doc\.role/);
   assert.match(schema, /"@type": "EducationalOccupationalCredential"/);
   assert.match(schema, /credentialCategory: "Doctor of Physical Therapy \(DPT\)"/);
