@@ -69,14 +69,24 @@ function ServicesIndex() {
                     {service.tagline}
                   </p>
                   <div className="mt-5 flex flex-wrap items-center gap-2.5">
-                    <Link
-                      to="/services/$slug"
-                      params={{ slug: service.slug }}
-                      className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-primary/25 px-4 py-2 text-sm font-semibold text-primary transition-colors after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:border-primary hover:bg-primary hover:text-primary-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                      aria-label={`Learn more about ${service.title}`}
-                    >
-                      Learn More <ArrowRight className="h-4 w-4 rtl:rotate-180" />
-                    </Link>
+                    {service.slug === "home-physiotherapy" ? (
+                      <Link
+                        to="/home-visit"
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-primary/25 px-4 py-2 text-sm font-semibold text-primary transition-colors after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:border-primary hover:bg-primary hover:text-primary-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        aria-label={`Learn more about ${service.title}`}
+                      >
+                        Learn More <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+                      </Link>
+                    ) : (
+                      <Link
+                        to="/services/$slug"
+                        params={{ slug: service.slug }}
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-primary/25 px-4 py-2 text-sm font-semibold text-primary transition-colors after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:border-primary hover:bg-primary hover:text-primary-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        aria-label={`Learn more about ${service.title}`}
+                      >
+                        Learn More <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+                      </Link>
+                    )}
                     <a
                       href={WHATSAPP_CONSULT_URL}
                       target="_blank"

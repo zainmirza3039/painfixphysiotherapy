@@ -127,8 +127,7 @@ export const SERVICES_MENU = [
   },
   {
     label: "Home Physiotherapy",
-    to: "/services/$slug",
-    slug: "home-physiotherapy",
+    to: "/home-visit",
     desc: "Expert care at your doorstep",
   },
   {
