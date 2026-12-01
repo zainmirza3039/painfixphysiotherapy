@@ -3,7 +3,7 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 // Consolidate overlapping Multan city-intent URLs on the primary homepage.
 export const Route = createFileRoute("/physiotherapy-in-multan")({
   beforeLoad: () => {
-    throw redirect({ to: "/" });
+    throw redirect({ to: "/", statusCode: 301 });
   },
   component: () => null,
 });
