@@ -6,7 +6,16 @@ const repo = new URL("../", import.meta.url);
 const read = (path) => readFile(new URL(path, repo), "utf8");
 
 test("Dr Zain's public identity separates PT display suffix, clinical role, and DPT qualification", async () => {
-  const [llms, profile, schema, team, view, identityMigration, copyMigration, homeTeam] = await Promise.all([
+  const [
+    llms,
+    profile,
+    schema,
+    team,
+    view,
+    identityMigration,
+    copyMigration,
+    homeTeam,
+  ] = await Promise.all([
     read("public/llms.txt"),
     read("src/components/site/DoctorProfile.tsx"),
     read("src/lib/doctor-seo.ts"),
