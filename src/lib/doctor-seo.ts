@@ -18,14 +18,14 @@ export function doctorProfileHead(doc: TeamMember) {
   const metaTitle = onlineOnly
     ? `${doc.fullName} — Online Physiotherapy | PainFix`
     : isZainProfile
-      ? "Dr. Zain Ul Abideen PT | PainFix Multan"
+      ? "Dr. Zain Ul Abideen PT | Physiotherapist in Multan"
       : isJalalProfile
         ? "Dr. Jalal Ud Din PT | DPT Physiotherapist in Multan"
         : doc.profile.metaTitle;
   const metaDescription = onlineOnly
     ? `Online physiotherapy consultation enquiries with ${doc.fullName}. Ask about availability and suitability.`
     : isZainProfile
-      ? "Meet Dr. Zain Ul Abideen PT, Founder & Head Physiotherapist at PainFix in Multan. Explore his clinical focus, treatment approach and appointment details."
+      ? "Meet Dr. Zain Ul Abideen PT, Founder & Head Physiotherapist at PainFix Physiotherapy Clinic in Multan. Learn about his DPT qualification, manual therapy and musculoskeletal and sports rehabilitation services."
       : isJalalProfile
         ? "Dr. Jalal Ud Din PT is a Doctor of Physical Therapy (DPT) and clinical physiotherapist at PainFix in Multan, focusing on neurological and orthopaedic rehabilitation."
         : doc.profile.metaDescription;
