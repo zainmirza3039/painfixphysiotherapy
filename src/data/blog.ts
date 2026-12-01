@@ -3253,7 +3253,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "kamar-dard-vs-sciatica-slipped-disc-nishaniyan",
     title: "Low Back Pain vs Sciatica and Slipped Disc: Kya Farq Hai?",
-    seoTitle: "Low Back Pain vs Sciatica: Key Differences Explained",
+    seoTitle: "Kamar Dard vs Sciatica & Slipped Disc: Farq | PainFix",
     metaDescription:
       "Low back pain, sciatica aur slipped disc ki symptoms ka farq samjhein. English + Roman Urdu guide with red flags and safe next steps.",
     category: "sciatica",

@@ -29,6 +29,13 @@ test("remaining audited article titles stay within 60 characters", () => {
   }
 });
 
+test("Kamar Dard vs Sciatica article title matches Roman Urdu search intent and stays concise", () => {
+  const blog = read("data/blog.ts");
+  const title = "Kamar Dard vs Sciatica & Slipped Disc: Farq | PainFix";
+  assert.ok(blog.includes('seoTitle: "' + title + '"'));
+  assert.ok(title.length <= 60);
+});
+
 test("sitemap response is cached at the CDN with stale-while-revalidate", () => {
   const sitemap = read("routes/sitemap[.]xml.ts");
   assert.ok(
