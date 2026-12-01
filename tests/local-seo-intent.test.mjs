@@ -151,6 +151,19 @@ test("slipped-disc search intent maps to the existing slipped-disc condition rou
   assert.doesNotMatch(ownershipPlan, /do not create a separate slipped-disc URL/i);
 });
 
+test("city-intent route fallbacks also return permanent redirects", async () => {
+  for (const [path, route] of [
+    ["src/routes/best-physiotherapist-in-multan.tsx", "/best-physiotherapist-in-multan"],
+    ["src/routes/physiotherapist-in-multan.tsx", "/physiotherapist-in-multan"],
+    ["src/routes/physiotherapy-in-multan.tsx", "/physiotherapy-in-multan"],
+    ["src/routes/physiotherapy-clinic-in-multan.tsx", "/physiotherapy-clinic-in-multan"],
+  ]) {
+    const source = await read(path);
+    assert.ok(source.includes(`createFileRoute("${route}")`));
+    assert.ok(source.includes('redirect({ to: "/", statusCode: 301 })'));
+  }
+});
+
 test("clinic-location city URL redirects to the canonical homepage", async () => {
   const route = await read("src/routes/physiotherapy-clinic-in-multan.tsx");
   const homepage = await read("src/routes/index.tsx");
