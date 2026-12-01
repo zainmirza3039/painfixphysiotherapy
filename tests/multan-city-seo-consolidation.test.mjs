@@ -18,7 +18,7 @@ test("overlapping Multan city-intent routes redirect to the primary homepage", a
   );
   for (const route of routes) {
     assert.match(route, /beforeLoad:\s*\(\)\s*=>\s*\{/);
-    assert.match(route, /redirect\(\{ to: "\/" \}\)/);
+    assert.match(route, /redirect\(\{ to: "\/", statusCode: 301 \}\)/);
     assert.match(route, /component:\s*\(\)\s*=>\s*null/);
   }
 });
