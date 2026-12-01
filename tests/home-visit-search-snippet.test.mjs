@@ -5,7 +5,7 @@ import test from "node:test";
 const repo = new URL("../", import.meta.url);
 const read = (path) => readFile(new URL(path, repo), "utf8");
 
-test("home-visit search snippet communicates the verified fee and service area", async () => {
+test("home-visit search snippet prioritizes service authority while keeping the verified fee transparent", async () => {
   const [page, fees] = await Promise.all([
     read("src/routes/home-visit.tsx"),
     read("src/data/serviceFees.ts"),
@@ -19,9 +19,10 @@ test("home-visit search snippet communicates the verified fee and service area",
   assert.ok(title.length <= 60, `title is ${title.length} characters`);
   assert.ok(description.length <= 160, `description is ${description.length} characters`);
   assert.match(title, /Home Physiotherapy in Multan/);
-  assert.match(title, /Rs 2,500/);
+  assert.match(title, /PainFix Clinic/);
+  assert.doesNotMatch(title, /2,500|PKR|Rs/i);
   assert.match(description, /PKR 2,500/);
   assert.match(description, /one treatment session and travel/);
-  assert.match(description, /Shalimar, Bosan Road, DHA and Wapda Town/);
+  assert.match(description, /Shalimar, DHA, Bosan Road and Wapda Town/);
   assert.match(fees, /homeVisit:\s*\{[\s\S]*?amount: 2500,[\s\S]*?displayPrice: "PKR 2,500"/);
 });
