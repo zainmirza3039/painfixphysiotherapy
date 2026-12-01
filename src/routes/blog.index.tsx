@@ -7,12 +7,7 @@ import { PageCTA } from "@/components/site/PageCTA";
 import { Reveal } from "@/components/site/Reveal";
 import { BlogCard } from "@/components/site/BlogCard";
 import { Newsletter } from "@/components/site/Newsletter";
-import {
-  blogCategories,
-  featuredPosts,
-  latestPosts,
-  type BlogPost,
-} from "@/data/blog";
+import { blogCategories, featuredPosts, latestPosts, type BlogPost } from "@/data/blog";
 import { listPublishedBlogPosts } from "@/lib/blog.functions";
 import { dbPostToBlogPost, mergeBlogPosts } from "@/lib/dbBlog";
 import { pageMeta, canonical, breadcrumbLd } from "@/lib/seo";
