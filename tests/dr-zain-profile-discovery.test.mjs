@@ -8,7 +8,7 @@ test("homepage team section links directly to Dr Zain's named clinician profile"
   const source = await readFile(new URL("src/components/site/MeetDoctors.tsx", repo), "utf8");
 
   assert.match(source, /to="\/dr-zain-ul-abideen-pt-multan"/);
-  assert.match(source, /Dr\. Zain Ul Abideen, DPT — Founder & Head Physiotherapist/);
+  assert.match(source, /Dr\. Zain Ul Abideen PT — Founder & Head Physiotherapist/);
   assert.match(source, /FOUNDER_PROFILE_SLUG/);
   assert.match(
     source,
