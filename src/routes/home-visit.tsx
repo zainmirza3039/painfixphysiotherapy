@@ -25,9 +25,9 @@ import { WHATSAPP_URL, PHONE_TEL, PHONE_DISPLAY, SITE_URL } from "@/components/s
 import { SERVICE_FEES } from "@/data/serviceFees";
 import { pageMeta, canonical, breadcrumbLd } from "@/lib/seo";
 
-const TITLE = "Home Physiotherapy in Multan | Book a Home Visit — PainFix";
+const TITLE = "Home Physiotherapy in Multan | Rs 2,500 | PainFix";
 const DESCRIPTION =
-  "Home physiotherapy across Multan for pain, mobility and post-surgical recovery. Contact PainFix to check home-visit availability at your address.";
+  "Home physiotherapy in Multan for PKR 2,500, including one treatment session and travel. Check availability in Shalimar, Bosan Road, DHA and Wapda Town.";
 
 export const Route = createFileRoute("/home-visit")({
   head: () => ({
