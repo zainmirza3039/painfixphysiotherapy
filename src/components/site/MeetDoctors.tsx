@@ -30,7 +30,7 @@ export function MeetDoctors({ initialProfiles }: { initialProfiles?: PublicClini
           </div>
           <div className="max-w-2xl space-y-2">
             <p className="text-base leading-7 text-muted-foreground">
-              PainFix Physiotherapy Clinic is led by Dr. Zain Ul Abideen, DPT, Founder & Head
+              PainFix Physiotherapy Clinic is led by Dr. Zain Ul Abideen PT, Founder & Head
               Physiotherapist. Our Multan team provides assessment-led physiotherapy and
               rehabilitation; individual profiles explain each clinician’s qualifications, areas of
               practice and available service modes.
@@ -40,7 +40,7 @@ export function MeetDoctors({ initialProfiles }: { initialProfiles?: PublicClini
                 to="/dr-zain-ul-abideen-pt-multan"
                 className="font-semibold text-primary underline decoration-secondary underline-offset-4 hover:text-secondary"
               >
-                Dr. Zain Ul Abideen, DPT — Founder & Head Physiotherapist
+                Dr. Zain Ul Abideen PT — Founder & Head Physiotherapist
               </Link>
             </p>
           </div>
