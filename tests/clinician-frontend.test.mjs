@@ -252,7 +252,7 @@ test("homepage loads published clinicians while the retired Multan landing URL r
     readFile(new URL("../src/routes/physiotherapy-in-multan.tsx", import.meta.url), "utf8"),
     readFile(new URL("../src/routes/index.tsx", import.meta.url), "utf8"),
   ]);
-  assert.match(route, /redirect\(\{ to: "\/" \}\)/);
+  assert.match(route, /redirect\(\{ to: "\/", statusCode: 301 \}\)/);
   assert.match(homepage, /loader: \(\) => listPublicClinicians\(\)/);
   assert.match(homepage, /Route\.useLoaderData\(\)/);
   assert.match(homepage, /MeetDoctors initialProfiles=\{profiles\}/);
