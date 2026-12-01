@@ -167,7 +167,7 @@ test("city-intent route fallbacks also return permanent redirects", async () => 
 test("clinic-location city URL redirects to the canonical homepage", async () => {
   const route = await read("src/routes/physiotherapy-clinic-in-multan.tsx");
   const homepage = await read("src/routes/index.tsx");
-  assert.ok(route.includes('throw redirect({ to: "/" });'));
+  assert.ok(route.includes('throw redirect({ to: "/", statusCode: 301 });'));
   assert.match(homepage, /Best Physiotherapist in Multan/);
 });
 
