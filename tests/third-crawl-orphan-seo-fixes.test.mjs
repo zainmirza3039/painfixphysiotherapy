@@ -56,3 +56,17 @@ test("sitemap response is cached at the CDN with stale-while-revalidate", () => 
     ),
   );
 });
+
+test("plantar heel pain page uses evidence-aligned terminology and individualized recovery guidance", () => {
+  const conditions = read("data/conditions.ts");
+  const start = conditions.indexOf('slug: "plantar-fasciitis"');
+  const end = conditions.indexOf('slug: "sports-injuries"', start);
+  assert.ok(start >= 0 && end > start, "Plantar fasciitis condition data must exist");
+  const plantar = conditions.slice(start, end);
+  assert.ok(plantar.includes("plantar fasciopathy"));
+  assert.ok(plantar.includes("progressive calf and intrinsic foot-muscle strengthening"));
+  assert.ok(plantar.includes("There is no reliable fixed timeline."));
+  assert.ok(plantar.includes("calcaneal stress injury"));
+  assert.ok(!plantar.includes("Most patients improve within a few weeks"));
+  assert.ok(!plantar.includes("resulting from inflammation of the tissue"));
+});
