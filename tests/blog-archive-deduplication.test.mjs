@@ -10,7 +10,10 @@ test("blog archive lists featured articles once and keeps search results complet
 
   assert.match(route, /featuredPosts\(\)\.slice\(0, 3\)/);
   assert.match(route, /new Set\(featured\.map\(\(post\) => post\.slug\)\)/);
-  assert.match(route, /query \? filtered : filtered\.filter\(\(post\) => !featuredSlugs\.has\(post\.slug\)\)/);
+  assert.match(
+    route,
+    /query \? filtered : filtered\.filter\(\(post\) => !featuredSlugs\.has\(post\.slug\))/,
+  );
   assert.match(route, /\{latest\.map\(\(p, i\) =>/);
   assert.doesNotMatch(route, /popularPosts|Popular Articles|readingMinutes/);
 });
