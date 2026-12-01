@@ -10,7 +10,7 @@ test("retired physiotherapist local page redirects to the homepage that owns loc
     readFile(new URL("src/routes/index.tsx", repo), "utf8"),
   ]);
 
-  assert.match(route, /redirect\(\{ to: "\/" \}\)/);
+  assert.match(route, /redirect\(\{ to: "\/", statusCode: 301 \}\)/);
   assert.match(homepage, /Best Physiotherapist in Multan \| PainFix Clinic/);
   assert.match(homepage, /rel: "canonical"/);
 });

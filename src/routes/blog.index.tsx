@@ -1,20 +1,13 @@
 import { useState, useMemo } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Search, Star, Clock, Newspaper } from "lucide-react";
+import { Search, Star, Newspaper } from "lucide-react";
 import { PageLayout } from "@/components/site/PageLayout";
 import { PageHero } from "@/components/site/PageHero";
 import { PageCTA } from "@/components/site/PageCTA";
 import { Reveal } from "@/components/site/Reveal";
 import { BlogCard } from "@/components/site/BlogCard";
 import { Newsletter } from "@/components/site/Newsletter";
-import {
-  blogCategories,
-  featuredPosts,
-  latestPosts,
-  popularPosts,
-  readingMinutes,
-  type BlogPost,
-} from "@/data/blog";
+import { blogCategories, featuredPosts, latestPosts, type BlogPost } from "@/data/blog";
 import { listPublishedBlogPosts } from "@/lib/blog.functions";
 import { dbPostToBlogPost, mergeBlogPosts } from "@/lib/dbBlog";
 import { pageMeta, canonical, breadcrumbLd } from "@/lib/seo";
@@ -67,8 +60,8 @@ function BlogIndex() {
   const { dbPosts } = Route.useLoaderData();
   const [query, setQuery] = useState("");
   const all = useMemo(() => mergeBlogPosts(latestPosts(), dbPosts), [dbPosts]);
-  const featured = featuredPosts();
-  const popular = popularPosts(5);
+  const featured = featuredPosts().slice(0, 3);
+  const featuredSlugs = new Set(featured.map((post) => post.slug));
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -80,6 +73,7 @@ function BlogIndex() {
         p.tags.some((t) => t.toLowerCase().includes(q)),
     );
   }, [query, all]);
+  const latest = query ? filtered : filtered.filter((post) => !featuredSlugs.has(post.slug));
 
   return (
     <PageLayout>
@@ -220,7 +214,7 @@ function BlogIndex() {
                 <Star className="h-5 w-5 text-secondary" /> Featured Articles
               </h2>
               <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                {featured.slice(0, 3).map((p, i) => (
+                {featured.map((p, i) => (
                   <Reveal key={p.slug} anim="up" delay={i * 70}>
                     <BlogCard post={p} />
                   </Reveal>
@@ -236,13 +230,13 @@ function BlogIndex() {
                 <Newspaper className="h-5 w-5 text-primary" />
                 {query ? `Results (${filtered.length})` : "Latest Articles"}
               </h2>
-              {filtered.length === 0 ? (
+              {latest.length === 0 ? (
                 <p className="mt-6 text-muted-foreground">
                   No articles match your search. Try another term.
                 </p>
               ) : (
                 <div className="mt-6 grid gap-5 sm:grid-cols-2">
-                  {filtered.map((p, i) => (
+                  {latest.map((p, i) => (
                     <Reveal key={p.slug} anim="up" delay={i * 50}>
                       <BlogCard post={p} />
                     </Reveal>
@@ -251,27 +245,8 @@ function BlogIndex() {
               )}
             </div>
 
-            {/* Sidebar */}
-            <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
-              <div className="rounded-xl border border-border bg-card p-6 shadow-soft">
-                <h3 className="flex items-center gap-2 font-heading text-lg font-bold text-foreground">
-                  <Star className="h-4 w-4 text-secondary" /> Popular Articles
-                </h3>
-                <ul className="mt-4 space-y-4">
-                  {popular.map((p) => (
-                    <li key={p.slug}>
-                      <Link to="/blog/$slug" params={{ slug: p.slug }} className="group block">
-                        <span className="font-medium text-foreground transition-colors group-hover:text-primary">
-                          {p.title}
-                        </span>
-                        <span className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
-                          <Clock className="h-3 w-3" /> {readingMinutes(p)} min read
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            {/* Keep the newsletter as the only sidebar module; article links are listed once above. */}
+            <aside className="lg:sticky lg:top-24 lg:self-start">
               <Newsletter />
             </aside>
           </div>

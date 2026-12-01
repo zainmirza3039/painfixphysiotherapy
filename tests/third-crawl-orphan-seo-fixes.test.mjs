@@ -36,6 +36,18 @@ test("Kamar Dard vs Sciatica article title matches Roman Urdu search intent and 
   assert.ok(title.length <= 60);
 });
 
+test("blog sitemap entry uses the latest published article update date", () => {
+  const sitemap = read("routes/sitemap[.]xml.ts");
+  assert.match(
+    sitemap,
+    /const latestBlogUpdate = \[\s*\.\.\.blogPosts\.map\(\(post\) => post\.updated\),\s*\.\.\.dbPosts\.map\(\(post\) => post\.updated_at\),?\s*\]/,
+  );
+  assert.match(
+    sitemap,
+    /\{ path: "\/blog", lastmod: latestBlogUpdate, changefreq: "weekly", priority: "0.9" \}/,
+  );
+});
+
 test("sitemap response is cached at the CDN with stale-while-revalidate", () => {
   const sitemap = read("routes/sitemap[.]xml.ts");
   assert.ok(
@@ -43,4 +55,18 @@ test("sitemap response is cached at the CDN with stale-while-revalidate", () => 
       '"Cache-Control": "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400"',
     ),
   );
+});
+
+test("plantar heel pain page uses evidence-aligned terminology and individualized recovery guidance", () => {
+  const conditions = read("data/conditions.ts");
+  const start = conditions.indexOf('slug: "plantar-fasciitis"');
+  const end = conditions.indexOf('slug: "sports-injuries"', start);
+  assert.ok(start >= 0 && end > start, "Plantar fasciitis condition data must exist");
+  const plantar = conditions.slice(start, end);
+  assert.ok(plantar.includes("plantar fasciopathy"));
+  assert.ok(plantar.includes("Progressive calf and intrinsic foot-muscle strengthening"));
+  assert.ok(plantar.includes("There is no reliable fixed timeline."));
+  assert.ok(plantar.includes("calcaneal stress injury"));
+  assert.ok(!plantar.includes("Most patients improve within a few weeks"));
+  assert.ok(!plantar.includes("resulting from inflammation of the tissue"));
 });

@@ -7,22 +7,22 @@ const repo = new URL("../", import.meta.url);
 test("Dr Zain profile metadata uses the requested PT public name while retaining his DPT qualification", async () => {
   const source = await readFile(new URL("src/lib/doctor-seo.ts", repo), "utf8");
   assert.match(source, /isZainProfile = doc\.slug === "dr-zain-ul-abideen-pt-multan"/);
-  assert.match(source, /Dr\. Zain Ul Abideen PT \| PainFix Multan/);
+  assert.match(source, /Dr\. Zain Ul Abideen PT \| Physiotherapist in Multan/);
   assert.match(
     source,
-    /Meet Dr\. Zain Ul Abideen PT, Founder & Head Physiotherapist at PainFix in Multan/,
+    /Meet Dr. Zain Ul Abideen PT, Founder & Head Physiotherapist at PainFix Physiotherapy Clinic in Multan/,
   );
   assert.doesNotMatch(source, /Dr\. Zain Ul Abideen, DPT \| PainFix Multan/);
   assert.doesNotMatch(source, /trusted physiotherapist|leading physiotherapist/);
 });
 
-test("Dr Jalal profile metadata remains unchanged", async () => {
+test("Dr Jalal profile metadata reflects his PT public name and retains the DPT qualification", async () => {
   const source = await readFile(new URL("src/lib/doctor-seo.ts", repo), "utf8");
   assert.match(source, /isJalalProfile = doc\.slug === "dr-jalal-ud-din-pt-multan"/);
-  assert.match(source, /Dr\. Jalal Ud Din, DPT \| PainFix Multan/);
+  assert.match(source, /Dr\. Jalal Ud Din PT \| DPT Physiotherapist in Multan/);
   assert.match(
     source,
-    /Dr\. Jalal Ud Din, DPT, is a clinical physiotherapist at PainFix in Multan/,
+    /Dr\. Jalal Ud Din PT is a Doctor of Physical Therapy \(DPT\) and clinical physiotherapist at PainFix in Multan/,
   );
 });
 

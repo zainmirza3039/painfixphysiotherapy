@@ -6,15 +6,17 @@ const repo = new URL("../", import.meta.url);
 const read = (path) => readFile(new URL(path, repo), "utf8");
 
 test("Dr Zain's public identity separates PT display suffix, clinical role, and DPT qualification", async () => {
-  const [llms, profile, schema, team, view, identityMigration, copyMigration] = await Promise.all([
-    read("public/llms.txt"),
-    read("src/components/site/DoctorProfile.tsx"),
-    read("src/lib/doctor-seo.ts"),
-    read("src/data/team.ts"),
-    read("src/lib/clinician-view.ts"),
-    read("supabase/migrations/20261126090000_normalize_zain_clinician_identity.sql"),
-    read("supabase/migrations/20261126120000_normalize_zain_profile_copy.sql"),
-  ]);
+  const [llms, profile, schema, team, view, identityMigration, copyMigration, homeTeam] =
+    await Promise.all([
+      read("public/llms.txt"),
+      read("src/components/site/DoctorProfile.tsx"),
+      read("src/lib/doctor-seo.ts"),
+      read("src/data/team.ts"),
+      read("src/lib/clinician-view.ts"),
+      read("supabase/migrations/20261126090000_normalize_zain_clinician_identity.sql"),
+      read("supabase/migrations/20261126120000_normalize_zain_profile_copy.sql"),
+      read("src/components/site/MeetDoctors.tsx"),
+    ]);
 
   assert.match(llms, /### Dr\. Zain Ul Abideen PT/);
   assert.match(llms, /Dr\. Zain Ul Abideen PT is a Doctor of Physical Therapy \(DPT\)/);
@@ -31,8 +33,13 @@ test("Dr Zain's public identity separates PT display suffix, clinical role, and 
   assert.match(team, /credentials: "DPT \(Doctor of Physical Therapy\)"/);
 
   assert.match(view, /Dr\. Zain Ul Abideen PT/);
+  assert.match(homeTeam, /led by Dr\. Zain Ul Abideen PT, Founder & Head/);
+  assert.match(homeTeam, /Dr\. Zain Ul Abideen PT — Founder & Head Physiotherapist/);
+  assert.doesNotMatch(homeTeam, /Dr\. Zain Ul Abideen, DPT/);
   assert.match(view, /normalizeZainName/);
-  assert.match(schema, /Dr\. Zain Ul Abideen PT \| PainFix Multan/);
+  assert.match(schema, /Dr\. Zain Ul Abideen PT \| Physiotherapist in Multan/);
+  assert.match(schema, /Dr\. Jalal Ud Din PT \| DPT Physiotherapist in Multan/);
+  assert.match(schema, /Dr\. Jalal Ud Din PT is a Doctor of Physical Therapy \(DPT\)/);
   assert.match(schema, /jobTitle: isZainProfile \? "Founder & Head Physiotherapist" : doc\.role/);
   assert.match(schema, /"@type": "EducationalOccupationalCredential"/);
   assert.match(schema, /credentialCategory: "Doctor of Physical Therapy \(DPT\)"/);
