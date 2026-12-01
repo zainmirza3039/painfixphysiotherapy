@@ -36,6 +36,18 @@ test("Kamar Dard vs Sciatica article title matches Roman Urdu search intent and 
   assert.ok(title.length <= 60);
 });
 
+test("blog sitemap entry uses the latest published article update date", () => {
+  const sitemap = read("routes/sitemap[.]xml.ts");
+  assert.match(
+    sitemap,
+    /const latestBlogUpdate = \[\.\.\.blogPosts\.map\(\(post\) => post\.updated\), \.\.\.dbPosts\.map\(\(post\) => post\.updated_at\)\]/,
+  );
+  assert.match(
+    sitemap,
+    /\{ path: "\/blog", lastmod: latestBlogUpdate, changefreq: "weekly", priority: "0.9" \}/,
+  );
+});
+
 test("sitemap response is cached at the CDN with stale-while-revalidate", () => {
   const sitemap = read("routes/sitemap[.]xml.ts");
   assert.ok(
