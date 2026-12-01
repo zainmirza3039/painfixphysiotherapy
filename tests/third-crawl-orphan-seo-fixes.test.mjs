@@ -64,7 +64,7 @@ test("plantar heel pain page uses evidence-aligned terminology and individualize
   assert.ok(start >= 0 && end > start, "Plantar fasciitis condition data must exist");
   const plantar = conditions.slice(start, end);
   assert.ok(plantar.includes("plantar fasciopathy"));
-  assert.ok(plantar.includes("progressive calf and intrinsic foot-muscle strengthening"));
+  assert.ok(plantar.includes("Progressive calf and intrinsic foot-muscle strengthening"));
   assert.ok(plantar.includes("There is no reliable fixed timeline."));
   assert.ok(plantar.includes("calcaneal stress injury"));
   assert.ok(!plantar.includes("Most patients improve within a few weeks"));
