@@ -65,6 +65,12 @@ export const Route = createFileRoute("/sitemap.xml")({
         for (const post of dbPosts.filter((p) => !staticSlugs.has(p.slug) && p.category)) {
           categoryPostCounts.set(post.category!, (categoryPostCounts.get(post.category!) ?? 0) + 1);
         }
+        const latestBlogUpdate = [...blogPosts.map((post) => post.updated), ...dbPosts.map((post) => post.updated_at)]
+          .filter(Boolean)
+          .map((date) => date.slice(0, 10))
+          .sort()
+          .at(-1);
+
         const cmsBlogEntries = dbPosts
           .filter((p) => !staticSlugs.has(p.slug))
           .map((p) => ({
@@ -92,7 +98,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/health-calculators", changefreq: "monthly", priority: "0.7" },
           { path: "/membership", changefreq: "monthly", priority: "0.7" },
           { path: "/success-stories", changefreq: "monthly", priority: "0.7" },
-          { path: "/blog", changefreq: "weekly", priority: "0.9" },
+          { path: "/blog", lastmod: latestBlogUpdate, changefreq: "weekly", priority: "0.9" },
           { path: "/privacy", changefreq: "yearly", priority: "0.3" },
           { path: "/terms", changefreq: "yearly", priority: "0.3" },
           { path: "/internships", changefreq: "weekly", priority: "0.7" },
