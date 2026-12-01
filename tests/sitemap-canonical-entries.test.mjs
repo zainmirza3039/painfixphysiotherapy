@@ -2,10 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const sitemap = await readFile(
-  new URL("../src/routes/sitemap[.]xml.ts", import.meta.url),
-  "utf8",
-);
+const sitemap = await readFile(new URL("../src/routes/sitemap[.]xml.ts", import.meta.url), "utf8");
 
 test("blog archive lastmod follows the latest static or published CMS article update", () => {
   assert.match(sitemap, /const latestBlogUpdate = \[/);
@@ -25,6 +22,9 @@ test("sitemap excludes retired Multan landing URLs and legacy service aliases", 
   ]) {
     assert.ok(sitemap.includes(`"${path}"`), `Missing redirect exclusion for ${path}`);
   }
-  assert.match(sitemap, /const canonicalEntries = entries\.filter\(\(entry\) => !redirectedLandingPaths\.has\(entry\.path\)\)/);
+  assert.match(
+    sitemap,
+    /const canonicalEntries = entries\.filter\(\(entry\) => !redirectedLandingPaths\.has\(entry\.path\)\)/,
+  );
   assert.match(sitemap, /const urls = canonicalEntries\.map\(/);
 });
