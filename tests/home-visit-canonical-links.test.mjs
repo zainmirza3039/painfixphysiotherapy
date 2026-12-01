@@ -13,22 +13,13 @@ test("home physiotherapy navigation points directly to the canonical home-visit 
     read("vercel.json"),
   ]);
 
-  assert.match(
-    constants,
-    /label: "Home Physiotherapy",\s*to: "\/home-visit"/,
-  );
+  assert.match(constants, /label: "Home Physiotherapy",\s*to: "\/home-visit"/);
   assert.doesNotMatch(
     constants,
     /label: "Home Physiotherapy",[\s\S]{0,140}slug: "home-physiotherapy"/,
   );
-  assert.match(
-    relatedServices,
-    /service\.slug === "home-physiotherapy"[\s\S]*?to="\/home-visit"/,
-  );
-  assert.match(
-    servicesIndex,
-    /service\.slug === "home-physiotherapy"[\s\S]*?to="\/home-visit"/,
-  );
+  assert.match(relatedServices, /service\.slug === "home-physiotherapy"[\s\S]*?to="\/home-visit"/);
+  assert.match(servicesIndex, /service\.slug === "home-physiotherapy"[\s\S]*?to="\/home-visit"/);
 
   // Keep the permanent redirect for old external links and bookmarks.
   assert.match(
