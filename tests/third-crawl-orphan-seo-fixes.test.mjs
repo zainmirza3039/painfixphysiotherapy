@@ -40,7 +40,7 @@ test("blog sitemap entry uses the latest published article update date", () => {
   const sitemap = read("routes/sitemap[.]xml.ts");
   assert.match(
     sitemap,
-    /const latestBlogUpdate = \[\.\.\.blogPosts\.map\(\(post\) => post\.updated\), \.\.\.dbPosts\.map\(\(post\) => post\.updated_at\)\]/,
+    /const latestBlogUpdate = \[\s*\.\.\.blogPosts\.map\(\(post\) => post\.updated\),\s*\.\.\.dbPosts\.map\(\(post\) => post\.updated_at\),?\s*\]/,
   );
   assert.match(
     sitemap,
