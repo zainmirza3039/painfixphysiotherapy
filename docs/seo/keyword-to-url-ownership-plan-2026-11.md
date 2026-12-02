@@ -55,7 +55,7 @@
 | Bell's palsy / facial paralysis | Existing relevant article/service only after route audit | No dedicated URL assumed; do not misroute to generic stroke page |
 | Nerve compression / radiculopathy / leg numbness | Sciatica, back-pain or neck-pain condition URL according to anatomical/clinical intent | Avoid one generic nerve-compression page for all regions |
 | Exercise / symptoms / causes / self-management | Existing matching blog or condition section | Informational intent; link to treatment page |
-| Home-care for patients unable to travel | `/home-visit` | Home-service intent; distinguish from general home exercise advice |
+| Home-visit booking and care for patients unable to travel | `/home-visit` | Booking/conversion intent and condition-specific visit details; homepage owns the broad local head term |
 
 ### Local pages requiring careful separation
 
