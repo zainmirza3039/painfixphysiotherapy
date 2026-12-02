@@ -42,7 +42,7 @@
 |---|---|---|
 | Local physiotherapist/clinic discovery in Multan | `/` | Homepage owns primary local discovery cluster |
 | Home physiotherapy in Multan (primary head-term ownership) | `/` | Homepage owns the broad local service query; its home-physiotherapy section explains the service and links to the booking page |
-| Home-visit booking, coverage, fees and request intent | `/home-visit` | Supporting conversion page; use booking-focused title/H1 and avoid competing with the homepage for the broad head term |
+| Home-visit booking, coverage, fees and request intent | `/home-visit` | Supporting conversion page; retain current title/H1 until page-level GSC data supports a change; use booking CTAs and detailed conversion content |
 | Broad physiotherapy service and local discovery terms | `/` | Homepage owns broad Multan and near-me discovery variants; explain actual services/modalities and link to dedicated service/condition pages |
 | Appointment scheduling | `/book-appointment` | Keep as conversion flow; do not force it to own local discovery |
 | Back pain / lumbar pain | `/conditions/back-pain` | Nonspecific lumbar and back-pain treatment intent |
@@ -124,7 +124,7 @@ Other volume figures previously transcribed but not sufficiently clear: herniate
 
 **Primary broad local query:** `/` — home physiotherapy Multan; home physiotherapy in Multan.
 
-**Supporting booking and long-tail destination:** `/home-visit` — home-visit booking, coverage checks, fees and condition-specific visit enquiries. Keep this page useful, but differentiate its title/H1 around requesting or booking a visit rather than repeating the homepage's broad head-term heading.
+**Supporting booking and long-tail destination:** `/home-visit` — home-visit booking, coverage checks, fees and condition-specific visit enquiries. Keep this page useful for home-visit enquiries and conversion. Do not change its existing title/H1 until its query-level performance has been assessed against the homepage.
 
 - home physiotherapy Multan — `/`
 - home physiotherapy in Multan — `/`
@@ -473,7 +473,7 @@ Do not change ownership of these proven informational queries without new eviden
 
 1. Make the homepage the sole destination for broad/local physiotherapy discovery keywords.
 2. Permanently redirect the old broad local landing URLs to `/`.
-3. Make `/home-visit` the sole destination for home-physiotherapy and home-visit keywords; permanently redirect `/services/home-physiotherapy` to `/home-visit`.
+3. Keep `/home-visit` as the supporting home-visit information and conversion page; the homepage owns the broad “Home Physiotherapy in Multan” query. Preserve the existing `/services/home-physiotherapy` redirect to `/home-visit`.
 4. Keep `/book-appointment` as the booking workflow.
 5. Keep dedicated condition pages, treatment modality pages and informational blogs for their distinct intent.
 6. Keep actual treatment modalities (manual therapy, exercise therapy, electrotherapy and rehabilitation where provided) visible on the homepage and their dedicated service pages. Do not remove truthful service claims as part of URL consolidation.
