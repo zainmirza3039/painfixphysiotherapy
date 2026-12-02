@@ -102,25 +102,6 @@ export function HomeVisitForm() {
   const labelClassName = "mb-1.5 block text-sm font-semibold text-foreground";
 
   return (
-      <div role="status" className="rounded-2xl border border-secondary/30 bg-secondary/10 p-6">
-        <CheckCircle2 className="h-7 w-7 text-secondary" aria-hidden="true" />
-        <h3 className="mt-3 font-heading text-lg font-bold text-foreground">Request received</h3>
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          Your home-visit request has been submitted. This is a request, not a confirmed
-          appointment. The PainFix team will contact you to confirm availability.
-        </p>
-        <button
-          type="button"
-          onClick={() => setSubmitted(false)}
-          className="mt-4 inline-flex min-h-11 items-center rounded-xl border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground hover:bg-muted"
-        >
-          Submit another request
-        </button>
-      </div>
-    );
-  }
-
-  return (
     <form onSubmit={onSubmit} aria-busy={submitting} className="grid gap-4 sm:grid-cols-2">
       <fieldset disabled={submitting} className="contents">
         <div>
