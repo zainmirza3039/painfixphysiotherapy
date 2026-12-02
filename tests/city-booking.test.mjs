@@ -6,7 +6,6 @@ import {
   parseBookingSearch,
   validateBookingDetails,
   bookingWhatsAppUrl,
-  clinicCalendarUrl,
 } from "../src/lib/city-booking.ts";
 const values = {
   full_name: " Test Patient ",
@@ -61,8 +60,12 @@ test("retired city values cannot route enquiries to a former clinician", () => {
 test("all booking services route a complete prefilled request to PainFix WhatsApp", () => {
   for (const service of ["clinic", "home_visit", "online"]) {
     const url = new URL(
-      bookingWhatsAppUrl("multan", { ...values, address: "Shalimar Colony, Multan" },
-        "https://wa.me/923143039582", service),
+      bookingWhatsAppUrl(
+        "multan",
+        { ...values, address: "Shalimar Colony, Multan" },
+        "https://wa.me/923143039582",
+        service,
+      ),
     );
     assert.equal(url.pathname, "/923143039582");
     const message = url.searchParams.get("text");
@@ -99,4 +102,5 @@ test("booking delegates Multan home visits to existing form and never inserts on
   );
   assert.match(home, /submitHomeVisitRequest/);
   assert.match(home, /home_visit_requests/);
+  assert.match(home, /window\.location\.assign\(bookingWhatsAppUrl\("multan", values, WHATSAPP_URL, "home_visit"\)\)/);
 });
