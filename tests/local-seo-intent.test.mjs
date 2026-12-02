@@ -252,7 +252,7 @@ test("homepage local-commercial metadata is clear while existing ownership and c
   assert.ok(homepage.includes('const TITLE = "Best Physiotherapist in Multan | PainFix Clinic"'));
   assert.ok(
     homepage.includes(
-      "PainFix Physiotherapy Clinic in Shalimar Colony, Multan offers DPT-led assessment and rehabilitation for back, neck, joint and movement problems.",
+      "PainFix Physiotherapy Clinic in Shalimar Colony, Multan offers DPT-led care for back, neck, joint and movement problems, plus home physiotherapy visits.",
     ),
   );
   assert.match(hero, /Physiotherapist in <span[^>]*>Multan\.<\/span>/);
