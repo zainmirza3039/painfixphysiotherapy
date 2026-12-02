@@ -341,9 +341,9 @@ export const services: Service[] = [
     shortTitle: "Home Physio",
     icon: Home,
     tagline: "Professional physiotherapy in the comfort of your home",
-    metaTitle: "Book a Home Physiotherapy Visit in Multan | PainFix",
+    metaTitle: "Home Physiotherapy in Multan | Home Visits — PainFix",
     metaDescription:
-      "Request a PainFix home physiotherapy visit in Multan. Confirm area coverage, clinician availability and the PKR 2,500 fee before booking.",
+      "Home physiotherapy in Multan for older adults, post-surgical recovery and people with mobility limits. Ask PainFix about availability.",
     overview: [
       "Home physiotherapy brings expert, one-on-one treatment directly to you — ideal for elderly patients, those recovering from surgery, and anyone who finds travel difficult.",
       "You receive the same personalized assessment, treatment and rehabilitation you would at the clinic, delivered with full attention in a familiar, comfortable environment.",
