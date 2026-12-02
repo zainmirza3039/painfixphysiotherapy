@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from "react";
-import { CheckCircle2, Loader2, Send } from "lucide-react";
+import { Loader2, Send } from "lucide-react";
 import { toast } from "sonner";
+import { WHATSAPP_URL } from "./constants";
+import { bookingWhatsAppUrl } from "@/lib/city-booking";
 import { useI18n } from "@/i18n/LanguageProvider";
 import {
   createHomeVisitSubmissionGate,
@@ -28,7 +30,6 @@ export function HomeVisitForm() {
   const [values, setValues] = useState<HomeVisitFormValues>(createInitialValues);
   const [company, setCompany] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
   const [submissionGate] = useState(() => createHomeVisitSubmissionGate());
   const today = getLocalDateInputValue();
 
@@ -78,7 +79,6 @@ export function HomeVisitForm() {
         return;
       }
 
-      toast.success(f.success);
       const analyticsWindow = window as Window & {
         gtag?: (command: string, eventName: string, params: Record<string, string>) => void;
       };
@@ -88,8 +88,7 @@ export function HomeVisitForm() {
         page_path: window.location.pathname,
         transport_type: "beacon",
       });
-      setValues(createInitialValues());
-      setSubmitted(true);
+      window.location.assign(bookingWhatsAppUrl("multan", values, WHATSAPP_URL, "home_visit"));
     } catch (error) {
       console.error("Home visit request failed:", error);
       toast.error(f.error);
@@ -101,26 +100,6 @@ export function HomeVisitForm() {
   const inputClassName =
     "w-full rounded-xl border border-input bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20";
   const labelClassName = "mb-1.5 block text-sm font-semibold text-foreground";
-
-  if (submitted) {
-    return (
-      <div role="status" className="rounded-2xl border border-secondary/30 bg-secondary/10 p-6">
-        <CheckCircle2 className="h-7 w-7 text-secondary" aria-hidden="true" />
-        <h3 className="mt-3 font-heading text-lg font-bold text-foreground">Request received</h3>
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          Your home-visit request has been submitted. This is a request, not a confirmed
-          appointment. The PainFix team will contact you to confirm availability.
-        </p>
-        <button
-          type="button"
-          onClick={() => setSubmitted(false)}
-          className="mt-4 inline-flex min-h-11 items-center rounded-xl border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground hover:bg-muted"
-        >
-          Submit another request
-        </button>
-      </div>
-    );
-  }
 
   return (
     <form onSubmit={onSubmit} aria-busy={submitting} className="grid gap-4 sm:grid-cols-2">

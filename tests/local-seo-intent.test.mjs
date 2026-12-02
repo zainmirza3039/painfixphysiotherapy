@@ -276,9 +276,12 @@ test("homepage local-commercial metadata is clear while existing ownership and c
       ),
     );
   }
-  assert.match(bookingForm, /clinicCalendarUrl\(CALENDLY_URL, values\)/);
-  assert.match(bookingForm, /bookingWhatsAppUrl\(city, values, WHATSAPP_URL\)/);
-  assert.match(bookingForm, /No request is saved on this website/);
+  assert.match(
+    bookingForm,
+    /window\.location\.assign\(bookingWhatsAppUrl\(city, values, WHATSAPP_URL, service\)\)/,
+  );
+  assert.match(bookingForm, /Send booking request on WhatsApp/);
+  assert.doesNotMatch(bookingForm, /CalendlyInline|Details ready below/);
 });
 
 test("kamar dard symptoms article aligns its search snippet with the existing symptoms query", async () => {

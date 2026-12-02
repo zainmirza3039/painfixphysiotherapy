@@ -1,12 +1,10 @@
 import { useRef, useState, type FormEvent } from "react";
 import { HomeVisitForm } from "./HomeVisitForm";
-import { CalendlyInline } from "./CalendlyInline";
-import { CALENDLY_URL, WHATSAPP_URL } from "./constants";
+import { WHATSAPP_URL } from "./constants";
 import {
   BOOKING_CITIES,
   bookingServices,
   bookingWhatsAppUrl,
-  clinicCalendarUrl,
   createSingleSubmissionGuard,
   validateBookingDetails,
   type BookingCity,
@@ -120,12 +118,10 @@ function ConsultationDetailsForm({
     notes: "",
   });
   const [error, setError] = useState("");
-  const [ready, setReady] = useState(false);
   const guard = useRef(createSingleSubmissionGuard());
   const change = (key: keyof HomeVisitFormValues, value: string) => {
     setValues((current) => ({ ...current, [key]: value }));
     setError("");
-    setReady(false);
     guard.current.release();
   };
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -137,7 +133,7 @@ function ConsultationDetailsForm({
       guard.current.release();
       return;
     }
-    setReady(true);
+    window.location.assign(bookingWhatsAppUrl(city, values, WHATSAPP_URL, service));
   }
   return (
     <form onSubmit={submit} className="grid min-w-0 gap-4 sm:grid-cols-2">
@@ -236,67 +232,10 @@ function ConsultationDetailsForm({
         </p>
       )}
       <div className="sm:col-span-2">
-        <button
-          type="submit"
-          disabled={ready}
-          className={`${actionClass} w-full disabled:opacity-60 sm:w-auto`}
-        >
-          {ready
-            ? "Details ready below"
-            : service === "clinic"
-              ? "Continue to clinic booking"
-              : "Prepare WhatsApp enquiry"}
+        <button type="submit" className={`${actionClass} w-full sm:w-auto`}>
+          Send booking request on WhatsApp
         </button>
       </div>
-      {ready && (
-        <div
-          role="status"
-          className="space-y-4 rounded-xl border border-secondary/40 bg-accent p-5 sm:col-span-2"
-        >
-          <p className="font-semibold">
-            {service === "clinic"
-              ? "Your preferences are ready. Continue in the existing clinic calendar."
-              : "Your WhatsApp message is ready — it has not been sent."}
-          </p>
-          <p className="text-sm leading-6">
-            {service === "clinic"
-              ? "Only your name is prefilled in Calendly. Choose an available time there and share your phone, condition and preferences with the clinic when asked. Nothing has been submitted or saved by this form."
-              : "Open WhatsApp, review the prefilled details, then send the message yourself. No request is saved on this website, and opening WhatsApp does not confirm a booking."}
-          </p>
-          <a
-            href={
-              service === "clinic"
-                ? clinicCalendarUrl(CALENDLY_URL, values)
-                : bookingWhatsAppUrl(city, values, WHATSAPP_URL)
-            }
-            target="_blank"
-            rel="noopener noreferrer"
-            className={actionClass}
-          >
-            {service === "clinic" ? "Open clinic booking calendar" : "Open WhatsApp with PainFix"}
-          </a>
-        </div>
-      )}
-      {service === "clinic" && (
-        <div className="min-w-0 border-t border-border pt-6 sm:col-span-2">
-          <h3 className="font-heading text-lg font-semibold">
-            Existing clinic appointment calendar
-          </h3>
-          <p className="mt-2 mb-4 text-sm text-muted-foreground">
-            You can also use the calendar directly. Check availability here; a preferred time
-            entered above is not reserved.
-          </p>
-          <CalendlyInline />
-          <a
-            href={CALENDLY_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm font-semibold text-primary underline"
-          >
-            Calendar not loading? Open Calendly directly
-          </a>
-        </div>
-      )}
     </form>
   );
 }
