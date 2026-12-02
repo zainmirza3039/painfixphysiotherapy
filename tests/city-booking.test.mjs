@@ -82,7 +82,10 @@ test("booking form submits directly to WhatsApp rather than a secondary preparat
     new URL("../src/components/site/CityBookingForm.tsx", import.meta.url),
     "utf8",
   );
-  assert.match(component, /window\.location\.assign\(bookingWhatsAppUrl\(city, values, WHATSAPP_URL, service\)\)/);
+  assert.match(
+    component,
+    /window\.location\.assign\(bookingWhatsAppUrl\(city, values, WHATSAPP_URL, service\)\)/,
+  );
   assert.match(component, /Send booking request on WhatsApp/);
   assert.doesNotMatch(component, /Details ready below|Open WhatsApp with PainFix|CalendlyInline/);
 });
@@ -102,5 +105,8 @@ test("booking delegates Multan home visits to existing form and never inserts on
   );
   assert.match(home, /submitHomeVisitRequest/);
   assert.match(home, /home_visit_requests/);
-  assert.match(home, /window\.location\.assign\(bookingWhatsAppUrl\("multan", values, WHATSAPP_URL, "home_visit"\)\)/);
+  assert.match(
+    home,
+    /window\.location\.assign\(bookingWhatsAppUrl\("multan", values, WHATSAPP_URL, "home_visit"\)\)/,
+  );
 });
