@@ -39,9 +39,10 @@ test("GA4 records phone and WhatsApp clicks as contact intent, not submitted lea
 
 test("home-visit lead is recorded only after the request is successfully created", async () => {
   const source = await readFile(new URL("src/components/site/HomeVisitForm.tsx", repo), "utf8");
-  const success = source.indexOf("toast.success(f.success)");
+  const failedSubmissionGuard = source.indexOf('if (result.status === "error")');
   const event = source.indexOf('analyticsWindow.gtag?.("event", "generate_lead"');
-  assert.ok(success >= 0 && event > success);
+  assert.ok(failedSubmissionGuard >= 0 && event > failedSubmissionGuard);
+  assert.match(source, /window\.location\.assign\(bookingWhatsAppUrl\("multan", values, WHATSAPP_URL, "home_visit"\)\)/);
   assert.match(source, /lead_method: "home_visit_form"/);
   assert.match(source, /lead_type: "home_visit"/);
   assert.doesNotMatch(source, /values\.full_name.*gtag|values\.phone.*gtag/);
