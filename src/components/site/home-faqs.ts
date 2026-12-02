@@ -13,7 +13,7 @@ export const homeFaqs = [
   },
   {
     q: "Do you offer home physiotherapy?",
-    a: "Yes. We provide home physiotherapy services for patients who are unable to travel, including post-surgical and stroke rehabilitation.",
+    a: "Yes. PainFix provides home physiotherapy visits in Multan for patients who find travel difficult, including some older adults, stroke survivors and people recovering after surgery. Visits are confirmed according to your area and clinician availability. Contact us before booking to check coverage.",
   },
   {
     q: "What conditions do you treat?",

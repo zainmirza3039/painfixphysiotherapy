@@ -37,6 +37,9 @@ export function HomePhysio() {
               <p className="mt-4 max-w-xl text-base leading-7 text-muted-foreground">
                 {home.subtitle}
               </p>
+              <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">
+                {home.serviceNote}
+              </p>
 
               <ul className="mt-5 grid w-full gap-2 sm:grid-cols-2">
                 {home.highlights.map((highlight) => (

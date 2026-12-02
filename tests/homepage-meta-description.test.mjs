@@ -10,6 +10,7 @@ test("homepage meta description is concise and accurately identifies the clinic 
   assert.ok(match, "homepage DESCRIPTION constant should exist");
   assert.ok(match[1].length <= 160, `description is ${match[1].length} characters`);
   assert.match(match[1], /PainFix Physiotherapy Clinic in Shalimar Colony, Multan/);
-  assert.match(match[1], /DPT-led assessment and rehabilitation/);
+  assert.match(match[1], /DPT-led care/);
+  assert.match(match[1], /home physiotherapy visits/);
   assert.match(match[1], /back, neck, joint and movement problems/);
 });

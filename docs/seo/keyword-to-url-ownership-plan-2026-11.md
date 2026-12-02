@@ -41,7 +41,8 @@
 | Intent / cluster | Preferred existing URL | Treatment |
 |---|---|---|
 | Local physiotherapist/clinic discovery in Multan | `/` | Homepage owns primary local discovery cluster |
-| Home physiotherapy and home visits | `/home-visit` | Dedicated conversion page; homepage section links here |
+| Home physiotherapy in Multan (primary head-term ownership) | `/` | Homepage owns the broad local service query; its home-physiotherapy section explains the service and links to the booking page |
+| Home-visit booking, coverage, fees and request intent | `/home-visit` | Supporting conversion page; retain current title/H1 until page-level GSC data supports a change; use booking CTAs and detailed conversion content |
 | Broad physiotherapy service and local discovery terms | `/` | Homepage owns broad Multan and near-me discovery variants; explain actual services/modalities and link to dedicated service/condition pages |
 | Appointment scheduling | `/book-appointment` | Keep as conversion flow; do not force it to own local discovery |
 | Back pain / lumbar pain | `/conditions/back-pain` | Nonspecific lumbar and back-pain treatment intent |
@@ -54,7 +55,7 @@
 | Bell's palsy / facial paralysis | Existing relevant article/service only after route audit | No dedicated URL assumed; do not misroute to generic stroke page |
 | Nerve compression / radiculopathy / leg numbness | Sciatica, back-pain or neck-pain condition URL according to anatomical/clinical intent | Avoid one generic nerve-compression page for all regions |
 | Exercise / symptoms / causes / self-management | Existing matching blog or condition section | Informational intent; link to treatment page |
-| Home-care for patients unable to travel | `/home-visit` | Home-service intent; distinguish from general home exercise advice |
+| Home-visit booking and care for patients unable to travel | `/home-visit` | Booking/conversion intent and condition-specific visit details; homepage owns the broad local head term |
 
 ### Local pages requiring careful separation
 
@@ -62,7 +63,8 @@
 - `/physiotherapist-in-multan`: permanently redirects to `/`; booking CTA points to `/book-appointment`.
 - `/physiotherapy-clinic-in-multan`: permanently redirects to `/`.
 - `/physiotherapy-in-multan`: permanently redirects to `/`.
-- `/home-visit`: home-visit service and enquiry conversion.
+- `/`: primary destination for the broad query “Home Physiotherapy in Multan”; the homepage section should explain home care, suitability, Multan coverage subject to confirmation, and the request path.
+- `/home-visit`: supporting booking/conversion page focused on requesting a visit, checking area coverage, fees, scheduling and the enquiry form. Preserve its existing title/H1 until query-level Search Console evidence supports a change; strengthen booking CTAs and conversion content in the meantime.
 
 ## 4. SEMrush volume-bearing terms supplied by the user
 
@@ -120,36 +122,39 @@ Other volume figures previously transcribed but not sufficiently clear: herniate
 
 ### B. Home physiotherapy / home visit
 
-**Preferred URL:** `/home-visit`
+**Primary broad local query:** `/` — home physiotherapy Multan; home physiotherapy in Multan.
 
-- home physiotherapy Multan
-- home physiotherapy Multan best
-- physiotherapist at home in Multan
-- home physiotherapy for back pain Multan
-- home physiotherapy for stroke patients Multan
-- home physiotherapy for elderly patients Multan
-- physiotherapy for bedridden patients at home
-- home physiotherapy after knee surgery Multan
-- home physiotherapy after hip replacement
-- physiotherapist for paralyzed patient at home
-- female physiotherapist home visit Multan
-- home visit physiotherapist charges Multan
-- physiotherapy at home for severe back pain
-- physiotherapy for patients who cannot walk
-- home physiotherapy for frozen shoulder
-- physiotherapist home service near me
-- physiotherapy home visit in Multan
-- home physiotherapy near me
-- home physiotherapist near me
-- home physiotherapy services near me
-- home visit physiotherapy
-- physiotherapy at home
-- physiotherapy treatment at home
-- back pain physiotherapy treatment at home
-- home physiotherapy cost in Multan
-- home physiotherapy available in Multan
-- home visit physiotherapist
-- physiotherapy at home in Multan
+**Supporting booking and long-tail destination:** `/home-visit` — home-visit booking, coverage checks, fees and condition-specific visit enquiries. Keep this page useful for home-visit enquiries and conversion. Do not change its existing title/H1 until its query-level performance has been assessed against the homepage.
+
+- home physiotherapy Multan — `/`
+- home physiotherapy in Multan — `/`
+- home physiotherapy Multan best — `/`
+- physiotherapist at home in Multan — `/home-visit`
+- home physiotherapy for back pain Multan — `/home-visit`
+- home physiotherapy for stroke patients Multan — `/home-visit`
+- home physiotherapy for elderly patients Multan — `/home-visit`
+- physiotherapy for bedridden patients at home — `/home-visit`
+- home physiotherapy after knee surgery Multan — `/home-visit`
+- home physiotherapy after hip replacement — `/home-visit`
+- physiotherapist for paralyzed patient at home — `/home-visit`
+- female physiotherapist home visit Multan — `/home-visit`
+- home visit physiotherapist charges Multan — `/home-visit`
+- physiotherapy at home for severe back pain — `/home-visit`
+- physiotherapy for patients who cannot walk — `/home-visit`
+- home physiotherapy for frozen shoulder — `/home-visit`
+- physiotherapist home service near me — `/home-visit`
+- physiotherapy home visit in Multan — `/home-visit`
+- home physiotherapy near me — `/`
+- home physiotherapist near me — `/`
+- home physiotherapy services near me — `/`
+- home visit physiotherapy — `/home-visit`
+- physiotherapy at home — `/home-visit`
+- physiotherapy treatment at home — `/home-visit`
+- back pain physiotherapy treatment at home — `/home-visit`
+- home physiotherapy cost in Multan — `/home-visit`
+- home physiotherapy available in Multan — `/home-visit`
+- home visit physiotherapist — `/home-visit`
+- physiotherapy at home in Multan — `/`
 
 ### C. Back pain / lumbar pain
 
@@ -468,7 +473,7 @@ Do not change ownership of these proven informational queries without new eviden
 
 1. Make the homepage the sole destination for broad/local physiotherapy discovery keywords.
 2. Permanently redirect the old broad local landing URLs to `/`.
-3. Make `/home-visit` the sole destination for home-physiotherapy and home-visit keywords; permanently redirect `/services/home-physiotherapy` to `/home-visit`.
+3. Keep `/home-visit` as the supporting home-visit information and conversion page; the homepage owns the broad “Home Physiotherapy in Multan” query. Preserve the existing `/services/home-physiotherapy` redirect to `/home-visit`.
 4. Keep `/book-appointment` as the booking workflow.
 5. Keep dedicated condition pages, treatment modality pages and informational blogs for their distinct intent.
 6. Keep actual treatment modalities (manual therapy, exercise therapy, electrotherapy and rehabilitation where provided) visible on the homepage and their dedicated service pages. Do not remove truthful service claims as part of URL consolidation.

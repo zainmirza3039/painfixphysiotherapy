@@ -24,7 +24,7 @@ import painfixSign1800 from "@/assets/painfix-sign-1800.webp";
 
 const TITLE = "Best Physiotherapist in Multan | PainFix Clinic";
 const DESCRIPTION =
-  "PainFix Physiotherapy Clinic in Shalimar Colony, Multan offers DPT-led assessment and rehabilitation for back, neck, joint and movement problems.";
+  "PainFix Physiotherapy Clinic in Shalimar Colony, Multan offers DPT-led care for back, neck, joint and movement problems, plus home physiotherapy visits.";
 
 export const Route = createFileRoute("/")({
   loader: () => listPublicClinicians(),

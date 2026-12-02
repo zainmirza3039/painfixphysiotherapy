@@ -38,10 +38,41 @@ test("homepage search snippet describes the real clinic location and care scope"
   assert.ok(description, "homepage description should be declared once");
   assert.equal(
     description[1],
-    "PainFix Physiotherapy Clinic in Shalimar Colony, Multan offers DPT-led assessment and rehabilitation for back, neck, joint and movement problems.",
+    "PainFix Physiotherapy Clinic in Shalimar Colony, Multan offers DPT-led care for back, neck, joint and movement problems, plus home physiotherapy visits.",
   );
   assert.ok(description[1].length <= 160, "homepage description should remain concise");
   assert.match(route, /\{ property: "og:description", content: DESCRIPTION \}/);
   assert.match(route, /\{ name: "twitter:description", content: DESCRIPTION \}/);
   assert.match(route, /rel: "canonical"/);
+});
+
+test("homepage gives home physiotherapy in Multan clear secondary service intent", async () => {
+  const route = await read("src/routes/index.tsx");
+  const homePhysio = await read("src/components/site/HomePhysio.tsx");
+  const translations = await read("src/i18n/translations.ts");
+  const faqs = await read("src/components/site/home-faqs.ts");
+
+  assert.match(route, /const TITLE = "Best Physiotherapist in Multan [|] PainFix Clinic"/);
+  assert.ok(route.includes('rel: "canonical", href: `${SITE_URL}/`'));
+  assert.match(translations, /title: "Home Physiotherapy in Multan"/);
+  assert.match(translations, /title: "ملتان میں گھر پر فزیوتھراپی"/);
+  assert.ok(homePhysio.includes("{home.serviceNote}"));
+  assert.match(faqs, /home physiotherapy visits in Multan/i);
+});
+
+test("home-visit metadata remains stable pending query-level evidence", async () => {
+  const homeVisit = await read("src/routes/home-visit.tsx");
+  const translations = await read("src/i18n/translations.ts");
+  const ownership = await read("docs/seo/keyword-to-url-ownership-plan-2026-11.md");
+  const audit = await read("docs/seo/competitor-home-physiotherapy-multan-2026-12-02.md");
+
+  assert.match(homeVisit, /const TITLE = "Home Physiotherapy in Multan [|] PainFix Clinic"/);
+  assert.match(homeVisit, /Home physiotherapy in Multan for PKR 2,500/);
+  assert.match(homeVisit, /label: "Home Physiotherapy in Multan"/);
+  assert.match(translations, /title: "Home Physiotherapy in Multan"/);
+  assert.match(translations, /title: "ملتان میں گھر پر فزیوتھراپی"/);
+  assert.ok(ownership.includes("Home physiotherapy in Multan (primary head-term ownership)"));
+  assert.ok(ownership.includes("retain current title/H1"));
+  assert.ok(audit.includes("81 impressions, 0 clicks"));
+  assert.ok(audit.includes("Preserve `/home-visit` title/H1 for now"));
 });
