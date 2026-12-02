@@ -64,7 +64,7 @@
 - `/physiotherapy-clinic-in-multan`: permanently redirects to `/`.
 - `/physiotherapy-in-multan`: permanently redirects to `/`.
 - `/`: primary destination for the broad query “Home Physiotherapy in Multan”; the homepage section should explain home care, suitability, Multan coverage subject to confirmation, and the request path.
-- `/home-visit`: supporting booking/conversion page focused on requesting a visit, checking area coverage, fees, scheduling and the enquiry form. Its title/H1 should express booking intent rather than compete for the broad homepage head term.
+- `/home-visit`: supporting booking/conversion page focused on requesting a visit, checking area coverage, fees, scheduling and the enquiry form. Preserve its existing title/H1 until query-level Search Console evidence supports a change; strengthen booking CTAs and conversion content in the meantime.
 
 ## 4. SEMrush volume-bearing terms supplied by the user
 
