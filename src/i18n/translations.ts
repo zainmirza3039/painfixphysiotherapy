@@ -36,9 +36,11 @@ export const en = {
   },
   homePhysio: {
     eyebrow: "Home Physiotherapy",
-    title: "Physiotherapy at Your Doorstep",
+    title: "Home Physiotherapy in Multan",
     subtitle:
-      "Can't visit our clinic? Get personalized physiotherapy at home anywhere in Multan, subject to address and appointment availability.",
+      "PainFix provides DPT-led home physiotherapy in Multan for people who cannot easily travel to the clinic. Every visit starts with an individual assessment and a plan shaped around the patient's condition and goals.",
+    serviceNote:
+      "Home visits may support older adults, people recovering after surgery, stroke survivors and patients with mobility limitations. Tell us your area so we can confirm travel coverage and clinician availability before booking.",
     intro:
       "Receive professional physiotherapy treatment in the comfort of your home. Our experienced physiotherapists provide personalized assessment, treatment, and rehabilitation for patients who are unable to visit the clinic or prefer treatment at home.",
     suitableTitle: "Ideal for",
@@ -236,9 +238,11 @@ export const ur: Dict = {
   },
   homePhysio: {
     eyebrow: "گھر پر فزیوتھراپی",
-    title: "فزیوتھراپی آپ کی دہلیز پر",
+    title: "ملتان میں گھر پر فزیوتھراپی",
     subtitle:
-      "کلینک آنا مشکل ہے؟ ملتان میں اپنے گھر پر ذاتی فزیوتھراپی حاصل کریں؛ وزٹ کی تصدیق پتے اور اپائنٹمنٹ کی دستیابی کے مطابق ہوگی۔",
+      "اگر کلینک آنا مشکل ہو تو PainFix کی DPT تربیت یافتہ ٹیم ملتان میں گھر پر فزیوتھراپی فراہم کرتی ہے۔ ہر وزٹ کا آغاز انفرادی تشخیص سے ہوتا ہے، جس کے بعد مریض کی کیفیت اور اہداف کے مطابق علاج کا منصوبہ بنایا جاتا ہے۔",
+    serviceNote:
+      "گھر پر وزٹ بزرگ افراد، آپریشن کے بعد بحالی، فالج کے مریضوں اور حرکت میں دشواری رکھنے والے افراد کے لیے مددگار ہو سکتے ہیں۔ بکنگ سے پہلے اپنا علاقہ بتائیں تاکہ ہم سفری کوریج اور فزیوتھراپسٹ کی دستیابی کی تصدیق کر سکیں۔",
     intro:
       "اپنے گھر کے آرام میں پیشہ ورانہ فزیوتھراپی علاج حاصل کریں۔ ہمارے تجربہ کار فزیوتھراپسٹ ان مریضوں کے لیے ذاتی تشخیص، علاج اور بحالی فراہم کرتے ہیں جو کلینک نہیں آ سکتے یا گھر پر علاج کو ترجیح دیتے ہیں۔",
     suitableTitle: "کن کے لیے موزوں ہے",
