@@ -67,7 +67,9 @@ test("home-visit URL supports booking intent without competing with the homepage
   const audit = await read("docs/seo/competitor-home-physiotherapy-multan-2026-12-02.md");
 
   assert.match(homeVisit, /const TITLE = "Book a Home Physiotherapy Visit in Multan [|] PainFix"/);
-  assert.match(homeVisit, /const DESCRIPTION =/);
+  const bookingDescription = homeVisit.match(/const DESCRIPTION =\s*"([^"]+)"/);
+  assert.ok(bookingDescription, "home-visit description should be declared once");
+  assert.ok(bookingDescription[1].length <= 160, "home-visit description should remain concise");
   assert.match(homeVisit, /path: "\/home-visit"/);
   assert.match(translations, /title: "Request a Home Physiotherapy Visit"/);
   assert.match(translations, /title: "گھر پر فزیوتھراپی وزٹ کی درخواست دیں"/);
