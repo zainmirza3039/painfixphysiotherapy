@@ -41,7 +41,8 @@
 | Intent / cluster | Preferred existing URL | Treatment |
 |---|---|---|
 | Local physiotherapist/clinic discovery in Multan | `/` | Homepage owns primary local discovery cluster |
-| Home physiotherapy in Multan (primary head-term ownership) | `/` | Homepage owns the broad local service query; its home-physiotherapy section explains the service and links to the booking page |\n| Home-visit booking, coverage, fees and request intent | `/home-visit` | Supporting conversion page; use booking-focused title/H1 and avoid competing with the homepage for the broad head term |
+| Home physiotherapy in Multan (primary head-term ownership) | `/` | Homepage owns the broad local service query; its home-physiotherapy section explains the service and links to the booking page |
+| Home-visit booking, coverage, fees and request intent | `/home-visit` | Supporting conversion page; use booking-focused title/H1 and avoid competing with the homepage for the broad head term |
 | Broad physiotherapy service and local discovery terms | `/` | Homepage owns broad Multan and near-me discovery variants; explain actual services/modalities and link to dedicated service/condition pages |
 | Appointment scheduling | `/book-appointment` | Keep as conversion flow; do not force it to own local discovery |
 | Back pain / lumbar pain | `/conditions/back-pain` | Nonspecific lumbar and back-pain treatment intent |
@@ -62,7 +63,8 @@
 - `/physiotherapist-in-multan`: permanently redirects to `/`; booking CTA points to `/book-appointment`.
 - `/physiotherapy-clinic-in-multan`: permanently redirects to `/`.
 - `/physiotherapy-in-multan`: permanently redirects to `/`.
-- `/`: primary destination for the broad query “Home Physiotherapy in Multan”; the homepage section should explain home care, suitability, Multan coverage subject to confirmation, and the request path.\n- `/home-visit`: supporting booking/conversion page focused on requesting a visit, checking area coverage, fees, scheduling and the enquiry form. Its title/H1 should express booking intent rather than compete for the broad homepage head term.
+- `/`: primary destination for the broad query “Home Physiotherapy in Multan”; the homepage section should explain home care, suitability, Multan coverage subject to confirmation, and the request path.
+- `/home-visit`: supporting booking/conversion page focused on requesting a visit, checking area coverage, fees, scheduling and the enquiry form. Its title/H1 should express booking intent rather than compete for the broad homepage head term.
 
 ## 4. SEMrush volume-bearing terms supplied by the user
 
