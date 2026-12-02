@@ -232,10 +232,7 @@ function ConsultationDetailsForm({
         </p>
       )}
       <div className="sm:col-span-2">
-        <button
-          type="submit"
-          className={`${actionClass} w-full sm:w-auto`}
-        >
+        <button type="submit" className={`${actionClass} w-full sm:w-auto`}>
           Send booking request on WhatsApp
         </button>
       </div>
