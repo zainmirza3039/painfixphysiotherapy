@@ -109,9 +109,3 @@ export function bookingWhatsAppUrl(
   ];
   return `${clinicWhatsAppUrl}?text=${encodeURIComponent(lines.join("\n"))}`;
 }
-export function clinicCalendarUrl(base: string, values: HomeVisitFormValues): string {
-  const url = new URL(base);
-  // Only the standard supported name prefill is passed. Clinical details stay off the URL.
-  url.searchParams.set("name", values.full_name.trim());
-  return url.toString();
-}
