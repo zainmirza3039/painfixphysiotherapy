@@ -276,7 +276,10 @@ test("homepage local-commercial metadata is clear while existing ownership and c
       ),
     );
   }
-  assert.match(bookingForm, /window\.location\.assign\(bookingWhatsAppUrl\(city, values, WHATSAPP_URL, service\)\)/);
+  assert.match(
+    bookingForm,
+    /window\.location\.assign\(bookingWhatsAppUrl\(city, values, WHATSAPP_URL, service\)\)/,
+  );
   assert.match(bookingForm, /Send booking request on WhatsApp/);
   assert.doesNotMatch(bookingForm, /CalendlyInline|Details ready below/);
 });
