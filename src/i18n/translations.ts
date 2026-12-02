@@ -64,12 +64,12 @@ export const en = {
     askFirst: "Prefer to ask first? Message the team about home-visit availability.",
   },
   homeVisit: {
-    metaTitle: "Book a Home Physiotherapy Visit in Multan | PainFix",
+    metaTitle: "Book a Home Visit — Home Physiotherapy in Multan | PainFix",
     metaDesc:
-      "Request a PainFix home physiotherapy visit in Multan. Confirm area coverage, clinician availability and the PKR 2,500 fee before booking.",
+      "Premium home physiotherapy in Multan. Licensed physiotherapists provide personalized assessment, treatment and rehabilitation at your home. Request a home visit today.",
     hero: {
-      badge: "Home Visit Booking",
-      title: "Request a Home Physiotherapy Visit",
+      badge: "Premium Home Healthcare",
+      title: "Home Physiotherapy in Multan",
       subtitle:
         "Expert physiotherapy assessment, treatment and rehabilitation — delivered to your home with professional equipment and care.",
     },
@@ -266,12 +266,12 @@ export const ur: Dict = {
     askFirst: "پہلے پوچھنا چاہتے ہیں؟ گھر وزٹ کی دستیابی کے بارے میں ٹیم کو پیغام بھیجیں۔",
   },
   homeVisit: {
-    metaTitle: "ملتان میں گھر پر فزیوتھراپی وزٹ بک کریں | پین فکس",
+    metaTitle: "گھر پر وزٹ بک کریں — ملتان میں گھر پر فزیوتھراپی | پین فکس",
     metaDesc:
-      "PainFix سے گھر پر فزیوتھراپی وزٹ کی درخواست دیں۔ بکنگ سے پہلے علاقے، فزیوتھراپسٹ کی دستیابی اور 2,500 روپے فیس کی تصدیق کریں۔",
+      "ملتان میں معیاری گھریلو فزیوتھراپی۔ لائسنس یافتہ فزیوتھراپسٹ آپ کے گھر پر ذاتی تشخیص، علاج اور بحالی فراہم کرتے ہیں۔ آج ہی گھر وزٹ کی درخواست دیں۔",
     hero: {
-      badge: "گھر پر وزٹ کی بکنگ",
-      title: "گھر پر فزیوتھراپی وزٹ کی درخواست دیں",
+      badge: "معیاری گھریلو ہیلتھ کیئر",
+      title: "ملتان میں گھر پر فزیوتھراپی",
       subtitle:
         "ماہرانہ فزیوتھراپی تشخیص، علاج اور بحالی — پیشہ ورانہ آلات اور دیکھ بھال کے ساتھ آپ کے گھر پر۔",
     },
