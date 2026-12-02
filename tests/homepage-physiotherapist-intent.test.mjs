@@ -38,7 +38,7 @@ test("homepage search snippet describes the real clinic location and care scope"
   assert.ok(description, "homepage description should be declared once");
   assert.equal(
     description[1],
-    "PainFix provides DPT-led physiotherapy in Shalimar Colony, Multan, with clinic appointments and home physiotherapy visits for patients who need care at home.",
+    "PainFix Physiotherapy Clinic in Shalimar Colony, Multan offers DPT-led care for back, neck, joint and movement problems, plus home physiotherapy visits.",
   );
   assert.ok(description[1].length <= 160, "homepage description should remain concise");
   assert.match(route, /\{ property: "og:description", content: DESCRIPTION \}/);
@@ -60,21 +60,19 @@ test("homepage gives home physiotherapy in Multan clear secondary service intent
   assert.match(faqs, /home physiotherapy visits in Multan/i);
 });
 
-test("home-visit URL supports booking intent without competing with the homepage head term", async () => {
+test("home-visit metadata remains stable pending query-level evidence", async () => {
   const homeVisit = await read("src/routes/home-visit.tsx");
   const translations = await read("src/i18n/translations.ts");
   const ownership = await read("docs/seo/keyword-to-url-ownership-plan-2026-11.md");
   const audit = await read("docs/seo/competitor-home-physiotherapy-multan-2026-12-02.md");
 
-  assert.match(homeVisit, /const TITLE = "Book a Home Physiotherapy Visit in Multan [|] PainFix"/);
-  const bookingDescription = homeVisit.match(/const DESCRIPTION =\s*"([^"]+)"/);
-  assert.ok(bookingDescription, "home-visit description should be declared once");
-  assert.ok(bookingDescription[1].length <= 160, "home-visit description should remain concise");
-  assert.match(homeVisit, /path: "\/home-visit"/);
-  assert.match(translations, /title: "Request a Home Physiotherapy Visit"/);
-  assert.match(translations, /title: "گھر پر فزیوتھراپی وزٹ کی درخواست دیں"/);
+  assert.match(homeVisit, /const TITLE = "Home Physiotherapy in Multan [|] PainFix Clinic"/);
+  assert.match(homeVisit, /Home physiotherapy in Multan for PKR 2,500/);
+  assert.match(homeVisit, /label: "Home Physiotherapy in Multan"/);
+  assert.match(translations, /title: "Home Physiotherapy in Multan"/);
+  assert.match(translations, /title: "ملتان میں گھر پر فزیوتھراپی"/);
   assert.ok(ownership.includes("Home physiotherapy in Multan (primary head-term ownership)"));
-  assert.ok(ownership.includes("Home-visit booking, coverage, fees and request intent"));
-  assert.ok(audit.includes("healthandphysio.com/locations/multan/home-physiotherapist"));
-  assert.match(audit, /No defensible competitor backlink totals/);
+  assert.ok(ownership.includes("retain current title/H1"));
+  assert.ok(audit.includes("81 impressions, 0 clicks"));
+  assert.ok(audit.includes("Preserve `/home-visit` title/H1 for now"));
 });
