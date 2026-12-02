@@ -58,18 +58,30 @@ test("retired city values cannot route enquiries to a former clinician", () => {
   assert.deepEqual(parseBookingSearch({ city: "rahim-yar-khan", service: "online" }), {});
   assert.deepEqual(bookingServices("rahim-yar-khan"), []);
 });
-test("Multan and Other city online enquiries route to existing PainFix contact", () => {
-  for (const city of ["multan", "other"])
-    assert.equal(
-      new URL(bookingWhatsAppUrl(city, values, "https://wa.me/923143039582")).pathname,
-      "/923143039582",
+test("all booking services route a complete prefilled request to PainFix WhatsApp", () => {
+  for (const service of ["clinic", "home_visit", "online"]) {
+    const url = new URL(
+      bookingWhatsAppUrl("multan", { ...values, address: "Shalimar Colony, Multan" },
+        "https://wa.me/923143039582", service),
     );
+    assert.equal(url.pathname, "/923143039582");
+    const message = url.searchParams.get("text");
+    assert.match(message, /Test Patient/);
+    assert.match(message, /Knee pain/);
+    assert.match(message, /2027-01-20/);
+    assert.match(message, /12:30/);
+    assert.match(message, /not a confirmed appointment/i);
+    if (service === "home_visit") assert.match(message, /Shalimar Colony, Multan/);
+  }
 });
-test("clinic retains existing calendar and only standard name prefill, no clinical data in URL", () => {
-  const url = new URL(clinicCalendarUrl("https://calendly.com/zainimirza30396", values));
-  assert.equal(url.origin + url.pathname, "https://calendly.com/zainimirza30396");
-  assert.equal(url.searchParams.get("name"), "Test Patient");
-  assert.equal(url.searchParams.size, 1);
+test("booking form submits directly to WhatsApp rather than a secondary preparation step", () => {
+  const component = readFileSync(
+    new URL("../src/components/site/CityBookingForm.tsx", import.meta.url),
+    "utf8",
+  );
+  assert.match(component, /window\.location\.assign\(bookingWhatsAppUrl\(city, values, WHATSAPP_URL, service\)\)/);
+  assert.match(component, /Send booking request on WhatsApp/);
+  assert.doesNotMatch(component, /Details ready below|Open WhatsApp with PainFix|CalendlyInline/);
 });
 test("booking delegates Multan home visits to existing form and never inserts online records", () => {
   const component = readFileSync(
@@ -79,7 +91,7 @@ test("booking delegates Multan home visits to existing form and never inserts on
   assert.match(component, /city === "multan" && service === "home_visit"/);
   assert.match(component, /<HomeVisitForm/);
   assert.match(component, /createSingleSubmissionGuard/);
-  assert.match(component, /disabled=\{ready\}/);
+  assert.match(component, /Send booking request on WhatsApp/);
   assert.doesNotMatch(component, /\.insert\(|home_visit_requests/);
   const home = readFileSync(
     new URL("../src/components/site/HomeVisitForm.tsx", import.meta.url),
