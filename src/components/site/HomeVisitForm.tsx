@@ -74,8 +74,8 @@ export function HomeVisitForm() {
         return;
       }
       if (result.status === "error") {
-        console.error("Home visit request failed:", result.error);
-        toast.error(f.error);
+        console.error("Home visit request could not be saved:", result.error);
+        window.location.assign(bookingWhatsAppUrl("multan", values, WHATSAPP_URL, "home_visit"));
         return;
       }
 
@@ -90,8 +90,8 @@ export function HomeVisitForm() {
       });
       window.location.assign(bookingWhatsAppUrl("multan", values, WHATSAPP_URL, "home_visit"));
     } catch (error) {
-      console.error("Home visit request failed:", error);
-      toast.error(f.error);
+      console.error("Home visit request could not be saved:", error);
+      window.location.assign(bookingWhatsAppUrl("multan", values, WHATSAPP_URL, "home_visit"));
     } finally {
       setSubmitting(false);
     }
