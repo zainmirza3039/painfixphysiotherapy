@@ -9,7 +9,7 @@
 PR #197 improves homepage relevance, but the original change set did not address the strongest internal SEO risk: PainFix's existing `/home-visit` page also uses the exact broad head term in its title and H1. The older `/services/home-physiotherapy` URL has a permanent redirect to `/home-visit`, so it should remain a redirect and stay out of the sitemap. The correct architecture is:
 
 - `/`: primary ranking URL for **Home Physiotherapy in Multan** and broad local service discovery.
-- `/home-visit`: supporting booking/conversion URL for requesting a visit, checking coverage, fees, scheduling and submitting the home-visit form. Its title and H1 should express booking intent, not compete for the broad head term.
+- `/home-visit`: supporting booking/conversion URL for requesting a visit, checking coverage, fees, scheduling and submitting the home-visit form. Retain its existing title and H1 for now. Use booking-focused CTAs and conversion content; revisit metadata only after a longer page-level GSC comparison.
 - `/services/home-physiotherapy`: retain its existing permanent redirect to `/home-visit`; do not restore it as a separate indexable page.
 
 ## Competitor: HealthandPhysio
@@ -31,7 +31,7 @@ The following publicly indexed PainFix URLs were found:
 | URL | Current role / issue | Required treatment |
 |---|---|---|
 | `/` | Homepage; currently has a home-physiotherapy section but the live indexed copy still uses “Physiotherapy at Your Doorstep” | Strengthen as primary broad local target in this PR |
-| `/home-visit` | Dedicated booking page; currently has title and H1 “Home Physiotherapy in Multan” | Differentiate title/H1 around requesting or booking a home visit |
+| `/home-visit` | Supporting home-visit information and conversion page; currently has title and H1 “Home Physiotherapy in Multan” | Preserve title/H1 pending query-level performance review; strengthen conversion content and internal links |
 | `/services/home-physiotherapy` | Old service URL; Vercel config permanently redirects it to `/home-visit` and sitemap excludes it | Keep redirect; do not re-index or create a duplicate |
 | `/physiotherapy-in-multan` | Broad local landing page; redirects to homepage | Keep redirect; homepage owns broad local discovery |
 | `/physiotherapist-in-multan` | Broad local landing page; redirects to homepage | Keep redirect; homepage owns broad local discovery |
@@ -48,6 +48,10 @@ The homepage, `/home-visit`, and the old service URL have all appeared in public
 | Multan service-area context | Locations hub lists named Multan localities | Home-visit page lists Multan coverage and neighbourhoods |
 | Conversion pathway | Not fully verified | Home-visit form, WhatsApp and phone |
 | Published fee | Not verified on competitor target page | PKR 2,500 shown on PainFix homepage and home-visit page |
+
+## Search Console baseline (2–29 November 2026)
+
+The connected Search Console property reports 81 impressions, 0 clicks and an average position of 5.4 for `/home-visit` across all reported queries in this 28-day window. Query/page rows include 3 impressions across two “home physiotherapy … near me” variants. This is not enough to establish the page’s exact rank for “Home Physiotherapy in Multan”, but it is sufficient reason not to change the existing title/H1 without a longer query-level comparison.
 
 ## Backlink and authority assessment
 
@@ -67,7 +71,7 @@ Do not compare a competitor's page-level backlinks with PainFix's domain-wide to
 1. Preserve homepage title, H1, canonical and existing local discovery ownership.
 2. Make the homepage home-physio section explicitly target “Home Physiotherapy in Multan” in its H2 and supporting copy.
 3. Keep the homepage meta description concise and accurate; do not add unsupported claims about universal coverage or guaranteed availability.
-4. Change `/home-visit` title/H1 to booking intent, while retaining detailed service, coverage, fee and form content.
+4. Preserve `/home-visit` title/H1 for now. Strengthen booking CTAs and useful conversion content; reconsider metadata only after comparing query/page performance over a sufficient period.
 5. Keep `/services/home-physiotherapy` as a permanent redirect to `/home-visit`; ensure it remains excluded from the sitemap.
 6. Update the keyword-to-URL ownership document and regression tests to reflect the homepage's primary head-term ownership and the booking page's supporting role.
 7. After merge and indexing, compare GSC query/page pairs for “home physiotherapy Multan”, “home physiotherapist Multan”, “physiotherapy at home Multan” and booking variants. Use a 28-day baseline and compare after Google recrawls.
