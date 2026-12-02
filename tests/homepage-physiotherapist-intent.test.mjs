@@ -59,3 +59,20 @@ test("homepage gives home physiotherapy in Multan clear secondary service intent
   assert.ok(homePhysio.includes("{home.serviceNote}"));
   assert.match(faqs, /home physiotherapy visits in Multan/i);
 });
+
+test("home-visit URL supports booking intent without competing with the homepage head term", async () => {
+  const homeVisit = await read("src/routes/home-visit.tsx");
+  const translations = await read("src/i18n/translations.ts");
+  const ownership = await read("docs/seo/keyword-to-url-ownership-plan-2026-11.md");
+  const audit = await read("docs/seo/competitor-home-physiotherapy-multan-2026-12-02.md");
+
+  assert.match(homeVisit, /const TITLE = "Book a Home Physiotherapy Visit in Multan [|] PainFix"/);
+  assert.match(homeVisit, /const DESCRIPTION =/);
+  assert.match(homeVisit, /path: "\/home-visit"/);
+  assert.match(translations, /title: "Request a Home Physiotherapy Visit"/);
+  assert.match(translations, /title: "گھر پر فزیوتھراپی وزٹ کی درخواست دیں"/);
+  assert.ok(ownership.includes("Home physiotherapy in Multan (primary head-term ownership)"));
+  assert.ok(ownership.includes("Home-visit booking, coverage, fees and request intent"));
+  assert.ok(audit.includes("healthandphysio.com/locations/multan/home-physiotherapist"));
+  assert.match(audit, /No defensible competitor backlink totals/);
+});
