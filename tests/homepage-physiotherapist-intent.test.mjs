@@ -38,10 +38,24 @@ test("homepage search snippet describes the real clinic location and care scope"
   assert.ok(description, "homepage description should be declared once");
   assert.equal(
     description[1],
-    "PainFix Physiotherapy Clinic in Shalimar Colony, Multan offers DPT-led assessment and rehabilitation for back, neck, joint and movement problems.",
+    "PainFix provides DPT-led physiotherapy in Shalimar Colony, Multan, with clinic appointments and home physiotherapy visits for patients who need care at home.",
   );
   assert.ok(description[1].length <= 160, "homepage description should remain concise");
   assert.match(route, /\{ property: "og:description", content: DESCRIPTION \}/);
   assert.match(route, /\{ name: "twitter:description", content: DESCRIPTION \}/);
   assert.match(route, /rel: "canonical"/);
+});
+
+test("homepage gives home physiotherapy in Multan clear secondary service intent", async () => {
+  const route = await read("src/routes/index.tsx");
+  const homePhysio = await read("src/components/site/HomePhysio.tsx");
+  const translations = await read("src/i18n/translations.ts");
+  const faqs = await read("src/components/site/home-faqs.ts");
+
+  assert.match(route, /const TITLE = "Best Physiotherapist in Multan [|] PainFix Clinic"/);
+  assert.match(route, /rel: "canonical", href: `${SITE_URL}/`/);
+  assert.match(translations, /title: "Home Physiotherapy in Multan"/);
+  assert.match(translations, /title: "ملتان میں گھر پر فزیوتھراپی"/);
+  assert.ok(homePhysio.includes("{home.serviceNote}"));
+  assert.match(faqs, /home physiotherapy visits in Multan/i);
 });
