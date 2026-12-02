@@ -84,22 +84,30 @@ export function bookingWhatsAppUrl(
   city: BookingCity,
   values: HomeVisitFormValues,
   clinicWhatsAppUrl: string,
+  service: BookingService = "online",
 ): string {
   const cityLabel = BOOKING_CITIES.find((entry) => entry.value === city)!.label;
-  const recipient = clinicWhatsAppUrl;
+  const serviceLabel = {
+    clinic: "Clinic appointment request",
+    home_visit: "Home physiotherapy visit request",
+    online: "Online physiotherapy consultation enquiry",
+  }[service];
   const lines = [
-    "Hello PainFix, I would like to enquire about online physiotherapy availability.",
+    "Hello PainFix, I would like to request an appointment.",
     `Name: ${values.full_name.trim()}`,
     `Phone/WhatsApp: ${values.phone.trim()}`,
     `City: ${cityLabel}`,
-    "Service: Online consultation enquiry",
-    `Reason: ${values.medical_condition.trim()}`,
+    `Service: ${serviceLabel}`,
+    ...(service === "home_visit" && values.address.trim()
+      ? [`Home visit address: ${values.address.trim()}`]
+      : []),
+    `Reason for consultation: ${values.medical_condition.trim()}`,
     `Preferred date: ${values.preferred_date}`,
     `Preferred time: ${values.preferred_time} (Pakistan time)`,
-    ...(values.notes.trim() ? [`Notes: ${values.notes.trim()}`] : []),
-    "Please confirm availability. This is an enquiry, not a confirmed appointment.",
+    ...(values.notes.trim() ? [`Additional notes: ${values.notes.trim()}`] : []),
+    "Please confirm availability. This is a request, not a confirmed appointment.",
   ];
-  return `${recipient}?text=${encodeURIComponent(lines.join("\n"))}`;
+  return `${clinicWhatsAppUrl}?text=${encodeURIComponent(lines.join("\n"))}`;
 }
 export function clinicCalendarUrl(base: string, values: HomeVisitFormValues): string {
   const url = new URL(base);
