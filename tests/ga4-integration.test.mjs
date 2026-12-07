@@ -65,3 +65,19 @@ test("website contact lead is recorded only after the contact submission succeed
   assert.match(source, /page_path: window.location.pathname/);
   assert.doesNotMatch(source, /values\.(?:name|email|phone|message).*gtag/);
 });
+
+test("booking handoff is tracked separately from a confirmed lead and excludes form data", async () => {
+  const analytics = await readFile(new URL("src/lib/analytics.ts", repo), "utf8");
+  const booking = await readFile(new URL("src/components/site/CityBookingForm.tsx", repo), "utf8");
+  const homeVisit = await readFile(new URL("src/components/site/HomeVisitForm.tsx", repo), "utf8");
+
+  assert.match(analytics, /"event", "booking_request_handoff"/);
+  assert.match(analytics, /booking_city: city/);
+  assert.match(analytics, /booking_service: service/);
+  assert.match(analytics, /handoff_destination: "whatsapp"/);
+  assert.match(analytics, /transport_type: "beacon"/);
+  assert.doesNotMatch(analytics, /full_name|phone|address|medical_condition|notes/);
+  assert.match(booking, /trackBookingRequestHandoff\(city, service\)/);
+  assert.match(homeVisit, /trackBookingRequestHandoff\("multan", "home_visit"\)/);
+  assert.equal((homeVisit.match(/trackBookingRequestHandoff\("multan", "home_visit"\)/g) || []).length, 3);
+});
