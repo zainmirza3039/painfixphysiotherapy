@@ -11,6 +11,7 @@ import {
   type BookingService,
 } from "@/lib/city-booking";
 import { getLocalDateInputValue, type HomeVisitFormValues } from "@/lib/home-visit-form";
+import { trackBookingRequestHandoff } from "@/lib/analytics";
 
 const inputClass =
   "min-h-12 w-full min-w-0 rounded-xl border border-input bg-background px-4 py-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
@@ -133,6 +134,7 @@ function ConsultationDetailsForm({
       guard.current.release();
       return;
     }
+    trackBookingRequestHandoff(city, service);
     window.location.assign(bookingWhatsAppUrl(city, values, WHATSAPP_URL, service));
   }
   return (
