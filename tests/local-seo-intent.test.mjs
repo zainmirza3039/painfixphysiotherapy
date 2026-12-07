@@ -34,7 +34,7 @@ test("Kamar Dard exercise guide targets the exercise query with practical safety
 
   assert.ok(article.includes('title: "Kamar Dard Ki 6 Exercises: Reps, Form & Safety"'));
   assert.ok(article.includes('seoTitle: "Kamar Dard Ki Exercise: 6 Exercises & Reps | PainFix"'));
-  assert.match(article, /updated: "2026-11-21"/);
+  assert.match(article, /updated: "2026-12-07"/);
   assert.match(article, /Kamar dard ki exercise/i);
   assert.match(
     article,
@@ -42,7 +42,7 @@ test("Kamar Dard exercise guide targets the exercise query with practical safety
   );
   assert.match(article, /1–2 comfortable movements/);
   assert.match(article, /leg symptoms ka aur neeche spread hona/);
-  assert.match(article, /Kya mujhe tamam 6 exercises ek hi waqt karni chahiye/);
+  assert.match(article, /Should I do all six exercises every day/);
 
   const safetyStart = source.indexOf('slug: "safe-kamar-dard-exercises"');
   assert.notEqual(safetyStart, -1);
@@ -69,6 +69,39 @@ test("Kamar Dard exercise guide targets the exercise query with practical safety
   assert.match(articleRoute, /post\.slug === "safe-kamar-dard-exercises"/);
   assert.match(articleRoute, /params=\{\{ slug: "best-exercises-for-lower-back-pain" \}\}/);
   assert.match(articleRoute, /six-exercise lower-back guide/);
+});
+
+test("priority patient education pages answer clinical intent without overpromising", async () => {
+  const blog = await read("src/data/blog.ts");
+  const conditions = await read("src/data/conditions.ts");
+  const article = (source, slug) => {
+    const start = source.indexOf(`slug: "${slug}"`);
+    assert.notEqual(start, -1, `missing ${slug}`);
+    const end = source.indexOf("\\n  },", start);
+    return source.slice(start, end);
+  };
+
+  const exercise = article(blog, "best-exercises-for-lower-back-pain");
+  assert.match(exercise, /There is no single best exercise/);
+  assert.match(exercise, /new numbness or weakness/);
+  const triage = article(blog, "kamar-dard-kab-serious-hota-hai");
+  assert.match(triage, /Emergency warning signs/);
+  assert.match(triage, /saddle-area numbness/);
+  assert.match(triage, /Emergency warning signs should be assessed in an emergency department first/);
+  const neckExercises = article(blog, "best-exercises-for-neck-pain");
+  assert.match(neckExercises, /hand clumsiness/);
+  assert.match(neckExercises, /balance or walking difficulty/);
+
+  for (const slug of ["back-pain", "sciatica", "neck-pain", "knee-pain", "osteoarthritis"]) {
+    const condition = article(conditions, slug);
+    assert.match(condition, /urgentWarning:/, `${slug} needs explicit urgent-warning guidance`);
+    assert.match(condition, /recovery varies|Recovery varies|Osteoarthritis is a long-term condition/i);
+    assert.doesNotMatch(condition, /guaranteed cure|full recovery within a few weeks/i);
+  }
+  assert.match(article(conditions, "sciatica"), /foot drop/);
+  assert.match(article(conditions, "neck-pain"), /gait disturbance/);
+  assert.match(article(conditions, "knee-pain"), /hot, red, markedly swollen knee/);
+  assert.match(article(conditions, "osteoarthritis"), /does not cure osteoarthritis/i);
 });
 
 test("broad Multan landing URLs consolidate to homepage and home-visit", async () => {
