@@ -133,7 +133,7 @@ function ConditionDetail() {
         ]}
       />
 
-      <section className="py-14 sm:py-20">
+      <section className="clinical-condition-content py-14 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <Reveal anim="up">
             <h2 className="font-heading text-2xl font-extrabold text-foreground sm:text-3xl">
