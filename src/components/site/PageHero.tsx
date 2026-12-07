@@ -37,6 +37,11 @@ export function PageHero({
           <Breadcrumbs items={crumbs} />
         </div>
         <Reveal anim="up">
+          {variant !== "article" && image && (
+            <div className="public-page-hero__image mx-auto mb-8 aspect-[16/6] w-full max-w-5xl overflow-hidden bg-surface sm:aspect-[16/5]">
+              <img src={image} alt={imageAlt} width={1440} height={450} loading="eager" decoding="async" className="h-full w-full object-cover" />
+            </div>
+          )}
           {icon && (
             <span className="mx-auto mt-6 grid h-14 w-14 place-items-center rounded-lg bg-accent text-secondary">
               {icon}
@@ -65,17 +70,9 @@ export function PageHero({
               {subtitle}
             </p>
           )}
-          {image && (
+          {variant === "article" && image && (
             <div className="public-page-hero__image mx-auto mb-8 aspect-[16/6] w-full max-w-5xl overflow-hidden bg-surface sm:aspect-[16/5]">
-              <img
-                src={image}
-                alt={imageAlt}
-                width={1440}
-                height={450}
-                loading="eager"
-                decoding="async"
-                className="h-full w-full object-cover"
-              />
+              <img src={image} alt={imageAlt} width={1440} height={450} loading="eager" decoding="async" className="h-full w-full object-cover" />
             </div>
           )}
           {showActions && (

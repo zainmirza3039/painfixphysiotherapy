@@ -205,17 +205,6 @@ function BlogArticle() {
               </nav>
             )}
 
-            {post.keyTakeaways.length > 0 && (
-              <section className="clinical-takeaways clinical-takeaways--summary mt-7" aria-labelledby="article-key-points">
-                <h2 id="article-key-points">Key points at a glance</h2>
-                <ol>
-                  {post.keyTakeaways.slice(0, 3).map((point, index) => (
-                    <li key={point}><span>{String(index + 1).padStart(2, "0")}</span>{point}</li>
-                  ))}
-                </ol>
-              </section>
-            )}
-
             {/* Existing article sections and copy are retained. */}
             <div className="clinical-article-sections mt-8 space-y-8">
               {post.sections.map((s, i) => (
@@ -468,19 +457,16 @@ function BlogArticle() {
               );
             })()}
 
-            {/* Key Takeaways */}
+            {/* Full key-point summary moved up for answer-first reading; every source takeaway is retained. */}
             {post.keyTakeaways.length > 0 && (
-              <div className="clinical-takeaways clinical-takeaways--full mt-10 rounded-xl border border-border bg-card p-6 shadow-soft">
-                <h2 className="font-heading text-xl font-bold text-foreground">Key Takeaways</h2>
-                <ul className="mt-4 space-y-2.5">
-                  {post.keyTakeaways.map((k) => (
-                    <li key={k} className="flex items-start gap-3 text-muted-foreground">
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-                      <span>{k}</span>
-                    </li>
+              <section className="clinical-takeaways clinical-takeaways--summary mt-7" aria-labelledby="article-key-points">
+                <h2 id="article-key-points">What you should know</h2>
+                <ol>
+                  {post.keyTakeaways.map((point, index) => (
+                    <li key={point}><span>{String(index + 1).padStart(2, "0")}</span>{point}</li>
                   ))}
-                </ul>
-              </div>
+                </ol>
+              </section>
             )}
 
             {/* FAQs */}
