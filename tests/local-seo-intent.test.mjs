@@ -96,7 +96,7 @@ test("priority patient education pages answer clinical intent without overpromis
     const condition = article(conditions, slug);
     assert.match(condition, /urgentWarning:/, `${slug} needs explicit urgent-warning guidance`);
     assert.match(condition, /Recovery (time )?(varies|depends)|Osteoarthritis is a long-term condition/i);
-    assert.doesNotMatch(condition, /guaranteed cure|full recovery within a few weeks/i);
+    assert.doesNotMatch(condition, /guaranteed to cure|will cure|full recovery within a few weeks/i);
   }
   assert.match(article(conditions, "sciatica"), /foot drop/);
   assert.match(article(conditions, "neck-pain"), /gait disturbance/);
