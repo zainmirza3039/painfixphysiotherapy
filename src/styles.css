@@ -2104,3 +2104,40 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
     transition: none !important;
   }
 }
+
+
+/* Shared public-page design language. Kept separate from the authenticated clinical/admin workspace. */
+.painfix-public-site main {
+  min-width: 0;
+}
+.painfix-public-site main h1,
+.painfix-public-site main h2,
+.painfix-public-site main h3 {
+  text-wrap: balance;
+}
+.painfix-public-site main h2 {
+  line-height: 1.18;
+}
+.painfix-public-site main :is(a, button) {
+  -webkit-tap-highlight-color: transparent;
+}
+.painfix-public-site main :is(a, button):focus-visible {
+  outline-offset: 3px;
+}
+.painfix-public-site main section > .mx-auto {
+  min-width: 0;
+}
+.painfix-public-site main :is(.bg-card, .bg-surface) {
+  background-clip: padding-box;
+}
+.painfix-public-site main :is(.rounded-xl, .rounded-2xl) {
+  border-radius: .65rem;
+}
+@media (max-width: 640px) {
+  .painfix-public-site main section {
+    scroll-margin-top: 5.5rem;
+  }
+  .painfix-public-site main :is(.py-16, .py-20) {
+    padding-block: clamp(2.75rem, 10vw, 4rem);
+  }
+}
