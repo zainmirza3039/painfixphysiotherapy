@@ -90,7 +90,7 @@ function BlogIndex() {
         showActions={false}
       />
 
-      <section className="py-12 sm:py-16">
+      <section className="clinical-blog-index py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Search */}
           <div className="mx-auto max-w-xl">
@@ -105,7 +105,7 @@ function BlogIndex() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search articles (e.g. back pain, sciatica, neck)…"
-                className="w-full rounded-2xl border border-border bg-card py-3.5 pl-11 pr-4 text-sm shadow-soft outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                className="clinical-blog-search w-full rounded-xl border border-border bg-card py-3.5 pl-11 pr-4 text-sm shadow-soft outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
               />
             </div>
           </div>
