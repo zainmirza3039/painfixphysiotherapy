@@ -218,7 +218,7 @@
   --primary: #032e61;
   --primary-foreground: #ffffff;
   --primary-glow: #0b4f87;
-  --secondary: #007a43;
+  --secondary: #00a859;
   --secondary-foreground: #ffffff;
   --secondary-glow: #00a859;
   --brand-green: #00a859;
@@ -2139,5 +2139,270 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
   }
   .painfix-public-site main :is(.py-16, .py-20) {
     padding-block: clamp(2.75rem, 10vw, 4rem);
+  }
+}
+
+
+/* PainFix public experience: consistent navy-and-green art direction across public routes. */
+.painfix-public-site {
+  --public-navy: #032e61;
+  --public-green: #00a859;
+  --public-paper: #fafaf7;
+  background: var(--public-paper);
+}
+.painfix-public-site main :is(.rounded-xl, .rounded-2xl) {
+  border-radius: .4rem;
+}
+.painfix-public-site main :is(.shadow-soft, .shadow-card) {
+  box-shadow: 0 2px 10px rgb(3 46 97 / 6%);
+}
+.painfix-public-site main :is(.bg-primary) {
+  background-color: var(--public-navy);
+}
+.painfix-public-site main :is(.text-primary, .text-foreground) {
+  color: #16324a;
+}
+.painfix-public-site main :is(.text-secondary) {
+  color: var(--public-green);
+}
+.painfix-public-site main :is(.border-secondary, .border-brand-green) {
+  border-color: var(--public-green);
+}
+
+/* Shared page hero: deep navy field, crisp green marker and left-aligned editorial hierarchy. */
+.public-page-hero {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  border-bottom: 4px solid var(--public-green);
+  background: var(--public-navy);
+  color: #fff;
+  text-align: left;
+}
+.public-page-hero__inner {
+  max-width: 80rem;
+  text-align: left;
+}
+.public-page-hero__breadcrumbs {
+  justify-content: flex-start !important;
+}
+.public-page-hero__breadcrumbs :is(a, span, li) {
+  color: rgb(255 255 255 / 76%);
+}
+.public-page-hero__image {
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: .35rem;
+  box-shadow: none;
+}
+.public-page-hero__eyebrow {
+  border-left: 3px solid var(--public-green);
+  color: #9ce9bd;
+  padding-left: .8rem;
+}
+.public-page-hero__title {
+  max-width: 20ch;
+  margin-left: 0;
+  color: #fff;
+  font-size: clamp(2.25rem, 5vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -.045em;
+}
+.public-page-hero__subtitle {
+  max-width: 48rem;
+  margin-left: 0;
+  color: rgb(255 255 255 / 82%);
+}
+.public-page-hero__actions {
+  justify-content: flex-start;
+}
+.public-page-hero__actions a:first-child {
+  background: var(--public-green);
+  color: #fff;
+}
+.public-page-hero__actions a:last-child {
+  border-color: rgb(255 255 255 / 42%);
+  color: #fff;
+  background: transparent;
+}
+.public-page-hero__actions a:last-child:hover {
+  border-color: #fff;
+  background: rgb(255 255 255 / 9%);
+}
+
+/* Blog index and cards: strong scan lines, restrained geometry, readable metadata. */
+.clinical-blog-index {
+  background: var(--public-paper);
+}
+.clinical-blog-index .clinical-blog-search {
+  min-height: 3.4rem;
+  border: 1px solid #b9c9c7;
+  border-radius: .35rem;
+  background: #fff;
+  box-shadow: none;
+}
+.clinical-blog-index a.rounded-full {
+  border-radius: .2rem;
+  border-color: #cbd8d5;
+  background: #fff;
+}
+.clinical-blog-index a.rounded-full:hover {
+  border-color: var(--public-green);
+  background: #edf7f1;
+  color: var(--public-navy);
+}
+.painfix-public-site main a.group.flex.h-full.flex-col.overflow-hidden {
+  border-radius: .35rem;
+  border: 1px solid #d5dfdc;
+  border-top: 3px solid var(--public-green);
+  background: #fff;
+  box-shadow: 0 2px 10px rgb(3 46 97 / 5%);
+}
+.painfix-public-site main a.group.flex.h-full.flex-col.overflow-hidden:hover {
+  border-color: var(--public-green);
+  box-shadow: 0 8px 20px rgb(3 46 97 / 9%);
+}
+.painfix-public-site main a.group.flex.h-full.flex-col.overflow-hidden h3 {
+  color: var(--public-navy);
+  line-height: 1.25;
+}
+.painfix-public-site main a.group.flex.h-full.flex-col.overflow-hidden img {
+  transition: transform .25s ease;
+}
+
+/* Clinical articles: answer-first reading, stronger contrast and a clear section rhythm. */
+.clinical-article-content {
+  max-width: 52rem;
+  color: #29445a;
+}
+.clinical-article-content .clinical-quick-answer {
+  border: 0;
+  border-left: 5px solid var(--public-green);
+  border-radius: .35rem;
+  background: var(--public-navy);
+  box-shadow: none;
+  padding: clamp(1.25rem, 3vw, 1.8rem);
+}
+.clinical-article-content .clinical-quick-answer > p:first-child {
+  color: #9ce9bd;
+}
+.clinical-article-content .clinical-quick-answer > p:last-child {
+  color: #fff;
+  font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+  line-height: 1.7;
+}
+.clinical-article-content > .space-y-8 > * {
+  border-bottom: 1px solid #d9e2df;
+  padding-bottom: clamp(1.5rem, 3vw, 2rem);
+}
+.clinical-article-content h2 {
+  color: var(--public-navy);
+}
+.clinical-article-content p,
+.clinical-article-content li {
+  color: #4d6272;
+}
+.clinical-article-content .clinical-takeaways {
+  border: 1px solid #cbded3;
+  border-top: 4px solid var(--public-green);
+  border-radius: .35rem;
+  background: #f0f6f1;
+  box-shadow: none;
+}
+.clinical-article-content .clinical-takeaways h2 {
+  color: var(--public-navy);
+}
+.clinical-article-content .clinical-takeaways li {
+  color: #29445a;
+}
+.clinical-article-content table thead {
+  background: #eaf1ed;
+}
+.clinical-article-content table th {
+  color: var(--public-navy);
+}
+.clinical-article-content .bg-primary {
+  background: var(--public-navy);
+}
+
+/* Condition and service pages: clinical information first, no generic floating-card look. */
+.clinical-condition-content .grid > * {
+  border-radius: .35rem;
+  border-top: 3px solid var(--public-green);
+  box-shadow: 0 2px 9px rgb(3 46 97 / 5%);
+}
+.clinical-condition-content h2,
+.clinical-condition-content h3 {
+  color: var(--public-navy);
+}
+.clinical-condition-content .bg-card {
+  background: #fff;
+}
+.painfix-public-site main section[class*="bg-surface"] {
+  background: #f0f4f1;
+}
+.painfix-public-site main section > div > .rounded-xl.bg-card,
+.painfix-public-site main section > div > .rounded-2xl.bg-card {
+  border-radius: .35rem;
+  border-top: 3px solid var(--public-green);
+}
+
+/* Dark mode retains the same brand identity without lowering text contrast. */
+.dark .painfix-public-site {
+  --public-paper: #0b1622;
+}
+.dark .painfix-public-site main :is(.text-primary, .text-foreground) {
+  color: #e7eef3;
+}
+.dark .public-page-hero {
+  background: #071f3a;
+}
+.dark .clinical-article-content .clinical-quick-answer {
+  background: #071f3a;
+}
+.dark .clinical-article-content .clinical-takeaways {
+  border-color: #365346;
+  background: #132a25;
+}
+.dark .clinical-article-content h2,
+.dark .clinical-article-content .clinical-takeaways h2,
+.dark .clinical-condition-content h2,
+.dark .clinical-condition-content h3 {
+  color: #e7eef3;
+}
+.dark .clinical-article-content p,
+.dark .clinical-article-content li {
+  color: #c1ced8;
+}
+.dark .clinical-blog-index .clinical-blog-search,
+.dark .clinical-blog-index a.rounded-full,
+.dark .painfix-public-site main a.group.flex.h-full.flex-col.overflow-hidden {
+  border-color: #3b5063;
+  background: #152434;
+}
+.dark .painfix-public-site main a.group.flex.h-full.flex-col.overflow-hidden h3 {
+  color: #e7eef3;
+}
+.dark .clinical-condition-content .bg-card {
+  background: #152434;
+}
+@media (max-width: 640px) {
+  .public-page-hero {
+    padding-top: 7rem;
+    padding-bottom: 2.75rem;
+  }
+  .public-page-hero__title {
+    font-size: clamp(2rem, 9vw, 2.8rem);
+  }
+  .public-page-hero__subtitle {
+    font-size: .98rem;
+    line-height: 1.65;
+  }
+  .clinical-article-content .clinical-quick-answer {
+    margin-top: 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .painfix-public-site main a.group.flex.h-full.flex-col.overflow-hidden img {
+    transition: none;
   }
 }
