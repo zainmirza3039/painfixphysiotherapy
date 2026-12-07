@@ -54,7 +54,7 @@ test("sciatica page avoids claiming manual therapy physically reduces nerve comp
   );
   assert.ok(
     conditions.includes(
-      "Recovery varies with the cause, symptom duration and neurological involvement.",
+      "Recovery varies with the cause, duration, severity and presence of neurological deficits.",
     ),
   );
 });
