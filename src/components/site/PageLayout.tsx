@@ -12,7 +12,7 @@ export function PageLayout({
   onlineClinician?: TeamMember;
 }) {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="painfix-public-site min-h-screen bg-background">
       <Navbar onlineClinician={onlineClinician} />
       <main>{children}</main>
       <Footer hideClinicDetails={Boolean(onlineClinician)} />
