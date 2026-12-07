@@ -62,7 +62,8 @@ export const conditionImageAlt: Record<string, string> = {
     "Physiotherapist taping an athlete's leg during sports injury rehabilitation at PainFix Physiotherapy Clinic in Multan",
   "stroke-rehabilitation":
     "Physiotherapist guiding a patient through hand and arm exercises during stroke rehabilitation at PainFix Physiotherapy Clinic in Multan",
-  "cervical-radiculopathy": "Medical illustration highlighting the neck and upper shoulder region for cervical radiculopathy education.",
+  "cervical-radiculopathy":
+    "Medical illustration highlighting the neck and upper shoulder region for cervical radiculopathy education.",
   "balance-disorders":
     "Physiotherapist supporting an older patient during balance training at PainFix Physiotherapy Clinic in Multan",
   "post-surgical-rehabilitation":
