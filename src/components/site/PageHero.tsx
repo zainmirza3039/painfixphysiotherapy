@@ -83,7 +83,7 @@ export function PageHero({
             </p>
           )}
           {variant === "article" && image && (
-            <div className="public-page-hero__image mx-auto mb-8 aspect-[16/6] w-full max-w-5xl overflow-hidden bg-surface sm:aspect-[16/5]">
+            <div className={`public-page-hero__image mx-auto mb-8 aspect-[16/6] w-full max-w-5xl overflow-hidden bg-surface sm:aspect-[16/5] ${imageFit === "contain" ? "public-page-hero__image--contain" : ""}`}>
               <img
                 src={image}
                 alt={imageAlt}
