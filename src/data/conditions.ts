@@ -29,8 +29,8 @@ export const conditions: Condition[] = [
     metaDescription:
       "Effective back pain treatment in Multan. Understand causes, symptoms and how our evidence-based physiotherapy relieves back pain and restores movement.",
     intro: [
-      "Back pain is one of the most common reasons people seek physiotherapy. It can range from a dull, constant ache to a sudden, sharp sensation, and may affect your ability to work, sleep and move comfortably.",
-      "Most back pain responds very well to physiotherapy that addresses the underlying cause — restoring movement, building strength and preventing recurrence.",
+      "Lower back pain can arise from several interacting factors, including muscle or connective-tissue strain, joint or disc-related pain, nerve irritation and changes in activity or load. Symptoms alone do not identify one exact structure.",
+      "Most episodes do not indicate serious spinal damage. Physiotherapy can help when the assessment supports it by improving confidence with movement, restoring activity and building strength. The plan should be based on symptoms, function, relevant medical history and examination findings."
     ],
     symptoms: [
       "Aching or stiffness along the spine",
@@ -54,11 +54,10 @@ export const conditions: Condition[] = [
       "Previous back injury",
     ],
     whenToSee: [
-      "Pain lasting more than a few days",
-      "Pain that radiates into the legs",
-      "Numbness, tingling or weakness",
-      "Pain that disturbs sleep",
-      "Difficulty with daily activities",
+      "Seek emergency assessment for new loss of bladder or bowel control, difficulty passing urine with saddle-area numbness, or rapidly progressive leg weakness.",
+      "Seek prompt medical review for severe pain after significant trauma, fever or systemic illness, a history of cancer, unexplained weight loss, or persistent night pain that is not changing with position.",
+      "Arrange a clinical assessment if pain is worsening, recurrent, radiates into a leg, causes numbness or weakness, or limits walking, sleep or work.",
+      "An MRI is not routinely needed for uncomplicated low back pain; imaging decisions depend on red flags, neurological findings and whether results would change management."
     ],
     howWeTreat: [
       "Detailed assessment to identify the cause",
@@ -67,17 +66,29 @@ export const conditions: Condition[] = [
       "Posture and ergonomic correction",
       "Education to prevent future episodes",
     ],
-    recovery:
-      "Most patients experience meaningful relief within a few weeks of consistent physiotherapy, with a full programme designed to prevent recurrence.",
+    recovery: "Recovery time varies with the cause, symptom duration, health factors, work demands and starting function. Many uncomplicated episodes improve over time, but no fixed number of sessions or weeks can be guaranteed. Progress is reviewed using pain behaviour, activity tolerance, strength and meaningful functional goals.",
+    urgentWarning: "Seek emergency medical assessment for new bladder or bowel dysfunction, urinary retention with saddle-area numbness, or rapidly progressive leg weakness. Seek prompt medical review for significant trauma, fever/systemic illness, cancer history, unexplained weight loss or severe persistent night pain.",
     faqs: [
       {
-        q: "Should I rest or stay active with back pain?",
-        a: "Gentle activity is usually better than bed rest. We guide you on safe movement.",
+        q: "Which exercises are best for lower back pain?",
+        a: "There is no single best exercise for everyone. Walking, gentle mobility and progressive trunk, hip and lower-limb strengthening may be useful. Select movements according to symptom response, goals and examination findings; stop and seek advice if new neurological symptoms appear."
       },
       {
-        q: "Do I need an MRI?",
-        a: "Most back pain does not require imaging. We advise you if further investigation is needed.",
+        q: "Should I rest or keep moving with back pain?",
+        a: "Unless a clinician has advised otherwise, continue tolerable daily activity and use short periods of rest when needed. Prolonged bed rest is generally not recommended."
       },
+      {
+        q: "Do I need an MRI for lower back pain?",
+        a: "Most uncomplicated low back pain does not require immediate imaging. A clinician considers imaging when red flags, significant or progressive neurological deficits, or a result likely to change treatment are present."
+      },
+      {
+        q: "Can physiotherapy help a slipped or bulging disc?",
+        a: "Physiotherapy may help manage symptoms and restore function in many people with disc-related pain. The plan depends on neurological findings and symptom response; progressive weakness or emergency warning signs require medical assessment."
+      },
+      {
+        q: "When is back pain an emergency?",
+        a: "New bladder or bowel control changes, inability to pass urine with saddle numbness, or rapidly progressive leg weakness require emergency medical assessment."
+      }
     ],
     relatedServices: ["manual-therapy", "exercise-therapy", "pain-management"],
   },
@@ -90,8 +101,8 @@ export const conditions: Condition[] = [
     metaDescription:
       "Neck pain treatment in Multan. Relieve stiffness, headaches and pain from poor posture or injury with evidence-based physiotherapy at PainFix.",
     intro: [
-      "Neck pain often results from poor posture, prolonged screen use or muscle strain. It can cause stiffness, headaches and limited movement.",
-      "Physiotherapy is highly effective at relieving neck pain by treating its root cause and correcting the habits that trigger it.",
+      "Neck pain can be associated with muscle or joint irritation, sustained or unfamiliar loading, injury, headache disorders or cervical nerve-root involvement. Screen use may influence symptoms, but posture alone is rarely a complete explanation.",
+      "Physiotherapy may help improve movement, strength, activity tolerance and self-management. The approach depends on symptom behaviour, medical history and examination, including a neurological screen when arm symptoms are present."
     ],
     symptoms: [
       "Stiffness and reduced neck movement",
@@ -115,11 +126,10 @@ export const conditions: Condition[] = [
       "Poor sleep posture",
     ],
     whenToSee: [
-      "Persistent pain beyond a few days",
-      "Pain spreading to the arm or hand",
-      "Numbness or tingling",
-      "Recurring headaches",
-      "Reduced ability to turn the head",
+      "Seek emergency medical assessment for neck pain after major trauma, new difficulty walking, loss of hand coordination with rapidly worsening neurological symptoms, or new bladder/bowel dysfunction.",
+      "Seek prompt medical review for progressive arm or hand weakness, new widespread numbness, fever with severe neck stiffness, severe unusual headache, unexplained weight loss or a history of cancer.",
+      "Arrange assessment for persistent pain, pain radiating into the arm, pins and needles, numbness, weakness, recurring headaches or reduced ability to perform daily tasks.",
+      "Do not assume that every arm symptom is caused by a cervical disc; shoulder, peripheral nerve and other conditions can produce overlapping symptoms."
     ],
     howWeTreat: [
       "Manual therapy and mobilization",
@@ -128,17 +138,29 @@ export const conditions: Condition[] = [
       "Electrotherapy for pain relief",
       "Guidance to prevent recurrence",
     ],
-    recovery:
-      "Neck pain often improves within a few sessions, with lasting relief when posture and strength are addressed together.",
+    recovery: "Recovery depends on the underlying presentation, symptom duration, neurological involvement and daily demands. Some episodes settle over time, while persistent or nerve-related symptoms may need a longer, monitored plan. No fixed number of sessions can be promised; progress is measured through pain, movement, strength and function.",
+    urgentWarning: "Seek urgent medical assessment after major trauma, with progressive arm or leg weakness, new hand clumsiness or gait disturbance, fever with severe neck stiffness, or new bladder/bowel dysfunction. Sudden severe unusual headache or neurological symptoms also require emergency assessment.",
     faqs: [
       {
-        q: "Can my phone cause neck pain?",
-        a: "Yes — prolonged looking down ('text neck') is a very common cause we help correct.",
+        q: "Can a cervical disc bulge be treated with physiotherapy?",
+        a: "Physiotherapy can help some people with symptoms associated with cervical disc changes by supporting movement, strength and function. A scan finding alone does not determine treatment; symptoms and neurological examination matter."
       },
       {
-        q: "Will the pain come back?",
-        a: "With posture correction and strengthening, most patients avoid recurring neck pain.",
+        q: "Does neck pain always come from poor posture?",
+        a: "No. Neck pain can have several contributors, including load, muscle and joint sensitivity, injury, headache disorders and nerve-root irritation. Posture is only one possible factor."
       },
+      {
+        q: "What exercises may help neck pain?",
+        a: "Depending on the assessment, options may include comfortable cervical movement, deep neck-flexor training and shoulder-girdle strengthening. Avoid forcing end range or continuing an exercise that causes dizziness or spreading arm symptoms."
+      },
+      {
+        q: "Can a cervical disc problem cause arm numbness or weakness?",
+        a: "Cervical nerve-root irritation can cause pain, tingling, numbness or weakness in an arm. Progressive weakness, hand clumsiness or walking/balance changes need prompt medical assessment."
+      },
+      {
+        q: "When should neck pain be assessed urgently?",
+        a: "Major trauma, progressive neurological deficit, new gait disturbance, fever with severe neck stiffness or new bladder/bowel dysfunction warrants urgent medical assessment."
+      }
     ],
     relatedServices: ["manual-therapy", "posture-ergonomic-assessment", "pain-management"],
   },
@@ -176,11 +198,10 @@ export const conditions: Condition[] = [
       "Previous back problems",
     ],
     whenToSee: [
-      "Leg pain lasting more than a week",
-      "Numbness or weakness in the leg",
-      "Pain that limits walking or sitting",
-      "Symptoms worsening over time",
-      "Difficulty with daily activities",
+      "Seek emergency assessment for new bladder or bowel dysfunction, urinary retention with saddle-area numbness, or rapidly progressive weakness in one or both legs.",
+      "Arrange prompt medical assessment for new or worsening foot drop, substantial motor weakness, bilateral leg symptoms, fever/systemic illness, significant trauma or a history of cancer.",
+      "Book a clinical assessment when radiating leg pain, numbness or tingling persists, worsens, limits walking or sleep, or repeatedly returns.",
+      "A scan is not automatically required; imaging is considered when examination findings or the clinical course make the result likely to change management."
     ],
     howWeTreat: [
       "Assessment to locate the source of irritation",
@@ -189,17 +210,29 @@ export const conditions: Condition[] = [
       "Core and back strengthening",
       "Posture and activity modification",
     ],
-    recovery:
-      "Recovery varies with the cause, symptom duration and neurological involvement. Progress is reviewed using pain, function and neurological findings, with medical referral if neurological deficits progress.",
+    recovery: "Recovery varies with the cause, duration, severity and presence of neurological deficits. Many people improve without surgery, but physiotherapy is not a guaranteed cure and does not replace medical review when weakness progresses. Track walking tolerance, sleep, leg symptoms, strength and daily function.",
+    urgentWarning: "New bladder or bowel dysfunction, urinary retention with saddle-area numbness, or rapidly progressive leg weakness requires emergency assessment. New foot drop or worsening motor weakness needs prompt medical review.",
     faqs: [
       {
-        q: "Is surgery needed for sciatica?",
-        a: "Most cases resolve with physiotherapy and rarely require surgery.",
+        q: "What is the best treatment for sciatica?",
+        a: "There is no single best treatment for every person. Management may include education, staying active within tolerance, individually selected exercise and manual therapy as an adjunct. The plan depends on symptom behaviour, neurological examination and the likely cause."
       },
       {
-        q: "Should I keep moving?",
-        a: "Yes — guided, gentle movement usually helps more than rest.",
+        q: "Does sciatica always mean a slipped disc?",
+        a: "No. Disc herniation is one possible cause, but spinal stenosis and other conditions can produce similar symptoms. A clinical assessment helps distinguish likely sources."
       },
+      {
+        q: "Can sciatica get better without surgery?",
+        a: "Many people improve with non-surgical care. Surgery may be considered by a specialist for selected cases, particularly when significant neurological deficits or persistent disabling symptoms warrant it."
+      },
+      {
+        q: "Should I stretch the sciatic nerve?",
+        a: "Nerve mobility exercises are not suitable for everyone and should not reproduce or intensify radiating symptoms. A physiotherapist can assess whether a gentle slider or another approach is appropriate."
+      },
+      {
+        q: "When is sciatica urgent?",
+        a: "New bladder or bowel dysfunction, saddle-area numbness, or rapidly progressive leg weakness needs emergency assessment. New foot drop or worsening motor weakness needs prompt medical review."
+      }
     ],
     relatedServices: ["manual-therapy", "exercise-therapy", "pain-management"],
   },
@@ -273,8 +306,8 @@ export const conditions: Condition[] = [
     metaDescription:
       "Knee pain and knee arthritis treatment in Multan. Physiotherapy for osteoarthritis, stiffness and mobility limits, with an individual assessment at PainFix.",
     intro: [
-      "Knee pain can result from injury, overuse, arthritis or muscle imbalance, and it can significantly affect walking, stairs and daily activities.",
-      "Physiotherapy relieves knee pain and restores strength, stability and confident movement.",
+      "Knee pain may arise from osteoarthritis, patellofemoral pain, tendon problems, meniscal or ligament injury, referred pain or other causes. Pain during stairs or squatting does not by itself confirm a meniscal tear or cartilage damage.",
+      "Physiotherapy can help many people improve knee strength, mobility, balance and tolerance for walking and stairs. The programme should match the diagnosis or working clinical impression, irritability, goals and medical factors."
     ],
     symptoms: [
       "Pain during walking or stairs",
@@ -298,11 +331,10 @@ export const conditions: Condition[] = [
       "Weak thigh muscles",
     ],
     whenToSee: [
-      "Persistent pain or swelling",
-      "Instability while walking",
-      "Reduced movement",
-      "Pain limiting daily activity",
-      "Difficulty bearing weight",
+      "Seek urgent medical assessment after a significant injury if the knee is visibly deformed, rapidly becomes very swollen, cannot bear weight, or cannot be actively straightened.",
+      "A hot, red, markedly swollen knee with fever or feeling unwell needs urgent medical review to exclude infection or another acute condition.",
+      "Arrange assessment for recurrent swelling, locking, giving way, persistent pain, loss of extension or difficulty with stairs and daily activities.",
+      "Sudden calf swelling, warmth or pain, especially with breathlessness or chest pain, requires urgent medical assessment."
     ],
     howWeTreat: [
       "Assessment of the knee and movement patterns",
@@ -311,17 +343,29 @@ export const conditions: Condition[] = [
       "Balance and functional training",
       "Load and activity guidance",
     ],
-    recovery:
-      "With targeted strengthening and treatment, most patients see steady improvement over several weeks.",
+    recovery: "Recovery depends on the cause, severity, baseline strength, activity demands and consistency of rehabilitation. Some presentations improve over weeks, while osteoarthritis and significant injuries often need longer-term load management. Review progress using walking, stairs, swelling, range of motion, strength and patient-specific goals.",
+    urgentWarning: "A hot, red, markedly swollen knee with fever, a deformed knee after injury, inability to bear weight after trauma, a locked knee, or rapidly increasing swelling needs urgent medical assessment.",
     faqs: [
       {
-        q: "Is exercise safe with knee pain?",
-        a: "Yes — the right exercises reduce pain and strengthen the knee. We guide you safely.",
+        q: "What causes knee pain when climbing stairs?",
+        a: "Possible causes include patellofemoral pain, osteoarthritis, tendon problems and other joint conditions. Stair pain alone cannot identify the structure involved; assessment considers pain location, swelling, range, strength and functional tests."
       },
       {
-        q: "Can physiotherapy help arthritis knees?",
-        a: "Yes, it is one of the most effective ways to manage knee osteoarthritis.",
+        q: "Can physiotherapy help a meniscus tear?",
+        a: "Many people with non-obstructive meniscal symptoms can improve with structured rehabilitation. A locked knee, major traumatic injury, substantial swelling or inability to bear weight needs medical assessment."
       },
+      {
+        q: "Is exercise safe for knee osteoarthritis?",
+        a: "Appropriately dosed strengthening and aerobic activity are core treatments for knee osteoarthritis. Exercise should be adjusted to the person's symptoms and capacity; a temporary mild response is different from a sustained flare."
+      },
+      {
+        q: "Does knee pain always mean cartilage damage?",
+        a: "No. Pain can arise from several tissues and can be influenced by sensitivity and load. Imaging findings do not always match pain or function."
+      },
+      {
+        q: "When should knee pain be checked urgently?",
+        a: "A hot swollen knee with fever, major injury with inability to bear weight, deformity, a locked knee or rapidly increasing swelling needs urgent medical assessment."
+      }
     ],
     relatedServices: ["exercise-therapy", "manual-therapy", "pain-management"],
   },
@@ -334,8 +378,8 @@ export const conditions: Condition[] = [
     metaDescription:
       "Arthritis physiotherapy in Multan for joint pain, stiffness and reduced mobility. Improve movement and daily function with evidence-based care at PainFix.",
     intro: [
-      "Osteoarthritis is a common condition where joint cartilage wears down, causing pain, stiffness and reduced movement — most often in the knees, hips and hands.",
-      "Physiotherapy is a proven, first-line treatment that reduces pain and keeps you active and independent.",
+      "Osteoarthritis is a whole-joint condition involving changes in cartilage, bone, synovium and surrounding tissues. It commonly affects the knee and hip and may cause pain, stiffness, swelling and reduced function.",
+      "Exercise-based rehabilitation, education and appropriate activity or weight management are central non-surgical options. The goal is to improve symptoms and function, not to promise cartilage regrowth or a cure."
     ],
     symptoms: [
       "Joint pain and stiffness",
@@ -372,17 +416,29 @@ export const conditions: Condition[] = [
       "Weight and activity guidance",
       "Education for long-term self-management",
     ],
-    recovery:
-      "Osteoarthritis is managed rather than cured, and physiotherapy significantly reduces pain and improves function long-term.",
+    recovery: "Osteoarthritis is a long-term condition with symptoms that can fluctuate. Physiotherapy can improve strength, activity tolerance and function, but it does not reverse all joint changes. Progress is reviewed over time and the plan is adapted to symptoms, goals and medical advice.",
+    urgentWarning: "A sudden hot, red, markedly swollen joint with fever or systemic illness needs urgent medical assessment. New inability to bear weight after injury or rapidly worsening symptoms also warrants prompt review.",
     faqs: [
       {
-        q: "Will exercise damage my joints?",
-        a: "No — appropriate exercise protects joints and reduces arthritis pain.",
+        q: "What is the best treatment for knee osteoarthritis?",
+        a: "Core non-surgical management usually includes tailored strengthening and aerobic exercise, education and weight management when appropriate. Manual therapy may be an adjunct for short-term symptom or movement goals, not a replacement for exercise."
       },
       {
-        q: "Can I avoid surgery?",
-        a: "Many people manage well with physiotherapy and delay or avoid surgery.",
+        q: "Will exercise damage an arthritic knee?",
+        a: "Appropriately selected and progressed exercise is a key treatment and is generally safe. Start at a tolerable level and adjust load if symptoms remain notably worse after activity."
       },
+      {
+        q: "Can physiotherapy cure osteoarthritis?",
+        a: "Physiotherapy does not cure osteoarthritis or reliably regrow cartilage. It can help reduce symptoms, improve strength and function, and support long-term self-management."
+      },
+      {
+        q: "Can I avoid knee replacement surgery?",
+        a: "Some people manage symptoms without surgery; others may benefit from an orthopaedic opinion when pain and disability remain substantial despite appropriate non-surgical care. The decision is individual."
+      },
+      {
+        q: "Should I stop walking if I have knee osteoarthritis?",
+        a: "Not automatically. Walking and other tolerable activities can be part of management. Adjust duration, pace or terrain to match symptoms and build capacity gradually."
+      }
     ],
     relatedServices: ["exercise-therapy", "pain-management", "manual-therapy"],
   },
