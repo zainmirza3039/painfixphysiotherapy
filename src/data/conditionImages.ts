@@ -21,11 +21,11 @@ export const conditionImages: Record<string, string> = {
   sciatica: sciatica,
   "frozen-shoulder": frozenShoulder,
   "knee-pain": kneePain,
-  osteoarthritis: osteoarthritis,
+  osteoarthritis: kneePain,
   "plantar-fasciitis": plantarFasciitis,
   "sports-injuries": sportsInjuries,
   "stroke-rehabilitation": strokeRehabilitation,
-  "cervical-radiculopathy": cervicalRadiculopathy,
+  "cervical-radiculopathy": neckPain,
   "balance-disorders": balanceDisorders,
   "post-surgical-rehabilitation": postSurgicalRehabilitation,
   ...conditionImageCover,
@@ -40,6 +40,8 @@ export const conditionImageFitClass: Record<string, string> = {
   sciatica: "object-contain",
   "frozen-shoulder": "object-contain",
   "knee-pain": "object-contain",
+  osteoarthritis: "object-contain",
+  "cervical-radiculopathy": "object-contain",
   "sports-injuries": "object-contain",
   "plantar-fasciitis": "object-contain",
 };
@@ -55,16 +57,14 @@ export const conditionImageAlt: Record<string, string> = {
     "Physiotherapist mobilising a patient's shoulder joint during frozen shoulder treatment at PainFix Physiotherapy Clinic in Multan",
   "knee-pain":
     "Physiotherapist examining a patient's knee during knee pain rehabilitation at PainFix Physiotherapy Clinic in Multan",
-  osteoarthritis:
-    "Physiotherapist assessing an older patient's knee during osteoarthritis treatment at PainFix Physiotherapy Clinic in Multan",
+  osteoarthritis: "Medical illustration of the knee joint for osteoarthritis education.",
   "plantar-fasciitis":
     "Physiotherapist massaging the sole of a patient's foot during plantar fasciitis treatment at PainFix Physiotherapy Clinic in Multan",
   "sports-injuries":
     "Physiotherapist taping an athlete's leg during sports injury rehabilitation at PainFix Physiotherapy Clinic in Multan",
   "stroke-rehabilitation":
     "Physiotherapist guiding a patient through hand and arm exercises during stroke rehabilitation at PainFix Physiotherapy Clinic in Multan",
-  "cervical-radiculopathy":
-    "Physiotherapist assessing a patient's neck and upper spine during cervical radiculopathy treatment at PainFix Physiotherapy Clinic in Multan",
+  "cervical-radiculopathy": "Medical illustration highlighting the neck and upper shoulder region for cervical radiculopathy education.",
   "balance-disorders":
     "Physiotherapist supporting an older patient during balance training at PainFix Physiotherapy Clinic in Multan",
   "post-surgical-rehabilitation":
