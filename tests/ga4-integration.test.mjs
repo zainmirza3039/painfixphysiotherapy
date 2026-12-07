@@ -79,5 +79,8 @@ test("booking handoff is tracked separately from a confirmed lead and excludes f
   assert.doesNotMatch(analytics, /full_name|phone|address|medical_condition|notes/);
   assert.match(booking, /trackBookingRequestHandoff\(city, service\)/);
   assert.match(homeVisit, /trackBookingRequestHandoff\("multan", "home_visit"\)/);
-  assert.equal((homeVisit.match(/trackBookingRequestHandoff\("multan", "home_visit"\)/g) || []).length, 3);
+  assert.equal(
+    (homeVisit.match(/trackBookingRequestHandoff\("multan", "home_visit"\)/g) || []).length,
+    3,
+  );
 });
