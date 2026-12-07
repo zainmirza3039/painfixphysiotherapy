@@ -14,7 +14,7 @@ export function BlogCard({ post }: { post: BlogPost }) {
   const cat = blogCategoryMap[post.category];
   const reviewerKey = post.source === "cms" ? post.medicalReviewerKey : post.authorKey;
   const reviewer = reviewerKey ? getTeamMember(reviewerKey) : undefined;
-  const visual = getBlogVisual(post.category, post.heroImage);
+  const visual = getBlogVisual(post.category, post.heroImage, post.slug);
   const categoryLabel = cat?.name ?? post.categoryName ?? "Article";
 
   return (
