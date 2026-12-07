@@ -598,7 +598,8 @@ export const blogPosts: BlogPost[] = [
     ],
     excerpt:
       "Gardan dard aur stiffness ke liye gentle exercises movement aur muscle control improve kar sakti hain. Learn safe technique and when to get assessed.",
-    quickAnswer: "Neck exercises may include comfortable cervical rotation, gentle chin retraction and shoulder-girdle strengthening, selected according to the person's symptoms and examination. Start with a small range and low volume; do not force end range. Stop if an exercise causes dizziness, severe headache or spreading arm symptoms. Progressive weakness, hand clumsiness, balance or walking changes need prompt medical assessment.",
+    quickAnswer:
+      "Neck exercises may include comfortable cervical rotation, gentle chin retraction and shoulder-girdle strengthening, selected according to the person's symptoms and examination. Start with a small range and low volume; do not force end range. Stop if an exercise causes dizziness, severe headache or spreading arm symptoms. Progressive weakness, hand clumsiness, balance or walking changes need prompt medical assessment.",
     date: "2026-06-18",
     updated: "2026-12-07",
     authorKey: "JD",
@@ -606,67 +607,67 @@ export const blogPosts: BlogPost[] = [
     sections: [
       {
         paragraphs: [
-          "Neck pain has several possible contributors, including muscle or joint sensitivity, unfamiliar loading, injury, headache disorders and cervical nerve-root irritation. Screen use may influence symptoms, but posture alone is not a complete diagnosis. Exercises should be selected according to the person's presentation and response."
-        ]
+          "Neck pain has several possible contributors, including muscle or joint sensitivity, unfamiliar loading, injury, headache disorders and cervical nerve-root irritation. Screen use may influence symptoms, but posture alone is not a complete diagnosis. Exercises should be selected according to the person's presentation and response.",
+        ],
       },
       {
         heading: "Gentle cervical rotation",
         paragraphs: [
-          "Sit with your trunk supported and shoulders relaxed. Slowly turn your head to one side only through a comfortable range, return to centre and repeat to the other side. Start with 5–8 repetitions each way. Do not push into sharp pain, dizziness or arm symptoms."
-        ]
+          "Sit with your trunk supported and shoulders relaxed. Slowly turn your head to one side only through a comfortable range, return to centre and repeat to the other side. Start with 5–8 repetitions each way. Do not push into sharp pain, dizziness or arm symptoms.",
+        ],
       },
       {
         heading: "Chin retraction",
         paragraphs: [
-          "Sit or stand upright with your eyes level. Glide your head gently backwards without looking down or forcing the neck. Hold for 2–3 seconds and relax; begin with 5–8 repetitions. Reduce the range if symptoms increase. This is a movement-control drill, not a way to permanently realign the spine."
-        ]
+          "Sit or stand upright with your eyes level. Glide your head gently backwards without looking down or forcing the neck. Hold for 2–3 seconds and relax; begin with 5–8 repetitions. Reduce the range if symptoms increase. This is a movement-control drill, not a way to permanently realign the spine.",
+        ],
       },
       {
         heading: "Shoulder-girdle strengthening",
         paragraphs: [
-          "With arms relaxed by your sides, gently draw the shoulder blades backwards without shrugging or arching the lower back. Hold briefly and repeat 8–10 times. Progress to resistance exercise only when the starting movement is comfortable and appropriate."
-        ]
+          "With arms relaxed by your sides, gently draw the shoulder blades backwards without shrugging or arching the lower back. Hold briefly and repeat 8–10 times. Progress to resistance exercise only when the starting movement is comfortable and appropriate.",
+        ],
       },
       {
         heading: "Dose and symptom monitoring",
         paragraphs: [
-          "Begin with one or two exercises once daily, using a comfortable range. Progress repetitions or resistance gradually if symptoms settle between sessions. Stop and seek assessment if pain spreads further into the arm, numbness develops or worsens, dizziness occurs, or the exercise causes a severe headache."
-        ]
+          "Begin with one or two exercises once daily, using a comfortable range. Progress repetitions or resistance gradually if symptoms settle between sessions. Stop and seek assessment if pain spreads further into the arm, numbness develops or worsens, dizziness occurs, or the exercise causes a severe headache.",
+        ],
       },
       {
         heading: "When neck pain needs medical assessment",
         paragraphs: [
-          "Seek urgent assessment after significant trauma, with progressive arm or leg weakness, new hand clumsiness, balance or walking difficulty, fever with severe neck stiffness, or new bladder/bowel dysfunction. Sudden severe unusual headache or stroke-like symptoms require emergency assessment. Persistent pain, arm tingling or numbness should be clinically assessed before following a generic exercise routine."
-        ]
+          "Seek urgent assessment after significant trauma, with progressive arm or leg weakness, new hand clumsiness, balance or walking difficulty, fever with severe neck stiffness, or new bladder/bowel dysfunction. Sudden severe unusual headache or stroke-like symptoms require emergency assessment. Persistent pain, arm tingling or numbness should be clinically assessed before following a generic exercise routine.",
+        ],
       },
       {
         heading: "When to arrange physiotherapy",
         paragraphs: [
-          "A physiotherapy assessment can review neck movement, shoulder function, neurological signs when indicated and the tasks that provoke symptoms. The programme may combine selected manual techniques with active exercise and functional progression. PainFix Physiotherapy Clinic is in Shalimar Colony, Multan; call or WhatsApp 0314-3039582 for appointment information."
-        ]
-      }
+          "A physiotherapy assessment can review neck movement, shoulder function, neurological signs when indicated and the tasks that provoke symptoms. The programme may combine selected manual techniques with active exercise and functional progression. PainFix Physiotherapy Clinic is in Shalimar Colony, Multan; call or WhatsApp 0314-3039582 for appointment information.",
+        ],
+      },
     ],
     faqs: [
       {
         q: "Which exercises may help neck pain?",
-        a: "Depending on the assessment, comfortable cervical rotation, gentle chin retraction and shoulder-girdle strengthening may be useful. There is no single routine for every cause of neck pain."
+        a: "Depending on the assessment, comfortable cervical rotation, gentle chin retraction and shoulder-girdle strengthening may be useful. There is no single routine for every cause of neck pain.",
       },
       {
         q: "How often should I do neck exercises?",
-        a: "Start with a small number of comfortable repetitions once daily. Increase gradually according to symptom response rather than following a fixed high-volume routine."
+        a: "Start with a small number of comfortable repetitions once daily. Increase gradually according to symptom response rather than following a fixed high-volume routine.",
       },
       {
         q: "Can neck exercises make symptoms worse?",
-        a: "They can aggravate symptoms if the range or dose is unsuitable. Stop if pain spreads into the arm, numbness or weakness develops, or dizziness or severe headache occurs."
+        a: "They can aggravate symptoms if the range or dose is unsuitable. Stop if pain spreads into the arm, numbness or weakness develops, or dizziness or severe headache occurs.",
       },
       {
         q: "Can a cervical disc bulge cause arm symptoms?",
-        a: "Cervical nerve-root irritation can cause arm pain, tingling, numbness or weakness, but shoulder and peripheral nerve conditions can overlap. Examination is needed to identify the likely source."
+        a: "Cervical nerve-root irritation can cause arm pain, tingling, numbness or weakness, but shoulder and peripheral nerve conditions can overlap. Examination is needed to identify the likely source.",
       },
       {
         q: "When is neck pain urgent?",
-        a: "Progressive weakness, new hand clumsiness, balance or walking changes, significant trauma, fever with severe stiffness or new bladder/bowel dysfunction needs urgent medical assessment."
-      }
+        a: "Progressive weakness, new hand clumsiness, balance or walking changes, significant trauma, fever with severe stiffness or new bladder/bowel dysfunction needs urgent medical assessment.",
+      },
     ],
     keyTakeaways: [
       "Chin tucks strengthen the deep neck muscles.",
@@ -1990,7 +1991,8 @@ export const blogPosts: BlogPost[] = [
     ],
     excerpt:
       "Six practical lower-back mobility and strengthening exercises, with starting positions, repetitions and guidance on choosing movements that suit your symptoms.",
-    quickAnswer: "For uncomplicated lower-back pain, a suitable starting point may be short comfortable walks, gentle mobility and gradual trunk or hip strengthening. Options such as pelvic tilts, cat-cow, bridges, bird-dog or dead bug are not a universal prescription: choose according to symptoms, function and clinical assessment. Stop and seek advice if pain spreads further down the leg or new numbness or weakness develops.",
+    quickAnswer:
+      "For uncomplicated lower-back pain, a suitable starting point may be short comfortable walks, gentle mobility and gradual trunk or hip strengthening. Options such as pelvic tilts, cat-cow, bridges, bird-dog or dead bug are not a universal prescription: choose according to symptoms, function and clinical assessment. Stop and seek advice if pain spreads further down the leg or new numbness or weakness develops.",
     date: "2026-05-02",
     updated: "2026-12-07",
     authorKey: "ZA",
@@ -2044,28 +2046,28 @@ export const blogPosts: BlogPost[] = [
     faqs: [
       {
         q: "Which exercise is best for lower back pain?",
-        a: "There is no single best exercise. Walking, comfortable mobility and progressive trunk or hip strengthening may help, but selection should match symptoms, goals and examination findings."
+        a: "There is no single best exercise. Walking, comfortable mobility and progressive trunk or hip strengthening may help, but selection should match symptoms, goals and examination findings.",
       },
       {
         q: "Should I do all six exercises every day?",
-        a: "No. Start with one or two movements that feel comfortable. Increase repetitions or add exercises gradually according to your response rather than completing a fixed list."
+        a: "No. Start with one or two movements that feel comfortable. Increase repetitions or add exercises gradually according to your response rather than completing a fixed list.",
       },
       {
         q: "Is it normal to feel pain during back exercises?",
-        a: "A mild, short-lived increase in local discomfort may occur, but sharp pain, symptoms spreading further down the leg, new numbness or weakness are reasons to stop and seek assessment. If symptoms remain worse the next day, reduce the dose."
+        a: "A mild, short-lived increase in local discomfort may occur, but sharp pain, symptoms spreading further down the leg, new numbness or weakness are reasons to stop and seek assessment. If symptoms remain worse the next day, reduce the dose.",
       },
       {
         q: "How often should I do lower-back strengthening?",
-        a: "A common starting point is two or three non-consecutive days per week, adjusted to capacity and recovery. Gentle mobility or short walks can be done more often if tolerated."
+        a: "A common starting point is two or three non-consecutive days per week, adjusted to capacity and recovery. Gentle mobility or short walks can be done more often if tolerated.",
       },
       {
         q: "Can I exercise if I have sciatica?",
-        a: "Some people with sciatica can remain active and exercise, but movements should not be selected from a generic list. New or progressive weakness, foot drop or emergency warning signs require medical review."
+        a: "Some people with sciatica can remain active and exercise, but movements should not be selected from a generic list. New or progressive weakness, foot drop or emergency warning signs require medical review.",
       },
       {
         q: "When should I stop exercising and seek urgent help?",
-        a: "New bladder or bowel dysfunction, urinary retention with saddle-area numbness, or rapidly progressive leg weakness needs emergency medical assessment."
-      }
+        a: "New bladder or bowel dysfunction, urinary retention with saddle-area numbness, or rapidly progressive leg weakness needs emergency medical assessment.",
+      },
     ],
     keyTakeaways: [
       "Kamar dard ki exercise symptoms aur tolerance ke mutabiq select karein.",
@@ -3101,7 +3103,8 @@ export const blogPosts: BlogPost[] = [
     tags: ["kamar dard", "red flags", "back pain causes", "self-triage", "Roman Urdu"],
     excerpt:
       "Har kamar dard slipped disc nahi hota. Yeh English aur Roman Urdu guide symptoms ko samajhne, red flags pehchanne aur sahi next step choose karne mein madad karti hai.",
-    quickAnswer: "Most back pain is not a medical emergency, but certain symptoms change the next step. New bladder or bowel dysfunction, inability to pass urine with saddle-area numbness, or rapidly progressive leg weakness requires emergency assessment. Significant trauma, fever or systemic illness, a history of cancer, unexplained weight loss or severe persistent night pain needs prompt medical review. Symptoms alone cannot confirm a diagnosis.",
+    quickAnswer:
+      "Most back pain is not a medical emergency, but certain symptoms change the next step. New bladder or bowel dysfunction, inability to pass urine with saddle-area numbness, or rapidly progressive leg weakness requires emergency assessment. Significant trauma, fever or systemic illness, a history of cancer, unexplained weight loss or severe persistent night pain needs prompt medical review. Symptoms alone cannot confirm a diagnosis.",
     date: "2026-11-03",
     updated: "2026-12-07",
     authorKey: "ZA",
@@ -3110,59 +3113,59 @@ export const blogPosts: BlogPost[] = [
       {
         paragraphs: [
           "Kamar dard ki wajahen mukhtalif ho sakti hain. Achanak lifting, unfamiliar activity, prolonged sitting, sleep disruption, stress, joint or disc-related pain, and nerve irritation can all contribute. Har kamar dard slipped disc nahi hota, aur symptoms akelay exact structure confirm nahi karte.",
-          "Is guide ka maqsad self-diagnosis nahi. Note karein ke pain kab shuru hua, kahan hai, leg tak jata hai ya nahi, kis activity se badhta hai, aur numbness ya weakness hai ya nahi. Is information se clinician ko next step decide karne mein madad milti hai."
-        ]
+          "Is guide ka maqsad self-diagnosis nahi. Note karein ke pain kab shuru hua, kahan hai, leg tak jata hai ya nahi, kis activity se badhta hai, aur numbness ya weakness hai ya nahi. Is information se clinician ko next step decide karne mein madad milti hai.",
+        ],
       },
       {
         heading: "Aam kamar dard: when monitoring may be reasonable",
         paragraphs: [
           "Agar pain mild hai, major injury nahi hui, koi red flag nahi aur symptoms gradually improve ho rahe hain, to comfortable walking, normal daily movement, heat if helpful, and temporary adjustment of heavy tasks reasonable options ho sakte hain. Prolonged bed rest ko default solution na banayein.",
-          "If pain is not improving, keeps returning, spreads into the leg, or limits sleep, walking or work, arrange a clinical assessment rather than repeatedly guessing the cause."
-        ]
+          "If pain is not improving, keeps returning, spreads into the leg, or limits sleep, walking or work, arrange a clinical assessment rather than repeatedly guessing the cause.",
+        ],
       },
       {
         heading: "Emergency warning signs: do not wait for a routine appointment",
         paragraphs: [
           "Emergency department mein foran assessment lein agar new bladder or bowel control changes hon, urine pass na ho raha ho, groin/saddle area numb ho, ya one or both legs mein rapidly progressive weakness develop ho. Severe bilateral leg symptoms with these changes may indicate cauda equina or another serious neurological problem. Do not wait for a physiotherapy appointment or try exercises first.",
-          "Major trauma ke baad severe pain, especially with inability to stand or walk, also needs urgent medical assessment."
-        ]
+          "Major trauma ke baad severe pain, especially with inability to stand or walk, also needs urgent medical assessment.",
+        ],
       },
       {
         heading: "Symptoms that need prompt medical review",
         paragraphs: [
           "Fever or systemic illness with back pain, a history of cancer, unexplained weight loss, immunosuppression, osteoporosis, long-term steroid use, or severe persistent night pain should be discussed promptly with a doctor. These factors do not prove a serious diagnosis, but they change the threshold for medical assessment.",
-          "New or worsening leg weakness, foot drop, progressive numbness or pain that is rapidly deteriorating also needs prompt medical review."
-        ]
+          "New or worsening leg weakness, foot drop, progressive numbness or pain that is rapidly deteriorating also needs prompt medical review.",
+        ],
       },
       {
         heading: "Prepare for an assessment",
         paragraphs: [
           "Note symptom onset, location, leg radiation, numbness or weakness, bladder/bowel changes, trauma, fever, cancer history, medicines and what makes symptoms better or worse. A clinician will combine this history with examination; imaging is not automatically required for uncomplicated low back pain.",
-          "PainFix Physiotherapy Clinic is in Shalimar Colony, Multan. Call or WhatsApp 0314-3039582 for appointment information when symptoms are suitable for routine physiotherapy assessment. Emergency warning signs should be assessed in an emergency department first."
-        ]
-      }
+          "PainFix Physiotherapy Clinic is in Shalimar Colony, Multan. Call or WhatsApp 0314-3039582 for appointment information when symptoms are suitable for routine physiotherapy assessment. Emergency warning signs should be assessed in an emergency department first.",
+        ],
+      },
     ],
     faqs: [
       {
         q: "What are the emergency warning signs of lower back pain?",
-        a: "New bladder or bowel dysfunction, inability to pass urine with saddle-area numbness, or rapidly progressive leg weakness requires emergency medical assessment."
+        a: "New bladder or bowel dysfunction, inability to pass urine with saddle-area numbness, or rapidly progressive leg weakness requires emergency medical assessment.",
       },
       {
         q: "Does every episode of back pain mean a slipped disc?",
-        a: "No. Back pain has multiple possible contributors, and symptoms alone cannot confirm a disc diagnosis."
+        a: "No. Back pain has multiple possible contributors, and symptoms alone cannot confirm a disc diagnosis.",
       },
       {
         q: "When should I see a doctor for back pain?",
-        a: "Seek prompt review for fever or systemic illness, significant trauma, cancer history, unexplained weight loss, progressive neurological symptoms or severe persistent night pain. Arrange assessment for persistent, recurrent or function-limiting symptoms."
+        a: "Seek prompt review for fever or systemic illness, significant trauma, cancer history, unexplained weight loss, progressive neurological symptoms or severe persistent night pain. Arrange assessment for persistent, recurrent or function-limiting symptoms.",
       },
       {
         q: "Do I need an MRI for back pain?",
-        a: "Not usually for uncomplicated low back pain. A clinician considers imaging when red flags, significant neurological findings or a result likely to change management are present."
+        a: "Not usually for uncomplicated low back pain. A clinician considers imaging when red flags, significant neurological findings or a result likely to change management are present.",
       },
       {
         q: "Can I do exercises if I have back pain?",
-        a: "Gentle activity may be appropriate when no red flags are present and symptoms are stable. Do not exercise through new weakness, spreading neurological symptoms or emergency warning signs."
-      }
+        a: "Gentle activity may be appropriate when no red flags are present and symptoms are stable. Do not exercise through new weakness, spreading neurological symptoms or emergency warning signs.",
+      },
     ],
     keyTakeaways: [
       "Har kamar dard slipped disc nahi hota; symptoms overlap kar sakti hain.",

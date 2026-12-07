@@ -87,7 +87,10 @@ test("priority patient education pages answer clinical intent without overpromis
   const triage = article(blog, "kamar-dard-kab-serious-hota-hai");
   assert.match(triage, /Emergency warning signs/);
   assert.match(triage, /saddle-area numbness/);
-  assert.match(triage, /Emergency warning signs should be assessed in an emergency department first/);
+  assert.match(
+    triage,
+    /Emergency warning signs should be assessed in an emergency department first/,
+  );
   const neckExercises = article(blog, "best-exercises-for-neck-pain");
   assert.match(neckExercises, /hand clumsiness/);
   assert.match(neckExercises, /balance or walking difficulty/);
@@ -95,8 +98,14 @@ test("priority patient education pages answer clinical intent without overpromis
   for (const slug of ["back-pain", "sciatica", "neck-pain", "knee-pain", "osteoarthritis"]) {
     const condition = article(conditions, slug);
     assert.match(condition, /urgentWarning:/, `${slug} needs explicit urgent-warning guidance`);
-    assert.match(condition, /Recovery (time )?(varies|depends)|Osteoarthritis is a long-term condition/i);
-    assert.doesNotMatch(condition, /guaranteed to cure|will cure|full recovery within a few weeks/i);
+    assert.match(
+      condition,
+      /Recovery (time )?(varies|depends)|Osteoarthritis is a long-term condition/i,
+    );
+    assert.doesNotMatch(
+      condition,
+      /guaranteed to cure|will cure|full recovery within a few weeks/i,
+    );
   }
   assert.match(article(conditions, "sciatica"), /foot drop/);
   assert.match(article(conditions, "neck-pain"), /gait disturbance/);
