@@ -3,6 +3,7 @@ import { Loader2, Send } from "lucide-react";
 import { toast } from "sonner";
 import { WHATSAPP_URL } from "./constants";
 import { bookingWhatsAppUrl } from "@/lib/city-booking";
+import { trackBookingRequestHandoff } from "@/lib/analytics";
 import { useI18n } from "@/i18n/LanguageProvider";
 import {
   createHomeVisitSubmissionGate,
@@ -75,6 +76,7 @@ export function HomeVisitForm() {
       }
       if (result.status === "error") {
         console.error("Home visit request could not be saved:", result.error);
+        trackBookingRequestHandoff("multan", "home_visit");
         window.location.assign(bookingWhatsAppUrl("multan", values, WHATSAPP_URL, "home_visit"));
         return;
       }
@@ -88,9 +90,11 @@ export function HomeVisitForm() {
         page_path: window.location.pathname,
         transport_type: "beacon",
       });
+      trackBookingRequestHandoff("multan", "home_visit");
       window.location.assign(bookingWhatsAppUrl("multan", values, WHATSAPP_URL, "home_visit"));
     } catch (error) {
       console.error("Home visit request could not be saved:", error);
+      trackBookingRequestHandoff("multan", "home_visit");
       window.location.assign(bookingWhatsAppUrl("multan", values, WHATSAPP_URL, "home_visit"));
     } finally {
       setSubmitting(false);
