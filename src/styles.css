@@ -2325,7 +2325,7 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
 }
 
 /* Condition and service pages: clinical information first, no generic floating-card look. */
-.clinical-condition-content .grid > * {
+.clinical-condition-content .grid > * > div {
   border-radius: .35rem;
   border-top: 3px solid var(--public-green);
   box-shadow: 0 2px 9px rgb(3 46 97 / 5%);
