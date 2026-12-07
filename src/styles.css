@@ -218,7 +218,7 @@
   --primary: #032e61;
   --primary-foreground: #ffffff;
   --primary-glow: #0b4f87;
-  --secondary: #00a859;
+  --secondary: #007a43;
   --secondary-foreground: #ffffff;
   --secondary-glow: #00a859;
   --brand-green: #00a859;
@@ -2008,7 +2008,7 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
   border: 1px solid color-mix(in srgb, var(--brand-green) 34%, var(--border));
   border-left: 4px solid var(--brand-green);
   border-radius: 0.65rem;
-  background: linear-gradient(110deg, color-mix(in srgb, var(--brand-green) 9%, var(--card)), var(--card) 72%);
+  background: var(--card);
   padding: clamp(1.1rem, 3vw, 1.65rem);
   box-shadow: 0 8px 24px rgb(3 46 97 / 6%);
 }
@@ -2163,7 +2163,7 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
   color: #16324a;
 }
 .painfix-public-site main :is(.text-secondary) {
-  color: var(--public-green);
+  color: #007a43;
 }
 .painfix-public-site main :is(.border-secondary, .border-brand-green) {
   border-color: var(--public-green);
@@ -2217,7 +2217,7 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
 }
 .public-page-hero__actions a:first-child {
   background: var(--public-green);
-  color: #fff;
+  color: #091b2d;
 }
 .public-page-hero__actions a:last-child {
   border-color: rgb(255 255 255 / 42%);
