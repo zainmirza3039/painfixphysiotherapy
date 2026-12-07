@@ -15,6 +15,7 @@ interface PageHeroProps {
   imageAlt?: string;
   primaryAction?: { href: string; label: string };
   showActions?: boolean;
+  variant?: "default" | "article";
 }
 
 export function PageHero({
@@ -27,27 +28,15 @@ export function PageHero({
   imageAlt = "",
   primaryAction,
   showActions = true,
+  variant = "default",
 }: PageHeroProps) {
   return (
-    <section className="public-page-hero pt-28 pb-12 sm:pt-36 sm:pb-16">
+    <section className={`public-page-hero ${variant === "article" ? "public-page-hero--article" : ""} pt-28 pb-12 sm:pt-36 sm:pb-16`}>
       <div className="public-page-hero__inner mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="public-page-hero__breadcrumbs flex">
           <Breadcrumbs items={crumbs} />
         </div>
         <Reveal anim="up">
-          {image && (
-            <div className="public-page-hero__image mx-auto mb-8 aspect-[16/6] w-full max-w-5xl overflow-hidden bg-surface sm:aspect-[16/5]">
-              <img
-                src={image}
-                alt={imageAlt}
-                width={1440}
-                height={450}
-                loading="eager"
-                decoding="async"
-                className="h-full w-full object-cover"
-              />
-            </div>
-          )}
           {icon && (
             <span className="mx-auto mt-6 grid h-14 w-14 place-items-center rounded-lg bg-accent text-secondary">
               {icon}
@@ -75,6 +64,19 @@ export function PageHero({
             <p className="public-page-hero__subtitle mt-4 max-w-2xl text-base leading-7 sm:text-lg sm:leading-8">
               {subtitle}
             </p>
+          )}
+          {image && (
+            <div className="public-page-hero__image mx-auto mb-8 aspect-[16/6] w-full max-w-5xl overflow-hidden bg-surface sm:aspect-[16/5]">
+              <img
+                src={image}
+                alt={imageAlt}
+                width={1440}
+                height={450}
+                loading="eager"
+                decoding="async"
+                className="h-full w-full object-cover"
+              />
+            </div>
           )}
           {showActions && (
             <div className="public-page-hero__actions mt-8 flex flex-wrap gap-3">

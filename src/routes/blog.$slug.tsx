@@ -161,9 +161,10 @@ function BlogArticle() {
           { label: post.title, path: `/blog/${post.slug}` },
         ]}
         showActions={false}
+        variant="article"
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <div className="clinical-article-shell mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[1fr_340px]">
           <article className="clinical-article-content min-w-0">
             {/* Meta row */}
@@ -183,18 +184,43 @@ function BlogArticle() {
             </div>
 
             {/* Quick Answer (AEO) */}
-            <div className="clinical-quick-answer mt-6 rounded-xl border-l-4 border-secondary bg-surface p-6 shadow-soft">
+            <div className="clinical-quick-answer mt-6 rounded-xl border-l-4 border-secondary bg-surface p-6 shadow-soft" aria-label="Short answer">
               <p className="text-xs font-bold uppercase tracking-wider text-secondary">
                 Quick Answer
               </p>
               <p className="mt-2 text-base leading-relaxed text-foreground">{post.quickAnswer}</p>
             </div>
 
-            {/* Sections */}
-            <div className="mt-8 space-y-8">
+            {/* Scannable article navigation preserves the original section content and anchors. */}
+            {post.sections.some((section) => section.heading) && (
+              <nav className="clinical-section-nav mt-7" aria-label="In this article">
+                <h2>What do you need to know?</h2>
+                <div className="clinical-section-nav__grid">
+                  {post.sections.map((section, index) => section.heading ? (
+                    <a key={index} href={`#article-section-${index + 1}`}>
+                      <span>{section.heading}</span><span aria-hidden="true">↗</span>
+                    </a>
+                  ) : null)}
+                </div>
+              </nav>
+            )}
+
+            {post.keyTakeaways.length > 0 && (
+              <section className="clinical-takeaways clinical-takeaways--summary mt-7" aria-labelledby="article-key-points">
+                <h2 id="article-key-points">Key points at a glance</h2>
+                <ol>
+                  {post.keyTakeaways.slice(0, 3).map((point, index) => (
+                    <li key={point}><span>{String(index + 1).padStart(2, "0")}</span>{point}</li>
+                  ))}
+                </ol>
+              </section>
+            )}
+
+            {/* Existing article sections and copy are retained. */}
+            <div className="clinical-article-sections mt-8 space-y-8">
               {post.sections.map((s, i) => (
                 <Reveal key={i} anim="up">
-                  <section>
+                  <section id={s.heading ? `article-section-${i + 1}` : undefined} className="clinical-article-section">
                     {s.heading && (
                       <h2 className="font-heading text-2xl font-extrabold text-foreground">
                         {s.heading}
@@ -444,7 +470,7 @@ function BlogArticle() {
 
             {/* Key Takeaways */}
             {post.keyTakeaways.length > 0 && (
-              <div className="clinical-takeaways mt-10 rounded-xl border border-border bg-card p-6 shadow-soft">
+              <div className="clinical-takeaways clinical-takeaways--full mt-10 rounded-xl border border-border bg-card p-6 shadow-soft">
                 <h2 className="font-heading text-xl font-bold text-foreground">Key Takeaways</h2>
                 <ul className="mt-4 space-y-2.5">
                   {post.keyTakeaways.map((k) => (

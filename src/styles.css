@@ -2406,3 +2406,76 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
     transition: none;
   }
 }
+
+/* Clinical article system v2: mobile-first editorial layout, scoped to public content. */
+.painfix-public-site { color-scheme: light; }
+.dark .painfix-public-site { color-scheme: dark; }
+.public-page-hero--article { padding-top: 6.5rem; padding-bottom: 1.25rem; border-bottom: 0; }
+.public-page-hero--article .public-page-hero__inner { max-width: 52rem; }
+.public-page-hero--article .public-page-hero__breadcrumbs { display: none; }
+.public-page-hero--article .public-page-hero__eyebrow { margin-top: 0; border: 1px solid rgb(0 168 89 / 42%); border-radius: 999px; background: rgb(0 168 89 / 13%); padding: .3rem .65rem; color: #9ce9bd; font-size: .62rem; letter-spacing: .08em; }
+.public-page-hero--article .public-page-hero__title { margin-top: 1rem; max-width: 24ch; font-size: clamp(1.85rem, 5vw, 3.1rem); line-height: 1.12; }
+.public-page-hero--article .public-page-hero__subtitle { margin-top: .65rem; max-width: 54ch; font-size: .88rem; line-height: 1.55; }
+.public-page-hero--article .public-page-hero__image { margin-top: 1rem; margin-bottom: .35rem; aspect-ratio: 16 / 9; border: 0; border-radius: .65rem; background: #101b25; }
+.public-page-hero--article .public-page-hero__image img { object-fit: cover; }
+.clinical-article-shell { max-width: 56rem; }
+.clinical-article-shell > .grid { display: block; }
+.clinical-article-content { max-width: 100%; color: var(--foreground); }
+.clinical-article-content > .flex:first-child { justify-content: space-between; gap: .5rem; border-bottom: 1px solid var(--border); padding: .55rem 0 .8rem; font-size: .68rem; }
+.clinical-article-content .clinical-quick-answer { border: 1px solid var(--border); border-left: 4px solid #00a859; border-radius: .6rem; background: #f1f6f2; padding: 1rem 1.1rem; box-shadow: none; }
+.clinical-article-content .clinical-quick-answer > p:first-child { color: #087a4b; font-size: .68rem; letter-spacing: .06em; }
+.clinical-article-content .clinical-quick-answer > p:last-child { margin-top: .45rem; color: #142b3b; font-size: .94rem; font-weight: 500; line-height: 1.65; }
+.clinical-section-nav { margin-top: 1.5rem; }
+.clinical-section-nav h2 { margin-bottom: .65rem; color: var(--foreground); font-size: 1.05rem; font-weight: 800; }
+.clinical-section-nav__grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .4rem; }
+.clinical-section-nav__grid a { display: flex; min-height: 3.4rem; align-items: center; justify-content: space-between; gap: .5rem; border: 1px solid var(--border); border-radius: .55rem; padding: .65rem .7rem; color: var(--foreground); font-size: .72rem; font-weight: 700; line-height: 1.35; text-decoration: none; }
+.clinical-section-nav__grid a span:last-child { flex: 0 0 auto; color: #00a859; }
+.clinical-section-nav__grid a:hover { border-color: #00a859; }
+.clinical-takeaways--summary { border: 1px solid var(--border); border-radius: .6rem; background: var(--card); padding: 1rem; }
+.clinical-takeaways--summary h2 { color: var(--foreground); font-size: 1.05rem; font-weight: 800; }
+.clinical-takeaways--summary ol { display: grid; gap: .8rem; margin-top: .8rem; }
+.clinical-takeaways--summary li { display: grid; grid-template-columns: 1.7rem minmax(0,1fr); gap: .55rem; color: var(--foreground); font-size: .8rem; line-height: 1.5; }
+.clinical-takeaways--summary li span { display: grid; width: 1.5rem; height: 1.5rem; place-items: center; border-radius: .25rem; background: #dff4e8; color: #087a4b; font-size: .62rem; font-weight: 800; }
+.clinical-article-sections { display: grid; gap: 1.4rem; }
+.clinical-article-section { border-bottom: 1px solid var(--border); padding-bottom: 1.25rem; scroll-margin-top: 6rem; }
+.clinical-article-content .clinical-article-section h2 { margin-bottom: .6rem; color: var(--foreground); font-size: 1.12rem; letter-spacing: -.02em; }
+.clinical-article-content .clinical-article-section p { color: var(--muted-foreground); font-size: .88rem; line-height: 1.7; }
+.clinical-article-content .clinical-article-section li { color: var(--muted-foreground); font-size: .85rem; }
+.clinical-takeaways--full { border: 1px solid var(--border); border-top: 3px solid #00a859; border-radius: .6rem; background: var(--card); box-shadow: none; }
+.clinical-exercise-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.clinical-exercise-card { border-radius: .6rem; background: var(--card); }
+.clinical-exercise-card__media { height: auto; aspect-ratio: 4 / 3; background: var(--muted); padding: .35rem; }
+.clinical-exercise-card__media img { border-radius: .35rem; }
+.clinical-exercise-card__caption { padding: .75rem; }
+.clinical-exercise-card__caption h3 { color: var(--foreground); font-size: .82rem; }
+.clinical-exercise-card__caption p { font-size: .62rem; line-height: 1.5; }
+.clinical-blog-index { background: var(--background); }
+.clinical-blog-index__inner { max-width: 70rem; }
+.clinical-blog-index .clinical-blog-search { border-radius: .55rem; background: var(--card); color: var(--foreground); }
+.clinical-blog-index a.rounded-full { border-radius: 999px; background: var(--card); color: var(--foreground); }
+.clinical-blog-index .grid > a { min-width: 0; }
+.dark .public-page-hero--article { background: #05080b; }
+.dark .clinical-article-content .clinical-quick-answer { border-color: #29483a; border-left-color: #00a859; background: #10251e; }
+.dark .clinical-article-content .clinical-quick-answer > p:first-child { color: #9ce9bd; }
+.dark .clinical-article-content .clinical-quick-answer > p:last-child { color: #f0f5f2; }
+.dark .clinical-section-nav__grid a { border-color: #26323b; background: #080d12; color: #f0f3f5; }
+.dark .clinical-takeaways--summary { border-color: #26323b; background: #0c141b; }
+.dark .clinical-takeaways--summary li span { background: #153d2d; color: #9ce9bd; }
+.dark .clinical-takeaways--full { background: #101a22; }
+.dark .clinical-exercise-card { border-color: #26323b; background: #0d141b; }
+.dark .clinical-exercise-card__media { background: #16232e; }
+.dark .clinical-blog-index .clinical-blog-search,
+.dark .clinical-blog-index a.rounded-full { border-color: #344653; background: #111d27; color: #e7eef3; }
+@media (min-width: 1024px) {
+  .clinical-article-shell > .grid { display: grid; grid-template-columns: minmax(0,1fr) 18rem; align-items: start; gap: 2.5rem; }
+  .clinical-article-content { max-width: 48rem; }
+  .clinical-article-content > .flex:first-child { font-size: .75rem; }
+  .clinical-article-content .clinical-quick-answer { padding: 1.25rem 1.4rem; }
+  .clinical-exercise-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 420px) {
+  .public-page-hero--article { padding-top: 5.8rem; }
+  .public-page-hero--article .public-page-hero__title { font-size: 1.72rem; }
+  .clinical-section-nav__grid { gap: .35rem; }
+  .clinical-section-nav__grid a { min-height: 3.1rem; padding: .55rem; font-size: .67rem; }
+}

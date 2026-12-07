@@ -90,8 +90,8 @@ function BlogIndex() {
         showActions={false}
       />
 
-      <section className="clinical-blog-index py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="clinical-blog-index py-10 sm:py-14">
+        <div className="clinical-blog-index__inner mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Search */}
           <div className="mx-auto max-w-xl">
             <label htmlFor="blog-search" className="sr-only">
