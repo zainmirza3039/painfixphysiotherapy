@@ -233,7 +233,10 @@ function BlogArticle() {
                     section.heading ? (
                       <a key={index} href={`#article-section-${index + 1}`}>
                         <span>{section.heading}</span>
-                        <ArrowUpRight className="h-4 w-4 shrink-0 text-secondary" aria-hidden="true" />
+                        <ArrowUpRight
+                          className="h-4 w-4 shrink-0 text-secondary"
+                          aria-hidden="true"
+                        />
                       </a>
                     ) : null,
                   )}
