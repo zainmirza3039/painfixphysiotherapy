@@ -8,6 +8,14 @@ import {
   MapPin,
   ArrowRight,
   ArrowUpRight,
+  Activity,
+  AlertCircle,
+  BookOpen,
+  Dumbbell,
+  HeartPulse,
+  ShieldCheck,
+  Stethoscope,
+  TrendingUp,
 } from "lucide-react";
 import { getPost, readingMinutes, relatedPosts, blogCategoryMap, type BlogPost } from "@/data/blog";
 import { getTeamMember } from "@/data/team";
@@ -123,6 +131,26 @@ export const Route = createFileRoute("/blog/$slug")({
   component: BlogArticle,
 });
 
+function ArticleSectionIcon({ heading }: { heading: string }) {
+  const label = heading.toLowerCase();
+  const Icon = /symptom|warning|red flag|when to seek|urgent/.test(label)
+    ? AlertCircle
+    : /cause|mechanism|anatomy|nerve|joint/.test(label)
+      ? Activity
+      : /exercise|movement|stretch|strength|rehabilitation/.test(label)
+        ? Dumbbell
+        : /treatment|physiotherapy|assessment|therapy/.test(label)
+          ? Stethoscope
+          : /prevention|protect|safety/.test(label)
+            ? ShieldCheck
+            : /recovery|healing|progress/.test(label)
+              ? TrendingUp
+              : /pain|health|condition/.test(label)
+                ? HeartPulse
+                : BookOpen;
+  return <Icon className="clinical-article-section__icon" aria-hidden="true" />;
+}
+
 function BlogNotFound() {
   return (
     <PageLayout>
@@ -156,6 +184,7 @@ function BlogArticle() {
         title={post.title}
         image={visual.src}
         imageAlt={visual.alt}
+        imageFit={visual.fit ?? "cover"}
         crumbs={[
           { label: "Home", path: "/" },
           { label: "Blog", path: "/blog" },
@@ -221,8 +250,9 @@ function BlogArticle() {
                     className="clinical-article-section"
                   >
                     {s.heading && (
-                      <h2 className="font-heading text-2xl font-extrabold text-foreground">
-                        {s.heading}
+                      <h2 className="clinical-article-section__heading font-heading text-2xl font-extrabold text-foreground">
+                        <ArticleSectionIcon heading={s.heading} />
+                        <span>{s.heading}</span>
                       </h2>
                     )}
                     <div className={s.heading ? "mt-3 space-y-4" : "space-y-4"}>
