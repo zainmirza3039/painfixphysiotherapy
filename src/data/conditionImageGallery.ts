@@ -88,6 +88,28 @@ export const conditionImageGallery: Record<string, ConditionImage[]> = {
       height: 395,
     },
   ],
+  osteoarthritis: [
+    {
+      src: kneeJoint,
+      alt: "Medical illustration highlighting the knee joint for osteoarthritis education.",
+      width: 554,
+      height: 554,
+    },
+    {
+      src: kneeXray,
+      alt: "Illustration of the knee joint and a knee scan for osteoarthritis education.",
+      width: 678,
+      height: 452,
+    },
+  ],
+  "cervical-radiculopathy": [
+    {
+      src: neckPain,
+      alt: "Medical illustration highlighting the neck and upper shoulder region.",
+      width: 675,
+      height: 454,
+    },
+  ],
   "plantar-fasciitis": [
     {
       src: heelPain,
