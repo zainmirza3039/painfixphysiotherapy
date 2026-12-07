@@ -12,7 +12,6 @@ import { listPublishedBlogPosts } from "@/lib/blog.functions";
 import { dbPostToBlogPost, mergeBlogPosts } from "@/lib/dbBlog";
 import { pageMeta, canonical, breadcrumbLd } from "@/lib/seo";
 import { SITE_URL } from "@/components/site/constants";
-import { serviceImages } from "@/data/serviceImages";
 
 export const Route = createFileRoute("/blog/")({
   head: () => {
@@ -80,8 +79,6 @@ function BlogIndex() {
       <PageHero
         eyebrow="Physiotherapy Blog"
         title="Expert Physiotherapy Advice & Recovery Guides"
-        image={serviceImages["exercise-therapy"]}
-        imageAlt="Physiotherapist guiding a patient through a therapeutic exercise session"
         subtitle="Evidence-based articles on pain relief, injury recovery and healthy movement — written and reviewed by our physiotherapists in Multan."
         crumbs={[
           { label: "Home", path: "/" },
@@ -90,8 +87,8 @@ function BlogIndex() {
         showActions={false}
       />
 
-      <section className="py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="clinical-blog-index py-10 sm:py-14">
+        <div className="clinical-blog-index__inner mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Search */}
           <div className="mx-auto max-w-xl">
             <label htmlFor="blog-search" className="sr-only">
@@ -105,7 +102,7 @@ function BlogIndex() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search articles (e.g. back pain, sciatica, neck)…"
-                className="w-full rounded-2xl border border-border bg-card py-3.5 pl-11 pr-4 text-sm shadow-soft outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                className="clinical-blog-search w-full rounded-xl border border-border bg-card py-3.5 pl-11 pr-4 text-sm shadow-soft outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
               />
             </div>
           </div>

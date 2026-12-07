@@ -13,8 +13,10 @@ interface PageHeroProps {
   icon?: ReactNode;
   image?: string;
   imageAlt?: string;
+  imageFit?: "contain" | "cover";
   primaryAction?: { href: string; label: string };
   showActions?: boolean;
+  variant?: "default" | "article";
 }
 
 export function PageHero({
@@ -25,18 +27,24 @@ export function PageHero({
   icon,
   image,
   imageAlt = "",
+  imageFit = "cover",
   primaryAction,
   showActions = true,
+  variant = "default",
 }: PageHeroProps) {
   return (
-    <section className="border-b border-border bg-background pt-28 pb-12 sm:pt-36 sm:pb-16">
-      <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-        <div className="flex justify-center">
+    <section
+      className={`public-page-hero ${variant === "article" ? "public-page-hero--article" : ""} pt-28 pb-12 sm:pt-36 sm:pb-16`}
+    >
+      <div className="public-page-hero__inner mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div className="public-page-hero__breadcrumbs flex">
           <Breadcrumbs items={crumbs} />
         </div>
         <Reveal anim="up">
-          {image && (
-            <div className="mx-auto mb-8 aspect-[16/6] w-full max-w-5xl overflow-hidden rounded-2xl border border-border bg-surface shadow-soft sm:aspect-[16/5]">
+          {variant !== "article" && image && (
+            <div
+              className={`public-page-hero__image mx-auto mb-8 aspect-[16/6] w-full max-w-5xl overflow-hidden bg-surface sm:aspect-[16/5] ${imageFit === "contain" ? "public-page-hero__image--contain" : ""}`}
+            >
               <img
                 src={image}
                 alt={imageAlt}
@@ -54,11 +62,11 @@ export function PageHero({
             </span>
           )}
           {eyebrow && (
-            <span className="mt-6 inline-flex items-center border-l-2 border-brand-green pl-3 text-xs font-bold uppercase tracking-[0.14em] text-secondary">
+            <span className="public-page-hero__eyebrow mt-6 inline-flex items-center text-xs font-bold uppercase tracking-[0.14em]">
               {eyebrow}
             </span>
           )}
-          <h1 className="mx-auto mt-5 max-w-[22ch] text-balance font-heading text-[clamp(2.35rem,5.4vw,4rem)] font-semibold leading-[1.03] tracking-[-0.035em] text-foreground">
+          <h1 className="public-page-hero__title mt-5 max-w-[22ch] text-balance font-heading text-[clamp(2.35rem,5.4vw,4rem)] font-semibold leading-[1.03] tracking-[-0.035em]">
             {title}
           </h1>
           {primaryAction && (
@@ -72,12 +80,27 @@ export function PageHero({
             </div>
           )}
           {subtitle && (
-            <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
+            <p className="public-page-hero__subtitle mt-4 max-w-2xl text-base leading-7 sm:text-lg sm:leading-8">
               {subtitle}
             </p>
           )}
+          {variant === "article" && image && (
+            <div
+              className={`public-page-hero__image mx-auto mb-8 aspect-[16/6] w-full max-w-5xl overflow-hidden bg-surface sm:aspect-[16/5] ${imageFit === "contain" ? "public-page-hero__image--contain" : ""}`}
+            >
+              <img
+                src={image}
+                alt={imageAlt}
+                width={1440}
+                height={450}
+                loading="eager"
+                decoding="async"
+                className="h-full w-full object-cover"
+              />
+            </div>
+          )}
           {showActions && (
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <div className="public-page-hero__actions mt-8 flex flex-wrap gap-3">
               <a
                 href={WHATSAPP_CONSULT_URL}
                 target="_blank"

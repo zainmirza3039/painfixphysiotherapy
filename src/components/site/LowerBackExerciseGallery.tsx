@@ -68,10 +68,13 @@ export function LowerBackExerciseGallery() {
         personalised prescription; choose exercises according to your symptoms and clinical
         assessment.
       </p>
-      <div className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="clinical-exercise-grid mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {exercises.map((exercise) => (
-          <figure key={exercise.name} className="overflow-hidden border border-border bg-card">
-            <div className="flex h-52 items-center justify-center bg-muted/40 p-3">
+          <figure
+            key={exercise.name}
+            className="clinical-exercise-card overflow-hidden border border-border bg-card"
+          >
+            <div className="clinical-exercise-card__media flex h-52 items-center justify-center bg-muted/40 p-3">
               <img
                 src={exercise.image}
                 alt={exercise.alt}
@@ -82,7 +85,7 @@ export function LowerBackExerciseGallery() {
                 className="h-full w-full object-contain"
               />
             </div>
-            <figcaption className="p-4">
+            <figcaption className="clinical-exercise-card__caption p-4">
               <h3 className="font-semibold text-foreground">{exercise.name}</h3>
               <p className="mt-1 text-xs text-muted-foreground">
                 Image: {exercise.credit}.{" "}

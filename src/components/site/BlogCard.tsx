@@ -14,7 +14,7 @@ export function BlogCard({ post }: { post: BlogPost }) {
   const cat = blogCategoryMap[post.category];
   const reviewerKey = post.source === "cms" ? post.medicalReviewerKey : post.authorKey;
   const reviewer = reviewerKey ? getTeamMember(reviewerKey) : undefined;
-  const visual = getBlogVisual(post.category, post.heroImage);
+  const visual = getBlogVisual(post.category, post.heroImage, post.slug);
   const categoryLabel = cat?.name ?? post.categoryName ?? "Article";
 
   return (
@@ -24,7 +24,7 @@ export function BlogCard({ post }: { post: BlogPost }) {
       className="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card transition-colors hover:border-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
     >
       {visual.src && (
-        <div className="aspect-[16/9] overflow-hidden bg-surface">
+        <div className="aspect-[16/9] overflow-hidden bg-surface p-1">
           <img
             src={visual.src}
             alt={visual.alt}
@@ -32,7 +32,7 @@ export function BlogCard({ post }: { post: BlogPost }) {
             decoding="async"
             width={700}
             height={394}
-            className={`h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.02]`}
+            className={`h-full w-full ${visual.fit === "contain" ? "object-contain p-3" : "object-cover"} motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.02]`}
           />
         </div>
       )}

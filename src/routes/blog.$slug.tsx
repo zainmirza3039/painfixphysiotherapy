@@ -7,6 +7,15 @@ import {
   Phone,
   MapPin,
   ArrowRight,
+  ArrowUpRight,
+  Activity,
+  AlertCircle,
+  BookOpen,
+  Dumbbell,
+  HeartPulse,
+  ShieldCheck,
+  Stethoscope,
+  TrendingUp,
 } from "lucide-react";
 import { getPost, readingMinutes, relatedPosts, blogCategoryMap, type BlogPost } from "@/data/blog";
 import { getTeamMember } from "@/data/team";
@@ -122,6 +131,26 @@ export const Route = createFileRoute("/blog/$slug")({
   component: BlogArticle,
 });
 
+function ArticleSectionIcon({ heading }: { heading: string }) {
+  const label = heading.toLowerCase();
+  const Icon = /symptom|warning|red flag|when to seek|urgent/.test(label)
+    ? AlertCircle
+    : /cause|mechanism|anatomy|nerve|joint/.test(label)
+      ? Activity
+      : /exercise|movement|stretch|strength|rehabilitation/.test(label)
+        ? Dumbbell
+        : /treatment|physiotherapy|assessment|therapy/.test(label)
+          ? Stethoscope
+          : /prevention|protect|safety/.test(label)
+            ? ShieldCheck
+            : /recovery|healing|progress/.test(label)
+              ? TrendingUp
+              : /pain|health|condition/.test(label)
+                ? HeartPulse
+                : BookOpen;
+  return <Icon className="clinical-article-section__icon" aria-hidden="true" />;
+}
+
 function BlogNotFound() {
   return (
     <PageLayout>
@@ -155,17 +184,19 @@ function BlogArticle() {
         title={post.title}
         image={visual.src}
         imageAlt={visual.alt}
+        imageFit={visual.fit ?? "cover"}
         crumbs={[
           { label: "Home", path: "/" },
           { label: "Blog", path: "/blog" },
           { label: post.title, path: `/blog/${post.slug}` },
         ]}
         showActions={false}
+        variant="article"
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <div className="clinical-article-shell mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[1fr_340px]">
-          <article className="min-w-0">
+          <article className="clinical-article-content min-w-0">
             {/* Meta row */}
             <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
               <span className="inline-flex items-center gap-1">
@@ -183,21 +214,48 @@ function BlogArticle() {
             </div>
 
             {/* Quick Answer (AEO) */}
-            <div className="mt-6 rounded-xl border-l-4 border-secondary bg-surface p-6 shadow-soft">
+            <div
+              className="clinical-quick-answer mt-6 rounded-xl border-l-4 border-secondary bg-surface p-6 shadow-soft"
+              aria-label="Short answer"
+            >
               <p className="text-xs font-bold uppercase tracking-wider text-secondary">
                 Quick Answer
               </p>
               <p className="mt-2 text-base leading-relaxed text-foreground">{post.quickAnswer}</p>
             </div>
 
-            {/* Sections */}
-            <div className="mt-8 space-y-8">
+            {/* Scannable article navigation preserves the original section content and anchors. */}
+            {post.sections.some((section) => section.heading) && (
+              <nav className="clinical-section-nav mt-7" aria-label="In this article">
+                <h2>What do you need to know?</h2>
+                <div className="clinical-section-nav__grid">
+                  {post.sections.map((section, index) =>
+                    section.heading ? (
+                      <a key={index} href={`#article-section-${index + 1}`}>
+                        <span>{section.heading}</span>
+                        <ArrowUpRight
+                          className="h-4 w-4 shrink-0 text-secondary"
+                          aria-hidden="true"
+                        />
+                      </a>
+                    ) : null,
+                  )}
+                </div>
+              </nav>
+            )}
+
+            {/* Existing article sections and copy are retained. */}
+            <div className="clinical-article-sections mt-8 space-y-8">
               {post.sections.map((s, i) => (
                 <Reveal key={i} anim="up">
-                  <section>
+                  <section
+                    id={s.heading ? `article-section-${i + 1}` : undefined}
+                    className="clinical-article-section"
+                  >
                     {s.heading && (
-                      <h2 className="font-heading text-2xl font-extrabold text-foreground">
-                        {s.heading}
+                      <h2 className="clinical-article-section__heading font-heading text-2xl font-extrabold text-foreground">
+                        <ArticleSectionIcon heading={s.heading} />
+                        <span>{s.heading}</span>
                       </h2>
                     )}
                     <div className={s.heading ? "mt-3 space-y-4" : "space-y-4"}>
@@ -442,19 +500,22 @@ function BlogArticle() {
               );
             })()}
 
-            {/* Key Takeaways */}
+            {/* Full key-point summary moved up for answer-first reading; every source takeaway is retained. */}
             {post.keyTakeaways.length > 0 && (
-              <div className="mt-10 rounded-xl border border-border bg-card p-6 shadow-soft">
-                <h2 className="font-heading text-xl font-bold text-foreground">Key Takeaways</h2>
-                <ul className="mt-4 space-y-2.5">
-                  {post.keyTakeaways.map((k) => (
-                    <li key={k} className="flex items-start gap-3 text-muted-foreground">
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-                      <span>{k}</span>
+              <section
+                className="clinical-takeaways clinical-takeaways--summary mt-7"
+                aria-labelledby="article-key-points"
+              >
+                <h2 id="article-key-points">What you should know</h2>
+                <ol>
+                  {post.keyTakeaways.map((point, index) => (
+                    <li key={point}>
+                      <span>{String(index + 1).padStart(2, "0")}</span>
+                      {point}
                     </li>
                   ))}
-                </ul>
-              </div>
+                </ol>
+              </section>
             )}
 
             {/* FAQs */}
