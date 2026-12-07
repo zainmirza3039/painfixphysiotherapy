@@ -7,6 +7,7 @@ import {
   Phone,
   MapPin,
   ArrowRight,
+  ArrowUpRight,
 } from "lucide-react";
 import { getPost, readingMinutes, relatedPosts, blogCategoryMap, type BlogPost } from "@/data/blog";
 import { getTeamMember } from "@/data/team";
@@ -203,7 +204,7 @@ function BlogArticle() {
                     section.heading ? (
                       <a key={index} href={`#article-section-${index + 1}`}>
                         <span>{section.heading}</span>
-                        <span aria-hidden="true">↗</span>
+                        <ArrowUpRight className="h-4 w-4 shrink-0 text-secondary" aria-hidden="true" />
                       </a>
                     ) : null,
                   )}
