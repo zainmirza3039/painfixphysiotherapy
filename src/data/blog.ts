@@ -599,69 +599,74 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Gardan dard aur stiffness ke liye gentle exercises movement aur muscle control improve kar sakti hain. Learn safe technique and when to get assessed.",
     quickAnswer:
-      "Gardan dard ki exercises may include gentle cervical rotations, chin tucks and shoulder-blade control drills, selected according to the cause and symptom response. Start with a comfortable range and low repetitions; do not force a stretch or continue through worsening pain, dizziness or spreading arm symptoms. Persistent pain, numbness, tingling or weakness needs an assessment rather than a generic exercise routine.",
+      "Neck exercises may include comfortable cervical rotation, gentle chin retraction and shoulder-girdle strengthening, selected according to the person's symptoms and examination. Start with a small range and low volume; do not force end range. Stop if an exercise causes dizziness, severe headache or spreading arm symptoms. Progressive weakness, hand clumsiness, balance or walking changes need prompt medical assessment.",
     date: "2026-06-18",
-    updated: "2026-11-03",
+    updated: "2026-12-07",
     authorKey: "JD",
     popular: true,
     sections: [
       {
         paragraphs: [
-          "Neck pain is often driven by prolonged screen use and forward-head posture. Targeted exercises restore movement, strengthen the deep stabilising muscles and relieve tension. Always move within a comfortable range and stop if an exercise increases pain.",
+          "Neck pain has several possible contributors, including muscle or joint sensitivity, unfamiliar loading, injury, headache disorders and cervical nerve-root irritation. Screen use may influence symptoms, but posture alone is not a complete diagnosis. Exercises should be selected according to the person's presentation and response.",
         ],
       },
       {
-        heading: "Gardan Dard Ke Liye Chin Tucks",
+        heading: "Gentle cervical rotation",
         paragraphs: [
-          "Sitting tall, gently draw your chin straight back (making a 'double chin') without tipping your head. Hold for 5 seconds and repeat 10 times. This activates the deep neck flexors that support your cervical spine.",
+          "Sit with your trunk supported and shoulders relaxed. Slowly turn your head to one side only through a comfortable range, return to centre and repeat to the other side. Start with 5–8 repetitions each way. Do not push into sharp pain, dizziness or arm symptoms.",
         ],
       },
       {
-        heading: "Neck rotations and side bends",
+        heading: "Chin retraction",
         paragraphs: [
-          "Slowly turn your head to look over each shoulder, then gently tilt your ear toward each shoulder. Move only as far as comfortable. These restore range of motion and reduce stiffness.",
+          "Sit or stand upright with your eyes level. Glide your head gently backwards without looking down or forcing the neck. Hold for 2–3 seconds and relax; begin with 5–8 repetitions. Reduce the range if symptoms increase. This is a movement-control drill, not a way to permanently realign the spine.",
         ],
       },
       {
-        heading: "Shoulder blade squeezes and stretches",
-        paragraphs: ["Strengthening the mid-back and stretching tight muscles unloads the neck."],
-        list: [
-          "Shoulder blade squeezes: draw the shoulder blades together, hold 5 seconds, repeat 10 times",
-          "Upper trapezius stretch: gently tilt the head away from the tight side",
-          "Levator scapulae stretch: turn the head 45° down toward the armpit and hold",
-        ],
-      },
-      {
-        heading: "Consistency matters",
+        heading: "Shoulder-girdle strengthening",
         paragraphs: [
-          "Perform these once or twice daily. If your pain persists beyond two weeks, radiates into the arm, or is accompanied by numbness, book an assessment so we can address the cause directly.",
+          "With arms relaxed by your sides, gently draw the shoulder blades backwards without shrugging or arching the lower back. Hold briefly and repeat 8–10 times. Progress to resistance exercise only when the starting movement is comfortable and appropriate.",
+        ],
+      },
+      {
+        heading: "Dose and symptom monitoring",
+        paragraphs: [
+          "Begin with one or two exercises once daily, using a comfortable range. Progress repetitions or resistance gradually if symptoms settle between sessions. Stop and seek assessment if pain spreads further into the arm, numbness develops or worsens, dizziness occurs, or the exercise causes a severe headache.",
+        ],
+      },
+      {
+        heading: "When neck pain needs medical assessment",
+        paragraphs: [
+          "Seek urgent assessment after significant trauma, with progressive arm or leg weakness, new hand clumsiness, balance or walking difficulty, fever with severe neck stiffness, or new bladder/bowel dysfunction. Sudden severe unusual headache or stroke-like symptoms require emergency assessment. Persistent pain, arm tingling or numbness should be clinically assessed before following a generic exercise routine.",
+        ],
+      },
+      {
+        heading: "When to arrange physiotherapy",
+        paragraphs: [
+          "A physiotherapy assessment can review neck movement, shoulder function, neurological signs when indicated and the tasks that provoke symptoms. The programme may combine selected manual techniques with active exercise and functional progression. PainFix Physiotherapy Clinic is in Shalimar Colony, Multan; call or WhatsApp 0314-3039582 for appointment information.",
         ],
       },
     ],
     faqs: [
       {
-        q: "Gardan dard ki exercises din mein kitni dafa karni chahiye?",
-        a: "Once or twice daily is usually ideal. Little and often works better than occasional long sessions.",
+        q: "Which exercises may help neck pain?",
+        a: "Depending on the assessment, comfortable cervical rotation, gentle chin retraction and shoulder-girdle strengthening may be useful. There is no single routine for every cause of neck pain.",
       },
       {
-        q: "Kya neck exercises se gardan ka dard barh sakta hai?",
-        a: "Gentle, pain-free movement helps. If an exercise sharply increases pain or causes arm symptoms, stop and get assessed.",
+        q: "How often should I do neck exercises?",
+        a: "Start with a small number of comfortable repetitions once daily. Increase gradually according to symptom response rather than following a fixed high-volume routine.",
       },
       {
-        q: "What causes most neck pain?",
-        a: "Forward-head posture from screen and phone use, muscle tension and reduced movement are the leading causes.",
+        q: "Can neck exercises make symptoms worse?",
+        a: "They can aggravate symptoms if the range or dose is unsuitable. Stop if pain spreads into the arm, numbness or weakness develops, or dizziness or severe headache occurs.",
       },
       {
-        q: "How long until neck exercises work?",
-        a: "Many people notice reduced stiffness within 1–2 weeks of consistent practice.",
+        q: "Can a cervical disc bulge cause arm symptoms?",
+        a: "Cervical nerve-root irritation can cause arm pain, tingling, numbness or weakness, but shoulder and peripheral nerve conditions can overlap. Examination is needed to identify the likely source.",
       },
       {
-        q: "Should I use heat or ice for neck pain?",
-        a: "Heat usually helps muscular stiffness; ice can help an acute flare. Your physiotherapist will advise based on your case.",
-      },
-      {
-        q: "When should I see a physiotherapist for neck pain?",
-        a: "See us if pain lasts more than two weeks, radiates into the arm, or comes with numbness, tingling or weakness.",
+        q: "When is neck pain urgent?",
+        a: "Progressive weakness, new hand clumsiness, balance or walking changes, significant trauma, fever with severe stiffness or new bladder/bowel dysfunction needs urgent medical assessment.",
       },
     ],
     keyTakeaways: [
@@ -1987,9 +1992,9 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Six practical lower-back mobility and strengthening exercises, with starting positions, repetitions and guidance on choosing movements that suit your symptoms.",
     quickAnswer:
-      "Kamar dard ki exercise symptoms, medical history and movement tolerance ke mutabiq choose karein. Pelvic tilts, cat-cow, knee-to-chest, glute bridges, bird-dog and dead bug are options for some people with uncomplicated lower-back pain; short comfortable walks can also help maintain activity. Har exercise har person ke liye suitable nahi hoti. Start with one or two comfortable movements, monitor your response and progress gradually.",
+      "For uncomplicated lower-back pain, a suitable starting point may be short comfortable walks, gentle mobility and gradual trunk or hip strengthening. Options such as pelvic tilts, cat-cow, bridges, bird-dog or dead bug are not a universal prescription: choose according to symptoms, function and clinical assessment. Stop and seek advice if pain spreads further down the leg or new numbness or weakness develops.",
     date: "2026-05-02",
-    updated: "2026-11-21",
+    updated: "2026-12-07",
     authorKey: "ZA",
     sections: [
       {
@@ -2040,32 +2045,28 @@ export const blogPosts: BlogPost[] = [
     ],
     faqs: [
       {
-        q: "Kamar dard ki exercise konsi best hai?",
-        a: "Ek universal best exercise nahi hoti. Pelvic tilts, cat-cow, glute bridge aur bird-dog kuch logon ke liye starting options ho sakti hain, lekin selection aapke symptoms, medical history, examination aur movement response ke mutabiq honi chahiye.",
+        q: "Which exercise is best for lower back pain?",
+        a: "There is no single best exercise. Walking, comfortable mobility and progressive trunk or hip strengthening may help, but selection should match symptoms, goals and examination findings.",
       },
       {
-        q: "Kya mujhe tamam 6 exercises ek hi waqt karni chahiye?",
-        a: "Nahi. Pehle 1–2 comfortable movements se start karein. Exercise selection aur progression symptoms, movement tolerance aur assessment findings ke mutabiq honi chahiye.",
+        q: "Should I do all six exercises every day?",
+        a: "No. Start with one or two movements that feel comfortable. Increase repetitions or add exercises gradually according to your response rather than completing a fixed list.",
       },
       {
-        q: "Kya kamar dard mein exercise karni chahiye?",
-        a: "Aksar uncomplicated lower back pain mein gentle activity aur graded exercise helpful hoti hai. Bed rest se bachain, lekin sharp pain ya leg symptoms barhne par exercise modify karein aur assessment karwayein.",
+        q: "Is it normal to feel pain during back exercises?",
+        a: "A mild, short-lived increase in local discomfort may occur, but sharp pain, symptoms spreading further down the leg, new numbness or weakness are reasons to stop and seek assessment. If symptoms remain worse the next day, reduce the dose.",
       },
       {
-        q: "Kamar dard ki exercise kitni baar karni chahiye?",
-        a: "Gentle mobility daily ki ja sakti hai. Strengthening ko 2–3 din per week se start karein aur recovery, tolerance aur programme ke mutabiq progress karein.",
+        q: "How often should I do lower-back strengthening?",
+        a: "A common starting point is two or three non-consecutive days per week, adjusted to capacity and recovery. Gentle mobility or short walks can be done more often if tolerated.",
       },
       {
-        q: "Kya knee-to-chest exercise har kamar dard mein safe hai?",
-        a: "Nahi. Ye kuch logon ko comfortable lagti hai, lekin agar is se pain ya leg symptoms barhein to isay avoid karein. Exercise selection individual assessment par depend karti hai.",
+        q: "Can I exercise if I have sciatica?",
+        a: "Some people with sciatica can remain active and exercise, but movements should not be selected from a generic list. New or progressive weakness, foot drop or emergency warning signs require medical review.",
       },
       {
-        q: "Kya kamar dard mein walk kar sakte hain?",
-        a: "Aksar log short, comfortable walks se start kar sakte hain. 5–10 minutes se shuru karein aur symptoms ke mutabiq duration gradually barhayein.",
-      },
-      {
-        q: "Kamar dard mein exercise kab rokni chahiye?",
-        a: "Sharp ya worsening pain, leg mein neeche spread hota pain, new numbness ya weakness par exercise rok kar clinical assessment lein. Bladder/bowel changes ya saddle numbness emergency warning signs hain.",
+        q: "When should I stop exercising and seek urgent help?",
+        a: "New bladder or bowel dysfunction, urinary retention with saddle-area numbness, or rapidly progressive leg weakness needs emergency medical assessment.",
       },
     ],
     keyTakeaways: [
@@ -3103,56 +3104,67 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Har kamar dard slipped disc nahi hota. Yeh English aur Roman Urdu guide symptoms ko samajhne, red flags pehchanne aur sahi next step choose karne mein madad karti hai.",
     quickAnswer:
-      "Kamar dard muscle strain, joint irritation, nerve symptoms, work load, or another medical problem se related ho sakta hai. New bladder or bowel changes, saddle numbness, progressive leg weakness, major trauma, fever with severe pain, or unexplained weight loss need urgent medical assessment. Symptoms alone cannot confirm a diagnosis.",
+      "Most back pain is not a medical emergency, but certain symptoms change the next step. New bladder or bowel dysfunction, inability to pass urine with saddle-area numbness, or rapidly progressive leg weakness requires emergency assessment. Significant trauma, fever or systemic illness, a history of cancer, unexplained weight loss or severe persistent night pain needs prompt medical review. Symptoms alone cannot confirm a diagnosis.",
     date: "2026-11-03",
-    updated: "2026-12-01",
+    updated: "2026-12-07",
     authorKey: "ZA",
     medicalReviewerKey: "JD",
     sections: [
       {
         paragraphs: [
-          "Kamar dard ki wajahen bohat mukhtalif ho sakti hain. Kabhi dard achanak weight uthane, zyada activity, ya ek awkward movement ke baad hota hai. Kabhi prolonged sitting, poor sleep, stress, weak muscles, joint irritation, ya nerve-related symptoms role play karte hain. Is liye har dard ko slipped disc kehna sahi nahi.",
-          "Is article ka maqsad khud diagnosis karna nahi. Maqsad yeh hai ke aap location, timing, triggers aur saath aane wali symptoms note kar saken, phir decide karen ke kuch din gentle care aur monitoring theek hai ya physiotherapist/doctor se appointment zaroori hai.",
+          "Kamar dard ki wajahen mukhtalif ho sakti hain. Achanak lifting, unfamiliar activity, prolonged sitting, sleep disruption, stress, joint or disc-related pain, and nerve irritation can all contribute. Har kamar dard slipped disc nahi hota, aur symptoms akelay exact structure confirm nahi karte.",
+          "Is guide ka maqsad self-diagnosis nahi. Note karein ke pain kab shuru hua, kahan hai, leg tak jata hai ya nahi, kis activity se badhta hai, aur numbness ya weakness hai ya nahi. Is information se clinician ko next step decide karne mein madad milti hai.",
         ],
       },
       {
-        heading: "Aam kamar dard: muscle strain ya mechanical pain",
+        heading: "Aam kamar dard: when monitoring may be reasonable",
         paragraphs: [
-          "Aam low back pain mein stiffness, local ache, movement ke saath discomfort, ya lifting ke baad khinchao ho sakta hai. Mechanical pain ka matlab yeh nahi ke problem sirf posture hai. Body load, sleep, stress, activity level aur previous episodes sab symptoms ko influence kar sakte hain.",
-          "Agar symptoms mild hain aur gradually behtar ho rahe hain, comfortable walking, normal daily movement, heat if helpful, aur heavy lifting ko temporarily reduce karna useful ho sakta hai. Bed rest ko default solution na banayein; zyada inactivity se stiffness aur weakness barh sakti hai.",
+          "Agar pain mild hai, major injury nahi hui, koi red flag nahi aur symptoms gradually improve ho rahe hain, to comfortable walking, normal daily movement, heat if helpful, and temporary adjustment of heavy tasks reasonable options ho sakte hain. Prolonged bed rest ko default solution na banayein.",
+          "If pain is not improving, keeps returning, spreads into the leg, or limits sleep, walking or work, arrange a clinical assessment rather than repeatedly guessing the cause.",
         ],
       },
       {
-        heading: "Kamar dard ki khatarnak alamat: red flags",
+        heading: "Emergency warning signs: do not wait for a routine appointment",
         paragraphs: [
-          "Foran urgent medical help lein agar kamar dard ke saath naya bladder ya bowel control problem, urine pass na kar pana, groin/saddle area mein numbness, ya rapidly worsening leg weakness ho. Yeh routine physiotherapy booking ke liye wait karne wali symptoms nahi hain.",
-          "Prompt medical review bhi zaroori hai agar pain major trauma ke baad ho, fever ya acute illness ke saath ho, unexplained weight loss ho, cancer history ho, osteoporosis ya long-term steroid use ho, ya pain raat ko consistently jagaye aur improve na ho.",
+          "Emergency department mein foran assessment lein agar new bladder or bowel control changes hon, urine pass na ho raha ho, groin/saddle area numb ho, ya one or both legs mein rapidly progressive weakness develop ho. Severe bilateral leg symptoms with these changes may indicate cauda equina or another serious neurological problem. Do not wait for a physiotherapy appointment or try exercises first.",
+          "Major trauma ke baad severe pain, especially with inability to stand or walk, also needs urgent medical assessment.",
         ],
       },
       {
-        heading: "Apni symptoms ka short record banayein",
+        heading: "Symptoms that need prompt medical review",
         paragraphs: [
-          "Appointment se pehle note karein: dard kab shuru hua, kahan rehta hai, leg tak jata hai ya nahi, kis movement se barhta/ghatta hai, sleep aur work par kya asar hai, aur numbness ya weakness hai ya nahi. Apni medicines, recent injury aur previous back episodes bhi batayein.",
-          "Agar symptoms persistent, recurrent, worsening, ya daily life ko limit kar rahe hain to qualified physiotherapist ya doctor se assessment lein. Assessment ka maqsad sirf pain score dekhna nahi, balkay movement, function aur safe recovery plan samajhna hota hai.",
+          "Fever or systemic illness with back pain, a history of cancer, unexplained weight loss, immunosuppression, osteoporosis, long-term steroid use, or severe persistent night pain should be discussed promptly with a doctor. These factors do not prove a serious diagnosis, but they change the threshold for medical assessment.",
+          "New or worsening leg weakness, foot drop, progressive numbness or pain that is rapidly deteriorating also needs prompt medical review.",
+        ],
+      },
+      {
+        heading: "Prepare for an assessment",
+        paragraphs: [
+          "Note symptom onset, location, leg radiation, numbness or weakness, bladder/bowel changes, trauma, fever, cancer history, medicines and what makes symptoms better or worse. A clinician will combine this history with examination; imaging is not automatically required for uncomplicated low back pain.",
+          "PainFix Physiotherapy Clinic is in Shalimar Colony, Multan. Call or WhatsApp 0314-3039582 for appointment information when symptoms are suitable for routine physiotherapy assessment. Emergency warning signs should be assessed in an emergency department first.",
         ],
       },
     ],
     faqs: [
       {
-        q: "Kamar dard ki sab se aam wajah kya hoti hai?",
-        a: "Aksar low back pain non-specific hota hai aur muscles, joints, load, activity, sleep aur stress ke mix se related ho sakta hai. Symptoms se exact cause confirm nahi hota.",
+        q: "What are the emergency warning signs of lower back pain?",
+        a: "New bladder or bowel dysfunction, inability to pass urine with saddle-area numbness, or rapidly progressive leg weakness requires emergency medical assessment.",
       },
       {
-        q: "Kya har kamar dard slipped disc hota hai?",
-        a: "Nahi. Slipped disc sirf ek possibility hai, aur disc changes kabhi symptoms ke baghair bhi ho sakte hain. Diagnosis ke liye clinical assessment zaroori hoti hai.",
+        q: "Does every episode of back pain mean a slipped disc?",
+        a: "No. Back pain has multiple possible contributors, and symptoms alone cannot confirm a disc diagnosis.",
       },
       {
-        q: "Kamar dard kab doctor ko dikhana chahiye?",
-        a: "Worsening, persistent, recurrent, function-limiting pain, leg weakness, numbness, fever, major trauma, cancer history, ya bladder/bowel changes mein medical assessment zaroori hai.",
+        q: "When should I see a doctor for back pain?",
+        a: "Seek prompt review for fever or systemic illness, significant trauma, cancer history, unexplained weight loss, progressive neurological symptoms or severe persistent night pain. Arrange assessment for persistent, recurrent or function-limiting symptoms.",
       },
       {
-        q: "Kamar dard ki emergency alamat kaun si hain?",
-        a: "New bladder/bowel control changes, urine pass na kar pana, saddle numbness, rapidly progressive leg weakness, ya major trauma ke baad severe symptoms emergency assessment mangte hain.",
+        q: "Do I need an MRI for back pain?",
+        a: "Not usually for uncomplicated low back pain. A clinician considers imaging when red flags, significant neurological findings or a result likely to change management are present.",
+      },
+      {
+        q: "Can I do exercises if I have back pain?",
+        a: "Gentle activity may be appropriate when no red flags are present and symptoms are stable. Do not exercise through new weakness, spreading neurological symptoms or emergency warning signs.",
       },
     ],
     keyTakeaways: [
