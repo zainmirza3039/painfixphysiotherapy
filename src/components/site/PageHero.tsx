@@ -31,7 +31,9 @@ export function PageHero({
   variant = "default",
 }: PageHeroProps) {
   return (
-    <section className={`public-page-hero ${variant === "article" ? "public-page-hero--article" : ""} pt-28 pb-12 sm:pt-36 sm:pb-16`}>
+    <section
+      className={`public-page-hero ${variant === "article" ? "public-page-hero--article" : ""} pt-28 pb-12 sm:pt-36 sm:pb-16`}
+    >
       <div className="public-page-hero__inner mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="public-page-hero__breadcrumbs flex">
           <Breadcrumbs items={crumbs} />
@@ -39,7 +41,15 @@ export function PageHero({
         <Reveal anim="up">
           {variant !== "article" && image && (
             <div className="public-page-hero__image mx-auto mb-8 aspect-[16/6] w-full max-w-5xl overflow-hidden bg-surface sm:aspect-[16/5]">
-              <img src={image} alt={imageAlt} width={1440} height={450} loading="eager" decoding="async" className="h-full w-full object-cover" />
+              <img
+                src={image}
+                alt={imageAlt}
+                width={1440}
+                height={450}
+                loading="eager"
+                decoding="async"
+                className="h-full w-full object-cover"
+              />
             </div>
           )}
           {icon && (

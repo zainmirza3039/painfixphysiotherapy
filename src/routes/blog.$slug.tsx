@@ -184,7 +184,10 @@ function BlogArticle() {
             </div>
 
             {/* Quick Answer (AEO) */}
-            <div className="clinical-quick-answer mt-6 rounded-xl border-l-4 border-secondary bg-surface p-6 shadow-soft" aria-label="Short answer">
+            <div
+              className="clinical-quick-answer mt-6 rounded-xl border-l-4 border-secondary bg-surface p-6 shadow-soft"
+              aria-label="Short answer"
+            >
               <p className="text-xs font-bold uppercase tracking-wider text-secondary">
                 Quick Answer
               </p>
@@ -196,11 +199,14 @@ function BlogArticle() {
               <nav className="clinical-section-nav mt-7" aria-label="In this article">
                 <h2>What do you need to know?</h2>
                 <div className="clinical-section-nav__grid">
-                  {post.sections.map((section, index) => section.heading ? (
-                    <a key={index} href={`#article-section-${index + 1}`}>
-                      <span>{section.heading}</span><span aria-hidden="true">↗</span>
-                    </a>
-                  ) : null)}
+                  {post.sections.map((section, index) =>
+                    section.heading ? (
+                      <a key={index} href={`#article-section-${index + 1}`}>
+                        <span>{section.heading}</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : null,
+                  )}
                 </div>
               </nav>
             )}
@@ -209,7 +215,10 @@ function BlogArticle() {
             <div className="clinical-article-sections mt-8 space-y-8">
               {post.sections.map((s, i) => (
                 <Reveal key={i} anim="up">
-                  <section id={s.heading ? `article-section-${i + 1}` : undefined} className="clinical-article-section">
+                  <section
+                    id={s.heading ? `article-section-${i + 1}` : undefined}
+                    className="clinical-article-section"
+                  >
                     {s.heading && (
                       <h2 className="font-heading text-2xl font-extrabold text-foreground">
                         {s.heading}
@@ -459,11 +468,17 @@ function BlogArticle() {
 
             {/* Full key-point summary moved up for answer-first reading; every source takeaway is retained. */}
             {post.keyTakeaways.length > 0 && (
-              <section className="clinical-takeaways clinical-takeaways--summary mt-7" aria-labelledby="article-key-points">
+              <section
+                className="clinical-takeaways clinical-takeaways--summary mt-7"
+                aria-labelledby="article-key-points"
+              >
                 <h2 id="article-key-points">What you should know</h2>
                 <ol>
                   {post.keyTakeaways.map((point, index) => (
-                    <li key={point}><span>{String(index + 1).padStart(2, "0")}</span>{point}</li>
+                    <li key={point}>
+                      <span>{String(index + 1).padStart(2, "0")}</span>
+                      {point}
+                    </li>
                   ))}
                 </ol>
               </section>

@@ -70,7 +70,10 @@ export function LowerBackExerciseGallery() {
       </p>
       <div className="clinical-exercise-grid mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {exercises.map((exercise) => (
-          <figure key={exercise.name} className="clinical-exercise-card overflow-hidden border border-border bg-card">
+          <figure
+            key={exercise.name}
+            className="clinical-exercise-card overflow-hidden border border-border bg-card"
+          >
             <div className="clinical-exercise-card__media flex h-52 items-center justify-center bg-muted/40 p-3">
               <img
                 src={exercise.image}
