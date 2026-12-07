@@ -4,6 +4,7 @@ import { serviceImages } from "@/data/serviceImages";
 export interface BlogVisual {
   src: string;
   alt: string;
+  fit?: "contain" | "cover";
 }
 
 /** Category-specific imagery with a relevant clinical fallback for every article. */
@@ -11,26 +12,32 @@ const categoryVisuals: Record<string, BlogVisual> = {
   "back-pain": {
     src: conditionImages["back-pain"],
     alt: "Medical illustration highlighting the lower-back region",
+    fit: "contain",
   },
   "neck-pain": {
     src: conditionImages["neck-pain"],
     alt: "Medical illustration highlighting the neck and upper shoulder region",
+    fit: "contain",
   },
   sciatica: {
     src: conditionImages.sciatica,
     alt: "Medical illustration tracing the sciatic nerve down the leg",
+    fit: "contain",
   },
   "frozen-shoulder": {
     src: conditionImages["frozen-shoulder"],
     alt: "Shoulder pain illustration for frozen shoulder education",
+    fit: "contain",
   },
   "knee-pain": {
     src: conditionImages["knee-pain"],
     alt: "Medical illustration of the knee joint",
+    fit: "contain",
   },
   "sports-injuries": {
     src: conditionImages["sports-injuries"],
     alt: "Sports injury illustration showing an ankle injury",
+    fit: "contain",
   },
   "stroke-rehabilitation": {
     src: conditionImages["stroke-rehabilitation"],
