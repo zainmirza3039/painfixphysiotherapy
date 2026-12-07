@@ -165,7 +165,7 @@ function BlogArticle() {
 
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[1fr_340px]">
-          <article className="min-w-0">
+          <article className="clinical-article-content min-w-0">
             {/* Meta row */}
             <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
               <span className="inline-flex items-center gap-1">
@@ -183,7 +183,7 @@ function BlogArticle() {
             </div>
 
             {/* Quick Answer (AEO) */}
-            <div className="mt-6 rounded-xl border-l-4 border-secondary bg-surface p-6 shadow-soft">
+            <div className="clinical-quick-answer mt-6 rounded-xl border-l-4 border-secondary bg-surface p-6 shadow-soft">
               <p className="text-xs font-bold uppercase tracking-wider text-secondary">
                 Quick Answer
               </p>
@@ -444,7 +444,7 @@ function BlogArticle() {
 
             {/* Key Takeaways */}
             {post.keyTakeaways.length > 0 && (
-              <div className="mt-10 rounded-xl border border-border bg-card p-6 shadow-soft">
+              <div className="clinical-takeaways mt-10 rounded-xl border border-border bg-card p-6 shadow-soft">
                 <h2 className="font-heading text-xl font-bold text-foreground">Key Takeaways</h2>
                 <ul className="mt-4 space-y-2.5">
                   {post.keyTakeaways.map((k) => (
