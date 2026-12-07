@@ -328,7 +328,7 @@ test("kamar dard symptoms article aligns its search snippet with the existing sy
     /seoTitle: "Kamar Dard Symptoms & Causes: Kab Serious Hota Hai\? \| PainFix"/,
   );
   assert.match(article, /metaDescription:[\s\S]*Kamar dard ki wajah, symptoms aur red flags/);
-  assert.match(article, /updated: "2026-12-01"/);
+  assert.match(article, /updated: "2026-12-07"/);
   assert.match(article, /medicalReviewerKey: "JD"/);
 });
 
