@@ -369,9 +369,7 @@ test("high-visibility lower-back guides provide clinically gated links to the ba
   assert.match(exerciseSection, /book a physiotherapy assessment at PainFix in Multan/i);
   assert.match(booking, /createFileRoute\("\/book-appointment"\)/);
 
-  const triageStart = route.indexOf(
-    'post.slug === "kamar-dard-kab-serious-hota-hai"',
-  );
+  const triageStart = route.indexOf('post.slug === "kamar-dard-kab-serious-hota-hai"');
   assert.notEqual(triageStart, -1);
   const triageEnd = route.indexOf("{/* Conversion CTA */}", triageStart);
   const triageSection = route.slice(triageStart, triageEnd);
