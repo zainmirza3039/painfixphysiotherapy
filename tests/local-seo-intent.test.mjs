@@ -348,3 +348,36 @@ test("clinical internship metadata uses a concise, accurate search snippet", asy
   assert.match(route, /Supervised 40-working-day clinical physiotherapy internship in Multan/);
   assert.match(route, /path: \`\/internships\/\${params.slug}\`/);
 });
+
+test("high-visibility lower-back guides provide clinically gated links to the back-pain pathway", async () => {
+  const route = await read("src/routes/blog.$slug.tsx");
+  const booking = await read("src/routes/book-appointment.tsx");
+  const condition = await read("src/data/conditions.ts");
+
+  const exerciseHeading = route.indexOf("When exercises are not enough");
+  assert.notEqual(exerciseHeading, -1);
+  const exerciseStart = route.lastIndexOf(
+    'post.slug === "best-exercises-for-lower-back-pain"',
+    exerciseHeading,
+  );
+  const exerciseSection = route.slice(
+    exerciseStart,
+    route.indexOf("{/* Conversion CTA */}", exerciseHeading),
+  );
+  assert.match(exerciseSection, /persistent, recur, or limit work or daily activities/i);
+  assert.match(exerciseSection, /to="\/book-appointment"/);
+  assert.match(exerciseSection, /book a physiotherapy assessment at PainFix in Multan/i);
+  assert.match(booking, /createFileRoute\("\/book-appointment"\)/);
+
+  const triageStart = route.indexOf(
+    'post.slug === "kamar-dard-kab-serious-hota-hai"',
+  );
+  assert.notEqual(triageStart, -1);
+  const triageEnd = route.indexOf("{/* Conversion CTA */}", triageStart);
+  const triageSection = route.slice(triageStart, triageEnd);
+  assert.match(triageSection, /seek emergency medical assessment first/i);
+  assert.match(triageSection, /If none of these warning signs are present/i);
+  assert.match(triageSection, /to="\/book-appointment"/);
+  assert.match(triageSection, /params=\{\{ slug: "back-pain" \}\}/);
+  assert.match(condition, /slug: "back-pain"/);
+});
