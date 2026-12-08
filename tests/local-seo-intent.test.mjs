@@ -376,7 +376,7 @@ test("high-visibility lower-back guides provide clinically gated links to the ba
   const triageEnd = route.indexOf("{/* Conversion CTA */}", triageStart);
   const triageSection = route.slice(triageStart, triageEnd);
   assert.match(triageSection, /seek emergency medical assessment first/i);
-  assert.match(triageSection, /If none of these warning signs are present/i);
+  assert.match(triageSection, /If none of these\s+warning signs are present/i);
   assert.match(triageSection, /to="\/book-appointment"/);
   assert.match(triageSection, /params=\{\{ slug: "back-pain" \}\}/);
   assert.match(condition, /slug: "back-pain"/);
