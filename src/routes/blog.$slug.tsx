@@ -554,8 +554,15 @@ function BlogArticle() {
                   >
                     back pain condition and physiotherapy options
                   </Link>
-                  before deciding on your next step. For exercise-specific stop signals and safe
-                  progression, read our
+                  before deciding on your next step. If symptoms persist, recur, or limit work or
+                  daily activities, you can also{" "}
+                  <Link
+                    to="/book-appointment"
+                    className="mx-1 font-semibold text-primary underline underline-offset-4"
+                  >
+                    book a physiotherapy assessment at PainFix in Multan
+                  </Link>
+                  . For exercise-specific stop signals and safe progression, read our
                   <Link
                     to="/blog/$slug"
                     params={{ slug: "safe-kamar-dard-exercises" }}
@@ -565,6 +572,51 @@ function BlogArticle() {
                   </Link>
                   as well.
                 </p>
+              </section>
+            )}
+
+            {/* Routine assessment pathway after red-flag triage; emergencies must not be routed to routine booking. */}
+            {post.slug === "kamar-dard-kab-serious-hota-hai" && (
+              <section
+                className="mt-10 rounded-xl border border-border bg-surface p-6"
+                aria-labelledby="back-pain-next-steps"
+              >
+                <h2
+                  id="back-pain-next-steps"
+                  className="font-heading text-xl font-bold text-foreground"
+                >
+                  Back pain: choosing the right next step
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  If you have new bladder or bowel dysfunction, saddle-area numbness, rapidly
+                  progressive leg weakness, or another emergency warning sign, do not use routine
+                  appointment booking; seek emergency medical assessment first. If none of these
+                  warning signs are present but pain is persistent, recurring, or limiting daily
+                  function, review the
+                  <Link
+                    to="/conditions/$slug"
+                    params={{ slug: "back-pain" }}
+                    className="mx-1 font-semibold text-primary underline underline-offset-4"
+                  >
+                    back-pain condition and physiotherapy guide
+                  </Link>
+                  and arrange an individual assessment if appropriate.
+                </p>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <Link
+                    to="/book-appointment"
+                    className="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground"
+                  >
+                    Book a physiotherapy assessment
+                  </Link>
+                  <Link
+                    to="/conditions/$slug"
+                    params={{ slug: "back-pain" }}
+                    className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border px-5 py-3 text-sm font-semibold text-foreground"
+                  >
+                    Back pain treatment options
+                  </Link>
+                </div>
               </section>
             )}
 
