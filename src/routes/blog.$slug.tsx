@@ -554,7 +554,8 @@ function BlogArticle() {
                   >
                     back pain condition and physiotherapy options
                   </Link>
-                  before deciding on your next step. If symptoms persist, recur, or limit work or daily activities, you can also{" "}
+                  before deciding on your next step. If symptoms persist, recur, or limit work or daily
+                  activities, you can also{" "}
                   <Link
                     to="/book-appointment"
                     className="mx-1 font-semibold text-primary underline underline-offset-4"
