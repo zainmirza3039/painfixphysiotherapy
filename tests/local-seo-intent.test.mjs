@@ -364,7 +364,7 @@ test("high-visibility lower-back guides provide clinically gated links to the ba
     exerciseStart,
     route.indexOf("{/* Conversion CTA */}", exerciseHeading),
   );
-  assert.match(exerciseSection, /symptoms persist, recur, or limit work or daily\s+activities/i);
+  assert.match(exerciseSection, /symptoms persist, recur, or limit work or\s+daily activities/i);
   assert.match(exerciseSection, /to="\/book-appointment"/);
   assert.match(exerciseSection, /book a physiotherapy assessment at PainFix in Multan/i);
   assert.match(booking, /createFileRoute\("\/book-appointment"\)/);
