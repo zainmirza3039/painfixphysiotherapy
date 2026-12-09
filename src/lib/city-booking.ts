@@ -14,11 +14,7 @@ export function createSingleSubmissionGuard() {
   };
 }
 
-export const BOOKING_CITIES = [
-  { value: "multan", label: "Multan" },
-  { value: "other", label: "Other city" },
-] as const;
-export type BookingCity = (typeof BOOKING_CITIES)[number]["value"];
+export type BookingCity = "multan";
 export type BookingService = "clinic" | "home_visit" | "online";
 export function bookingServices(city: BookingCity | "") {
   if (city === "multan")
@@ -27,18 +23,14 @@ export function bookingServices(city: BookingCity | "") {
       { value: "home_visit", label: "Home visit" },
       { value: "online", label: "Online consultation enquiry" },
     ] as const;
-  if (city === "other")
-    return [{ value: "online", label: "Online consultation availability enquiry" }] as const;
   return [];
 }
 export function parseBookingSearch(search: Record<string, unknown>): {
   city?: BookingCity;
   service?: BookingService;
 } {
-  const city = BOOKING_CITIES.find((entry) => entry.value === search.city)?.value;
-  const service = city
-    ? bookingServices(city).find((entry) => entry.value === search.service)?.value
-    : undefined;
+  const city = search.city === "multan" ? "multan" : undefined;
+  const service = bookingServices("multan").find((entry) => entry.value === search.service)?.value;
   return { ...(city ? { city } : {}), ...(service ? { service } : {}) };
 }
 export function validateBookingDetails(
@@ -80,7 +72,7 @@ export function bookingWhatsAppUrl(
   clinicWhatsAppUrl: string,
   service: BookingService = "online",
 ): string {
-  const cityLabel = BOOKING_CITIES.find((entry) => entry.value === city)!.label;
+  const cityLabel = "Multan";
   const serviceLabel = {
     clinic: "Clinic appointment request",
     home_visit: "Home physiotherapy visit request",
