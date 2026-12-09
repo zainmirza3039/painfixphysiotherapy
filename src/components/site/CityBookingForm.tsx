@@ -20,9 +20,13 @@ const actionClass =
 export function CityBookingForm({
   initialCity,
   initialService,
+  initialCondition,
+  intakeSummary,
 }: {
   initialCity?: BookingCity;
   initialService?: BookingService;
+  initialCondition?: string;
+  intakeSummary?: string;
 }) {
   const [city, setCity] = useState<BookingCity | "">(initialCity ?? "");
   const [service, setService] = useState<BookingService | "">(initialService ?? "");
@@ -93,7 +97,7 @@ export function CityBookingForm({
             your enquiry; do not upload medical reports here.
           </p>
           {city === "multan" && service === "home_visit" ? (
-            <HomeVisitForm />
+            <HomeVisitForm initialCondition={initialCondition} intakeSummary={intakeSummary} />
           ) : (
             <ConsultationDetailsForm city={city} service={service} />
           )}
@@ -113,10 +117,10 @@ function ConsultationDetailsForm({
     full_name: "",
     phone: "",
     address: "",
-    medical_condition: "",
+    medical_condition: initialCondition ?? "",
     preferred_date: "",
     preferred_time: "",
-    notes: "",
+    notes: intakeSummary ?? "",
   });
   const [error, setError] = useState("");
   const guard = useRef(createSingleSubmissionGuard());
