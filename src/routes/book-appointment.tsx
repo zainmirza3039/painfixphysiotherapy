@@ -7,9 +7,9 @@ import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_CONSULT_URL } from "@/components/sit
 import { parseBookingSearch } from "@/lib/city-booking";
 import { breadcrumbLd, canonical, pageMeta } from "@/lib/seo";
 import { serviceImages } from "@/data/serviceImages";
-const TITLE = "Book Physiotherapy in Multan | PainFix";
+const TITLE = "Book a Physiotherapy Appointment in Multan | PainFix";
 const DESCRIPTION =
-  "Book a PainFix clinic appointment, request a home visit in Multan, or enquire about online consultation availability.";
+  "Book a physiotherapy appointment in Multan with PainFix. Choose a clinic visit, request home physiotherapy, or enquire about an online consultation.";
 export const Route = createFileRoute("/book-appointment")({
   validateSearch: parseBookingSearch,
   head: () => ({
@@ -29,23 +29,23 @@ function BookAppointmentPage() {
   return (
     <PageLayout>
       <PageHero
-        eyebrow="Find the right care"
-        title="Your city. Your way to better movement."
+        eyebrow="PainFix Physiotherapy Clinic · Multan"
+        title="Book Your Physiotherapy Appointment in Multan"
         image={serviceImages["home-physiotherapy"]}
         imageAlt="Physiotherapist delivering an individualised physiotherapy session"
-        subtitle="Book a Multan clinic appointment or home visit, or enquire about online physiotherapy consultation availability. Start by choosing your city."
+        subtitle="Arrange a physiotherapy appointment at our Multan clinic, request a home visit, or enquire about online consultation availability. Choose the care option that suits you."
         icon={<CalendarCheck className="h-7 w-7" aria-hidden="true" />}
         crumbs={[
           { label: "Home", path: "/" },
           { label: "Book an appointment", path: "/book-appointment" },
         ]}
-        primaryAction={{ href: "#booking-selector", label: "Choose your city" }}
+        primaryAction={{ href: "#booking-selector", label: "Choose your appointment" }}
         showActions={false}
       />
       <section id="booking-selector" className="scroll-mt-24 py-10 sm:py-14">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <h2 className="mb-4 font-heading text-xl font-semibold text-foreground">
-            Start your appointment enquiry
+            Start your physiotherapy appointment enquiry
           </h2>
           <div className="rounded-xl border border-border bg-card p-4 shadow-soft sm:p-7">
             <ConditionFirstBookingWizard initialCity={city} initialService={service} />
