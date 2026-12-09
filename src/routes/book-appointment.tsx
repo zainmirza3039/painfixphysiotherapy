@@ -32,9 +32,24 @@ const SERVICE_OPTIONS: {
   description: string;
   icon: typeof Building2;
 }[] = [
-  { value: "clinic", label: "Clinic Visit", description: "Visit our Multan clinic", icon: Building2 },
-  { value: "home_visit", label: "Home Visit", description: "Physiotherapy at your home", icon: House },
-  { value: "online", label: "Online Consultation", description: "Discuss your needs online", icon: Video },
+  {
+    value: "clinic",
+    label: "Clinic Visit",
+    description: "Visit our Multan clinic",
+    icon: Building2,
+  },
+  {
+    value: "home_visit",
+    label: "Home Visit",
+    description: "Physiotherapy at your home",
+    icon: House,
+  },
+  {
+    value: "online",
+    label: "Online Consultation",
+    description: "Discuss your needs online",
+    icon: Video,
+  },
 ];
 function BookAppointmentPage() {
   const { service } = Route.useSearch();
