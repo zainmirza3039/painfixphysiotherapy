@@ -13,7 +13,11 @@ test("booking route suppresses all floating actions that can cover the form", ()
     assert.match(source(file), /pathname\s*===\s*"\/book-appointment"[\s\S]{0,200}return null/);
   }
   const bookingForm = source("components/site/CityBookingForm.tsx");
-  assert.ok(bookingForm.includes('<legend className="font-heading text-xl font-semibold">3. Choose your service</legend>'));
+  assert.ok(
+    bookingForm.includes(
+      '<legend className="font-heading text-xl font-semibold">3. Choose your service</legend>',
+    ),
+  );
   assert.ok(!bookingForm.includes("booking-city"));
   assert.ok(!bookingForm.includes("Choose your city"));
   assert.ok(bookingForm.includes('htmlFor="enquiry-notes"'));
