@@ -4,11 +4,15 @@ import test from "node:test";
 
 const source = (path) => readFileSync(new URL(`../src/${path}`, import.meta.url), "utf8");
 
-test("booking route uses the condition-first wizard and preserves its canonical route", () => {
+test("booking route targets local physiotherapy appointment intent without changing its URL", () => {
   const route = source("routes/book-appointment.tsx");
   assert.ok(route.includes('createFileRoute("/book-appointment")'));
-  assert.ok(route.includes("<ConditionFirstBookingWizard"));
   assert.ok(route.includes('canonical("/book-appointment")'));
+  assert.ok(route.includes('const TITLE = "Book a Physiotherapy Appointment in Multan | PainFix"'));
+  assert.ok(route.includes("Book Your Physiotherapy Appointment in Multan"));
+  assert.ok(route.includes("Book a physiotherapy appointment in Multan with PainFix."));
+  assert.ok(route.includes("<ConditionFirstBookingWizard"));
+  assert.ok(route.includes("Choose your appointment"));
 });
 
 test("condition intake is carried into both existing booking submission paths", () => {
