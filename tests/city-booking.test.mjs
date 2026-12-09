@@ -25,9 +25,9 @@ test("booking offers clinic, home and online services in Multan without city sel
   assert.deepEqual(bookingServices(""), []);
 });
 test("booking query prefills accept service only and ignore legacy city parameters", () => {
-  assert.deepEqual(parseBookingSearch({ city: "rahim-yar-khan", service: "online" }), {});
+  assert.deepEqual(parseBookingSearch({ city: "rahim-yar-khan", service: "online" }), { service: "online" });
   assert.deepEqual(parseBookingSearch({ city: "other", service: "clinic" }), { service: "clinic" });
-  assert.deepEqual(parseBookingSearch({ city: "invalid", service: "online" }), {});
+  assert.deepEqual(parseBookingSearch({ city: "invalid", service: "online" }), { service: "online" });
   assert.deepEqual(parseBookingSearch({ city: "multan", service: "home_visit" }), {
     service: "home_visit",
   });
