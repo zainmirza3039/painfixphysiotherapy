@@ -28,7 +28,9 @@ test("booking hero links to the appointment enquiry without asking the patient t
   const booking = source("routes/book-appointment.tsx");
   const hero = source("components/site/PageHero.tsx");
   assert.ok(
-    booking.includes('primaryAction={{ href: "#booking-selector", label: "Choose your appointment" }}'),
+    booking.includes(
+      'primaryAction={{ href: "#booking-selector", label: "Choose your appointment" }}',
+    ),
   );
   assert.ok(booking.includes('<section id="booking-selector" className="scroll-mt-24'));
   assert.ok(hero.includes("primaryAction?: { href: string; label: string }"));
