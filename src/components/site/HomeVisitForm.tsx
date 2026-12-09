@@ -34,7 +34,9 @@ export function HomeVisitForm({
 }) {
   const { t } = useI18n();
   const f = t.homeVisit.form;
-  const [values, setValues] = useState<HomeVisitFormValues>(() => createInitialValues(initialCondition, intakeSummary));
+  const [values, setValues] = useState<HomeVisitFormValues>(
+    () => createInitialValues(initialCondition, intakeSummary),
+  );
   const [company, setCompany] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submissionGate] = useState(() => createHomeVisitSubmissionGate());
