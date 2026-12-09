@@ -64,10 +64,9 @@ test("WhatsApp enquiry omits date and time when the patient has not selected a s
 });
 
 test("legacy city parameters do not alter the fixed Multan booking service area", () => {
-  assert.deepEqual(
-    parseBookingSearch({ city: "rahim-yar-khan", service: "online" }),
-    { service: "online" },
-  );
+  assert.deepEqual(parseBookingSearch({ city: "rahim-yar-khan", service: "online" }), {
+    service: "online",
+  });
   assert.deepEqual(bookingServices("rahim-yar-khan"), []);
 });
 test("all booking services route a complete prefilled request to PainFix WhatsApp", () => {
