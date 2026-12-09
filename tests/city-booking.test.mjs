@@ -16,21 +16,17 @@ const values = {
   preferred_time: "12:30",
   notes: "Please advise",
 };
-test("Multan supports clinic, home and online; other cities cannot offer physical services", () => {
+test("booking offers clinic, home and online services in Multan without city selection", () => {
   assert.deepEqual(
     bookingServices("multan").map((s) => s.value),
     ["clinic", "home_visit", "online"],
   );
-  for (const city of ["other"])
-    assert.deepEqual(
-      bookingServices(city).map((s) => s.value),
-      ["online"],
-    );
+  assert.deepEqual(bookingServices("other"), []);
   assert.deepEqual(bookingServices(""), []);
 });
 test("query prefills reject unknown cities and illegal city/service combinations", () => {
   assert.deepEqual(parseBookingSearch({ city: "rahim-yar-khan", service: "online" }), {});
-  assert.deepEqual(parseBookingSearch({ city: "other", service: "clinic" }), { city: "other" });
+  assert.deepEqual(parseBookingSearch({ city: "other", service: "clinic" }), {});
   assert.deepEqual(parseBookingSearch({ city: "invalid", service: "online" }), {});
   assert.deepEqual(parseBookingSearch({ city: "multan", service: "home_visit" }), {
     city: "multan",
@@ -99,14 +95,14 @@ test("booking form submits directly to WhatsApp rather than a secondary preparat
   );
   assert.match(component, /Send booking request on WhatsApp/);
   assert.doesNotMatch(component, /type="date"|type="time"|Preferred date|Preferred time/);
-  assert.doesNotMatch(component, /Details ready below|Open WhatsApp with PainFix|CalendlyInline/);
+  assert.doesNotMatch(component, /Details ready below|Open WhatsApp with PainFix|CalendlyInline|booking-city|Choose your city/);
 });
 test("booking delegates Multan home visits to existing form and never inserts online records", () => {
   const component = readFileSync(
     new URL("../src/components/site/CityBookingForm.tsx", import.meta.url),
     "utf8",
   );
-  assert.match(component, /city === "multan" && service === "home_visit"/);
+  assert.match(component, /service === "home_visit"/);
   assert.match(component, /<HomeVisitForm/);
   assert.match(component, /createSingleSubmissionGuard/);
   assert.match(component, /Send booking request on WhatsApp/);
