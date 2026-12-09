@@ -7,7 +7,6 @@ import { trackBookingRequestHandoff } from "@/lib/analytics";
 import { useI18n } from "@/i18n/LanguageProvider";
 import {
   createHomeVisitSubmissionGate,
-  getLocalDateInputValue,
   HOME_VISIT_FIELD_LIMITS,
   submitHomeVisitRequest,
   validateHomeVisitForm,
@@ -40,7 +39,6 @@ export function HomeVisitForm({
   const [company, setCompany] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submissionGate] = useState(() => createHomeVisitSubmissionGate());
-  const today = getLocalDateInputValue();
 
   const set = (key: keyof HomeVisitFormValues, value: string) =>
     setValues((current) => ({ ...current, [key]: value }));
@@ -48,7 +46,6 @@ export function HomeVisitForm({
   const validationMessages: Record<HomeVisitValidationError, string> = {
     required: f.required,
     phone: f.phoneInvalid,
-    date: f.dateInvalid,
     length: f.fieldTooLong,
   };
 
@@ -56,7 +53,7 @@ export function HomeVisitForm({
     event.preventDefault();
     if (company || submissionGate.isPending) return;
 
-    const validationError = validateHomeVisitForm(values, today);
+    const validationError = validateHomeVisitForm(values, "");
     if (validationError) {
       toast.error(validationMessages[validationError]);
       return;
@@ -66,7 +63,7 @@ export function HomeVisitForm({
     try {
       const result = await submitHomeVisitRequest(
         values,
-        today,
+        "",
         {
           insertRequest: async (payload) => {
             const { supabase } = await import("@/integrations/supabase/client");
@@ -181,36 +178,6 @@ export function HomeVisitForm({
             className={inputClassName}
             value={values.medical_condition}
             onChange={(event) => set("medical_condition", event.target.value)}
-            required
-          />
-        </div>
-
-        <div className="order-first">
-          <label className={labelClassName} htmlFor="preferred_date">
-            {f.date} *
-          </label>
-          <input
-            id="preferred_date"
-            name="preferred_date"
-            type="date"
-            min={today}
-            className={inputClassName}
-            value={values.preferred_date}
-            onChange={(event) => set("preferred_date", event.target.value)}
-            required
-          />
-        </div>
-        <div className="order-first">
-          <label className={labelClassName} htmlFor="preferred_time">
-            {f.time} *
-          </label>
-          <input
-            id="preferred_time"
-            name="preferred_time"
-            type="time"
-            className={inputClassName}
-            value={values.preferred_time}
-            onChange={(event) => set("preferred_time", event.target.value)}
             required
           />
         </div>
