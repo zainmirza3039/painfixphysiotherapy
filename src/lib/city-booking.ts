@@ -45,13 +45,7 @@ export function validateBookingDetails(
   values: HomeVisitFormValues,
   today = getLocalDateInputValue(),
 ): string | null {
-  if (
-    [
-      values.full_name,
-      values.phone,
-      values.medical_condition,
-    ].some((value) => !value.trim())
-  )
+  if ([values.full_name, values.phone, values.medical_condition].some((value) => !value.trim()))
     return "Please complete all required fields.";
   if (
     !/^[+\d\s().-]+$/.test(values.phone) ||
