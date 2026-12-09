@@ -27,12 +27,7 @@ const noFileAdapter = (overrides = {}) => ({
 
 test("requires contact and visit details but keeps appointment date and time optional", () => {
   assert.equal(validateHomeVisitForm(validValues, today), null);
-  for (const key of [
-    "full_name",
-    "phone",
-    "address",
-    "medical_condition",
-  ]) {
+  for (const key of ["full_name", "phone", "address", "medical_condition"]) {
     assert.equal(
       validateHomeVisitForm({ ...validValues, [key]: "   " }, today),
       "required",
@@ -227,4 +222,3 @@ test("home visit form does not ask for appointment date or time", async () => {
   );
   assert.doesNotMatch(component, /type="date"|type="time"|Preferred date|Preferred time/);
 });
-
