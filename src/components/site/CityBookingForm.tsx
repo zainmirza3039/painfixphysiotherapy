@@ -20,16 +20,20 @@ const actionClass =
 export function CityBookingForm({
   initialCity,
   initialService,
+  initialCondition,
+  intakeSummary,
 }: {
   initialCity?: BookingCity;
   initialService?: BookingService;
+  initialCondition?: string;
+  intakeSummary?: string;
 }) {
   const [city, setCity] = useState<BookingCity | "">(initialCity ?? "");
   const [service, setService] = useState<BookingService | "">(initialService ?? "");
   return (
     <div className="space-y-7">
       <fieldset className="space-y-3">
-        <legend className="font-heading text-xl font-semibold">1. Choose your city</legend>
+        <legend className="font-heading text-xl font-semibold">3. Choose your city</legend>
         <div className="grid gap-3 sm:grid-cols-3">
           {BOOKING_CITIES.map((entry) => (
             <label
@@ -54,7 +58,7 @@ export function CityBookingForm({
       </fieldset>
       {city && (
         <fieldset className="space-y-3">
-          <legend className="font-heading text-xl font-semibold">2. Choose your service</legend>
+          <legend className="font-heading text-xl font-semibold">4. Choose your service</legend>
           <label htmlFor="booking-service" className="sr-only">
             Service
           </label>
@@ -93,9 +97,14 @@ export function CityBookingForm({
             your enquiry; do not upload medical reports here.
           </p>
           {city === "multan" && service === "home_visit" ? (
-            <HomeVisitForm />
+            <HomeVisitForm initialCondition={initialCondition} intakeSummary={intakeSummary} />
           ) : (
-            <ConsultationDetailsForm city={city} service={service} />
+            <ConsultationDetailsForm
+              city={city}
+              service={service}
+              initialCondition={initialCondition}
+              intakeSummary={intakeSummary}
+            />
           )}
         </section>
       )}
@@ -105,18 +114,22 @@ export function CityBookingForm({
 function ConsultationDetailsForm({
   city,
   service,
+  initialCondition,
+  intakeSummary,
 }: {
   city: BookingCity;
   service: BookingService;
+  initialCondition?: string;
+  intakeSummary?: string;
 }) {
   const [values, setValues] = useState<HomeVisitFormValues>({
     full_name: "",
     phone: "",
     address: "",
-    medical_condition: "",
+    medical_condition: initialCondition ?? "",
     preferred_date: "",
     preferred_time: "",
-    notes: "",
+    notes: intakeSummary ?? "",
   });
   const [error, setError] = useState("");
   const guard = useRef(createSingleSubmissionGuard());

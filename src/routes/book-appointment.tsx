@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CalendarCheck, Phone } from "lucide-react";
-import { CityBookingForm } from "@/components/site/CityBookingForm";
+import { ConditionFirstBookingWizard } from "@/components/site/ConditionFirstBookingWizard";
 import { PageHero } from "@/components/site/PageHero";
 import { PageLayout } from "@/components/site/PageLayout";
 import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_CONSULT_URL } from "@/components/site/constants";
@@ -45,14 +45,10 @@ function BookAppointmentPage() {
       <section id="booking-selector" className="scroll-mt-24 py-10 sm:py-14">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <h2 className="mb-4 font-heading text-xl font-semibold text-foreground">
-            Choose your appointment
+            Start your appointment enquiry
           </h2>
           <div className="rounded-xl border border-border bg-card p-4 shadow-soft sm:p-7">
-            <CityBookingForm
-              key={`${city ?? ""}-${service ?? ""}`}
-              initialCity={city}
-              initialService={service}
-            />
+            <ConditionFirstBookingWizard initialCity={city} initialService={service} />
           </div>
           <aside className="mt-6 flex flex-wrap items-center gap-4 text-sm">
             <span>Need help choosing?</span>

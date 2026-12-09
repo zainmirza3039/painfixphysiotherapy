@@ -15,20 +15,28 @@ import {
   type HomeVisitValidationError,
 } from "@/lib/home-visit-form";
 
-const createInitialValues = (): HomeVisitFormValues => ({
+const createInitialValues = (condition = "", intakeSummary = ""): HomeVisitFormValues => ({
   full_name: "",
   phone: "",
   address: "",
-  medical_condition: "",
+  medical_condition: condition,
   preferred_date: "",
   preferred_time: "",
-  notes: "",
+  notes: intakeSummary,
 });
 
-export function HomeVisitForm() {
+export function HomeVisitForm({
+  initialCondition = "",
+  intakeSummary = "",
+}: {
+  initialCondition?: string;
+  intakeSummary?: string;
+}) {
   const { t } = useI18n();
   const f = t.homeVisit.form;
-  const [values, setValues] = useState<HomeVisitFormValues>(createInitialValues);
+  const [values, setValues] = useState<HomeVisitFormValues>(() =>
+    createInitialValues(initialCondition, intakeSummary),
+  );
   const [company, setCompany] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submissionGate] = useState(() => createHomeVisitSubmissionGate());
