@@ -50,10 +50,7 @@ export function CityBookingForm({
         </p>
       </fieldset>
       {service && (
-        <section
-          aria-labelledby="booking-details-heading"
-          className="border-t border-border pt-7"
-        >
+        <section aria-labelledby="booking-details-heading" className="border-t border-border pt-7">
           <h2 id="booking-details-heading" className="font-heading text-xl font-semibold">
             4. Your details and preferences
           </h2>
