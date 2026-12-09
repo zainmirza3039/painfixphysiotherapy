@@ -46,6 +46,7 @@ export function HomeVisitForm({
   const validationMessages: Record<HomeVisitValidationError, string> = {
     required: f.required,
     phone: f.phoneInvalid,
+    date: f.dateInvalid,
     length: f.fieldTooLong,
   };
 
@@ -113,10 +114,6 @@ export function HomeVisitForm({
   return (
     <form onSubmit={onSubmit} aria-busy={submitting} className="grid gap-4 sm:grid-cols-2">
       <fieldset disabled={submitting} className="contents">
-        <div className="order-first sm:col-span-2">
-          <h3 className="font-heading text-lg font-semibold text-foreground">Choose your preferred appointment time</h3>
-          <p className="mt-1 text-sm text-muted-foreground">Select a date and time first. The clinic team will confirm availability.</p>
-        </div>
         <div>
           <label className={labelClassName} htmlFor="full_name">
             {f.fullName} *
