@@ -6,7 +6,6 @@ import {
   bookingWhatsAppUrl,
   createSingleSubmissionGuard,
   validateBookingDetails,
-  type BookingCity,
   type BookingService,
 } from "@/lib/city-booking";
 import type { HomeVisitFormValues } from "@/lib/home-visit-form";
@@ -21,7 +20,6 @@ export function CityBookingForm({
   initialCondition,
   intakeSummary,
 }: {
-  initialCity?: BookingCity;
   initialService?: BookingService;
   initialCondition?: string;
   intakeSummary?: string;
