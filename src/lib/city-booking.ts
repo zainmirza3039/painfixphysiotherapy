@@ -26,14 +26,10 @@ export function bookingServices(city: BookingCity | "") {
   return [];
 }
 export function parseBookingSearch(search: Record<string, unknown>): {
-  city?: BookingCity;
   service?: BookingService;
 } {
-  const hasCity = typeof search.city === "string";
-  const city = search.city === "multan" ? "multan" : undefined;
-  if (hasCity && !city) return {};
   const service = bookingServices("multan").find((entry) => entry.value === search.service)?.value;
-  return { ...(city ? { city } : {}), ...(service ? { service } : {}) };
+  return service ? { service } : {};
 }
 export function validateBookingDetails(
   values: HomeVisitFormValues,
