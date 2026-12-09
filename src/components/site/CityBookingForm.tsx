@@ -31,29 +31,28 @@ export function CityBookingForm({
     <div className="space-y-7">
       <fieldset className="space-y-3">
         <legend className="font-heading text-xl font-semibold">3. Choose your service</legend>
-          <label htmlFor="booking-service" className="sr-only">
+        <label htmlFor="booking-service" className="sr-only">
             Service
-          </label>
-          <select
-            id="booking-service"
-            value={service}
-            onChange={(event) => setService(event.target.value as BookingService | "")}
-            className={inputClass}
-          >
-            <option value="">Select a service</option>
-            {bookingServices("multan").map((entry) => (
-              <option key={entry.value} value={entry.value}>
-                {entry.label}
-              </option>
-            ))}
-          </select>
-          <p className="text-sm leading-6 text-muted-foreground">
-            "Choose a clinic appointment, a home visit in Multan, or an online consultation enquiry."
-          </p>
+        </label>
+        <select
+          id="booking-service"
+          value={service}
+          onChange={(event) => setService(event.target.value as BookingService | "")}
+          className={inputClass}
+        >
+          <option value="">Select a service</option>
+          {bookingServices("multan").map((entry) => (
+            <option key={entry.value} value={entry.value}>
+              {entry.label}
+            </option>
+          ))}
+        </select>
+        <p className="text-sm leading-6 text-muted-foreground">
+          Choose a clinic appointment, a home visit in Multan, or an online consultation enquiry.
+        </p>
       </fieldset>
       {service && (
         <section
-          key={`${city}-${service}`}
           aria-labelledby="booking-details-heading"
           className="border-t border-border pt-7"
         >
@@ -68,7 +67,6 @@ export function CityBookingForm({
             <HomeVisitForm initialCondition={initialCondition} intakeSummary={intakeSummary} />
           ) : (
             <ConsultationDetailsForm
-              city={city}
               service={service}
               initialCondition={initialCondition}
               intakeSummary={intakeSummary}
@@ -80,12 +78,10 @@ export function CityBookingForm({
   );
 }
 function ConsultationDetailsForm({
-  city,
   service,
   initialCondition,
   intakeSummary,
 }: {
-  city: BookingCity;
   service: BookingService;
   initialCondition?: string;
   intakeSummary?: string;
