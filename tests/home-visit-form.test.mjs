@@ -25,15 +25,13 @@ const noFileAdapter = (overrides = {}) => ({
   ...overrides,
 });
 
-test("requires every current request field and keeps notes optional", () => {
+test("requires contact and visit details but keeps appointment date and time optional", () => {
   assert.equal(validateHomeVisitForm(validValues, today), null);
   for (const key of [
     "full_name",
     "phone",
     "address",
     "medical_condition",
-    "preferred_date",
-    "preferred_time",
   ]) {
     assert.equal(
       validateHomeVisitForm({ ...validValues, [key]: "   " }, today),
@@ -41,6 +39,7 @@ test("requires every current request field and keeps notes optional", () => {
       `${key} is required`,
     );
   }
+  assert.equal(validateHomeVisitForm({ ...validValues, preferred_date: "", preferred_time: "" }, today), null);
   assert.equal(validateHomeVisitForm({ ...validValues, notes: "" }, today), null);
 });
 
@@ -53,7 +52,8 @@ test("accepts formatted contact numbers with 7–15 digits and rejects numbers o
   );
 });
 
-test("accepts today and future dates and rejects a date in the past", () => {
+test("appointment date is optional but past dates are rejected when supplied", () => {
+  assert.equal(validateHomeVisitForm({ ...validValues, preferred_date: "" }, today), null);
   assert.equal(validateHomeVisitForm({ ...validValues, preferred_date: today }, today), null);
   assert.equal(
     validateHomeVisitForm({ ...validValues, preferred_date: "2026-10-15" }, today),
@@ -104,6 +104,16 @@ test("normalizes the payload and excludes unapproved columns and extra caller pr
   assert.equal("id" in payload, false);
   assert.equal("created_at" in payload, false);
   assert.equal("report_url" in payload, false);
+});
+
+test("stores no appointment date or time when the patient has not selected a slot", () => {
+  const payload = toHomeVisitRequestPayload({
+    ...validValues,
+    preferred_date: "",
+    preferred_time: "",
+  });
+  assert.equal(payload.preferred_date, null);
+  assert.equal(payload.preferred_time, null);
 });
 
 test("submits a valid request once with only the normalized form payload", async () => {
@@ -204,3 +214,13 @@ test("releases the gate after an insert failure so the user can retry", async ()
 test("formats a local calendar date for the date input", () => {
   assert.equal(getLocalDateInputValue(new Date(2026, 9, 16, 12)), "2026-10-16");
 });
+\ntest("home visit form does not ask for appointment date or time", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { fileURLToPath } = await import("node:url");
+  const component = readFileSync(
+    fileURLToPath(new URL("../src/components/site/HomeVisitForm.tsx", import.meta.url)),
+    "utf8",
+  );
+  assert.doesNotMatch(component, /type="date"|type="time"|preferred_date|preferred_time/);
+});
+
