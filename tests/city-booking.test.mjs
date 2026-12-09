@@ -39,11 +39,7 @@ test("query prefills reject unknown cities and illegal city/service combinations
 });
 test("enquiry validation requires contact and condition details; date and time are optional", () => {
   assert.equal(validateBookingDetails(values, "2026-10-21"), null);
-  for (const field of [
-    "full_name",
-    "phone",
-    "medical_condition",
-  ])
+  for (const field of ["full_name", "phone", "medical_condition"])
     assert.ok(validateBookingDetails({ ...values, [field]: "" }, "2026-10-21"));
   for (const phone of ["123", "+1234567890123456", "phone123456789"])
     assert.ok(validateBookingDetails({ ...values, phone }, "2026-10-21"));
