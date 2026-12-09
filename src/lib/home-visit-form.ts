@@ -24,8 +24,8 @@ export type HomeVisitRequestPayload = {
   phone: string;
   address: string;
   medical_condition: string;
-  preferred_date: string;
-  preferred_time: string;
+  preferred_date: string | null;
+  preferred_time: string | null;
   notes: string | null;
 };
 
@@ -65,8 +65,6 @@ export function validateHomeVisitForm(
     values.phone,
     values.address,
     values.medical_condition,
-    values.preferred_date,
-    values.preferred_time,
   ];
   if (requiredValues.some((value) => !value.trim())) return "required";
 
@@ -83,7 +81,8 @@ export function validateHomeVisitForm(
 
   const phoneDigits = values.phone.replace(/\D/g, "");
   if (phoneDigits.length < 7 || phoneDigits.length > 15) return "phone";
-  if (values.preferred_date < today) return "date";
+  if (values.preferred_date && values.preferred_date < today) return "date";
+  if (values.preferred_time && !/^([01]\\d|2[0-3]):[0-5]\\d$/.test(values.preferred_time)) return "date";
 
   return null;
 }
@@ -94,8 +93,8 @@ export function toHomeVisitRequestPayload(values: HomeVisitFormValues): HomeVisi
     phone: values.phone.trim(),
     address: values.address.trim(),
     medical_condition: values.medical_condition.trim(),
-    preferred_date: values.preferred_date,
-    preferred_time: values.preferred_time.trim(),
+    preferred_date: values.preferred_date.trim() || null,
+    preferred_time: values.preferred_time.trim() || null,
     notes: values.notes.trim() || null,
   };
 }
