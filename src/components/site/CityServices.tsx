@@ -58,13 +58,13 @@ export function CityServices() {
                 Explore treatment services <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
-                href="/book-appointment?city=multan&service=clinic"
+                href="/book-appointment?service=clinic"
                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 Book clinic visit <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
-                href="/book-appointment?city=multan&service=home_visit"
+                href="/book-appointment?service=home_visit"
                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-primary/20 px-4 py-2.5 text-sm font-semibold text-primary transition-colors hover:border-secondary hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 Request home visit <Home className="h-4 w-4" aria-hidden="true" />
