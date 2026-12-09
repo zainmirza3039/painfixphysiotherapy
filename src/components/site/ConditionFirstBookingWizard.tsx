@@ -394,8 +394,8 @@ export function ConditionFirstBookingWizard({
                         <option>No</option>
                       </select>
                       <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                        If yes, seek emergency medical assessment now rather than waiting for
-                        a routine physiotherapy appointment.
+                        If yes, seek emergency medical assessment now rather than waiting for a
+                        routine physiotherapy appointment.
                       </p>
                     </div>
                   </div>
