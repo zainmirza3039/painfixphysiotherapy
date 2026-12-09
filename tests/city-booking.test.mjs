@@ -37,22 +37,33 @@ test("query prefills reject unknown cities and illegal city/service combinations
     service: "home_visit",
   });
 });
-test("enquiry validation requires details but no address, rejects bad phone/date/time", () => {
+test("enquiry validation requires contact and condition details; date and time are optional", () => {
   assert.equal(validateBookingDetails(values, "2026-10-21"), null);
-  for (const field of [
-    "full_name",
-    "phone",
-    "medical_condition",
-    "preferred_date",
-    "preferred_time",
-  ])
+  for (const field of ["full_name", "phone", "medical_condition"])
     assert.ok(validateBookingDetails({ ...values, [field]: "" }, "2026-10-21"));
   for (const phone of ["123", "+1234567890123456", "phone123456789"])
     assert.ok(validateBookingDetails({ ...values, phone }, "2026-10-21"));
+  assert.equal(
+    validateBookingDetails({ ...values, preferred_date: "", preferred_time: "" }, "2026-10-21"),
+    null,
+  );
   for (const date of ["2020-01-01", "2027-02-30", "garbage"])
     assert.ok(validateBookingDetails({ ...values, preferred_date: date }, "2026-10-21"));
   assert.ok(validateBookingDetails({ ...values, preferred_time: "25:00" }, "2026-10-21"));
 });
+test("WhatsApp enquiry omits date and time when the patient has not selected a slot", () => {
+  const url = new URL(
+    bookingWhatsAppUrl(
+      "multan",
+      { ...values, preferred_date: "", preferred_time: "" },
+      "https://wa.me/923143039582",
+      "clinic",
+    ),
+  );
+  const message = url.searchParams.get("text");
+  assert.doesNotMatch(message, /Preferred date|Preferred time/);
+});
+
 test("retired city values cannot route enquiries to a former clinician", () => {
   assert.deepEqual(parseBookingSearch({ city: "rahim-yar-khan", service: "online" }), {});
   assert.deepEqual(bookingServices("rahim-yar-khan"), []);
@@ -87,6 +98,7 @@ test("booking form submits directly to WhatsApp rather than a secondary preparat
     /window\.location\.assign\(bookingWhatsAppUrl\(city, values, WHATSAPP_URL, service\)\)/,
   );
   assert.match(component, /Send booking request on WhatsApp/);
+  assert.doesNotMatch(component, /type="date"|type="time"|Preferred date|Preferred time/);
   assert.doesNotMatch(component, /Details ready below|Open WhatsApp with PainFix|CalendlyInline/);
 });
 test("booking delegates Multan home visits to existing form and never inserts online records", () => {

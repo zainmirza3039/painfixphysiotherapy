@@ -45,15 +45,7 @@ export function validateBookingDetails(
   values: HomeVisitFormValues,
   today = getLocalDateInputValue(),
 ): string | null {
-  if (
-    [
-      values.full_name,
-      values.phone,
-      values.medical_condition,
-      values.preferred_date,
-      values.preferred_time,
-    ].some((value) => !value.trim())
-  )
+  if ([values.full_name, values.phone, values.medical_condition].some((value) => !value.trim()))
     return "Please complete all required fields.";
   if (
     !/^[+\d\s().-]+$/.test(values.phone) ||
@@ -61,15 +53,17 @@ export function validateBookingDetails(
     values.phone.replace(/\D/g, "").length > 15
   )
     return "Please enter a valid phone or WhatsApp number (7–15 digits).";
-  const parsed = new Date(`${values.preferred_date}T00:00:00`);
-  if (
-    !/^\d{4}-\d{2}-\d{2}$/.test(values.preferred_date) ||
-    Number.isNaN(parsed.getTime()) ||
-    getLocalDateInputValue(parsed) !== values.preferred_date ||
-    values.preferred_date < today
-  )
-    return "Please choose a valid date today or later.";
-  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(values.preferred_time))
+  if (values.preferred_date) {
+    const parsed = new Date(`${values.preferred_date}T00:00:00`);
+    if (
+      !/^\d{4}-\d{2}-\d{2}$/.test(values.preferred_date) ||
+      Number.isNaN(parsed.getTime()) ||
+      getLocalDateInputValue(parsed) !== values.preferred_date ||
+      values.preferred_date < today
+    )
+      return "Please choose a valid date today or later.";
+  }
+  if (values.preferred_time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(values.preferred_time))
     return "Please enter a valid preferred time.";
   if (
     values.full_name.trim().length > 120 ||
@@ -102,8 +96,8 @@ export function bookingWhatsAppUrl(
       ? [`Home visit address: ${values.address.trim()}`]
       : []),
     `Reason for consultation: ${values.medical_condition.trim()}`,
-    `Preferred date: ${values.preferred_date}`,
-    `Preferred time: ${values.preferred_time} (Pakistan time)`,
+    ...(values.preferred_date ? [`Preferred date: ${values.preferred_date}`] : []),
+    ...(values.preferred_time ? [`Preferred time: ${values.preferred_time} (Pakistan time)`] : []),
     ...(values.notes.trim() ? [`Additional notes: ${values.notes.trim()}`] : []),
     "Please confirm availability. This is a request, not a confirmed appointment.",
   ];
