@@ -176,7 +176,7 @@ export function ConditionFirstBookingWizard({
       <div className="flex flex-wrap gap-3">
         {condition && <button type="button" onClick={() => setCondition("")} className="min-h-11 rounded-xl border border-border px-5 text-sm font-semibold">Back</button>}
         {condition && (
-          <button type="button" disabled={needsUrgentAssessment} onClick={() => setStarted(true)} className="min-h-11 flex-1 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50">
+          <button type="button" disabled={needsUrgentAssessment || (isSciatica && !redFlag)} onClick={() => setStarted(true)} className="min-h-11 flex-1 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50">
             Continue to appointment details
           </button>
         )}
