@@ -24,12 +24,11 @@ test("booking offers clinic, home and online services in Multan without city sel
   assert.deepEqual(bookingServices("other"), []);
   assert.deepEqual(bookingServices(""), []);
 });
-test("query prefills reject unknown cities and illegal city/service combinations", () => {
+test("booking query prefills accept service only and ignore legacy city parameters", () => {
   assert.deepEqual(parseBookingSearch({ city: "rahim-yar-khan", service: "online" }), {});
-  assert.deepEqual(parseBookingSearch({ city: "other", service: "clinic" }), {});
+  assert.deepEqual(parseBookingSearch({ city: "other", service: "clinic" }), { service: "clinic" });
   assert.deepEqual(parseBookingSearch({ city: "invalid", service: "online" }), {});
   assert.deepEqual(parseBookingSearch({ city: "multan", service: "home_visit" }), {
-    city: "multan",
     service: "home_visit",
   });
 });
@@ -60,8 +59,8 @@ test("WhatsApp enquiry omits date and time when the patient has not selected a s
   assert.doesNotMatch(message, /Preferred date|Preferred time/);
 });
 
-test("retired city values cannot route enquiries to a former clinician", () => {
-  assert.deepEqual(parseBookingSearch({ city: "rahim-yar-khan", service: "online" }), {});
+test("legacy city parameters do not alter the fixed Multan booking service area", () => {
+  assert.deepEqual(parseBookingSearch({ city: "rahim-yar-khan", service: "online" }), { service: "online" });
   assert.deepEqual(bookingServices("rahim-yar-khan"), []);
 });
 test("all booking services route a complete prefilled request to PainFix WhatsApp", () => {
