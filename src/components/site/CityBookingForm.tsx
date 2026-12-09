@@ -198,7 +198,7 @@ function ConsultationDetailsForm({
           onChange={(event) => change("medical_condition", event.target.value)}
         />
       </div>
-      <div>
+      <div className="order-first">
         <label htmlFor="enquiry-date" className="mb-1.5 block text-sm font-semibold">
           Preferred date *
         </label>
@@ -213,7 +213,7 @@ function ConsultationDetailsForm({
           onChange={(event) => change("preferred_date", event.target.value)}
         />
       </div>
-      <div>
+      <div className="order-first">
         <label htmlFor="enquiry-time" className="mb-1.5 block text-sm font-semibold">
           Preferred time (Pakistan) *
         </label>
