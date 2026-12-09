@@ -17,7 +17,6 @@ const inputClass =
 const actionClass =
   "inline-flex min-h-12 items-center justify-center rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2";
 export function CityBookingForm({
-  initialCity,
   initialService,
   initialCondition,
   intakeSummary,
@@ -27,7 +26,6 @@ export function CityBookingForm({
   initialCondition?: string;
   intakeSummary?: string;
 }) {
-  const city: BookingCity = "multan";
   const [service, setService] = useState<BookingService | "">(initialService ?? "");
   return (
     <div className="space-y-7">
