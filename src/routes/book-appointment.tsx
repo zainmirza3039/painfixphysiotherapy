@@ -25,7 +25,7 @@ export const Route = createFileRoute("/book-appointment")({
   component: BookAppointmentPage,
 });
 function BookAppointmentPage() {
-  const { city, service } = Route.useSearch();
+  const { service } = Route.useSearch();
   return (
     <PageLayout>
       <PageHero
@@ -48,7 +48,7 @@ function BookAppointmentPage() {
             Start your physiotherapy appointment enquiry
           </h2>
           <div className="rounded-xl border border-border bg-card p-4 shadow-soft sm:p-7">
-            <ConditionFirstBookingWizard initialCity={city} initialService={service} />
+            <ConditionFirstBookingWizard initialService={service} />
           </div>
           <aside className="mt-6 flex flex-wrap items-center gap-4 text-sm">
             <span>Need help choosing?</span>
