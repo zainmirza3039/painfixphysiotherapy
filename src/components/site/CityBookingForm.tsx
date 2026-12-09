@@ -33,7 +33,7 @@ export function CityBookingForm({
   return (
     <div className="space-y-7">
       <fieldset className="space-y-3">
-        <legend className="font-heading text-xl font-semibold">1. Choose your city</legend>
+        <legend className="font-heading text-xl font-semibold">3. Choose your city</legend>
         <div className="grid gap-3 sm:grid-cols-3">
           {BOOKING_CITIES.map((entry) => (
             <label
