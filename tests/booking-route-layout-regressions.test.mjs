@@ -13,11 +13,8 @@ test("booking route suppresses all floating actions that can cover the form", ()
     assert.match(source(file), /pathname\s*===\s*"\/book-appointment"[\s\S]{0,200}return null/);
   }
   const bookingForm = source("components/site/CityBookingForm.tsx");
-  assert.ok(
-    bookingForm.includes(
-      '<legend className="font-heading text-xl font-semibold">3. Choose your service</legend>',
-    ),
-  );
+  assert.ok(bookingForm.includes("{!initialService && ("));
+  assert.ok(bookingForm.includes("Choose a service"));
   assert.ok(!bookingForm.includes("booking-city"));
   assert.ok(!bookingForm.includes("Choose your city"));
   assert.ok(bookingForm.includes('htmlFor="enquiry-notes"'));
@@ -27,11 +24,10 @@ test("booking route suppresses all floating actions that can cover the form", ()
 test("booking hero links to the appointment enquiry without asking the patient to choose a city", () => {
   const booking = source("routes/book-appointment.tsx");
   const hero = source("components/site/PageHero.tsx");
-  assert.ok(
-    booking.includes(
-      'primaryAction={{ href: "#booking-selector", label: "Choose your appointment" }}',
-    ),
-  );
+  assert.ok(!booking.includes("Choose your appointment"));
+  assert.ok(booking.includes("Clinic Visit"));
+  assert.ok(booking.includes("Home Visit"));
+  assert.ok(booking.includes("Online Consultation"));
   assert.ok(booking.includes('<section id="booking-selector" className="scroll-mt-24'));
   assert.ok(hero.includes("primaryAction?: { href: string; label: string }"));
   assert.ok(hero.includes("href={primaryAction.href}"));
