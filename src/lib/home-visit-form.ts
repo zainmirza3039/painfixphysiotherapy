@@ -82,7 +82,7 @@ export function validateHomeVisitForm(
   const phoneDigits = values.phone.replace(/\D/g, "");
   if (phoneDigits.length < 7 || phoneDigits.length > 15) return "phone";
   if (values.preferred_date && values.preferred_date < today) return "date";
-  if (values.preferred_time && !/^([01]\\d|2[0-3]):[0-5]\\d$/.test(values.preferred_time)) return "date";
+  if (values.preferred_time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(values.preferred_time)) return "date";
 
   return null;
 }
