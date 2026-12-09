@@ -16,7 +16,7 @@ test("condition intake is carried into both existing booking submission paths", 
   const cityForm = source("components/site/CityBookingForm.tsx");
   const homeVisit = source("components/site/HomeVisitForm.tsx");
   assert.ok(wizard.includes('"Sciatica"'));
-  assert.ok(wizard.includes("New or worsening leg weakness"));
+  assert.ok(wizard.includes("new or worsening leg weakness"));
   assert.ok(wizard.includes("new loss of bladder/bowel control"));
   assert.ok(wizard.includes("intakeSummary={summary}"));
   assert.ok(cityForm.includes("initialCondition={initialCondition}"));
