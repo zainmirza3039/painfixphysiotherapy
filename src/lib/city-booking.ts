@@ -102,8 +102,8 @@ export function bookingWhatsAppUrl(
       ? [`Home visit address: ${values.address.trim()}`]
       : []),
     `Reason for consultation: ${values.medical_condition.trim()}`,
-    `Preferred date: ${values.preferred_date}`,
-    `Preferred time: ${values.preferred_time} (Pakistan time)`,
+    ...(values.preferred_date ? [`Preferred date: ${values.preferred_date}`] : []),
+    ...(values.preferred_time ? [`Preferred time: ${values.preferred_time} (Pakistan time)`] : []),
     ...(values.notes.trim() ? [`Additional notes: ${values.notes.trim()}`] : []),
     "Please confirm availability. This is a request, not a confirmed appointment.",
   ];
