@@ -99,7 +99,7 @@ export function CityBookingForm({
           {city === "multan" && service === "home_visit" ? (
             <HomeVisitForm initialCondition={initialCondition} intakeSummary={intakeSummary} />
           ) : (
-            <ConsultationDetailsForm city={city} service={service} />
+            <ConsultationDetailsForm city={city} service={service} initialCondition={initialCondition} intakeSummary={intakeSummary} />
           )}
         </section>
       )}
@@ -109,9 +109,13 @@ export function CityBookingForm({
 function ConsultationDetailsForm({
   city,
   service,
+  initialCondition,
+  intakeSummary,
 }: {
   city: BookingCity;
   service: BookingService;
+  initialCondition?: string;
+  intakeSummary?: string;
 }) {
   const [values, setValues] = useState<HomeVisitFormValues>({
     full_name: "",
