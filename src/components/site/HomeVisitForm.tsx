@@ -25,7 +25,13 @@ const createInitialValues = (condition = "", intakeSummary = ""): HomeVisitFormV
   notes: intakeSummary,
 });
 
-export function HomeVisitForm({\n  initialCondition = "",\n  intakeSummary = "",\n}: {\n  initialCondition?: string;\n  intakeSummary?: string;\n}) {
+export function HomeVisitForm({
+  initialCondition = "",
+  intakeSummary = "",
+}: {
+  initialCondition?: string;
+  intakeSummary?: string;
+}) {
   const { t } = useI18n();
   const f = t.homeVisit.form;
   const [values, setValues] = useState<HomeVisitFormValues>(() => createInitialValues(initialCondition, intakeSummary));
