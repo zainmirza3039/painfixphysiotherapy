@@ -22,13 +22,13 @@ test("booking hero links to the existing city selector without confirming an app
   const booking = source("routes/book-appointment.tsx");
   const hero = source("components/site/PageHero.tsx");
   assert.ok(
-    booking.includes('primaryAction={{ href: "#booking-selector", label: "Choose your city" }}'),
+    booking.includes('primaryAction={{ href: "#booking-selector", label: "Choose your appointment" }}'),
   );
   assert.ok(booking.includes('<section id="booking-selector" className="scroll-mt-24'));
   assert.ok(hero.includes("primaryAction?: { href: string; label: string }"));
   assert.ok(hero.includes("href={primaryAction.href}"));
   assert.ok(hero.indexOf("{primaryAction &&") < hero.indexOf("{subtitle &&"));
-  assert.ok(booking.includes("online physiotherapy"));
+  assert.ok(booking.includes("online consultation"));
   assert.ok(booking.includes("Multan"));
   assert.ok(booking.includes("home visit"));
 });
