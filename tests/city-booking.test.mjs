@@ -95,7 +95,10 @@ test("booking form submits directly to WhatsApp rather than a secondary preparat
   );
   assert.match(component, /Send booking request on WhatsApp/);
   assert.doesNotMatch(component, /type="date"|type="time"|Preferred date|Preferred time/);
-  assert.doesNotMatch(component, /Details ready below|Open WhatsApp with PainFix|CalendlyInline|booking-city|Choose your city/);
+  assert.doesNotMatch(
+    component,
+    /Details ready below|Open WhatsApp with PainFix|CalendlyInline|booking-city|Choose your city/,
+  );
 });
 test("booking delegates Multan home visits to existing form and never inserts online records", () => {
   const component = readFileSync(
