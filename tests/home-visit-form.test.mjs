@@ -221,6 +221,6 @@ test("formats a local calendar date for the date input", () => {
     fileURLToPath(new URL("../src/components/site/HomeVisitForm.tsx", import.meta.url)),
     "utf8",
   );
-  assert.doesNotMatch(component, /type="date"|type="time"|preferred_date|preferred_time/);
+  assert.doesNotMatch(component, /type="date"|type="time"|Preferred date|Preferred time/);
 });
 
