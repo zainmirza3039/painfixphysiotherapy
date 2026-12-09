@@ -32,10 +32,7 @@ test("homepage booking links preselect a service without asking for a city", asy
     read("src/components/site/CityServices.tsx"),
   ]);
   const source = `${hero}\n${cities}`;
-  for (const href of [
-    "/book-appointment?service=clinic",
-    "/book-appointment?service=home_visit",
-  ])
+  for (const href of ["/book-appointment?service=clinic", "/book-appointment?service=home_visit"])
     assert.match(source, new RegExp(href.replace(/[?&=]/g, "\\$&")));
 });
 
