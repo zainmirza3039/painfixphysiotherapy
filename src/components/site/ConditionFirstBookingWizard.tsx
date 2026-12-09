@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { CityBookingForm } from "./CityBookingForm";
-import type { BookingCity, BookingService } from "@/lib/city-booking";
+import type { BookingService } from "@/lib/city-booking";
 
 const CONDITIONS = [
   { name: "Sciatica", detail: "Back pain travelling into the leg", icon: Footprints },
@@ -127,10 +127,8 @@ function StepProgress({ step }: { step: 1 | 2 | 3 }) {
 }
 
 export function ConditionFirstBookingWizard({
-  initialCity,
   initialService,
 }: {
-  initialCity?: BookingCity;
   initialService?: BookingService;
 }) {
   const [condition, setCondition] = useState("");
@@ -234,8 +232,7 @@ export function ConditionFirstBookingWizard({
               </div>
             </div>
             <CityBookingForm
-              key={`${condition}-${initialCity ?? ""}-${initialService ?? ""}`}
-              initialCity={initialCity}
+              key={`${condition}-${initialService ?? ""}`}
               initialService={initialService}
               initialCondition={condition}
               intakeSummary={summary}
