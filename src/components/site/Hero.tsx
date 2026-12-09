@@ -27,13 +27,13 @@ export function Hero() {
         <div className="home-hero__content">
           <div className="home-hero__actions">
             <a
-              href="/book-appointment?city=multan&service=clinic"
+              href="/book-appointment?service=clinic"
               className="home-hero__appointment"
             >
               <CalendarDays className="h-4 w-4" aria-hidden="true" /> Book a clinic appointment
             </a>
             <a
-              href="/book-appointment?city=multan&service=home_visit"
+              href="/book-appointment?service=home_visit"
               className="home-hero__home-visit"
             >
               <MapPin className="h-4 w-4" aria-hidden="true" /> Book a home visit
