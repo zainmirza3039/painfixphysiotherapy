@@ -60,12 +60,7 @@ export function validateHomeVisitForm(
   values: HomeVisitFormValues,
   today: string,
 ): HomeVisitValidationError | null {
-  const requiredValues = [
-    values.full_name,
-    values.phone,
-    values.address,
-    values.medical_condition,
-  ];
+  const requiredValues = [values.full_name, values.phone, values.address, values.medical_condition];
   if (requiredValues.some((value) => !value.trim())) return "required";
 
   if (
