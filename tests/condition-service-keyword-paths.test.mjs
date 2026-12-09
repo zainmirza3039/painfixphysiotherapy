@@ -31,7 +31,7 @@ test("condition pages provide direct local clinic and home-visit booking paths",
   const booking = source("lib/city-booking.ts");
   assert.ok(booking.includes('{ value: "clinic", label: "Clinic appointment" }'));
   assert.ok(
-    booking.includes("bookingServices(city).find((entry) => entry.value === search.service)"),
+    booking.includes("bookingServices("multan").find((entry) => entry.value === search.service)"),
   );
 });
 
