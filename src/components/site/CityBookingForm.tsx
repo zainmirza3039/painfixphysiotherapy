@@ -99,7 +99,12 @@ export function CityBookingForm({
           {city === "multan" && service === "home_visit" ? (
             <HomeVisitForm initialCondition={initialCondition} intakeSummary={intakeSummary} />
           ) : (
-            <ConsultationDetailsForm city={city} service={service} initialCondition={initialCondition} intakeSummary={intakeSummary} />
+            <ConsultationDetailsForm
+              city={city}
+              service={service}
+              initialCondition={initialCondition}
+              intakeSummary={intakeSummary}
+            />
           )}
         </section>
       )}
