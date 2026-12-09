@@ -39,7 +39,10 @@ test("requires contact and visit details but keeps appointment date and time opt
       `${key} is required`,
     );
   }
-  assert.equal(validateHomeVisitForm({ ...validValues, preferred_date: "", preferred_time: "" }, today), null);
+  assert.equal(
+    validateHomeVisitForm({ ...validValues, preferred_date: "", preferred_time: "" }, today),
+    null,
+  );
   assert.equal(validateHomeVisitForm({ ...validValues, notes: "" }, today), null);
 });
 
@@ -211,7 +214,7 @@ test("releases the gate after an insert failure so the user can retry", async ()
   });
 });
 
-test("formats a local calendar date for the date input", () => {
+test("formats a local calendar date for optional appointment validation", () => {
   assert.equal(getLocalDateInputValue(new Date(2026, 9, 16, 12)), "2026-10-16");
 });
 \ntest("home visit form does not ask for appointment date or time", async () => {
