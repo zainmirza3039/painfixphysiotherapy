@@ -217,7 +217,8 @@ test("releases the gate after an insert failure so the user can retry", async ()
 test("formats a local calendar date for optional appointment validation", () => {
   assert.equal(getLocalDateInputValue(new Date(2026, 9, 16, 12)), "2026-10-16");
 });
-\ntest("home visit form does not ask for appointment date or time", async () => {
+
+test("home visit form does not ask for appointment date or time", async () => {
   const { readFileSync } = await import("node:fs");
   const { fileURLToPath } = await import("node:url");
   const component = readFileSync(
