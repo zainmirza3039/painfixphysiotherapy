@@ -48,11 +48,7 @@ function BookAppointmentPage() {
             Start your appointment enquiry
           </h2>
           <div className="rounded-xl border border-border bg-card p-4 shadow-soft sm:p-7">
-            <CityBookingForm
-              key={`${city ?? ""}-${service ?? ""}`}
-              initialCity={city}
-              initialService={service}
-            />
+            <ConditionFirstBookingWizard initialCity={city} initialService={service} />
           </div>
           <aside className="mt-6 flex flex-wrap items-center gap-4 text-sm">
             <span>Need help choosing?</span>
