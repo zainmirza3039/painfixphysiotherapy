@@ -10,7 +10,7 @@ import {
   type BookingCity,
   type BookingService,
 } from "@/lib/city-booking";
-import { getLocalDateInputValue, type HomeVisitFormValues } from "@/lib/home-visit-form";
+import type { HomeVisitFormValues } from "@/lib/home-visit-form";
 import { trackBookingRequestHandoff } from "@/lib/analytics";
 
 const inputClass =
@@ -92,9 +92,8 @@ export function CityBookingForm({
             3. Your details and preferences
           </h2>
           <p className="mt-2 mb-5 text-sm leading-6 text-muted-foreground">
-            Preferred dates and times are requests in Pakistan time, not confirmed slots.
-            Availability must be confirmed by the treating team. Share only information needed for
-            your enquiry; do not upload medical reports here.
+            Share your contact details and reason for consultation. Our team will contact you on
+            WhatsApp to discuss appointment availability. Do not upload medical reports here.
           </p>
           {city === "multan" && service === "home_visit" ? (
             <HomeVisitForm initialCondition={initialCondition} intakeSummary={intakeSummary} />
@@ -196,35 +195,6 @@ function ConsultationDetailsForm({
           className={inputClass}
           value={values.medical_condition}
           onChange={(event) => change("medical_condition", event.target.value)}
-        />
-      </div>
-      <div className="order-first">
-        <label htmlFor="enquiry-date" className="mb-1.5 block text-sm font-semibold">
-          Preferred date *
-        </label>
-        <input
-          id="enquiry-date"
-          name="preferred_date"
-          type="date"
-          min={getLocalDateInputValue()}
-          required
-          className={inputClass}
-          value={values.preferred_date}
-          onChange={(event) => change("preferred_date", event.target.value)}
-        />
-      </div>
-      <div className="order-first">
-        <label htmlFor="enquiry-time" className="mb-1.5 block text-sm font-semibold">
-          Preferred time (Pakistan) *
-        </label>
-        <input
-          id="enquiry-time"
-          name="preferred_time"
-          type="time"
-          required
-          className={inputClass}
-          value={values.preferred_time}
-          onChange={(event) => change("preferred_time", event.target.value)}
         />
       </div>
       <div className="sm:col-span-2">
