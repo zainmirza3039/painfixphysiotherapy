@@ -27,28 +27,27 @@ export function CityBookingForm({
   const [service, setService] = useState<BookingService | "">(initialService ?? "");
   return (
     <div className="space-y-7">
-      <fieldset className="space-y-3">
-        <legend className="font-heading text-xl font-semibold">3. Choose your service</legend>
-        <label htmlFor="booking-service" className="sr-only">
-          Service
-        </label>
-        <select
-          id="booking-service"
-          value={service}
-          onChange={(event) => setService(event.target.value as BookingService | "")}
-          className={inputClass}
-        >
-          <option value="">Select a service</option>
-          {bookingServices("multan").map((entry) => (
-            <option key={entry.value} value={entry.value}>
-              {entry.label}
-            </option>
-          ))}
-        </select>
-        <p className="text-sm leading-6 text-muted-foreground">
-          Choose a clinic appointment, a home visit in Multan, or an online consultation enquiry.
-        </p>
-      </fieldset>
+      {!initialService && (
+        <fieldset className="space-y-3">
+          <legend className="font-heading text-xl font-semibold">Choose a service</legend>
+          <label htmlFor="booking-service" className="sr-only">
+            Service
+          </label>
+          <select
+            id="booking-service"
+            value={service}
+            onChange={(event) => setService(event.target.value as BookingService | "")}
+            className={inputClass}
+          >
+            <option value="">Select a service</option>
+            {bookingServices("multan").map((entry) => (
+              <option key={entry.value} value={entry.value}>
+                {entry.label}
+              </option>
+            ))}
+          </select>
+        </fieldset>
+      )}
       {service && (
         <section aria-labelledby="booking-details-heading" className="border-t border-border pt-7">
           <h2 id="booking-details-heading" className="font-heading text-xl font-semibold">
