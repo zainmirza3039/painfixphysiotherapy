@@ -63,9 +63,7 @@ function ChoiceGroup({
                 checked={selected}
                 onChange={() => onChange(option)}
               />
-              <span
-                className="flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border bg-background px-4 py-2.5 text-sm font-medium text-muted-foreground transition-all hover:border-primary/50 hover:text-foreground peer-checked:border-primary peer-checked:bg-primary/10 peer-checked:text-primary peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-primary"
-              >
+              <span className="flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border bg-background px-4 py-2.5 text-sm font-medium text-muted-foreground transition-all hover:border-primary/50 hover:text-foreground peer-checked:border-primary peer-checked:bg-primary/10 peer-checked:text-primary peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-primary">
                 {selected && <Check className="h-4 w-4" aria-hidden="true" />}
                 {option}
               </span>
@@ -91,7 +89,11 @@ function StepProgress({ step }: { step: 1 | 2 | 3 }) {
           Step {step} <span className="font-normal text-muted-foreground">of 3</span>
         </p>
         <p className="text-xs font-medium text-muted-foreground">
-          {step === 1 ? "Let's get started" : step === 2 ? "A little more about you" : "Almost there"}
+          {step === 1
+            ? "Let's get started"
+            : step === 2
+              ? "A little more about you"
+              : "Almost there"}
         </p>
       </div>
       <div className="mb-4 flex gap-1.5" aria-hidden="true">
@@ -285,8 +287,8 @@ export function ConditionFirstBookingWizard({
                   A few details about {condition.toLowerCase()}
                 </h3>
                 <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted-foreground">
-                  These answers help the clinical team understand your enquiry. They do not provide a
-                  diagnosis.
+                  These answers help the clinical team understand your enquiry. They do not provide
+                  a diagnosis.
                 </p>
               </div>
               <button
@@ -299,7 +301,10 @@ export function ConditionFirstBookingWizard({
             </div>
 
             <div className="rounded-xl border border-border bg-background p-4 sm:p-5">
-              <label htmlFor="intake-duration" className="mb-2.5 block text-sm font-semibold text-foreground">
+              <label
+                htmlFor="intake-duration"
+                className="mb-2.5 block text-sm font-semibold text-foreground"
+              >
                 How long have you had this problem?
                 <span className="ml-2 text-xs font-normal text-muted-foreground">Optional</span>
               </label>
@@ -321,13 +326,18 @@ export function ConditionFirstBookingWizard({
             {isSciatica && (
               <div className="space-y-5 rounded-xl border border-border bg-background p-4 sm:p-5">
                 <div>
-                  <p className="text-sm font-bold text-foreground">A little more about your symptoms</p>
+                  <p className="text-sm font-bold text-foreground">
+                    A little more about your symptoms
+                  </p>
                   <p className="mt-1 text-xs text-muted-foreground">
                     These questions help identify symptoms that may need urgent assessment.
                   </p>
                 </div>
                 <div>
-                  <label htmlFor="intake-area" className="mb-2.5 block text-sm font-semibold text-foreground">
+                  <label
+                    htmlFor="intake-area"
+                    className="mb-2.5 block text-sm font-semibold text-foreground"
+                  >
                     Where does the pain travel?
                   </label>
                   <select
@@ -361,10 +371,17 @@ export function ConditionFirstBookingWizard({
                 />
                 <div className="rounded-xl border border-amber-500/35 bg-amber-500/[0.055] p-4">
                   <div className="flex items-start gap-2.5">
-                    <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" aria-hidden="true" />
+                    <ShieldAlert
+                      className="mt-0.5 h-5 w-5 shrink-0 text-amber-600"
+                      aria-hidden="true"
+                    />
                     <div className="min-w-0 flex-1">
-                      <label htmlFor="intake-redflag" className="block text-sm font-semibold leading-relaxed text-foreground">
-                        Any new loss of bladder/bowel control or numbness around the groin/saddle area?
+                      <label
+                        htmlFor="intake-redflag"
+                        className="block text-sm font-semibold leading-relaxed text-foreground"
+                      >
+                        Any new loss of bladder/bowel control or numbness around the groin/saddle
+                        area?
                       </label>
                       <select
                         id="intake-redflag"
@@ -377,8 +394,8 @@ export function ConditionFirstBookingWizard({
                         <option>No</option>
                       </select>
                       <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                        If yes, seek emergency medical assessment now rather than waiting for a routine
-                        physiotherapy appointment.
+                        If yes, seek emergency medical assessment now rather than waiting for
+                        a routine physiotherapy appointment.
                       </p>
                     </div>
                   </div>
@@ -396,7 +413,10 @@ export function ConditionFirstBookingWizard({
               />
             </div>
             <div className="rounded-xl border border-border bg-background p-4 sm:p-5">
-              <label htmlFor="intake-other" className="mb-2 block text-sm font-semibold text-foreground">
+              <label
+                htmlFor="intake-other"
+                className="mb-2 block text-sm font-semibold text-foreground"
+              >
                 Anything else you would like us to know?
                 <span className="ml-2 text-xs font-normal text-muted-foreground">Optional</span>
               </label>
@@ -435,7 +455,9 @@ export function ConditionFirstBookingWizard({
                 Back
               </button>
             ) : (
-              <p className="text-xs text-muted-foreground">Your details are used only to handle this enquiry.</p>
+              <p className="text-xs text-muted-foreground">
+                Your details are used only to handle this enquiry.
+              </p>
             )}
             {condition && (
               <button
