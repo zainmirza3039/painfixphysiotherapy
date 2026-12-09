@@ -47,7 +47,10 @@ test("enquiry validation requires contact and condition details; date and time a
     assert.ok(validateBookingDetails({ ...values, [field]: "" }, "2026-10-21"));
   for (const phone of ["123", "+1234567890123456", "phone123456789"])
     assert.ok(validateBookingDetails({ ...values, phone }, "2026-10-21"));
-  assert.equal(validateBookingDetails({ ...values, preferred_date: "", preferred_time: "" }, "2026-10-21"), null);
+  assert.equal(
+    validateBookingDetails({ ...values, preferred_date: "", preferred_time: "" }, "2026-10-21"),
+    null,
+  );
   for (const date of ["2020-01-01", "2027-02-30", "garbage"])
     assert.ok(validateBookingDetails({ ...values, preferred_date: date }, "2026-10-21"));
   assert.ok(validateBookingDetails({ ...values, preferred_time: "25:00" }, "2026-10-21"));
