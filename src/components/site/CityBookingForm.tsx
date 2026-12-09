@@ -30,7 +30,7 @@ export function CityBookingForm({
       <fieldset className="space-y-3">
         <legend className="font-heading text-xl font-semibold">3. Choose your service</legend>
         <label htmlFor="booking-service" className="sr-only">
-            Service
+          Service
         </label>
         <select
           id="booking-service"
