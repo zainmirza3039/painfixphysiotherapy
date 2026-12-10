@@ -63,3 +63,9 @@ If an application rollback is necessary, preserve added columns and content; do 
 `npm test`, `npm run lint`, `./node_modules/.bin/tsc --noEmit`, and `npm run build` validate the backend-only patch. New unit tests cover service/city/list boundaries, exact SQL defaults, additive scope, and seed safety.
 
 `node tests/clinician-migration-smoke.mjs` requires local PostgreSQL binaries and creates a disposable Unix-socket-only cluster. It tests transaction rollback and full migration reruns, exact legacy defaults, constraint failures, preservation of four synthetic existing rows and their RLS/policy/grant metadata, correct Ariba CV/contact/SEO/photo fields, and preservation of owner edits after a migration rerun. It never reads production database settings. This does not establish production RLS behavior or substitute for staging authorization/upload tests.
+
+## Per-clinician consultation hours
+
+The additive migration `20261210210000_add_clinician_consultation_hours.sql` adds `consultation_hours_enabled` (default `false`) and `consultation_hours` (default empty text array). Existing profiles remain hidden until an administrator explicitly enables the section and enters confirmed hours. The admin editor stores the setting and schedule per clinician; the public profile renders the section only when the toggle is enabled and at least one schedule entry exists. No hours are prefilled, inferred from clinic opening hours, or shown on the homepage or booking page. Clinic opening hours remain a separate business-level fact.
+
+The migration is committed for review only. Do not apply it to production until the current production migration ledger is reconciled and a staging rollout is verified, as described above. The application code must not be deployed against a database that has not received this additive migration because the public clinician projection selects the new columns.
