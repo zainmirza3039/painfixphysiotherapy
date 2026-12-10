@@ -65,8 +65,19 @@ test("clinician profile booking displays only the selected clinician's published
   );
   assert.match(profile, /search=\{\{ city: "multan", service: "clinic", clinician: doc\.slug \}\}/);
   assert.match(booking, /getPublicClinicianBySlug\(deps\.clinicianSlug\)/);
-  assert.match(booking, /selectedClinician\.consultationHoursEnabled/);
-  assert.match(booking, /selectedClinician\.consultationHours/);
+  assert.match(booking, /selectedClinician\?\.consultationHoursEnabled/);
+  assert.match(booking, /selectedClinician\?\.consultationHours/);
+  assert.match(booking, /https:\/\/wa\.me\/\$\{selectedClinician\.whatsapp\}/);
+  const wizard = readFileSync(
+    new URL("../src/components/site/ConditionFirstBookingWizard.tsx", import.meta.url),
+    "utf8",
+  );
+  const form = readFileSync(
+    new URL("../src/components/site/CityBookingForm.tsx", import.meta.url),
+    "utf8",
+  );
+  assert.match(wizard, /whatsappUrl=\{whatsappUrl\}/);
+  assert.match(form, /bookingWhatsAppUrl\(city, values, whatsappUrl \?\? WHATSAPP_URL, service\)/);
   assert.match(booking, /Consultation hours have not been published for this clinician yet/);
   assert.match(booking, /confirmed only after the clinic responds/);
 });
