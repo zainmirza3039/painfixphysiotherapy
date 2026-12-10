@@ -8,7 +8,6 @@ import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_CONSULT_URL } from "@/components/sit
 import { parseBookingSearch } from "@/lib/city-booking";
 import type { BookingService } from "@/lib/city-booking";
 import { breadcrumbLd, canonical, pageMeta } from "@/lib/seo";
-import { serviceImages, serviceImageAlt } from "@/data/serviceImages";
 
 const TITLE = "Book a Physiotherapy Appointment in Multan | PainFix";
 const DESCRIPTION =
@@ -41,24 +40,24 @@ const SERVICE_OPTIONS: {
     value: "clinic",
     label: "Visit our clinic",
     description: "Come to PainFix in Shalimar Colony, Multan.",
-    image: serviceImages["manual-therapy"],
-    imageAlt: serviceImageAlt["manual-therapy"],
+    image: "https://vagsksstptqqcloccavs.supabase.co/storage/v1/object/public/site-media/38eeb31e-b843-479d-813c-b6d0c2d39a5b-285388.jpg",
+    imageAlt: "PainFix physiotherapist providing in-clinic treatment.",
     icon: Building2,
   },
   {
     value: "home_visit",
     label: "Visit me at home",
     description: "A physiotherapist comes to your home.",
-    image: serviceImages["home-physiotherapy"],
-    imageAlt: serviceImageAlt["home-physiotherapy"],
+    image: "https://vagsksstptqqcloccavs.supabase.co/storage/v1/object/public/site-media/f8642de4-7586-4026-8b5a-cb57628813f0-285387.jpg",
+    imageAlt: "PainFix physiotherapist providing a home rehabilitation visit.",
     icon: House,
   },
   {
     value: "online",
     label: "Talk to us online",
     description: "Ask about a video consultation from home.",
-    image: serviceImages["posture-ergonomic-assessment"],
-    imageAlt: serviceImageAlt["posture-ergonomic-assessment"],
+    image: "https://vagsksstptqqcloccavs.supabase.co/storage/v1/object/public/site-media/c394dee6-c8ed-44dc-9cee-88b362d11dca-285382.jpg",
+    imageAlt: "Online physiotherapy video consultation with a physiotherapist.",
     icon: Video,
   },
 ];
