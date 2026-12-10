@@ -22,8 +22,13 @@ test("home physiotherapy navigation points directly to the canonical home-visit 
   assert.match(servicesIndex, /service\.slug === "home-physiotherapy"[\s\S]*?to="\/home-visit"/);
 
   // Keep the permanent redirect for old external links and bookmarks.
-  assert.match(
-    redirects,
-    /"source": "\/services\/home-physiotherapy",[\s\S]*?"destination": "\/home-visit",[\s\S]*?"permanent": true/,
+  const redirectConfig = JSON.parse(redirects);
+  assert.ok(
+    redirectConfig.redirects.some(
+      (redirect) =>
+        redirect.source === "/services/home-physiotherapy" &&
+        redirect.destination === "/home-visit" &&
+        redirect.permanent === true,
+    ),
   );
 });

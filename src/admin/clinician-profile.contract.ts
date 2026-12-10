@@ -44,6 +44,8 @@ export const clinicianProfileInputSchema = z
     experience: textList(40, 500).default([]),
     training: textList(40, 500).default([]),
     research: textList(40, 500).default([]),
+    consultation_hours_enabled: z.boolean().default(false),
+    consultation_hours: textList(14, 120).default([]),
     whatsapp_number: z
       .string()
       .regex(/^[0-9]{8,15}$/)

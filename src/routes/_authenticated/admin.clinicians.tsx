@@ -915,6 +915,26 @@ function CliniciansPage() {
                 </div>
               </FormSection>
 
+              <FormSection title="Consultation hours">
+                <div className="space-y-4">
+                  <SwitchField
+                    id="clinician-consultation-hours-enabled"
+                    label="Show consultation hours on this profile"
+                    description="Keep OFF until this clinician's schedule is confirmed. This setting affects only this doctor's profile page."
+                    checked={form.consultationHoursEnabled}
+                    onCheckedChange={(checked) => updateForm({ consultationHoursEnabled: checked })}
+                  />
+                  <ListField
+                    id="clinician-consultation-hours"
+                    label="Confirmed consultation hours"
+                    value={form.consultationHoursText}
+                    onChange={(value) => updateForm({ consultationHoursText: value })}
+                    hint="One confirmed day/time entry per line, e.g. Monday–Wednesday: 2:00 PM–5:00 PM. No hours are assumed or prefilled."
+                    rows={3}
+                  />
+                </div>
+              </FormSection>
+
               <FormSection title="Contact and portrait">
                 <div className="grid gap-4 sm:grid-cols-2">
                   <TextField

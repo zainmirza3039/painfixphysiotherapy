@@ -22,6 +22,8 @@ export interface ClinicianFormState {
   experienceText: string;
   trainingText: string;
   researchText: string;
+  consultationHoursEnabled: boolean;
+  consultationHoursText: string;
   phone_display: string;
   whatsapp_number: string;
   meta_title: string;
@@ -54,6 +56,8 @@ export function emptyClinicianForm(): ClinicianFormState {
     experienceText: "",
     trainingText: "",
     researchText: "",
+    consultationHoursEnabled: false,
+    consultationHoursText: "",
     phone_display: "",
     whatsapp_number: "",
     meta_title: "",
@@ -90,6 +94,8 @@ export function clinicianProfileToForm(profile: AdminClinicianProfile): Clinicia
     experienceText: joinLines(profile.experience),
     trainingText: joinLines(profile.training),
     researchText: joinLines(profile.research),
+    consultationHoursEnabled: profile.consultation_hours_enabled ?? false,
+    consultationHoursText: joinLines(profile.consultation_hours),
     phone_display: profile.phone_display ?? "",
     whatsapp_number: profile.whatsapp_number ?? "",
     meta_title: profile.meta_title ?? "",
@@ -135,6 +141,8 @@ export function clinicianFormToInput(
     experience: splitLines(form.experienceText),
     training: splitLines(form.trainingText),
     research: splitLines(form.researchText),
+    consultation_hours_enabled: form.consultationHoursEnabled,
+    consultation_hours: splitLines(form.consultationHoursText),
     photo_path: photoPath,
     phone_display: nullable(form.phone_display),
     whatsapp_number: form.whatsapp_number.replace(/\D/g, "") || null,

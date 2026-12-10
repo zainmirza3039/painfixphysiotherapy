@@ -42,6 +42,8 @@ export function toClinicianView(
     phoneDisplay: profile.phone_display ?? "",
     whatsapp: profile.whatsapp_number ?? "",
     yearsExperience: profile.years_experience,
+    consultationHoursEnabled: profile.consultation_hours_enabled ?? false,
+    consultationHours: profile.consultation_hours ?? [],
     profile: {
       metaTitle:
         (isZainProfile ? "Dr. Zain Ul Abideen PT | PainFix Multan" : profile.meta_title) ??
