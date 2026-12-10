@@ -18,16 +18,66 @@ import { CityBookingForm } from "./CityBookingForm";
 import type { BookingService } from "@/lib/city-booking";
 
 const CONDITIONS = [
-  { name: "Sciatica", label: "Back pain that travels into the leg", detail: "Often called sciatica", icon: Footprints },
-  { name: "Lower back pain", label: "Lower back pain", detail: "Pain or stiffness around your waist", icon: Activity },
-  { name: "Neck pain", label: "Neck pain", detail: "Pain, stiffness or headaches", icon: Stethoscope },
-  { name: "Knee pain", label: "Knee pain", detail: "Pain when walking, bending or using stairs", icon: Bone },
-  { name: "Shoulder pain", label: "Shoulder pain", detail: "Pain when lifting or moving your arm", icon: HeartPulse },
-  { name: "Slip disc", label: "Slip disc or disc problem", detail: "Back or leg pain related to a disc", icon: Activity },
-  { name: "Sports injury", label: "Sports or muscle injury", detail: "Pain after exercise, sport or an accident", icon: Dumbbell },
-  { name: "Stroke rehabilitation", label: "Weakness after a stroke", detail: "Difficulty moving, walking or using your hand", icon: Brain },
-  { name: "Post-surgery rehabilitation", label: "Recovery after an operation", detail: "Help to move safely and regain strength", icon: Stethoscope },
-  { name: "Other", label: "Something else", detail: "I cannot find my problem here", icon: Info },
+    {
+    name: "Sciatica",
+    label: "Back pain that travels into the leg",
+    detail: "Often called sciatica",
+    icon: Footprints,
+  },
+    {
+    name: "Lower back pain",
+    label: "Lower back pain",
+    detail: "Pain or stiffness around your waist",
+    icon: Activity,
+  },
+    {
+    name: "Neck pain",
+    label: "Neck pain",
+    detail: "Pain, stiffness or headaches",
+    icon: Stethoscope,
+  },
+    {
+    name: "Knee pain",
+    label: "Knee pain",
+    detail: "Pain when walking, bending or using stairs",
+    icon: Bone,
+  },
+    {
+    name: "Shoulder pain",
+    label: "Shoulder pain",
+    detail: "Pain when lifting or moving your arm",
+    icon: HeartPulse,
+  },
+    {
+    name: "Slip disc",
+    label: "Slip disc or disc problem",
+    detail: "Back or leg pain related to a disc",
+    icon: Activity,
+  },
+    {
+    name: "Sports injury",
+    label: "Sports or muscle injury",
+    detail: "Pain after exercise, sport or an accident",
+    icon: Dumbbell,
+  },
+    {
+    name: "Stroke rehabilitation",
+    label: "Weakness after a stroke",
+    detail: "Difficulty moving, walking or using your hand",
+    icon: Brain,
+  },
+    {
+    name: "Post-surgery rehabilitation",
+    label: "Recovery after an operation",
+    detail: "Help to move safely and regain strength",
+    icon: Stethoscope,
+  },
+    {
+    name: "Other",
+    label: "Something else",
+    detail: "I cannot find my problem here",
+    icon: Info,
+  },
 ] satisfies { name: string; label: string; detail: string; icon: LucideIcon }[];
 
 const controlClass =
@@ -109,7 +159,8 @@ export function ConditionFirstBookingWizard({
   const [started, setStarted] = useState(false);
 
   const isSciatica = condition === "Sciatica";
-  const selectedConditionLabel = CONDITIONS.find((item) => item.name === condition)?.label ?? condition;
+  const selectedConditionLabel =
+    CONDITIONS.find((item) => item.name === condition)?.label ?? condition;
   const needsUrgentAssessment = isSciatica && redFlag === "Yes";
   const summary = useMemo(() => {
     const answers = [
