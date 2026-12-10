@@ -12,11 +12,14 @@ test("booking route targets local physiotherapy appointment intent without chang
   assert.ok(route.includes("Book Your Physiotherapy Appointment in Multan"));
   assert.ok(route.includes("Book a physiotherapy appointment in Multan with PainFix."));
   assert.ok(route.includes("<ConditionFirstBookingWizard"));
-  assert.ok(route.includes("Clinic Visit"));
-  assert.ok(route.includes("Home Visit"));
-  assert.ok(route.includes("Online Consultation"));
+  assert.ok(route.includes("Visit our clinic"));
+  assert.ok(route.includes("Visit me at home"));
+  assert.ok(route.includes("Talk to us online"));
   assert.ok(!route.includes("Choose your appointment"));
   assert.ok(route.includes("aria-pressed={selected}"));
+  assert.ok(route.includes("serviceImages[\"manual-therapy\"]"));
+  assert.ok(route.includes("serviceImages[\"home-physiotherapy\"]"));
+  assert.ok(route.includes("serviceImages[\"posture-ergonomic-assessment\"]"));
 });
 
 test("condition intake is carried into both existing booking submission paths", () => {
