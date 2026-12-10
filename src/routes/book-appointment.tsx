@@ -90,8 +90,8 @@ function BookAppointmentPage() {
                 </>
               ) : (
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  Consultation hours have not been published for this clinician yet. Contact
-                  PainFix to confirm available times before submitting your request.
+                  Consultation hours have not been published for this clinician yet. Contact PainFix
+                  to confirm available times before submitting your request.
                 </p>
               )}
             </section>
