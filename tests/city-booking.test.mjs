@@ -140,7 +140,7 @@ test("booking form submits directly to WhatsApp rather than a secondary preparat
   );
   assert.match(
     component,
-    /window\.location\.assign\(bookingWhatsAppUrl\(city, values, WHATSAPP_URL, service\)\)/,
+    /window\.location\.assign\(bookingWhatsAppUrl\(city, values, (?:whatsappUrl \?\? WHATSAPP_URL|WHATSAPP_URL), service\)\)/,
   );
   assert.match(component, /Send booking request on WhatsApp/);
   assert.doesNotMatch(component, /type="date"|type="time"|Preferred date|Preferred time/);
