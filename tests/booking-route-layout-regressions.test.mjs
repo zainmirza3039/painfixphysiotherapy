@@ -36,5 +36,5 @@ test("booking hero links to the appointment enquiry without asking the patient t
   assert.ok(booking.includes("imageAlt"));
   assert.ok(booking.includes("loading=\"lazy\""));
   assert.ok(booking.includes("Multan"));
-  assert.ok(booking.includes("home visit"));
+  assert.ok(booking.includes("home physiotherapy"));
 });
