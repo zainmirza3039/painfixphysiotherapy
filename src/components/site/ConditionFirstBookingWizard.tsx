@@ -6,7 +6,6 @@ import {
   Bone,
   Brain,
   Check,
-  Clock3,
   Dumbbell,
   Footprints,
   HeartPulse,
@@ -19,17 +18,17 @@ import { CityBookingForm } from "./CityBookingForm";
 import type { BookingService } from "@/lib/city-booking";
 
 const CONDITIONS = [
-  { name: "Sciatica", detail: "Back pain travelling into the leg", icon: Footprints },
-  { name: "Lower back pain", detail: "Lumbar pain and stiffness", icon: Activity },
-  { name: "Neck pain", detail: "Neck pain, tightness or headaches", icon: Stethoscope },
-  { name: "Knee pain", detail: "Knee pain, mobility or stairs", icon: Bone },
-  { name: "Shoulder pain", detail: "Shoulder pain or restricted movement", icon: HeartPulse },
-  { name: "Slip disc", detail: "Disc-related back or leg symptoms", icon: Activity },
-  { name: "Sports injury", detail: "Injury, return to sport or performance", icon: Dumbbell },
-  { name: "Stroke rehabilitation", detail: "Movement, balance and daily function", icon: Brain },
-  { name: "Post-surgery rehabilitation", detail: "Recovery after an operation", icon: Stethoscope },
-  { name: "Other", detail: "Something not listed here", icon: Info },
-] satisfies { name: string; detail: string; icon: LucideIcon }[];
+  { name: "Sciatica", label: "Back pain that travels into the leg", detail: "Often called sciatica", icon: Footprints },
+  { name: "Lower back pain", label: "Lower back pain", detail: "Pain or stiffness around your waist", icon: Activity },
+  { name: "Neck pain", label: "Neck pain", detail: "Pain, stiffness or headaches", icon: Stethoscope },
+  { name: "Knee pain", label: "Knee pain", detail: "Pain when walking, bending or using stairs", icon: Bone },
+  { name: "Shoulder pain", label: "Shoulder pain", detail: "Pain when lifting or moving your arm", icon: HeartPulse },
+  { name: "Slip disc", label: "Slip disc or disc problem", detail: "Back or leg pain related to a disc", icon: Activity },
+  { name: "Sports injury", label: "Sports or muscle injury", detail: "Pain after exercise, sport or an accident", icon: Dumbbell },
+  { name: "Stroke rehabilitation", label: "Weakness after a stroke", detail: "Difficulty moving, walking or using your hand", icon: Brain },
+  { name: "Post-surgery rehabilitation", label: "Recovery after an operation", detail: "Help to move safely and regain strength", icon: Stethoscope },
+  { name: "Other", label: "Something else", detail: "I cannot find my problem here", icon: Info },
+] satisfies { name: string; label: string; detail: string; icon: LucideIcon }[];
 
 const controlClass =
   "min-h-12 w-full rounded-xl border border-input bg-background px-4 py-3 text-sm text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
@@ -76,54 +75,20 @@ function ChoiceGroup({
 }
 
 function StepProgress({ step }: { step: 1 | 2 | 3 }) {
-  const steps = [
-    { number: 1, label: "Your concern" },
-    { number: 2, label: "Health details" },
-    { number: 3, label: "Appointment" },
-  ] as const;
-
   return (
-    <div className="mb-7">
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <p className="text-sm font-semibold text-foreground">
-          Step {step} <span className="font-normal text-muted-foreground">of 3</span>
-        </p>
-        <p className="text-xs font-medium text-muted-foreground">
-          {step === 1
-            ? "Let's get started"
-            : step === 2
-              ? "A little more about you"
-              : "Almost there"}
-        </p>
+    <div className="mb-6">
+      <div className="mb-2 flex items-center justify-between text-xs text-muted-foreground">
+        <span>Step {step} of 3</span>
+        <span>{step === 1 ? "Your concern" : step === 2 ? "A few details" : "Appointment"}</span>
       </div>
-      <div className="mb-4 flex gap-1.5" aria-hidden="true">
-        {steps.map((item) => (
+      <div className="flex gap-1.5" aria-hidden="true">
+        {[1, 2, 3].map((item) => (
           <span
-            key={item.number}
-            className={`h-1.5 flex-1 rounded-full transition-colors duration-300 ${item.number <= step ? "bg-secondary" : "bg-muted"}`}
+            key={item}
+            className={`h-1.5 flex-1 rounded-full ${item <= step ? "bg-secondary" : "bg-muted"}`}
           />
         ))}
       </div>
-      <ol className="grid grid-cols-3 gap-2">
-        {steps.map((item) => {
-          const complete = item.number < step;
-          const active = item.number === step;
-          return (
-            <li key={item.number} className="flex min-w-0 items-center gap-2">
-              <span
-                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-colors ${complete ? "bg-secondary text-secondary-foreground" : active ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}
-              >
-                {complete ? <Check className="h-3.5 w-3.5" /> : item.number}
-              </span>
-              <span
-                className={`truncate text-[11px] font-medium sm:text-xs ${active ? "text-foreground" : "text-muted-foreground"}`}
-              >
-                {item.label}
-              </span>
-            </li>
-          );
-        })}
-      </ol>
     </div>
   );
 }
@@ -144,6 +109,7 @@ export function ConditionFirstBookingWizard({
   const [started, setStarted] = useState(false);
 
   const isSciatica = condition === "Sciatica";
+  const selectedConditionLabel = CONDITIONS.find((item) => item.name === condition)?.label ?? condition;
   const needsUrgentAssessment = isSciatica && redFlag === "Yes";
   const summary = useMemo(() => {
     const answers = [
@@ -179,25 +145,13 @@ export function ConditionFirstBookingWizard({
     <div className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-[0_18px_55px_-32px_rgba(3,46,97,0.35)]">
       <div className="h-1 w-full bg-gradient-to-r from-primary via-primary to-secondary" />
       <div className="p-4 sm:p-7 lg:p-8">
-        <div className="mb-6 flex items-start gap-3 sm:mb-7">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-            <Stethoscope className="h-5 w-5" aria-hidden="true" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-secondary">
-              PainFix · Patient intake
-            </p>
-            <h2 className="mt-1 font-heading text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-              Let's plan your care
-            </h2>
-            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-              A few quick steps help our physiotherapy team understand what you need.
-            </p>
-          </div>
-          <div className="hidden items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs font-medium text-muted-foreground sm:flex">
-            <Clock3 className="h-3.5 w-3.5" aria-hidden="true" />
-            About 2 minutes
-          </div>
+        <div className="mb-5">
+          <h2 className="font-heading text-lg font-bold tracking-tight text-foreground sm:text-xl">
+            Tell us what you need help with
+          </h2>
+          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+            You do not need to know the medical name. Choose the option that sounds closest.
+          </p>
         </div>
 
         <StepProgress step={step} />
@@ -244,14 +198,14 @@ export function ConditionFirstBookingWizard({
           <fieldset className="space-y-4">
             <div>
               <legend className="font-heading text-lg font-bold text-foreground sm:text-xl">
-                What would you like help with?
+                Which problem sounds closest?
               </legend>
               <p className="mt-1 text-sm text-muted-foreground">
-                Select the main concern. You can share more details in the next step.
+                Choose the closest match. You can explain in your own words later.
               </p>
             </div>
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-              {CONDITIONS.map(({ name, detail, icon: Icon }) => (
+              {CONDITIONS.map(({ name, label, detail, icon: Icon }) => (
                 <button
                   key={name}
                   type="button"
@@ -262,7 +216,7 @@ export function ConditionFirstBookingWizard({
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-semibold text-foreground">{name}</span>
+                    <span className="block text-sm font-semibold text-foreground">{label}</span>
                     <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">
                       {detail}
                     </span>
@@ -276,7 +230,7 @@ export function ConditionFirstBookingWizard({
             </div>
             <p className="flex items-center gap-2 border-t border-border pt-4 text-xs text-muted-foreground">
               <ShieldAlert className="h-4 w-4 shrink-0 text-secondary" aria-hidden="true" />
-              Not sure? Choose “Other”. Our team can help clarify your concern.
+              Not sure? Choose “Something else”. We can help you.
             </p>
           </fieldset>
         ) : (
@@ -284,7 +238,7 @@ export function ConditionFirstBookingWizard({
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <h3 className="font-heading text-lg font-bold text-foreground sm:text-xl">
-                  A few details about {condition.toLowerCase()}
+                  A few details about {selectedConditionLabel.toLowerCase()}
                 </h3>
                 <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted-foreground">
                   These answers help the clinical team understand your enquiry. They do not provide
