@@ -157,11 +157,17 @@ export function DoctorProfile({ doc }: { doc: TeamMember }) {
       )}
 
       {doc.consultationHoursEnabled && (doc.consultationHours?.length ?? 0) > 0 && (
-        <section\n          className="border-b border-border bg-background py-8 sm:py-10"\n          aria-labelledby="doctor-consultation-hours"\n        >
+        <section
+          className="border-b border-border bg-background py-8 sm:py-10"
+          aria-labelledby="doctor-consultation-hours"
+        >
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <Reveal anim="up">
               <div className="border-l-4 border-brand-green bg-card px-5 py-4 sm:px-6">
-                <h2\n                  id="doctor-consultation-hours"\n                  className="flex items-center gap-2 font-heading text-xl font-bold text-foreground"\n                >
+                <h2
+                  id="doctor-consultation-hours"
+                  className="flex items-center gap-2 font-heading text-xl font-bold text-foreground"
+                >
                   <Clock className="h-5 w-5 text-primary" /> Consultation Hours
                 </h2>
                 <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted-foreground">
@@ -169,7 +175,9 @@ export function DoctorProfile({ doc }: { doc: TeamMember }) {
                     <li key={hours}>{hours}</li>
                   ))}
                 </ul>
-                <p className="mt-3 text-xs text-muted-foreground">\n                  Please contact the clinician to confirm availability before visiting.\n                </p>
+                <p className="mt-3 text-xs text-muted-foreground">
+                  Please contact the clinician to confirm availability before visiting.
+                </p>
               </div>
             </Reveal>
           </div>
