@@ -28,6 +28,9 @@ export interface TeamMember {
   whatsapp: string;
   /** Years of professional experience when supplied by the managed profile. */
   yearsExperience?: number | null;
+  /** Per-clinician hours are hidden unless explicitly enabled and populated. */
+  consultationHoursEnabled?: boolean;
+  consultationHours?: string[];
   /** Profile-page content. */
   profile: {
     metaTitle: string;
