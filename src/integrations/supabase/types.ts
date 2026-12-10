@@ -278,6 +278,8 @@ export type Database = {
           training?: string[];
           research?: string[];
           years_experience?: number | null;
+          consultation_hours_enabled?: boolean;
+          consultation_hours?: string[];
         };
         Relationships: [
           {
