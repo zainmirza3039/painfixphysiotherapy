@@ -204,6 +204,8 @@ export type Database = {
           training: string[];
           research: string[];
           years_experience: number | null;
+          consultation_hours_enabled: boolean;
+          consultation_hours: string[];
         };
         Insert: {
           approach?: string[];
@@ -239,6 +241,8 @@ export type Database = {
           training?: string[];
           research?: string[];
           years_experience?: number | null;
+          consultation_hours_enabled?: boolean;
+          consultation_hours?: string[];
         };
         Update: {
           approach?: string[];
