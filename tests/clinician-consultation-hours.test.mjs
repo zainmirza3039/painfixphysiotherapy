@@ -21,7 +21,7 @@ test("consultation hours default to disabled and empty; no schedule is fabricate
   const payload = clinicianFormToInput(emptyClinicianForm(), null);
   assert.equal(payload.consultation_hours_enabled, false);
   assert.deepEqual(payload.consultation_hours, []);
-  const parsed = clinicianProfileInputSchema.safeParse(payload);
+  const parsed = clinicianProfileInputSchema.safeParse({ ...base(), ...payload, slug: "dr-hours-test", name: "Dr. Hours Test", full_name: "Dr. Hours Test PT", designation: "Physiotherapist", professional_title: "Physiotherapist", credentials: "DPT" });
   assert.equal(parsed.success, true);
 });
 
