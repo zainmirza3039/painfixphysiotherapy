@@ -116,7 +116,9 @@ function BookAppointmentPage() {
                     </span>
                     <span
                       className={`mt-1 h-4 w-4 shrink-0 rounded-full border-2 ${
-                        selected ? "border-primary bg-primary ring-2 ring-primary/15" : "border-muted-foreground/40"
+                        selected
+                          ? "border-primary bg-primary ring-2 ring-primary/15"
+                          : "border-muted-foreground/40"
                       }`}
                       aria-hidden="true"
                     />
