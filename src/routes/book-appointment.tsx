@@ -39,13 +39,21 @@ function BookAppointmentPage() {
   return (
     <PageLayout>
       <PageHero
-        eyebrow={selectedClinician ? `Booking with ${selectedClinician.name}` : "Find the right care"}
-        title={selectedClinician ? `Book an appointment with ${selectedClinician.name}` : "Your city. Your way to better movement."}
+        eyebrow={
+          selectedClinician ? `Booking with ${selectedClinician.name}` : "Find the right care"
+        }
+        title={
+          selectedClinician
+            ? `Book an appointment with ${selectedClinician.name}`
+            : "Your city. Your way to better movement."
+        }
         image={serviceImages["home-physiotherapy"]}
         imageAlt="Physiotherapist delivering an individualised physiotherapy session"
-        subtitle={selectedClinician
-          ? "Review this clinician's published consultation hours, then share your appointment request."
-          : "Book a Multan clinic appointment or home visit, or enquire about online physiotherapy consultation availability. Start by choosing your city."}
+        subtitle={
+          selectedClinician
+            ? "Review this clinician's published consultation hours, then share your appointment request."
+            : "Book a Multan clinic appointment or home visit, or enquire about online physiotherapy consultation availability. Start by choosing your city."
+        }
         icon={<CalendarCheck className="h-7 w-7" aria-hidden="true" />}
         crumbs={[
           { label: "Home", path: "/" },
@@ -89,18 +97,20 @@ function BookAppointmentPage() {
             </section>
           )}
           <h2 className="mb-4 font-heading text-xl font-semibold text-foreground">
-            {selectedClinician ? `Request an appointment with ${selectedClinician.name}` : "Start your appointment enquiry"}
+            {selectedClinician
+              ? `Request an appointment with ${selectedClinician.name}`
+              : "Start your appointment enquiry"}
           </h2>
           <div className="rounded-xl border border-border bg-card p-4 shadow-soft sm:p-7">
             <ConditionFirstBookingWizard
-            initialCity={city}
-            initialService={service}
-            whatsappUrl={
-              selectedClinician?.whatsapp
-                ? `https://wa.me/${selectedClinician.whatsapp}`
-                : undefined
-            }
-          />
+              initialCity={city}
+              initialService={service}
+              whatsappUrl={
+                selectedClinician?.whatsapp
+                  ? `https://wa.me/${selectedClinician.whatsapp}`
+                  : undefined
+              }
+            />
           </div>
           <aside className="mt-6 flex flex-wrap items-center gap-4 text-sm">
             <span>Need help choosing?</span>
