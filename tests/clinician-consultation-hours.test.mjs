@@ -29,7 +29,7 @@ test("consultation hours survive admin form round-trip and remain clinician-spec
   const profile = { ...base(), consultation_hours_enabled: true, consultation_hours: ["Monday: 2:00 PM–5:00 PM", "Thursday: 3:00 PM–6:00 PM"] };
   const form = clinicianProfileToForm(profile);
   assert.equal(form.consultationHoursEnabled, true);
-  assert.equal(form.consultationHoursText, profile.consultation_hours.join("\\n"));
+  assert.equal(form.consultationHoursText, profile.consultation_hours.join("\n"));
   const payload = clinicianFormToInput(form, null);
   assert.equal(payload.consultation_hours_enabled, true);
   assert.deepEqual(payload.consultation_hours, profile.consultation_hours);
@@ -55,8 +55,8 @@ test("public profile renders consultation hours only when enabled and populated;
 test("consultation-hours migration is additive and defaults existing clinicians to hidden", async () => {
   const sql = await readFile(new URL("supabase/migrations/20261210210000_add_clinician_consultation_hours.sql", repo), "utf8");
   assert.match(sql, /ADD COLUMN IF NOT EXISTS consultation_hours_enabled boolean NOT NULL DEFAULT false/);
-  assert.match(sql, /ADD COLUMN IF NOT EXISTS consultation_hours text\\[\\] NOT NULL DEFAULT '\\{\\}'::text\\[\\]/);
-  assert.match(sql, /CHECK \\(cardinality\\(consultation_hours\\) <= 14\\)/);
-  assert.match(sql, /BEGIN;[\\s\\S]*COMMIT;/);
-  assert.doesNotMatch(sql, /DROP TABLE|DELETE FROM|UPDATE public\\.clinician_profiles/i);
+  assert.ok(sql.includes("ADD COLUMN IF NOT EXISTS consultation_hours text[] NOT NULL DEFAULT '{}'::text[]"));
+  assert.ok(sql.includes("CHECK (cardinality(consultation_hours) <= 14)"));
+  assert.ok(sql.includes("BEGIN;") && sql.includes("COMMIT;"));
+  assert.doesNotMatch(sql, /DROP TABLE|DELETE FROM|UPDATE public\.clinician_profiles/i);
 });
