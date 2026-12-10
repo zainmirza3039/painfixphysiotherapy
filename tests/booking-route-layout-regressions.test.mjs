@@ -37,4 +37,8 @@ test("booking hero links to the appointment enquiry without asking the patient t
   assert.ok(booking.includes('loading="lazy"'));
   assert.ok(booking.includes("Multan"));
   assert.ok(booking.includes("home physiotherapy"));
+  assert.ok(booking.includes("38eeb31e-b843-479d-813c-b6d0c2d39a5b-285388.jpg"));
+  assert.ok(booking.includes("f8642de4-7586-4026-8b5a-cb57628813f0-285387.jpg"));
+  assert.ok(booking.includes("c394dee6-c8ed-44dc-9cee-88b362d11dca-285382.jpg"));
+  assert.ok(!booking.includes("serviceImages["));
 });
