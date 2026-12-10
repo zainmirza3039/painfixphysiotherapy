@@ -97,6 +97,7 @@ function BookAppointmentPage() {
             <ConditionFirstBookingWizard
               initialCity={city}
               initialService={service}
+              // Preserve the selected clinician's direct WhatsApp handoff.
               whatsappUrl={
                 selectedClinician?.whatsapp
                   ? `https://wa.me/${selectedClinician.whatsapp}`
