@@ -89,18 +89,20 @@ function BookAppointmentPage() {
             </section>
           )}
           <h2 className="mb-4 font-heading text-xl font-semibold text-foreground">
-            {selectedClinician ? `Request an appointment with ${selectedClinician.name}` : "Start your appointment enquiry"}
+            {selectedClinician
+              ? `Request an appointment with ${selectedClinician.name}`
+              : "Start your appointment enquiry"}
           </h2>
           <div className="rounded-xl border border-border bg-card p-4 shadow-soft sm:p-7">
             <ConditionFirstBookingWizard
-            initialCity={city}
-            initialService={service}
-            whatsappUrl={
-              selectedClinician?.whatsapp
-                ? `https://wa.me/${selectedClinician.whatsapp}`
-                : undefined
-            }
-          />
+              initialCity={city}
+              initialService={service}
+              whatsappUrl={
+                selectedClinician?.whatsapp
+                  ? `https://wa.me/${selectedClinician.whatsapp}`
+                  : undefined
+              }
+            />
           </div>
           <aside className="mt-6 flex flex-wrap items-center gap-4 text-sm">
             <span>Need help choosing?</span>
