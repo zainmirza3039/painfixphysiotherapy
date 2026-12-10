@@ -37,6 +37,51 @@ test("query prefills reject unknown cities and illegal city/service combinations
     service: "home_visit",
   });
 });
+test("clinician profile booking links preserve a validated clinician slug", () => {
+  assert.deepEqual(
+    parseBookingSearch({
+      city: "multan",
+      service: "clinic",
+      clinician: "dr-wasim-sajjad",
+    }),
+    {
+      city: "multan",
+      service: "clinic",
+      clinician: "dr-wasim-sajjad",
+    },
+  );
+  assert.deepEqual(parseBookingSearch({ clinician: "../admin" }), {});
+  assert.deepEqual(parseBookingSearch({ clinician: "x".repeat(101) }), {});
+});
+
+test("clinician profile booking displays only the selected clinician's published hours", () => {
+  const profile = readFileSync(
+    new URL("../src/components/site/DoctorProfile.tsx", import.meta.url),
+    "utf8",
+  );
+  const booking = readFileSync(
+    new URL("../src/routes/book-appointment.tsx", import.meta.url),
+    "utf8",
+  );
+  assert.match(profile, /search=\{\{ city: "multan", service: "clinic", clinician: doc\.slug \}\}/);
+  assert.match(booking, /getPublicClinicianBySlug\(deps\.clinicianSlug\)/);
+  assert.match(booking, /selectedClinician\?\.consultationHoursEnabled/);
+  assert.match(booking, /selectedClinician\?\.consultationHours/);
+  assert.match(booking, /https:\/\/wa\.me\/\$\{selectedClinician\.whatsapp\}/);
+  const wizard = readFileSync(
+    new URL("../src/components/site/ConditionFirstBookingWizard.tsx", import.meta.url),
+    "utf8",
+  );
+  const form = readFileSync(
+    new URL("../src/components/site/CityBookingForm.tsx", import.meta.url),
+    "utf8",
+  );
+  assert.match(wizard, /whatsappUrl=\{whatsappUrl\}/);
+  assert.match(form, /bookingWhatsAppUrl\(city, values, whatsappUrl \?\? WHATSAPP_URL, service\)/);
+  assert.match(booking, /Consultation hours have not been published for this clinician yet/);
+  assert.match(booking, /confirmed only after the clinic responds/);
+});
+
 test("enquiry validation requires contact and condition details; date and time are optional", () => {
   assert.equal(validateBookingDetails(values, "2026-10-21"), null);
   for (const field of ["full_name", "phone", "medical_condition"])
@@ -95,7 +140,7 @@ test("booking form submits directly to WhatsApp rather than a secondary preparat
   );
   assert.match(
     component,
-    /window\.location\.assign\(bookingWhatsAppUrl\(city, values, WHATSAPP_URL, service\)\)/,
+    /window\.location\.assign\(bookingWhatsAppUrl\(city, values, (?:whatsappUrl \?\? WHATSAPP_URL|WHATSAPP_URL), service\)\)/,
   );
   assert.match(component, /Send booking request on WhatsApp/);
   assert.doesNotMatch(component, /type="date"|type="time"|Preferred date|Preferred time/);

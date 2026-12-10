@@ -22,11 +22,13 @@ export function CityBookingForm({
   initialService,
   initialCondition,
   intakeSummary,
+  whatsappUrl,
 }: {
   initialCity?: BookingCity;
   initialService?: BookingService;
   initialCondition?: string;
   intakeSummary?: string;
+  whatsappUrl?: string;
 }) {
   const [city, setCity] = useState<BookingCity | "">(initialCity ?? "");
   const [service, setService] = useState<BookingService | "">(initialService ?? "");
@@ -103,6 +105,7 @@ export function CityBookingForm({
               service={service}
               initialCondition={initialCondition}
               intakeSummary={intakeSummary}
+              whatsappUrl={whatsappUrl}
             />
           )}
         </section>
@@ -115,11 +118,13 @@ function ConsultationDetailsForm({
   service,
   initialCondition,
   intakeSummary,
+  whatsappUrl,
 }: {
   city: BookingCity;
   service: BookingService;
   initialCondition?: string;
   intakeSummary?: string;
+  whatsappUrl?: string;
 }) {
   const [values, setValues] = useState<HomeVisitFormValues>({
     full_name: "",
@@ -147,7 +152,7 @@ function ConsultationDetailsForm({
       return;
     }
     trackBookingRequestHandoff(city, service);
-    window.location.assign(bookingWhatsAppUrl(city, values, WHATSAPP_URL, service));
+    window.location.assign(bookingWhatsAppUrl(city, values, whatsappUrl ?? WHATSAPP_URL, service));
   }
   return (
     <form onSubmit={submit} className="grid min-w-0 gap-4 sm:grid-cols-2">

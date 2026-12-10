@@ -93,6 +93,17 @@ export function DoctorProfile({ doc }: { doc: TeamMember }) {
                 </p>
               )}
               <div className="mt-7 flex flex-wrap gap-3">
+                {!onlineOnly && (
+                  <Link
+                    to="/book-appointment"
+                    search={{ city: "multan", service: "clinic", clinician: doc.slug }}
+                    aria-label={`Book an appointment with ${doc.name}`}
+                    className="inline-flex min-h-12 items-center gap-2 bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  >
+                    <Clock className="h-4 w-4" />
+                    Book with {doc.name}
+                  </Link>
+                )}
                 {whatsappUrl && (
                   <a
                     href={whatsappUrl}

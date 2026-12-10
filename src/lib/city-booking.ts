@@ -34,12 +34,23 @@ export function bookingServices(city: BookingCity | "") {
 export function parseBookingSearch(search: Record<string, unknown>): {
   city?: BookingCity;
   service?: BookingService;
+  clinician?: string;
 } {
   const city = BOOKING_CITIES.find((entry) => entry.value === search.city)?.value;
   const service = city
     ? bookingServices(city).find((entry) => entry.value === search.service)?.value
     : undefined;
-  return { ...(city ? { city } : {}), ...(service ? { service } : {}) };
+  const clinician =
+    typeof search.clinician === "string" &&
+    search.clinician.length <= 100 &&
+    /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(search.clinician)
+      ? search.clinician
+      : undefined;
+  return {
+    ...(city ? { city } : {}),
+    ...(service ? { service } : {}),
+    ...(clinician ? { clinician } : {}),
+  };
 }
 export function validateBookingDetails(
   values: HomeVisitFormValues,

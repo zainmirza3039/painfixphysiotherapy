@@ -21,9 +21,11 @@ const controlClass =
 export function ConditionFirstBookingWizard({
   initialCity,
   initialService,
+  whatsappUrl,
 }: {
   initialCity?: BookingCity;
   initialService?: BookingService;
+  whatsappUrl?: string;
 }) {
   const [condition, setCondition] = useState("");
   const [duration, setDuration] = useState("");
@@ -88,6 +90,7 @@ export function ConditionFirstBookingWizard({
           initialService={initialService}
           initialCondition={condition}
           intakeSummary={summary}
+          whatsappUrl={whatsappUrl}
         />
       </div>
     );
