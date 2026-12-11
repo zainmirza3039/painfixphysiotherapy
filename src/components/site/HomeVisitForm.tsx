@@ -27,9 +27,11 @@ const createInitialValues = (condition = "", intakeSummary = ""): HomeVisitFormV
 export function HomeVisitForm({
   initialCondition = "",
   intakeSummary = "",
+  whatsappUrl,
 }: {
   initialCondition?: string;
   intakeSummary?: string;
+  whatsappUrl?: string;
 }) {
   const { t } = useI18n();
   const f = t.homeVisit.form;
@@ -83,7 +85,7 @@ export function HomeVisitForm({
       if (result.status === "error") {
         console.error("Home visit request could not be saved:", result.error);
         trackBookingRequestHandoff("multan", "home_visit");
-        window.location.assign(bookingWhatsAppUrl("multan", values, WHATSAPP_URL, "home_visit"));
+        window.location.assign(bookingWhatsAppUrl("multan", values, whatsappUrl ?? WHATSAPP_URL, "home_visit"));
         return;
       }
 
@@ -97,11 +99,11 @@ export function HomeVisitForm({
         transport_type: "beacon",
       });
       trackBookingRequestHandoff("multan", "home_visit");
-      window.location.assign(bookingWhatsAppUrl("multan", values, WHATSAPP_URL, "home_visit"));
+      window.location.assign(bookingWhatsAppUrl("multan", values, whatsappUrl ?? WHATSAPP_URL, "home_visit"));
     } catch (error) {
       console.error("Home visit request could not be saved:", error);
       trackBookingRequestHandoff("multan", "home_visit");
-      window.location.assign(bookingWhatsAppUrl("multan", values, WHATSAPP_URL, "home_visit"));
+      window.location.assign(bookingWhatsAppUrl("multan", values, whatsappUrl ?? WHATSAPP_URL, "home_visit"));
     } finally {
       setSubmitting(false);
     }
