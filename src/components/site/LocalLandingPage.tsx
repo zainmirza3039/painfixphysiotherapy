@@ -79,7 +79,7 @@ export function LocalLandingPage({
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <Link
               to="/book-appointment"
-              search={{ city: "multan", service: "clinic" }}
+              search={{ service: "clinic" }}
               className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 text-center text-sm font-semibold text-primary-foreground shadow-card transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 sm:w-auto"
             >
               <CalendarCheck className="h-4 w-4" aria-hidden="true" />
