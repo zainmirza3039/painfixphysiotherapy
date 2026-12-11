@@ -137,6 +137,6 @@ test("booking delegates Multan home visits to existing form and never inserts on
   assert.match(home, /home_visit_requests/);
   assert.match(
     home,
-    /window\.location\.assign\(\s*bookingWhatsAppUrl\("multan", values, whatsappUrl \?\? WHATSAPP_URL, "home_visit"\)\s*\)/,
+    /window\.location\.assign\(\s*bookingWhatsAppUrl\("multan", values, whatsappUrl \?\? WHATSAPP_URL, "home_visit"\),\s*\)/,
   );
 });
