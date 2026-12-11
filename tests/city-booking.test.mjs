@@ -125,6 +125,7 @@ test("booking delegates Multan home visits to existing form and never inserts on
   );
   assert.match(component, /service === "home_visit"/);
   assert.match(component, /<HomeVisitForm/);
+  assert.match(component, /whatsappUrl=\{whatsappUrl\}/);
   assert.match(component, /createSingleSubmissionGuard/);
   assert.match(component, /Send booking request on WhatsApp/);
   assert.doesNotMatch(component, /\.insert\(|home_visit_requests/);
@@ -136,6 +137,6 @@ test("booking delegates Multan home visits to existing form and never inserts on
   assert.match(home, /home_visit_requests/);
   assert.match(
     home,
-    /window\.location\.assign\(bookingWhatsAppUrl\("multan", values, WHATSAPP_URL, "home_visit"\)\)/,
+    /window\.location\.assign\(bookingWhatsAppUrl\("multan", values, (?:whatsappUrl \?\? WHATSAPP_URL|WHATSAPP_URL), "home_visit"\)\)/,
   );
 });
