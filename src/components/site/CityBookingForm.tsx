@@ -2,12 +2,10 @@ import { useRef, useState, type FormEvent } from "react";
 import { HomeVisitForm } from "./HomeVisitForm";
 import { WHATSAPP_URL } from "./constants";
 import {
-  BOOKING_CITIES,
   bookingServices,
   bookingWhatsAppUrl,
   createSingleSubmissionGuard,
   validateBookingDetails,
-  type BookingCity,
   type BookingService,
 } from "@/lib/city-booking";
 import type { HomeVisitFormValues } from "@/lib/home-visit-form";
@@ -18,49 +16,22 @@ const inputClass =
 const actionClass =
   "inline-flex min-h-12 items-center justify-center rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2";
 export function CityBookingForm({
-  initialCity,
   initialService,
   initialCondition,
   intakeSummary,
   whatsappUrl,
 }: {
-  initialCity?: BookingCity;
   initialService?: BookingService;
   initialCondition?: string;
   intakeSummary?: string;
   whatsappUrl?: string;
 }) {
-  const [city, setCity] = useState<BookingCity | "">(initialCity ?? "");
   const [service, setService] = useState<BookingService | "">(initialService ?? "");
   return (
     <div className="space-y-7">
-      <fieldset className="space-y-3">
-        <legend className="font-heading text-xl font-semibold">3. Choose your city</legend>
-        <div className="grid gap-3 sm:grid-cols-3">
-          {BOOKING_CITIES.map((entry) => (
-            <label
-              key={entry.value}
-              className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border p-4 text-sm font-semibold ${city === entry.value ? "border-secondary bg-accent" : "border-border"}`}
-            >
-              <input
-                type="radio"
-                name="booking-city"
-                value={entry.value}
-                checked={city === entry.value}
-                onChange={() => {
-                  setCity(entry.value);
-                  setService("");
-                }}
-                className="h-4 w-4 accent-primary"
-              />
-              {entry.label}
-            </label>
-          ))}
-        </div>
-      </fieldset>
-      {city && (
+      {!initialService && (
         <fieldset className="space-y-3">
-          <legend className="font-heading text-xl font-semibold">4. Choose your service</legend>
+          <legend className="font-heading text-xl font-semibold">Choose a service</legend>
           <label htmlFor="booking-service" className="sr-only">
             Service
           </label>
@@ -71,37 +42,27 @@ export function CityBookingForm({
             className={inputClass}
           >
             <option value="">Select a service</option>
-            {bookingServices(city).map((entry) => (
+            {bookingServices("multan").map((entry) => (
               <option key={entry.value} value={entry.value}>
                 {entry.label}
               </option>
             ))}
           </select>
-          <p className="text-sm leading-6 text-muted-foreground">
-            {city === "other"
-              ? "We can check online consultation availability for your city. Clinic appointments and home visits are offered in Multan only."
-              : "Visit the Multan clinic, request a home visit in Multan, or enquire about online availability."}
-          </p>
         </fieldset>
       )}
-      {city && service && (
-        <section
-          key={`${city}-${service}`}
-          aria-labelledby="booking-details-heading"
-          className="border-t border-border pt-7"
-        >
+      {service && (
+        <section aria-labelledby="booking-details-heading" className="border-t border-border pt-7">
           <h2 id="booking-details-heading" className="font-heading text-xl font-semibold">
-            3. Your details and preferences
+            4. Your details and preferences
           </h2>
           <p className="mt-2 mb-5 text-sm leading-6 text-muted-foreground">
             Share your contact details and reason for consultation. Our team will contact you on
             WhatsApp to discuss appointment availability. Do not upload medical reports here.
           </p>
-          {city === "multan" && service === "home_visit" ? (
-            <HomeVisitForm initialCondition={initialCondition} intakeSummary={intakeSummary} />
+          {service === "home_visit" ? (
+            <HomeVisitForm initialCondition={initialCondition} intakeSummary={intakeSummary} whatsappUrl={whatsappUrl} />
           ) : (
             <ConsultationDetailsForm
-              city={city}
               service={service}
               initialCondition={initialCondition}
               intakeSummary={intakeSummary}
@@ -114,13 +75,11 @@ export function CityBookingForm({
   );
 }
 function ConsultationDetailsForm({
-  city,
   service,
   initialCondition,
   intakeSummary,
   whatsappUrl,
 }: {
-  city: BookingCity;
   service: BookingService;
   initialCondition?: string;
   intakeSummary?: string;
@@ -151,8 +110,8 @@ function ConsultationDetailsForm({
       guard.current.release();
       return;
     }
-    trackBookingRequestHandoff(city, service);
-    window.location.assign(bookingWhatsAppUrl(city, values, whatsappUrl ?? WHATSAPP_URL, service));
+    trackBookingRequestHandoff("multan", service);
+    window.location.assign(bookingWhatsAppUrl("multan", values, whatsappUrl ?? WHATSAPP_URL, service));
   }
   return (
     <form onSubmit={submit} className="grid min-w-0 gap-4 sm:grid-cols-2">
