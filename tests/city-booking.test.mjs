@@ -37,10 +37,10 @@ test("booking query prefills accept service only and ignore legacy city paramete
   });
 });
 test("clinician booking links preserve a validated clinician slug without a city parameter", () => {
-  assert.deepEqual(
-    parseBookingSearch({ service: "clinic", clinician: "dr-wasim-sajjad" }),
-    { service: "clinic", clinician: "dr-wasim-sajjad" },
-  );
+  assert.deepEqual(parseBookingSearch({ service: "clinic", clinician: "dr-wasim-sajjad" }), {
+    service: "clinic",
+    clinician: "dr-wasim-sajjad",
+  });
   assert.deepEqual(parseBookingSearch({ clinician: "../admin" }), {});
   assert.deepEqual(parseBookingSearch({ clinician: "x".repeat(101) }), {});
   const profile = readFileSync(
