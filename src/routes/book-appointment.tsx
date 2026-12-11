@@ -116,7 +116,9 @@ function BookAppointmentPage() {
               {consultationHours.length > 0 ? (
                 <>
                   <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted-foreground">
-                    {consultationHours.map((hours) => <li key={hours}>{hours}</li>)}
+                    {consultationHours.map((hours) => (
+                      <li key={hours}>{hours}</li>
+                    ))}
                   </ul>
                   <p className="mt-3 text-xs text-muted-foreground">
                     These are the clinician's published consultation hours. Your requested
