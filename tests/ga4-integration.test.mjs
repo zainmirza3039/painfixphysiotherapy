@@ -77,7 +77,7 @@ test("booking handoff is tracked separately from a confirmed lead and excludes f
   assert.match(analytics, /handoff_destination: "whatsapp"/);
   assert.match(analytics, /transport_type: "beacon"/);
   assert.doesNotMatch(analytics, /full_name|phone|address|medical_condition|notes/);
-  assert.match(booking, /trackBookingRequestHandoff\(city, service\)/);
+  assert.match(booking, /trackBookingRequestHandoff\("multan", service\)/);
   assert.match(homeVisit, /trackBookingRequestHandoff\("multan", "home_visit"\)/);
   assert.equal(
     (homeVisit.match(/trackBookingRequestHandoff\("multan", "home_visit"\)/g) || []).length,
