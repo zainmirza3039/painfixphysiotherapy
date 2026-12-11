@@ -46,7 +46,7 @@ test("titles flagged by the 30 November crawl are concise", async () => {
   assert.ok(categoryRoute.includes("title: `${category.name} | PainFix Blog`,"));
 });
 
-test("the primary homepage title remains unchanged by secondary-page snippet cleanup", async () => {
+test("the homepage title targets the primary local commercial query", async () => {
   const homepage = await read("src/routes/index.tsx");
-  assert.ok(homepage.includes('const TITLE = "Best Physiotherapist in Multan | PainFix Clinic"'));
+  assert.ok(homepage.includes('const TITLE = "Physiotherapist in Multan | PainFix Clinic"'));
 });
