@@ -27,8 +27,6 @@ export function bookingServices(city: BookingCity | "") {
       { value: "home_visit", label: "Home visit" },
       { value: "online", label: "Online consultation enquiry" },
     ] as const;
-  if (city === "other")
-    return [{ value: "online", label: "Online consultation availability enquiry" }] as const;
   return [];
 }
 export function parseBookingSearch(search: Record<string, unknown>): {
