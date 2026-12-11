@@ -9,7 +9,7 @@ test("homepage owns the primary physiotherapist in Multan search intent", async 
   const route = await read("src/routes/index.tsx");
   const hero = (await read("src/components/site/Hero.tsx")).replace(/\s+/g, " ");
 
-  assert.match(route, /const TITLE = "Best Physiotherapist in Multan [|] PainFix Clinic"/);
+  assert.match(route, /const TITLE = "Physiotherapist in Multan [|] PainFix Clinic"/);
   assert.ok(hero.includes("home-hero__heading home-hero__heading--top"));
   assert.ok(hero.includes('Physiotherapist in <span className="home-hero__accent">Multan.'));
   assert.ok(hero.includes("Book a clinic appointment"));
@@ -52,7 +52,7 @@ test("homepage gives home physiotherapy in Multan clear secondary service intent
   const translations = await read("src/i18n/translations.ts");
   const faqs = await read("src/components/site/home-faqs.ts");
 
-  assert.match(route, /const TITLE = "Best Physiotherapist in Multan [|] PainFix Clinic"/);
+  assert.match(route, /const TITLE = "Physiotherapist in Multan [|] PainFix Clinic"/);
   assert.ok(route.includes('rel: "canonical", href: `${SITE_URL}/`'));
   assert.match(translations, /title: "Home Physiotherapy in Multan"/);
   assert.match(translations, /title: "ملتان میں گھر پر فزیوتھراپی"/);
