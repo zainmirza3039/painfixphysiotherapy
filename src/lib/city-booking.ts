@@ -32,14 +32,10 @@ export function bookingServices(city: BookingCity | "") {
   return [];
 }
 export function parseBookingSearch(search: Record<string, unknown>): {
-  city?: BookingCity;
   service?: BookingService;
   clinician?: string;
 } {
-  const city = BOOKING_CITIES.find((entry) => entry.value === search.city)?.value;
-  const service = city
-    ? bookingServices(city).find((entry) => entry.value === search.service)?.value
-    : undefined;
+  const service = bookingServices("multan").find((entry) => entry.value === search.service)?.value;
   const clinician =
     typeof search.clinician === "string" &&
     search.clinician.length <= 100 &&
@@ -47,7 +43,6 @@ export function parseBookingSearch(search: Record<string, unknown>): {
       ? search.clinician
       : undefined;
   return {
-    ...(city ? { city } : {}),
     ...(service ? { service } : {}),
     ...(clinician ? { clinician } : {}),
   };
