@@ -49,7 +49,7 @@ test("home-visit lead is recorded only after the request is successfully created
   assert.match(source, /lead_method: "home_visit_form"/);
   assert.match(
     source,
-    /if \(result\.status === "error"\)[\s\S]*?window\.location\.assign\(bookingWhatsAppUrl\("multan", values, WHATSAPP_URL, "home_visit"\)\)/,
+    /if \(result\.status === "error"\)[\s\S]*?window\.location\.assign\(bookingWhatsAppUrl\("multan", values, whatsappUrl \?\? WHATSAPP_URL, "home_visit"\)\)/,
   );
   assert.match(source, /lead_type: "home_visit"/);
   assert.doesNotMatch(source, /values\.full_name.*gtag|values\.phone.*gtag/);
