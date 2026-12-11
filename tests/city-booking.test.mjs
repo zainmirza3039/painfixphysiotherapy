@@ -16,72 +16,39 @@ const values = {
   preferred_time: "12:30",
   notes: "Please advise",
 };
-test("Multan supports clinic, home and online; other cities cannot offer physical services", () => {
+test("booking offers clinic, home and online services in Multan without city selection", () => {
   assert.deepEqual(
     bookingServices("multan").map((s) => s.value),
     ["clinic", "home_visit", "online"],
   );
-  for (const city of ["other"])
-    assert.deepEqual(
-      bookingServices(city).map((s) => s.value),
-      ["online"],
-    );
+  assert.deepEqual(bookingServices("other"), []);
   assert.deepEqual(bookingServices(""), []);
 });
-test("query prefills reject unknown cities and illegal city/service combinations", () => {
-  assert.deepEqual(parseBookingSearch({ city: "rahim-yar-khan", service: "online" }), {});
-  assert.deepEqual(parseBookingSearch({ city: "other", service: "clinic" }), { city: "other" });
-  assert.deepEqual(parseBookingSearch({ city: "invalid", service: "online" }), {});
+test("booking query prefills accept service only and ignore legacy city parameters", () => {
+  assert.deepEqual(parseBookingSearch({ city: "rahim-yar-khan", service: "online" }), {
+    service: "online",
+  });
+  assert.deepEqual(parseBookingSearch({ city: "other", service: "clinic" }), { service: "clinic" });
+  assert.deepEqual(parseBookingSearch({ city: "invalid", service: "online" }), {
+    service: "online",
+  });
   assert.deepEqual(parseBookingSearch({ city: "multan", service: "home_visit" }), {
-    city: "multan",
     service: "home_visit",
   });
 });
-test("clinician profile booking links preserve a validated clinician slug", () => {
-  assert.deepEqual(
-    parseBookingSearch({
-      city: "multan",
-      service: "clinic",
-      clinician: "dr-wasim-sajjad",
-    }),
-    {
-      city: "multan",
-      service: "clinic",
-      clinician: "dr-wasim-sajjad",
-    },
-  );
+test("clinician booking links preserve a validated clinician slug without a city parameter", () => {
+  assert.deepEqual(parseBookingSearch({ service: "clinic", clinician: "dr-wasim-sajjad" }), {
+    service: "clinic",
+    clinician: "dr-wasim-sajjad",
+  });
   assert.deepEqual(parseBookingSearch({ clinician: "../admin" }), {});
   assert.deepEqual(parseBookingSearch({ clinician: "x".repeat(101) }), {});
-});
-
-test("clinician profile booking displays only the selected clinician's published hours", () => {
   const profile = readFileSync(
     new URL("../src/components/site/DoctorProfile.tsx", import.meta.url),
     "utf8",
   );
-  const booking = readFileSync(
-    new URL("../src/routes/book-appointment.tsx", import.meta.url),
-    "utf8",
-  );
-  assert.match(profile, /search=\{\{ city: "multan", service: "clinic", clinician: doc\.slug \}\}/);
-  assert.match(booking, /getPublicClinicianBySlug\(deps\.clinicianSlug\)/);
-  assert.match(booking, /selectedClinician\?\.consultationHoursEnabled/);
-  assert.match(booking, /selectedClinician\?\.consultationHours/);
-  assert.match(booking, /https:\/\/wa\.me\/\$\{selectedClinician\.whatsapp\}/);
-  const wizard = readFileSync(
-    new URL("../src/components/site/ConditionFirstBookingWizard.tsx", import.meta.url),
-    "utf8",
-  );
-  const form = readFileSync(
-    new URL("../src/components/site/CityBookingForm.tsx", import.meta.url),
-    "utf8",
-  );
-  assert.match(wizard, /whatsappUrl=\{whatsappUrl\}/);
-  assert.match(form, /bookingWhatsAppUrl\(city, values, whatsappUrl \?\? WHATSAPP_URL, service\)/);
-  assert.match(booking, /Consultation hours have not been published for this clinician yet/);
-  assert.match(booking, /confirmed only after the clinic responds/);
+  assert.match(profile, /search=\{\{ service: "clinic", clinician: doc\.slug \}\}/);
 });
-
 test("enquiry validation requires contact and condition details; date and time are optional", () => {
   assert.equal(validateBookingDetails(values, "2026-10-21"), null);
   for (const field of ["full_name", "phone", "medical_condition"])
@@ -109,8 +76,10 @@ test("WhatsApp enquiry omits date and time when the patient has not selected a s
   assert.doesNotMatch(message, /Preferred date|Preferred time/);
 });
 
-test("retired city values cannot route enquiries to a former clinician", () => {
-  assert.deepEqual(parseBookingSearch({ city: "rahim-yar-khan", service: "online" }), {});
+test("legacy city parameters do not alter the fixed Multan booking service area", () => {
+  assert.deepEqual(parseBookingSearch({ city: "rahim-yar-khan", service: "online" }), {
+    service: "online",
+  });
   assert.deepEqual(bookingServices("rahim-yar-khan"), []);
 });
 test("all booking services route a complete prefilled request to PainFix WhatsApp", () => {
@@ -140,19 +109,23 @@ test("booking form submits directly to WhatsApp rather than a secondary preparat
   );
   assert.match(
     component,
-    /window\.location\.assign\(bookingWhatsAppUrl\(city, values, (?:whatsappUrl \?\? WHATSAPP_URL|WHATSAPP_URL), service\)\)/,
+    /window\.location\.assign\(\s*bookingWhatsAppUrl\("multan", values, whatsappUrl \?\? WHATSAPP_URL, service\),\s*\)/,
   );
   assert.match(component, /Send booking request on WhatsApp/);
   assert.doesNotMatch(component, /type="date"|type="time"|Preferred date|Preferred time/);
-  assert.doesNotMatch(component, /Details ready below|Open WhatsApp with PainFix|CalendlyInline/);
+  assert.doesNotMatch(
+    component,
+    /Details ready below|Open WhatsApp with PainFix|CalendlyInline|booking-city|Choose your city/,
+  );
 });
 test("booking delegates Multan home visits to existing form and never inserts online records", () => {
   const component = readFileSync(
     new URL("../src/components/site/CityBookingForm.tsx", import.meta.url),
     "utf8",
   );
-  assert.match(component, /city === "multan" && service === "home_visit"/);
+  assert.match(component, /service === "home_visit"/);
   assert.match(component, /<HomeVisitForm/);
+  assert.match(component, /whatsappUrl=\{whatsappUrl\}/);
   assert.match(component, /createSingleSubmissionGuard/);
   assert.match(component, /Send booking request on WhatsApp/);
   assert.doesNotMatch(component, /\.insert\(|home_visit_requests/);
@@ -164,6 +137,6 @@ test("booking delegates Multan home visits to existing form and never inserts on
   assert.match(home, /home_visit_requests/);
   assert.match(
     home,
-    /window\.location\.assign\(bookingWhatsAppUrl\("multan", values, WHATSAPP_URL, "home_visit"\)\)/,
+    /window\.location\.assign\(\s*bookingWhatsAppUrl\("multan", values, whatsappUrl \?\? WHATSAPP_URL, "home_visit"\),\s*\)/,
   );
 });

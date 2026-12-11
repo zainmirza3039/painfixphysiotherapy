@@ -44,12 +44,12 @@ test("home-visit lead is recorded only after the request is successfully created
   assert.ok(failedSubmissionGuard >= 0 && event > failedSubmissionGuard);
   assert.match(
     source,
-    /window\.location\.assign\(bookingWhatsAppUrl\("multan", values, WHATSAPP_URL, "home_visit"\)\)/,
+    /window\.location\.assign\(\s*bookingWhatsAppUrl\("multan", values, whatsappUrl \?\? WHATSAPP_URL, "home_visit"\),\s*\)/,
   );
   assert.match(source, /lead_method: "home_visit_form"/);
   assert.match(
     source,
-    /if \(result\.status === "error"\)[\s\S]*?window\.location\.assign\(bookingWhatsAppUrl\("multan", values, WHATSAPP_URL, "home_visit"\)\)/,
+    /if \(result\.status === "error"\)[\s\S]*?window\.location\.assign\(\s*bookingWhatsAppUrl\("multan", values, whatsappUrl \?\? WHATSAPP_URL, "home_visit"\),\s*\)/,
   );
   assert.match(source, /lead_type: "home_visit"/);
   assert.doesNotMatch(source, /values\.full_name.*gtag|values\.phone.*gtag/);
@@ -77,7 +77,7 @@ test("booking handoff is tracked separately from a confirmed lead and excludes f
   assert.match(analytics, /handoff_destination: "whatsapp"/);
   assert.match(analytics, /transport_type: "beacon"/);
   assert.doesNotMatch(analytics, /full_name|phone|address|medical_condition|notes/);
-  assert.match(booking, /trackBookingRequestHandoff\(city, service\)/);
+  assert.match(booking, /trackBookingRequestHandoff\("multan", service\)/);
   assert.match(homeVisit, /trackBookingRequestHandoff\("multan", "home_visit"\)/);
   assert.equal(
     (homeVisit.match(/trackBookingRequestHandoff\("multan", "home_visit"\)/g) || []).length,

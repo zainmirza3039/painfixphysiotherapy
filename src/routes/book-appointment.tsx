@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { CalendarCheck, Clock, Phone } from "lucide-react";
+import { Building2, Clock, House, Video } from "lucide-react";
 import { ConditionFirstBookingWizard } from "@/components/site/ConditionFirstBookingWizard";
 import { PageHero } from "@/components/site/PageHero";
 import { PageLayout } from "@/components/site/PageLayout";
@@ -7,11 +8,13 @@ import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_CONSULT_URL } from "@/components/sit
 import { parseBookingSearch } from "@/lib/city-booking";
 import { getPublicClinicianBySlug } from "@/lib/public-clinicians";
 import { toClinicianView } from "@/lib/clinician-view";
+import type { BookingService } from "@/lib/city-booking";
 import { breadcrumbLd, canonical, pageMeta } from "@/lib/seo";
-import { serviceImages } from "@/data/serviceImages";
-const TITLE = "Book Physiotherapy in Multan | PainFix";
+
+const TITLE = "Book a Physiotherapy Appointment in Multan | PainFix";
 const DESCRIPTION =
-  "Book a PainFix clinic appointment, request a home visit in Multan, or enquire about online consultation availability.";
+  "Book a physiotherapy appointment in Multan with PainFix. Choose a clinic visit, request home physiotherapy, or enquire about an online consultation.";
+
 export const Route = createFileRoute("/book-appointment")({
   validateSearch: parseBookingSearch,
   loaderDeps: ({ search }) => ({ clinicianSlug: search.clinician }),
@@ -29,41 +32,75 @@ export const Route = createFileRoute("/book-appointment")({
   }),
   component: BookAppointmentPage,
 });
+
+const SERVICE_OPTIONS: {
+  value: BookingService;
+  label: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  icon: typeof Building2;
+}[] = [
+  {
+    value: "clinic",
+    label: "Visit our clinic",
+    description: "Come to PainFix in Shalimar Colony, Multan.",
+    image:
+      "https://vagsksstptqqcloccavs.supabase.co/storage/v1/object/public/site-media/38eeb31e-b843-479d-813c-b6d0c2d39a5b-285388.jpg",
+    imageAlt: "PainFix physiotherapist providing in-clinic treatment.",
+    icon: Building2,
+  },
+  {
+    value: "home_visit",
+    label: "Visit me at home",
+    description: "A physiotherapist comes to your home.",
+    image:
+      "https://vagsksstptqqcloccavs.supabase.co/storage/v1/object/public/site-media/f8642de4-7586-4026-8b5a-cb57628813f0-285387.jpg",
+    imageAlt: "PainFix physiotherapist providing a home rehabilitation visit.",
+    icon: House,
+  },
+  {
+    value: "online",
+    label: "Talk to us online",
+    description: "Ask about a video consultation from home.",
+    image:
+      "https://vagsksstptqqcloccavs.supabase.co/storage/v1/object/public/site-media/c394dee6-c8ed-44dc-9cee-88b362d11dca-285382.jpg",
+    imageAlt: "Online physiotherapy video consultation with a physiotherapist.",
+    icon: Video,
+  },
+];
+
 function BookAppointmentPage() {
-  const { city, service } = Route.useSearch();
+  const { service } = Route.useSearch();
   const selectedProfile = Route.useLoaderData();
   const selectedClinician = selectedProfile ? toClinicianView(selectedProfile) : null;
   const consultationHours = selectedClinician?.consultationHoursEnabled
     ? (selectedClinician.consultationHours ?? [])
     : [];
+  const [selectedService, setSelectedService] = useState<BookingService | undefined>(service);
+
   return (
     <PageLayout>
       <PageHero
-        eyebrow={
-          selectedClinician ? `Booking with ${selectedClinician.name}` : "Find the right care"
-        }
+        eyebrow={selectedClinician ? `Booking with ${selectedClinician.name}` : undefined}
         title={
           selectedClinician
             ? `Book an appointment with ${selectedClinician.name}`
-            : "Your city. Your way to better movement."
+            : "Book Your Physiotherapy Appointment in Multan"
         }
-        image={serviceImages["home-physiotherapy"]}
-        imageAlt="Physiotherapist delivering an individualised physiotherapy session"
         subtitle={
           selectedClinician
             ? "Review this clinician's published consultation hours, then share your appointment request."
-            : "Book a Multan clinic appointment or home visit, or enquire about online physiotherapy consultation availability. Start by choosing your city."
+            : "Choose how you would like to get help. Not sure? Select the option that feels right."
         }
-        icon={<CalendarCheck className="h-7 w-7" aria-hidden="true" />}
         crumbs={[
           { label: "Home", path: "/" },
           { label: "Book an appointment", path: "/book-appointment" },
         ]}
-        primaryAction={{ href: "#booking-selector", label: "Choose your appointment" }}
         showActions={false}
       />
-      <section id="booking-selector" className="scroll-mt-24 py-10 sm:py-14">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <section id="booking-selector" className="scroll-mt-24 pb-8 sm:pb-10">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           {selectedClinician && (
             <section
               aria-labelledby="selected-clinician-hours"
@@ -96,41 +133,83 @@ function BookAppointmentPage() {
               )}
             </section>
           )}
-          <h2 className="mb-4 font-heading text-xl font-semibold text-foreground">
-            {selectedClinician
-              ? `Request an appointment with ${selectedClinician.name}`
-              : "Start your appointment enquiry"}
-          </h2>
-          <div className="rounded-xl border border-border bg-card p-4 shadow-soft sm:p-7">
-            <ConditionFirstBookingWizard
-              initialCity={city}
-              initialService={service}
-              // Preserve the selected clinician's direct WhatsApp handoff.
-              whatsappUrl={
-                selectedClinician?.whatsapp
-                  ? `https://wa.me/${selectedClinician.whatsapp}`
-                  : undefined
-              }
-            />
+          <div className="grid gap-4 sm:grid-cols-3">
+            {SERVICE_OPTIONS.map(({ value, label, description, image, imageAlt, icon: Icon }) => {
+              const selected = selectedService === value;
+              return (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => setSelectedService(value)}
+                  className={`group overflow-hidden rounded-xl border bg-card text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+                    selected
+                      ? "border-primary ring-2 ring-primary/20"
+                      : "border-border hover:border-primary/50"
+                  }`}
+                >
+                  <img
+                    src={image}
+                    alt={imageAlt}
+                    width={800}
+                    height={600}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[16/9] w-full object-cover"
+                  />
+                  <span className="flex min-h-[104px] items-start gap-3 p-4">
+                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-base font-semibold text-foreground">{label}</span>
+                      <span className="mt-1 block text-sm leading-5 text-muted-foreground">
+                        {description}
+                      </span>
+                    </span>
+                    <span
+                      className={`mt-1 h-4 w-4 shrink-0 rounded-full border-2 ${
+                        selected
+                          ? "border-primary bg-primary ring-2 ring-primary/15"
+                          : "border-muted-foreground/40"
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </span>
+                </button>
+              );
+            })}
           </div>
-          <aside className="mt-6 flex flex-wrap items-center gap-4 text-sm">
+
+          {selectedService && (
+            <div className="mt-6">
+              <ConditionFirstBookingWizard
+                key={selectedService}
+                initialService={selectedService}
+                whatsappUrl={
+                  selectedClinician?.whatsapp
+                    ? `https://wa.me/${selectedClinician.whatsapp}`
+                    : undefined
+                }
+              />
+            </div>
+          )}
+
+          <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
             <span>Need help choosing?</span>
             <a
               href={WHATSAPP_CONSULT_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center font-semibold text-primary underline"
+              className="font-semibold text-primary underline underline-offset-4"
             >
-              WhatsApp the PainFix clinic
+              WhatsApp us
             </a>
-            <a
-              href={PHONE_TEL}
-              className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline"
-            >
-              <Phone className="h-4 w-4" aria-hidden="true" />
-              {PHONE_DISPLAY}
+            <span aria-hidden="true">·</span>
+            <a href={PHONE_TEL} className="font-semibold text-primary underline underline-offset-4">
+              Call {PHONE_DISPLAY}
             </a>
-          </aside>
+          </div>
         </div>
       </section>
     </PageLayout>

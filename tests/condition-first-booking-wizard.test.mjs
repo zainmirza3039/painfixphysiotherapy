@@ -4,11 +4,23 @@ import test from "node:test";
 
 const source = (path) => readFileSync(new URL(`../src/${path}`, import.meta.url), "utf8");
 
-test("booking route uses the condition-first wizard and preserves its canonical route", () => {
+test("booking route targets local physiotherapy appointment intent without changing its URL", () => {
   const route = source("routes/book-appointment.tsx");
   assert.ok(route.includes('createFileRoute("/book-appointment")'));
-  assert.ok(route.includes("<ConditionFirstBookingWizard"));
   assert.ok(route.includes('canonical("/book-appointment")'));
+  assert.ok(route.includes('const TITLE = "Book a Physiotherapy Appointment in Multan | PainFix"'));
+  assert.ok(route.includes("Book Your Physiotherapy Appointment in Multan"));
+  assert.ok(route.includes("Book a physiotherapy appointment in Multan with PainFix."));
+  assert.ok(route.includes("<ConditionFirstBookingWizard"));
+  assert.ok(route.includes("Visit our clinic"));
+  assert.ok(route.includes("Visit me at home"));
+  assert.ok(route.includes("Talk to us online"));
+  assert.ok(!route.includes("Choose your appointment"));
+  assert.ok(route.includes("aria-pressed={selected}"));
+  assert.ok(route.includes("38eeb31e-b843-479d-813c-b6d0c2d39a5b-285388.jpg"));
+  assert.ok(route.includes("f8642de4-7586-4026-8b5a-cb57628813f0-285387.jpg"));
+  assert.ok(route.includes("c394dee6-c8ed-44dc-9cee-88b362d11dca-285382.jpg"));
+  assert.ok(!route.includes("serviceImages["));
 });
 
 test("condition intake is carried into both existing booking submission paths", () => {

@@ -26,16 +26,13 @@ test("city section presents only Multan clinic and home visit services", async (
   assert.doesNotMatch(source, /Rahim Yar Khan|Ariba Babar|online physiotherapy/i);
 });
 
-test("homepage booking links use the city-aware appointment contract", async () => {
+test("homepage booking links preselect a service without asking for a city", async () => {
   const [hero, cities] = await Promise.all([
     read("src/components/site/Hero.tsx"),
     read("src/components/site/CityServices.tsx"),
   ]);
   const source = `${hero}\n${cities}`;
-  for (const href of [
-    "/book-appointment?city=multan&service=clinic",
-    "/book-appointment?city=multan&service=home_visit",
-  ])
+  for (const href of ["/book-appointment?service=clinic", "/book-appointment?service=home_visit"])
     assert.match(source, new RegExp(href.replace(/[?&=]/g, "\\$&")));
 });
 
