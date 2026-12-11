@@ -572,6 +572,15 @@ function BlogArticle() {
                   </Link>
                   as well.
                 </p>
+                <div className="mt-5">
+                  <Link
+                    to="/book-appointment"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  >
+                    Request a clinic assessment in Multan
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
               </section>
             )}
 
