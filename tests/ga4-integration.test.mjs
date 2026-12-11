@@ -44,7 +44,7 @@ test("home-visit lead is recorded only after the request is successfully created
   assert.ok(failedSubmissionGuard >= 0 && event > failedSubmissionGuard);
   assert.match(
     source,
-    /window\.location\.assign\(bookingWhatsAppUrl\("multan", values, WHATSAPP_URL, "home_visit"\)\)/,
+    /window\.location\.assign\(\s*bookingWhatsAppUrl\("multan", values, whatsappUrl \?\? WHATSAPP_URL, "home_visit"\)\s*\)/,
   );
   assert.match(source, /lead_method: "home_visit_form"/);
   assert.match(
