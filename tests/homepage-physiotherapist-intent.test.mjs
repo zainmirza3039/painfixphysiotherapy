@@ -38,7 +38,7 @@ test("homepage search snippet describes the real clinic location and care scope"
   assert.ok(description, "homepage description should be declared once");
   assert.equal(
     description[1],
-    "PainFix Physiotherapy Clinic in Shalimar Colony, Multan offers DPT-led care for back, neck, joint and movement problems, plus home physiotherapy visits.",
+    "Need a physiotherapist in Multan? PainFix offers DPT-led assessment in Shalimar Colony, clinic and home visits, and clear fees. Request an appointment.",
   );
   assert.ok(description[1].length <= 160, "homepage description should remain concise");
   assert.match(route, /\{ property: "og:description", content: DESCRIPTION \}/);
