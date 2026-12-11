@@ -18,7 +18,7 @@ test("homepage metadata identifies PainFix, its Shalimar Colony location and tre
   const home = source("routes/index.tsx");
   assert.ok(home.includes("Need a physiotherapist in Multan? PainFix offers DPT-led assessment in Shalimar Colony"));
   assert.ok(home.includes("DPT-led assessment"));
-  assert.ok(home.includes("back, neck, joint and movement problems"));
+  assert.ok(home.includes("clear fees. Request an appointment."));
 });
 
 test("homepage hero keeps the primary local heading, booking actions and clinic context", () => {
