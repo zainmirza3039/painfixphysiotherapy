@@ -60,7 +60,11 @@ export function CityBookingForm({
             WhatsApp to discuss appointment availability. Do not upload medical reports here.
           </p>
           {service === "home_visit" ? (
-            <HomeVisitForm initialCondition={initialCondition} intakeSummary={intakeSummary} whatsappUrl={whatsappUrl} />
+            <HomeVisitForm
+              initialCondition={initialCondition}
+              intakeSummary={intakeSummary}
+              whatsappUrl={whatsappUrl}
+            />
           ) : (
             <ConsultationDetailsForm
               service={service}
@@ -111,7 +115,9 @@ function ConsultationDetailsForm({
       return;
     }
     trackBookingRequestHandoff("multan", service);
-    window.location.assign(bookingWhatsAppUrl("multan", values, whatsappUrl ?? WHATSAPP_URL, service));
+    window.location.assign(
+      bookingWhatsAppUrl("multan", values, whatsappUrl ?? WHATSAPP_URL, service),
+    );
   }
   return (
     <form onSubmit={submit} className="grid min-w-0 gap-4 sm:grid-cols-2">
