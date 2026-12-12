@@ -103,10 +103,7 @@ export function Conditions() {
             <p className="home-eyebrow">
               <span aria-hidden="true" /> Find a starting point
             </p>
-            <h2
-              id="home-conditions-heading"
-              className="home-section-title mt-4"
-            >
+            <h2 id="home-conditions-heading" className="home-section-title mt-4">
               Conditions We Treat
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base">
