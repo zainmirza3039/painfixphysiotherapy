@@ -20,7 +20,10 @@ test("homepage owns the primary physiotherapist in Multan search intent", async 
 
 test("retired broad physiotherapist landing URL returns 404 while booking stays dedicated", async () => {
   const config = JSON.parse(await read("vercel.json"));
-  assert.equal(config.redirects.some((redirect) => redirect.source === "/physiotherapist-in-multan"), false);
+  assert.equal(
+    config.redirects.some((redirect) => redirect.source === "/physiotherapist-in-multan"),
+    false,
+  );
   const retiredRoute = await read("src/routes/physiotherapist-in-multan.tsx");
   assert.match(retiredRoute, /notFound\(\)/);
   const bookingRoute = await read("src/routes/book-appointment.tsx");
