@@ -34,7 +34,7 @@
 
 **Decision:** The homepage is the best-supported primary local-discovery URL based on this recent sample. Keep the primary wording “Physiotherapist in Multan”; use “Best Physiotherapist in Multan” and “Physiotherapy Clinic in Multan” as secondary variants, not competing H1s.
 
-**Implementation decision:** All broad/local physiotherapy discovery terms belong to `/`. The old `/physiotherapist-in-multan`, `/physiotherapy-in-multan` and `/physiotherapy-clinic-in-multan` landing URLs permanently redirect to `/`. The existing `/best-physiotherapist-in-multan` redirect remains. `/book-appointment` stays as the separate conversion workflow.
+**Implementation decision:** All broad/local physiotherapy discovery terms belong to `/`. The `/physiotherapist-in-multan` and `/best-physiotherapist-in-multan` URLs are retired and return 404 without redirects, as requested. `/physiotherapy-in-multan` and `/physiotherapy-clinic-in-multan` retain their existing redirects to `/`. `/book-appointment` stays as the separate conversion workflow.
 
 ## 3. Proposed URL ownership map
 
@@ -60,7 +60,7 @@
 ### Local pages requiring careful separation
 
 - `/`: clinic identity, local discovery, clinicians, location, services and strong appointment/home-visit paths.
-- `/physiotherapist-in-multan`: permanently redirects to `/`; booking CTA points to `/book-appointment`.
+- `/physiotherapist-in-multan`: retired; returns 404 without redirect.
 - `/physiotherapy-clinic-in-multan`: permanently redirects to `/`.
 - `/physiotherapy-in-multan`: permanently redirects to `/`.
 - `/`: primary destination for the broad query “Home Physiotherapy in Multan”; the homepage section should explain home care, suitability, Multan coverage subject to confirmation, and the request path.
@@ -472,7 +472,7 @@ Do not change ownership of these proven informational queries without new eviden
 ## 8. Implementation sequence
 
 1. Make the homepage the sole destination for broad/local physiotherapy discovery keywords.
-2. Permanently redirect the old broad local landing URLs to `/`.
+2. Retire `/physiotherapist-in-multan` and `/best-physiotherapist-in-multan` with 404 responses; retain redirects for the other legacy aliases unless separately approved.
 3. Keep `/home-visit` as the supporting home-visit information and conversion page; the homepage owns the broad “Home Physiotherapy in Multan” query. Preserve the existing `/services/home-physiotherapy` redirect to `/home-visit`.
 4. Keep `/book-appointment` as the booking workflow.
 5. Keep dedicated condition pages, treatment modality pages and informational blogs for their distinct intent.
