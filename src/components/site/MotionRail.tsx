@@ -27,9 +27,7 @@ export function MotionRail({
       aria-label={ariaLabel}
       style={{ "--motion-rail-duration": duration } as CSSProperties}
     >
-      <div
-        className={`motion-rail__viewport ${reverse ? "motion-rail__viewport--reverse" : ""}`}
-      >
+      <div className={`motion-rail__viewport ${reverse ? "motion-rail__viewport--reverse" : ""}`}>
         <div className="motion-rail__track">
           <div className="motion-rail__group">{children}</div>
           <div className="motion-rail__group" aria-hidden="true" inert>
