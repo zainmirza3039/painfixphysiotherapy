@@ -19,7 +19,7 @@ export function MeetDoctors({ initialProfiles }: { initialProfiles?: PublicClini
     );
 
   return (
-    <section id="doctors" className="home-section home-section--tint scroll-mt-24">
+    <section id="doctors" className="home-section scroll-mt-24 bg-background">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-9 grid gap-4 md:grid-cols-[0.9fr_1.1fr] md:items-end md:gap-12">
           <div>
