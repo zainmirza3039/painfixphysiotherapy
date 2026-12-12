@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { Activity, ArrowUpRight, Dumbbell, Hand, HeartPulse, Zap } from "lucide-react";
+import { Activity, ArrowUpRight, Dumbbell, Hand, HeartPulse, Pause, Play, Zap } from "lucide-react";
+import { useId, useState } from "react";
 import type { LucideIcon } from "lucide-react";
 import { serviceMap } from "@/data/services";
 import { Reveal } from "./Reveal";
@@ -120,6 +121,9 @@ function TreatmentCardContent({ service }: { service: TreatmentService }) {
 }
 
 export function Services() {
+  const [isPaused, setIsPaused] = useState(false);
+  const sliderId = useId();
+
   return (
     <section id="services" className="home-section scroll-mt-24 bg-background">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -138,8 +142,11 @@ export function Services() {
           </Link>
         </div>
 
-        <div className="painfix-card-slider" aria-label="PainFix treatment services">
-          <div className="painfix-card-slider__track">
+        <div
+          className={`painfix-card-slider${isPaused ? " is-paused" : ""}`}
+          aria-label="PainFix treatment services"
+        >
+          <div id={sliderId} className="painfix-card-slider__track">
             {[false, true].map((isDuplicate) => (
               <div
                 className="painfix-card-slider__group"
@@ -153,6 +160,7 @@ export function Services() {
                       to="/services/$slug"
                       params={{ slug: service.slug }}
                       tabIndex={isDuplicate ? -1 : undefined}
+                      onPointerDown={() => setIsPaused(true)}
                       className={`${cardClassName} painfix-card-slider__card`}
                     >
                       <TreatmentCardContent service={service} />
@@ -162,6 +170,7 @@ export function Services() {
                       key={service.title}
                       to={service.to}
                       tabIndex={isDuplicate ? -1 : undefined}
+                      onPointerDown={() => setIsPaused(true)}
                       className={`${cardClassName} painfix-card-slider__card`}
                     >
                       <TreatmentCardContent service={service} />
@@ -170,6 +179,25 @@ export function Services() {
                 )}
               </div>
             ))}
+          </div>
+          <div className="painfix-card-slider__controls">
+            <button
+              type="button"
+              className="painfix-card-slider__toggle"
+              aria-controls={sliderId}
+              aria-label={
+                isPaused ? "Play automatic service slider" : "Pause automatic service slider"
+              }
+              aria-pressed={isPaused}
+              onClick={() => setIsPaused((paused) => !paused)}
+            >
+              {isPaused ? (
+                <Play className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Pause className="h-4 w-4" aria-hidden="true" />
+              )}
+              <span>{isPaused ? "Play" : "Pause"}</span>
+            </button>
           </div>
         </div>
       </div>

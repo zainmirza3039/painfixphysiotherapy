@@ -2395,6 +2395,7 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
   animation-direction: reverse;
   animation-duration: 92s;
 }
+.painfix-card-slider.is-paused .painfix-card-slider__track,
 .painfix-card-slider:hover .painfix-card-slider__track,
 .painfix-card-slider:focus-within .painfix-card-slider__track {
   animation-play-state: paused;
@@ -2435,11 +2436,34 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
   to { transform: translateX(-50%); }
 }
 @media (max-width: 1023px) {
-  .painfix-card-slider__card { width: min(42vw, 19rem); }
+  .painfix-card-slider__card { width: calc((100vw - 5rem) / 2); }
 }
 @media (max-width: 479px) {
-  .painfix-card-slider__card { width: min(72vw, 19rem); }
+  .painfix-card-slider__card { width: calc((100vw - 5rem) / 2); }
 }
+.painfix-card-slider__controls {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0.25rem 0.5rem 0;
+}
+.painfix-card-slider__toggle {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--card);
+  padding: 0.5rem 0.8rem;
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+.painfix-card-slider__toggle:hover { border-color: var(--brand-green); background: var(--accent); }
+.painfix-card-slider__toggle:focus-visible { outline: 2px solid var(--brand-green); outline-offset: 3px; }
+
 @media (prefers-reduced-motion: reduce) {
   .painfix-card-slider__track { animation: none !important; transform: none !important; }
   .painfix-card-slider__group[aria-hidden="true"] { display: none; }

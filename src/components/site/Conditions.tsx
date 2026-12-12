@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
+import { useId, useState } from "react";
 import { conditionMap } from "@/data/conditions";
 import {
   conditionImages,
@@ -90,6 +91,9 @@ const featuredConditions: FeaturedCondition[] = [
 ];
 
 export function Conditions() {
+  const [isPaused, setIsPaused] = useState(false);
+  const sliderId = useId();
+
   return (
     <section
       id="conditions"
@@ -124,10 +128,10 @@ export function Conditions() {
         </div>
 
         <div
-          className="painfix-card-slider painfix-card-slider--reverse"
+          className={`painfix-card-slider painfix-card-slider--reverse${isPaused ? " is-paused" : ""}`}
           aria-label="Conditions treated at PainFix"
         >
-          <div className="painfix-card-slider__track">
+          <div id={sliderId} className="painfix-card-slider__track">
             {[false, true].map((isDuplicate) => (
               <div
                 className="painfix-card-slider__group"
@@ -149,6 +153,7 @@ export function Conditions() {
                       params={{ slug: featured.conditionSlug }}
                       aria-label={`Learn more about ${featured.title}`}
                       tabIndex={isDuplicate ? -1 : undefined}
+                      onPointerDown={() => setIsPaused(true)}
                       className="group painfix-card-slider__card flex h-full flex-col overflow-hidden rounded-2xl border border-white/20 bg-card shadow-soft transition-all hover:-translate-y-0.5 hover:border-secondary/60 hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-[#032e61]"
                     >
                       <div className="aspect-[4/3] overflow-hidden bg-surface p-2 sm:p-3">
@@ -181,6 +186,25 @@ export function Conditions() {
                 })}
               </div>
             ))}
+          </div>
+          <div className="painfix-card-slider__controls">
+            <button
+              type="button"
+              className="painfix-card-slider__toggle"
+              aria-controls={sliderId}
+              aria-label={
+                isPaused ? "Play automatic conditions slider" : "Pause automatic conditions slider"
+              }
+              aria-pressed={isPaused}
+              onClick={() => setIsPaused((paused) => !paused)}
+            >
+              {isPaused ? (
+                <Play className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Pause className="h-4 w-4" aria-hidden="true" />
+              )}
+              <span>{isPaused ? "Play" : "Pause"}</span>
+            </button>
           </div>
         </div>
       </div>
