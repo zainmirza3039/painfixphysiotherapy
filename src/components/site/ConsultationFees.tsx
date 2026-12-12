@@ -51,12 +51,19 @@ export function ConsultationFees() {
                   </p>
                   {cta === "whatsapp" ? (
                     <a
+                      href="/book-appointment?service=clinic"
+                      data-cta-location="homepage_fees_clinic"
+                      className={buttonClass}
+                    >
+                      <Calendar className="h-4 w-4" aria-hidden="true" /> Request appointment
+                    </a>
+                    <a
                       href={WHATSAPP_CONSULT_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={buttonClass}
+                      className="inline-flex min-h-11 items-center justify-center gap-2 text-sm font-semibold text-primary underline underline-offset-4 hover:text-secondary"
                     >
-                      <MessageCircle className="h-4 w-4" aria-hidden="true" /> Ask on WhatsApp
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" /> Ask a question
                     </a>
                   ) : cta === "homeVisit" ? (
                     <Link to="/home-visit" className={buttonClass}>
