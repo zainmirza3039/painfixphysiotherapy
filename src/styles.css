@@ -2379,18 +2379,12 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
 
 
 /* Site-wide motion layer: restrained reveals, slow service/condition marquees and mobile clinician browsing. */
-.home-motion-enter {
-  animation: home-hero-content-enter 760ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-.home-motion-enter--delayed { animation-delay: 150ms; }
 .painfix-marquee {
   position: relative;
   overflow: hidden;
   margin-block: 1.5rem 2rem;
   padding-block: 0.85rem;
   border-block: 1px solid color-mix(in srgb, var(--secondary) 22%, var(--border));
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
 }
 .painfix-marquee--light { border-color: rgb(255 255 255 / 22%); }
 .painfix-marquee__track {
@@ -2452,7 +2446,6 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
   .home-team-list--profiles .home-team-card { height: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .home-motion-enter { animation: none !important; }
   .painfix-marquee__track { animation: none !important; transform: none !important; }
   .painfix-marquee__group[aria-hidden="true"] { display: none; }
 }
