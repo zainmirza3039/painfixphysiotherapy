@@ -9,8 +9,14 @@ const translations = readFileSync(new URL("src/i18n/translations.ts", root), "ut
 const homeVisitRoute = readFileSync(new URL("src/routes/home-visit.tsx", root), "utf8");
 
 test("retired physiotherapist landing URL returns 404 and is not redirected", () => {
-  assert.equal(vercel.redirects.some((rule) => rule.source === "/physiotherapist-in-multan"), false);
-  assert.match(readFileSync(new URL("src/routes/physiotherapist-in-multan.tsx", root), "utf8"), /notFound\(\)/);
+  assert.equal(
+    vercel.redirects.some((rule) => rule.source === "/physiotherapist-in-multan"),
+    false,
+  );
+  assert.match(
+    readFileSync(new URL("src/routes/physiotherapist-in-multan.tsx", root), "utf8"),
+    /notFound\(\)/,
+  );
 });
 
 test("retired broad local landing URL is excluded from the sitemap", () => {
