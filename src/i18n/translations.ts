@@ -80,7 +80,8 @@ export const en = {
     suitableTitle: "Who may benefit from a home visit?",
     how: {
       title: "How Home Visits Work",
-      subtitle: "Share your condition and Multan location. The team checks clinical suitability, travel coverage and appointment availability before confirming a visit.",
+      subtitle:
+        "Share your condition and Multan location. The team checks clinical suitability, travel coverage and appointment availability before confirming a visit.",
       steps: [
         {
           title: "Submit a Request",
@@ -294,7 +295,8 @@ export const ur: Dict = {
     suitableTitle: "کن کے لیے موزوں ہے",
     how: {
       title: "گھر وزٹ کیسے کام کرتا ہے",
-      subtitle: "اپنی کیفیت اور ملتان میں مقام بتائیں۔ وزٹ کی تصدیق سے پہلے ٹیم طبی موزونیت، سفری کوریج اور اپائنٹمنٹ کی دستیابی چیک کرتی ہے۔",
+      subtitle:
+        "اپنی کیفیت اور ملتان میں مقام بتائیں۔ وزٹ کی تصدیق سے پہلے ٹیم طبی موزونیت، سفری کوریج اور اپائنٹمنٹ کی دستیابی چیک کرتی ہے۔",
       steps: [
         {
           title: "درخواست جمع کروائیں",
