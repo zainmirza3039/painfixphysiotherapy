@@ -3,6 +3,14 @@ import painfixSign960 from "@/assets/painfix-sign-960.webp";
 import painfixSign1800 from "@/assets/painfix-sign-1800.webp";
 
 const SIGN_SRCSET = `${painfixSign960} 960w, ${painfixSign1800} 1800w`;
+const HERO_TOPICS = [
+  "Disc-related pain",
+  "Sciatica",
+  "Back pain",
+  "Neck pain",
+  "Knee pain",
+  "Sports injuries",
+];
 
 export function Hero() {
   return (
@@ -24,6 +32,24 @@ export function Hero() {
         <h1 id="home-heading" className="home-hero__heading home-hero__heading--top">
           Physiotherapist in <span className="home-hero__accent">Multan.</span>
         </h1>
+        <div
+          className="home-hero__topics"
+          role="group"
+          aria-label="Common conditions assessed at PainFix"
+        >
+          <div className="home-hero__topics-track">
+            <div className="home-hero__topics-group">
+              {HERO_TOPICS.map((topic) => (
+                <span key={topic}>{topic}</span>
+              ))}
+            </div>
+            <div className="home-hero__topics-group" aria-hidden="true" inert>
+              {HERO_TOPICS.map((topic) => (
+                <span key={topic}>{topic}</span>
+              ))}
+            </div>
+          </div>
+        </div>
         <div className="home-hero__content">
           <div className="home-hero__actions">
             <a

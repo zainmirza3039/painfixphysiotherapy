@@ -87,8 +87,8 @@ export function MeetDoctors({ initialProfiles }: { initialProfiles?: PublicClini
 
               return (
                 <Reveal key={doc.slug} anim="up" delay={index * 45}>
-                  <article className="home-team-card">
-                    <div className="home-team-card__media">
+                  <article className="home-team-card home-team-card--editorial">
+                    <div className="home-team-card__media home-team-card__media--profile">
                       <ClinicianPortrait
                         photo={doc.photo}
                         name={doc.name}
