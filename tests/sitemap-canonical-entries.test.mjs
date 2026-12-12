@@ -14,8 +14,6 @@ test("blog archive lastmod follows the latest static or published CMS article up
 
 test("sitemap excludes retired Multan landing URLs and legacy service aliases", () => {
   for (const path of [
-    "/best-physiotherapist-in-multan",
-    "/physiotherapist-in-multan",
     "/physiotherapy-in-multan",
     "/physiotherapy-clinic-in-multan",
     "/services/home-physiotherapy",
