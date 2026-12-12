@@ -3,16 +3,6 @@
   "framework": "tanstack-start",
   "redirects": [
     {
-      "source": "/best-physiotherapist-in-multan",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/physiotherapist-in-multan",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
       "source": "/physiotherapy-in-multan",
       "destination": "/",
       "statusCode": 301
