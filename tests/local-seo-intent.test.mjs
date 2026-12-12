@@ -116,8 +116,6 @@ test("priority patient education pages answer clinical intent without overpromis
 test("broad Multan landing URLs consolidate to homepage and home-visit", async () => {
   const config = JSON.parse(await read("vercel.json"));
   for (const source of [
-    "/best-physiotherapist-in-multan",
-    "/physiotherapist-in-multan",
     "/physiotherapy-in-multan",
     "/physiotherapy-clinic-in-multan",
   ]) {
@@ -172,9 +170,7 @@ test("homepage owns broad local discovery while booking remains separate", async
   const config = JSON.parse(await read("vercel.json"));
   assert.ok(homepage.includes('const TITLE = "Physiotherapist in Multan | PainFix Clinic"'));
   assert.ok(
-    config.redirects.some(
-      (rule) => rule.source === "/physiotherapist-in-multan" && rule.destination === "/",
-    ),
+    !config.redirects.some((rule) => rule.source === "/physiotherapist-in-multan"),
   );
   const booking = await read("src/routes/book-appointment.tsx");
   assert.ok(booking.length > 0);
@@ -193,16 +189,25 @@ test("slipped-disc search intent maps to the existing slipped-disc condition rou
   assert.doesNotMatch(ownershipPlan, /do not create a separate slipped-disc URL/i);
 });
 
-test("city-intent route fallbacks also return permanent redirects", async () => {
+test("remaining city-intent route fallbacks retain permanent redirects", async () => {
   for (const [path, route] of [
-    ["src/routes/best-physiotherapist-in-multan.tsx", "/best-physiotherapist-in-multan"],
-    ["src/routes/physiotherapist-in-multan.tsx", "/physiotherapist-in-multan"],
     ["src/routes/physiotherapy-in-multan.tsx", "/physiotherapy-in-multan"],
     ["src/routes/physiotherapy-clinic-in-multan.tsx", "/physiotherapy-clinic-in-multan"],
   ]) {
     const source = await read(path);
     assert.ok(source.includes(`createFileRoute("${route}")`));
     assert.ok(source.includes('redirect({ to: "/", statusCode: 301 })'));
+  }
+});
+
+test("retired broad physiotherapist URLs return not found without redirect rules", async () => {
+  const config = JSON.parse(await read("vercel.json"));
+  for (const [path, route] of [
+    ["/physiotherapist-in-multan", "src/routes/physiotherapist-in-multan.tsx"],
+    ["/best-physiotherapist-in-multan", "src/routes/best-physiotherapist-in-multan.tsx"],
+  ]) {
+    assert.equal(config.redirects.some((rule) => rule.source === path), false);
+    assert.match(await read(route), /notFound\\(\\)/);
   }
 });
 
