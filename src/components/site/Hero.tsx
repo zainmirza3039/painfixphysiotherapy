@@ -26,15 +26,25 @@ export function Hero() {
         </h1>
         <div className="home-hero__content">
           <div className="home-hero__actions">
-            <a href="/book-appointment?service=clinic" className="home-hero__appointment" data-cta-location="homepage_hero_clinic">
+            <a
+              href="/book-appointment?service=clinic"
+              className="home-hero__appointment"
+              data-cta-location="homepage_hero_clinic"
+            >
               <CalendarDays className="h-4 w-4" aria-hidden="true" /> Request a clinic appointment
             </a>
-            <a href="/book-appointment?service=home_visit" className="home-hero__home-visit" data-cta-location="homepage_hero_home_visit">
+            <a
+              href="/book-appointment?service=home_visit"
+              className="home-hero__home-visit"
+              data-cta-location="homepage_hero_home_visit"
+            >
               <MapPin className="h-4 w-4" aria-hidden="true" /> Request a home visit
             </a>
           </div>
 
-          <p className="home-hero__request-note">Send an appointment request. Our team will confirm availability.</p>
+          <p className="home-hero__request-note">
+            Send an appointment request. Our team will confirm availability.
+          </p>
 
           <div className="home-hero__details">
             <span>
