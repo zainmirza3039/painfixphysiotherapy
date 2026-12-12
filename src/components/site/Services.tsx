@@ -145,12 +145,7 @@ export function Services() {
           duration="46s"
         >
           {treatmentServices.map((service, index) => (
-            <Reveal
-              key={service.title}
-              anim="up"
-              delay={index * 45}
-              className="motion-rail__item"
-            >
+            <Reveal key={service.title} anim="up" delay={index * 45} className="motion-rail__item">
               {service.slug ? (
                 <Link
                   to="/services/$slug"
