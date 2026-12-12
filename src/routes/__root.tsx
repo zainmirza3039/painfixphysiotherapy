@@ -102,6 +102,7 @@ const GA4_SCRIPT = `(function () {
     if (href.includes("calendly.com") || href.includes("/book-appointment")) {
       window.gtag("event", "appointment_cta_click", {
         booking_destination: href.includes("calendly.com") ? "calendly" : "website_form",
+        cta_location: link.dataset.ctaLocation || "unspecified",
         page_path: window.location.pathname,
         transport_type: "beacon"
       });
