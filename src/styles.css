@@ -2381,38 +2381,36 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
 /* Homepage image-card sliders and mobile clinician browsing. */
 .painfix-card-slider {
   position: relative;
-  overflow: hidden;
   margin-block: 1.5rem 2rem;
   padding-block: 0.25rem 1rem;
 }
-.painfix-card-slider__track {
+.painfix-card-slider__viewport {
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.painfix-card-slider__viewport:active {
+  cursor: grabbing;
+}
+.painfix-card-slider__container {
   display: flex;
-  width: max-content;
-  animation: painfix-card-slider-scroll 68s linear infinite;
-  will-change: transform;
-}
-.painfix-card-slider--reverse .painfix-card-slider__track {
-  animation-direction: reverse;
-  animation-duration: 92s;
-}
-.painfix-card-slider.is-paused .painfix-card-slider__track,
-.painfix-card-slider:hover .painfix-card-slider__track,
-.painfix-card-slider:focus-within .painfix-card-slider__track {
-  animation-play-state: paused;
-}
-.painfix-card-slider__group {
-  display: flex;
-  flex: 0 0 auto;
   align-items: stretch;
   gap: 1rem;
-  padding-inline: 0.5rem;
+  backface-visibility: hidden;
 }
-.painfix-card-slider__card {
-  /* Four full cards fit in the desktop viewport at once. */
-  width: clamp(13rem, calc((min(100vw, 80rem) - 7rem) / 4), 19rem);
+.painfix-card-slider__slide {
+  display: flex;
+  height: auto;
   min-width: 0;
+  flex: 0 0 calc((100% - 1rem) / 2);
+  direction: ltr;
 }
 .painfix-card-slider__card {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
   border-color: color-mix(in srgb, var(--brand-green) 22%, var(--border));
   box-shadow: 0 8px 24px rgb(3 46 97 / 10%);
 }
@@ -2431,15 +2429,10 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
   font-size: clamp(1rem, 1.25vw, 1.2rem);
   line-height: 1.25;
 }
-@keyframes painfix-card-slider-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-@media (max-width: 1023px) {
-  .painfix-card-slider__card { width: calc((100vw - 5rem) / 2); }
-}
-@media (max-width: 479px) {
-  .painfix-card-slider__card { width: calc((100vw - 5rem) / 2); }
+@media (min-width: 1024px) {
+  .painfix-card-slider__slide {
+    flex-basis: calc((100% - 3rem) / 4);
+  }
 }
 .painfix-card-slider__controls {
   display: flex;
@@ -2461,10 +2454,15 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
   font-weight: 650;
   transition: border-color 150ms ease, background-color 150ms ease;
 }
-.painfix-card-slider__toggle:hover { border-color: var(--brand-green); background: var(--accent); }
-.painfix-card-slider__toggle:focus-visible { outline: 2px solid var(--brand-green); outline-offset: 3px; }
-
-@media (prefers-reduced-motion: reduce) {
-  .painfix-card-slider__track { animation: none !important; transform: none !important; }
-  .painfix-card-slider__group[aria-hidden="true"] { display: none; }
+.painfix-card-slider__toggle:hover:not(:disabled) {
+  border-color: var(--brand-green);
+  background: var(--accent);
+}
+.painfix-card-slider__toggle:focus-visible {
+  outline: 2px solid var(--brand-green);
+  outline-offset: 3px;
+}
+.painfix-card-slider__toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
 }
