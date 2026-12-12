@@ -2376,3 +2376,83 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
   .clinical-condition-content { padding-block: 2.75rem; }
 }
 
+
+
+/* Site-wide motion layer: restrained reveals, slow service/condition marquees and mobile clinician browsing. */
+.home-motion-enter {
+  animation: home-hero-content-enter 760ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.home-motion-enter--delayed { animation-delay: 150ms; }
+.painfix-marquee {
+  position: relative;
+  overflow: hidden;
+  margin-block: 1.5rem 2rem;
+  padding-block: 0.85rem;
+  border-block: 1px solid color-mix(in srgb, var(--secondary) 22%, var(--border));
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+.painfix-marquee--light { border-color: rgb(255 255 255 / 22%); }
+.painfix-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: painfix-marquee-scroll 48s linear infinite;
+  will-change: transform;
+}
+.painfix-marquee__track--reverse { animation-direction: reverse; animation-duration: 54s; }
+.painfix-marquee:hover .painfix-marquee__track,
+.painfix-marquee:focus-within .painfix-marquee__track { animation-play-state: paused; }
+.painfix-marquee__group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  padding-inline: 1.25rem;
+}
+.painfix-marquee__item {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--foreground);
+  font-size: clamp(0.78rem, 1vw, 0.92rem);
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.painfix-marquee__item::before {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: var(--brand-green);
+  content: "";
+}
+.painfix-marquee--light .painfix-marquee__item { color: rgb(255 255 255 / 90%); }
+.painfix-marquee--light .painfix-marquee__item::before { background: #8ce8b5; }
+@keyframes painfix-marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (max-width: 639px) {
+  .home-team-list--profiles {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1rem;
+    gap: 0.9rem;
+    margin-inline: -1rem;
+    padding: 0.25rem 1rem 1rem;
+    scrollbar-width: thin;
+  }
+  .home-team-list--profiles > * {
+    flex: 0 0 min(82vw, 21rem);
+    scroll-snap-align: start;
+  }
+  .home-team-list--profiles .home-team-card { height: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-motion-enter { animation: none !important; }
+  .painfix-marquee__track { animation: none !important; transform: none !important; }
+  .painfix-marquee__group[aria-hidden="true"] { display: none; }
+}
