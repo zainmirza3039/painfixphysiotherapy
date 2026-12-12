@@ -38,9 +38,7 @@ export function Hero() {
                 "Neck pain",
                 "Knee pain",
                 "Sports injuries",
-              ].map((topic) => (
-                  <span key={topic}>{topic}</span>
-                ),
+              ].map((topic) => <span key={topic}>{topic}</span>)
               )}
             </div>
             <div className="home-hero__topics-group" aria-hidden="true" inert>
