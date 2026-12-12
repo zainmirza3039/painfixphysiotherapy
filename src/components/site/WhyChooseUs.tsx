@@ -5,23 +5,23 @@ const principles = [
   {
     number: "01",
     icon: ClipboardList,
-    title: "We begin with your story",
+    title: "We assess your movement and goals",
     description:
-      "Your history, symptoms and movement help shape the assessment—not just the place that hurts.",
+      "We review your history, symptoms, movement, strength and relevant functional limitations to understand the problem in context.",
   },
   {
     number: "02",
     icon: MessagesSquare,
-    title: "We plan with you",
+    title: "We explain the findings and plan",
     description:
-      "We explain what we find, discuss suitable options, and build a plan around your priorities.",
+      "We discuss the assessment, agree meaningful goals and select suitable treatment options with you.",
   },
   {
     number: "03",
     icon: MoveRight,
-    title: "We build practical progress",
+    title: "We treat, progress and reassess",
     description:
-      "Where appropriate, care can combine hands-on treatment, exercise and guidance for everyday movement.",
+      "Care may combine appropriate hands-on treatment, progressive exercise and movement advice. We review your response and adjust the plan as needed.",
   },
 ];
 
@@ -35,11 +35,11 @@ export function WhyChooseUs() {
               <span aria-hidden="true" /> How care works
             </p>
             <h2 className="home-section-title home-section-title--light mt-4">
-              Clear steps. Care with you, not just for you.
+              Assessment first. A plan built around you.
             </h2>
             <p className="mt-5 max-w-lg text-base leading-7 text-white/75">
-              Physiotherapy is a partnership. We want you to understand the plan, take part in your
-              recovery and know what the next step is.
+              Your assessment guides the treatment plan. We explain the clinical reasoning, agree
+              practical goals and review progress rather than relying on a one-size-fits-all routine.
             </p>
           </div>
           <ol className="home-principles">
