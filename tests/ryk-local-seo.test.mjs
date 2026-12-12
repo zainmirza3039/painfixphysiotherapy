@@ -15,10 +15,7 @@ test("retired RYK landing URL returns not found instead of redirecting to the ho
 test("remaining retired Multan commercial URLs retain their existing 301 redirects", async () => {
   const config = JSON.parse(await read("vercel.json"));
   const redirects = new Map(config.redirects.map((rule) => [rule.source, rule]));
-  for (const source of [
-    "/physiotherapy-in-multan",
-    "/physiotherapy-clinic-in-multan",
-  ]) {
+  for (const source of ["/physiotherapy-in-multan", "/physiotherapy-clinic-in-multan"]) {
     assert.equal(redirects.get(source)?.destination, "/");
     assert.equal(redirects.get(source)?.statusCode, 301);
     assert.equal("permanent" in redirects.get(source), false);
