@@ -47,7 +47,7 @@ export function MeetDoctors({ initialProfiles }: { initialProfiles?: PublicClini
         </div>
 
         <div
-          className="home-team-list home-team-list--profiles"
+          className="home-team-list"
           aria-live="polite"
           aria-busy={isLoading}
         >
