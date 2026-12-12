@@ -1,6 +1,11 @@
-import { MapPin, Navigation } from "lucide-react";
+import { CalendarDays, MapPin, MessageCircle, Navigation } from "lucide-react";
 import { Reveal } from "./Reveal";
-import { CLINIC_ADDRESS, MAP_DIRECTIONS_URL, MAP_EMBED_URL } from "./constants";
+import {
+  CLINIC_ADDRESS,
+  MAP_DIRECTIONS_URL,
+  MAP_EMBED_URL,
+  WHATSAPP_CONSULT_URL,
+} from "./constants";
 
 export function CTA() {
   return (
@@ -22,15 +27,34 @@ export function CTA() {
                 <MapPin className="mt-1 h-5 w-5 shrink-0" aria-hidden="true" />
                 <span>{CLINIC_ADDRESS}</span>
               </p>
-              <a
-                href={MAP_DIRECTIONS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-white px-5 py-3 text-sm font-semibold text-brand-navy transition-colors hover:bg-[#EAF5EF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
-              >
-                <Navigation className="h-4 w-4" aria-hidden="true" />
-                Get Directions on Google Maps
-              </a>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href="/book-appointment?service=clinic"
+                  data-cta-location="homepage_final_cta"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-secondary px-5 py-3 text-sm font-semibold text-secondary-foreground transition-colors hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
+                >
+                  <CalendarDays className="h-4 w-4" aria-hidden="true" />
+                  Request an appointment
+                </a>
+                <a
+                  href={WHATSAPP_CONSULT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-white/55 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  WhatsApp
+                </a>
+                <a
+                  href={MAP_DIRECTIONS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-white/35 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  <Navigation className="h-4 w-4" aria-hidden="true" />
+                  Get directions
+                </a>
+              </div>
             </div>
             <a
               href={MAP_DIRECTIONS_URL}

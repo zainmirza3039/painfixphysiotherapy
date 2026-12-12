@@ -19,11 +19,17 @@ test("homepage displays the published clinician directory before the city clinic
   assert.ok(teamSection >= 0 && cityServices > teamSection);
 });
 
-test("city section presents only Multan clinic and home visit services", async () => {
+test("city section focuses on the Multan clinic while home visits remain in their dedicated section", async () => {
   const source = await read("src/components/site/CityServices.tsx");
-  assert.match(source, /Multan/);
-  assert.match(source, /Clinic and home physiotherapy/);
-  assert.doesNotMatch(source, /Rahim Yar Khan|Ariba Babar|online physiotherapy/i);
+  assert.match(source, /Shalimar Colony, Multan/);
+  assert.match(source, /CLINIC_ADDRESS/);
+  assert.match(source, /OPENING_HOURS/);
+  assert.match(source, /MAP_DIRECTIONS_URL/);
+  assert.match(source, /Request a clinic appointment/);
+  assert.doesNotMatch(
+    source,
+    /Clinic and home physiotherapy|Rahim Yar Khan|Ariba Babar|online physiotherapy/i,
+  );
 });
 
 test("homepage booking links preselect a service without asking for a city", async () => {
@@ -54,5 +60,6 @@ test("homepage hero and metadata focus on Multan", async () => {
 test("city palette stays on the requested navy and green tokens", async () => {
   const source = await read("src/components/site/CityServices.tsx");
   assert.match(source, /bg-primary/);
-  assert.match(source, /#00A859/);
+  assert.match(source, /border-secondary/);
+  assert.match(source, /text-secondary/);
 });

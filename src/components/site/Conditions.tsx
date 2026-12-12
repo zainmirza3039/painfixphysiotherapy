@@ -130,62 +130,58 @@ export function Conditions() {
           className="painfix-card-slider--reverse"
           direction="rtl"
         >
-          {[false, true].flatMap((isDuplicate) =>
-            featuredConditions.map((featured, index) => {
-              const condition = conditionMap[featured.conditionSlug];
-              if (!condition) return null;
+          {featuredConditions.map((featured, index) => {
+            const condition = conditionMap[featured.conditionSlug];
+            if (!condition) return null;
 
-              const image = conditionImages[condition.slug];
-              const imageAlt =
-                conditionImageAlt[condition.slug] ?? conditionImageAltFallback(condition.title);
-              const imageFitClass = conditionImageFitClass[condition.slug] ?? "object-cover";
+            const image = conditionImages[condition.slug];
+            const imageAlt =
+              conditionImageAlt[condition.slug] ?? conditionImageAltFallback(condition.title);
+            const imageFitClass = conditionImageFitClass[condition.slug] ?? "object-cover";
 
-              return (
-                <div
-                  key={`${featured.conditionSlug}-${isDuplicate ? "duplicate" : "original"}`}
-                  className="painfix-card-slider__slide"
-                  role="group"
-                  aria-roledescription="slide"
-                  aria-label={`${index + 1} of ${featuredConditions.length}`}
-                  aria-hidden={isDuplicate ? true : undefined}
+            return (
+              <div
+                key={featured.conditionSlug}
+                className="painfix-card-slider__slide"
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${index + 1} of ${featuredConditions.length}`}
+              >
+                <Link
+                  to="/conditions/$slug"
+                  params={{ slug: featured.conditionSlug }}
+                  aria-label={`Learn more about ${featured.title}`}
+                  className="group painfix-card-slider__card flex h-full flex-col overflow-hidden rounded-2xl border border-white/20 bg-card shadow-soft transition-all hover:-translate-y-0.5 hover:border-secondary/60 hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-[#032e61]"
                 >
-                  <Link
-                    to="/conditions/$slug"
-                    params={{ slug: featured.conditionSlug }}
-                    aria-label={`Learn more about ${featured.title}`}
-                    tabIndex={isDuplicate ? -1 : undefined}
-                    className="group painfix-card-slider__card flex h-full flex-col overflow-hidden rounded-2xl border border-white/20 bg-card shadow-soft transition-all hover:-translate-y-0.5 hover:border-secondary/60 hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-[#032e61]"
-                  >
-                    <div className="aspect-[4/3] overflow-hidden bg-surface p-2 sm:p-3">
-                      {image && (
-                        <img
-                          src={image}
-                          alt={imageAlt}
-                          loading="lazy"
-                          decoding="async"
-                          width={700}
-                          height={525}
-                          className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.02] ${imageFitClass}`}
-                        />
-                      )}
-                    </div>
-                    <div className="flex flex-1 flex-col p-3 sm:p-5">
-                      <h3 className="font-heading text-sm font-bold leading-snug text-foreground sm:text-lg">
-                        {featured.title}
-                      </h3>
-                      <p className="mt-2 flex-1 text-xs leading-5 text-muted-foreground sm:text-sm sm:leading-6">
-                        {featured.description}
-                      </p>
-                      <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary transition-colors group-hover:text-secondary sm:text-sm">
-                        {featured.action ?? "Learn More"}
-                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                      </span>
-                    </div>
-                  </Link>
-                </div>
-              );
-            }),
-          )}
+                  <div className="aspect-[4/3] overflow-hidden bg-surface p-2 sm:p-3">
+                    {image && (
+                      <img
+                        src={image}
+                        alt={imageAlt}
+                        loading="lazy"
+                        decoding="async"
+                        width={700}
+                        height={525}
+                        className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.02] ${imageFitClass}`}
+                      />
+                    )}
+                  </div>
+                  <div className="flex flex-1 flex-col p-3 sm:p-5">
+                    <h3 className="font-heading text-sm font-bold leading-snug text-foreground sm:text-lg">
+                      {featured.title}
+                    </h3>
+                    <p className="mt-2 flex-1 text-xs leading-5 text-muted-foreground sm:text-sm sm:leading-6">
+                      {featured.description}
+                    </p>
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary transition-colors group-hover:text-secondary sm:text-sm">
+                      {featured.action ?? "Learn More"}
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </div>
+                </Link>
+              </div>
+            );
+          })}
         </HomeCardCarousel>
       </div>
     </section>

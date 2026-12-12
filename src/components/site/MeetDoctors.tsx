@@ -84,6 +84,8 @@ export function MeetDoctors({ initialProfiles }: { initialProfiles?: PublicClini
             clinicians.map((doc, index) => {
               const displayRole =
                 doc.slug === FOUNDER_PROFILE_SLUG ? "Founder & Head Physiotherapist" : doc.role;
+              const highlights =
+                doc.specialties.length > 0 ? doc.specialties.slice(0, 3) : doc.tags.slice(0, 3);
 
               return (
                 <Reveal key={doc.slug} anim="up" delay={index * 45}>
@@ -114,13 +116,13 @@ export function MeetDoctors({ initialProfiles }: { initialProfiles?: PublicClini
                           </span>
                         )}
                       </div>
-                      {doc.tags.length > 0 && (
+                      {highlights.length > 0 && (
                         <ul
                           className="home-team-card__specialties"
-                          aria-label={`${doc.name} areas of practice`}
+                          aria-label={`${doc.name} clinical focus`}
                         >
-                          {doc.tags.slice(0, 3).map((tag) => (
-                            <li key={tag}>{tag}</li>
+                          {highlights.map((item) => (
+                            <li key={item}>{item}</li>
                           ))}
                         </ul>
                       )}

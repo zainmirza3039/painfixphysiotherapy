@@ -71,7 +71,10 @@ test("public local content does not assert unsourced review ratings or outcomes"
   assert.doesNotMatch(testimonials, /Ahmed R\.|Sana M\.|five out of five|Google Review/);
   assert.match(testimonials, /GoogleReviews/);
   assert.match(reviews, /GOOGLE_BUSINESS_PROFILE_URL/);
-  assert.match(reviews, /Reviews and\s+ratings are kept on Google/);
+  assert.match(reviews, /Google’s review partner/);
+  assert.match(reviews, /current reviews directly on Google/);
+  assert.match(reviews, /GOOGLE_BUSINESS_PROFILE_URL/);
+  assert.doesNotMatch(reviews, /4\.9★|31 reviews|50 reviews|five out of five/i);
 });
 
 test("static Dr Jalal fallback uses the clinic's confirmed display and WhatsApp number", async () => {
