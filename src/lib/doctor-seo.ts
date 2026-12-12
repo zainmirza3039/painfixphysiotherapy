@@ -25,9 +25,9 @@ export function doctorProfileHead(doc: TeamMember) {
   const metaDescription = onlineOnly
     ? `Online physiotherapy consultation enquiries with ${doc.fullName}. Ask about availability and suitability.`
     : isZainProfile
-      ? "Meet Dr. Zain Ul Abideen PT, AHPC-licensed DPT and Founder & Head Physiotherapist at PainFix Physiotherapy Clinic in Multan. Explore his clinical focus and assessment-led rehabilitation approach."
+      ? "Dr. Zain Ul Abideen PT is AHPC-licensed and Founder & Head Physiotherapist at PainFix Clinic in Multan. View his DPT profile and clinical focus."
       : isJalalProfile
-        ? "Meet Dr. Jalal Ud Din PT, a DPT-qualified Clinical Physiotherapist at PainFix in Multan, with a clinical focus on neurological, orthopaedic and musculoskeletal rehabilitation."
+        ? "Dr. Jalal Ud Din PT is a DPT-qualified Clinical Physiotherapist at PainFix in Multan, focusing on neurological and orthopaedic rehabilitation."
         : doc.profile.metaDescription;
   // Static imports are root-relative paths; admin-uploaded photos may be absolute URLs.
   const image = doc.photo
