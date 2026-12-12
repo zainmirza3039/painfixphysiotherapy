@@ -2406,7 +2406,6 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
   border-block: 1px solid rgb(255 255 255 / 28%);
   padding-block: 0.55rem;
   color: rgb(255 255 255 / 94%);
-  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
 }
 
 .home-hero__topics-track,
@@ -2469,13 +2468,6 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
 .motion-rail__viewport {
   overflow: hidden;
   padding-block: 0.25rem 1rem;
-  mask-image: linear-gradient(
-    90deg,
-    transparent 0,
-    #000 2.5%,
-    #000 97.5%,
-    transparent 100%
-  );
 }
 
 .motion-rail__track,
