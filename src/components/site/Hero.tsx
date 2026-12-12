@@ -3,6 +3,14 @@ import painfixSign960 from "@/assets/painfix-sign-960.webp";
 import painfixSign1800 from "@/assets/painfix-sign-1800.webp";
 
 const SIGN_SRCSET = `${painfixSign960} 960w, ${painfixSign1800} 1800w`;
+const HERO_TOPICS = [
+  "Disc-related pain",
+  "Sciatica",
+  "Back pain",
+  "Neck pain",
+  "Knee pain",
+  "Sports injuries",
+];
 
 export function Hero() {
   return (
@@ -31,28 +39,14 @@ export function Hero() {
         >
           <div className="home-hero__topics-track">
             <div className="home-hero__topics-group">
-              {[
-                "Disc-related pain",
-                "Sciatica",
-                "Back pain",
-                "Neck pain",
-                "Knee pain",
-                "Sports injuries",
-              ].map((topic) => <span key={topic}>{topic}</span>)
-              )}
+              {HERO_TOPICS.map((topic) => (
+                <span key={topic}>{topic}</span>
+              ))}
             </div>
             <div className="home-hero__topics-group" aria-hidden="true" inert>
-              {[
-                "Disc-related pain",
-                "Sciatica",
-                "Back pain",
-                "Neck pain",
-                "Knee pain",
-                "Sports injuries",
-              ].map((topic) => (
-                  <span key={topic}>{topic}</span>
-                ),
-              )}
+              {HERO_TOPICS.map((topic) => (
+                <span key={topic}>{topic}</span>
+              ))}
             </div>
           </div>
         </div>
