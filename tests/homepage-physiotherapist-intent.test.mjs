@@ -9,7 +9,7 @@ test("homepage owns the primary physiotherapist in Multan search intent", async 
   const route = await read("src/routes/index.tsx");
   const hero = (await read("src/components/site/Hero.tsx")).replace(/\s+/g, " ");
 
-  assert.match(route, /const TITLE = "Physiotherapist in Multan [|] PainFix Clinic"/);
+  assert.match(route, /const TITLE = "Best Physiotherapist in Multan [|] PainFix Clinic"/);
   assert.ok(hero.includes("home-hero__heading home-hero__heading--top"));
   assert.ok(hero.includes('Physiotherapist in <span className="home-hero__accent">Multan.'));
   assert.ok(hero.includes("Request a clinic appointment"));
@@ -33,7 +33,7 @@ test("homepage search snippet describes the real clinic location and care scope"
   assert.ok(description, "homepage description should be declared once");
   assert.equal(
     description[1],
-    "Need a physiotherapist in Multan? PainFix offers DPT-led assessment in Shalimar Colony, clinic and home visits, and clear fees. Request an appointment.",
+    "Looking for the best physiotherapist in Multan? PainFix offers DPT-led assessment, clinic appointments and home visits in Shalimar Colony.",
   );
   assert.ok(description[1].length <= 160, "homepage description should remain concise");
   assert.match(route, /\{ property: "og:description", content: DESCRIPTION \}/);
