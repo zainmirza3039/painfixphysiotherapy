@@ -71,16 +71,16 @@ export const en = {
       badge: "Premium Home Healthcare",
       title: "Home Physiotherapy in Multan",
       subtitle:
-        "Expert physiotherapy assessment, treatment and rehabilitation — delivered to your home with professional equipment and care.",
+        "Request a home physiotherapy visit in Multan. We confirm your address, treatment needs and clinician availability before scheduling an assessment-led session at home.",
     },
     intro: {
-      title: "Care that comes to you",
-      body: "Receive professional physiotherapy treatment in the comfort of your home. Our experienced physiotherapists provide personalized assessment, treatment, and rehabilitation for patients who are unable to visit the clinic or prefer treatment at home.",
+      title: "A home visit shaped around your needs",
+      body: "Your physiotherapist begins by assessing the concerns relevant to you, such as pain, movement, strength, balance and everyday activities. Treatment and a rehabilitation plan are then adapted to your goals, home environment and clinical findings.",
     },
-    suitableTitle: "Suitable for",
+    suitableTitle: "Who may benefit from a home visit?",
     how: {
       title: "How Home Visits Work",
-      subtitle: "A simple, guided process from request to recovery.",
+      subtitle: "Share your condition and Multan location. The team checks clinical suitability, travel coverage and appointment availability before confirming a visit.",
       steps: [
         {
           title: "Submit a Request",
@@ -245,7 +245,7 @@ export const ur: Dict = {
       "گھر پر وزٹ بزرگ افراد، آپریشن کے بعد بحالی، فالج کے مریضوں اور حرکت میں دشواری رکھنے والے افراد کے لیے مددگار ہو سکتے ہیں۔ بکنگ سے پہلے اپنا علاقہ بتائیں تاکہ ہم سفری کوریج اور فزیوتھراپسٹ کی دستیابی کی تصدیق کر سکیں۔",
     intro:
       "اپنے گھر کے آرام میں پیشہ ورانہ فزیوتھراپی علاج حاصل کریں۔ ہمارے تجربہ کار فزیوتھراپسٹ ان مریضوں کے لیے ذاتی تشخیص، علاج اور بحالی فراہم کرتے ہیں جو کلینک نہیں آ سکتے یا گھر پر علاج کو ترجیح دیتے ہیں۔",
-    suitableTitle: "کن کے لیے موزوں ہے",
+    suitableTitle: "گھر پر وزٹ کن افراد کے لیے مفید ہو سکتا ہے؟",
     suitable: [
       "بزرگ مریض",
       "فالج کی بحالی",
@@ -273,16 +273,16 @@ export const ur: Dict = {
       badge: "معیاری گھریلو ہیلتھ کیئر",
       title: "ملتان میں گھر پر فزیوتھراپی",
       subtitle:
-        "ماہرانہ فزیوتھراپی تشخیص، علاج اور بحالی — پیشہ ورانہ آلات اور دیکھ بھال کے ساتھ آپ کے گھر پر۔",
+        "ملتان میں گھر پر فزیوتھراپی وزٹ کی درخواست دیں۔ وقت طے کرنے سے پہلے ہم آپ کا پتہ، علاج کی ضرورت اور فزیوتھراپسٹ کی دستیابی کی تصدیق کرتے ہیں۔",
     },
     intro: {
-      title: "علاج جو آپ تک آئے",
-      body: "اپنے گھر کے آرام میں پیشہ ورانہ فزیوتھراپی علاج حاصل کریں۔ ہمارے تجربہ کار فزیوتھراپسٹ ان مریضوں کے لیے ذاتی تشخیص، علاج اور بحالی فراہم کرتے ہیں جو کلینک نہیں آ سکتے یا گھر پر علاج کو ترجیح دیتے ہیں۔",
+      title: "آپ کی ضرورت کے مطابق گھر پر فزیوتھراپی",
+      body: "فزیوتھراپسٹ آپ کی ضرورت کے مطابق درد، حرکت، طاقت، توازن اور روزمرہ سرگرمیوں کا جائزہ لیتا ہے۔ اس کے بعد علاج اور بحالی کا منصوبہ آپ کے اہداف، گھر کے ماحول اور تشخیصی نتائج کے مطابق بنایا جاتا ہے۔",
     },
     suitableTitle: "کن کے لیے موزوں ہے",
     how: {
       title: "گھر وزٹ کیسے کام کرتا ہے",
-      subtitle: "درخواست سے بحالی تک ایک آسان، رہنمائی شدہ عمل۔",
+      subtitle: "اپنی کیفیت اور ملتان میں مقام بتائیں۔ وزٹ کی تصدیق سے پہلے ٹیم طبی موزونیت، سفری کوریج اور اپائنٹمنٹ کی دستیابی چیک کرتی ہے۔",
       steps: [
         {
           title: "درخواست جمع کروائیں",
