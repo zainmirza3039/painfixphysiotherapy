@@ -114,16 +114,21 @@ export function MeetDoctors({ initialProfiles }: { initialProfiles?: PublicClini
                           </span>
                         )}
                       </div>
-                      {doc.tags.length > 0 && (
-                        <ul
-                          className="home-team-card__specialties"
-                          aria-label={`${doc.name} areas of practice`}
-                        >
-                          {doc.tags.slice(0, 3).map((tag) => (
-                            <li key={tag}>{tag}</li>
-                          ))}
-                        </ul>
-                      )}
+                      {(() => {
+                        const highlights = doc.specialties.length > 0
+                          ? doc.specialties.slice(0, 3)
+                          : doc.tags.slice(0, 3);
+                        return highlights.length > 0 ? (
+                          <ul
+                            className="home-team-card__specialties"
+                            aria-label={`${doc.name} clinical focus`}
+                          >
+                            {highlights.map((item) => (
+                              <li key={item}>{item}</li>
+                            ))}
+                          </ul>
+                        ) : null;
+                      })()}
                       <div className="home-team-card__actions">
                         <a
                           href={`/${doc.slug}`}
