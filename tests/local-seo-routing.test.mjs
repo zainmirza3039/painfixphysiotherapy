@@ -15,7 +15,7 @@ test("retired physiotherapist landing URL returns 404 and is not redirected", ()
 
 test("retired broad local landing URL is excluded from the sitemap", () => {
   assert.ok(sitemap.includes("...localPages.map"));
-  assert.ok(sitemap.includes('"/physiotherapist-in-multan"'));
+  assert.ok(!sitemap.includes('"/physiotherapist-in-multan"'));
   assert.ok(sitemap.includes("redirectedLandingPaths.has(entry.path)"));
 });
 
