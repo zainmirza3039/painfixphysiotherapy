@@ -405,10 +405,10 @@ function BlogArticle() {
                   Persistent or recurring back pain?
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  If your symptoms are not improving, keep returning, or are limiting walking,
-                  sleep or work, arrange a routine physiotherapy assessment to review your
-                  movement, strength and symptom pattern. This is not a substitute for urgent
-                  medical care when warning signs are present.
+                  If your symptoms are not improving, keep returning, or are limiting walking, sleep
+                  or work, arrange a routine physiotherapy assessment to review your movement,
+                  strength and symptom pattern. This is not a substitute for urgent medical care
+                  when warning signs are present.
                 </p>
                 <Link
                   to="/book-appointment"
