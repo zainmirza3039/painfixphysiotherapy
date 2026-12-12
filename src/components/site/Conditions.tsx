@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
-import { useId, useState } from "react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { conditionMap } from "@/data/conditions";
 import {
   conditionImages,
@@ -8,6 +7,7 @@ import {
   conditionImageAltFallback,
   conditionImageFitClass,
 } from "@/data/conditionImages";
+import { HomeCardCarousel } from "./HomeCardCarousel";
 import { Reveal } from "./Reveal";
 
 type FeaturedCondition = {
@@ -91,9 +91,6 @@ const featuredConditions: FeaturedCondition[] = [
 ];
 
 export function Conditions() {
-  const [isPaused, setIsPaused] = useState(false);
-  const sliderId = useId();
-
   return (
     <section
       id="conditions"
@@ -127,86 +124,69 @@ export function Conditions() {
           </Link>
         </div>
 
-        <div
-          className={`painfix-card-slider painfix-card-slider--reverse${isPaused ? " is-paused" : ""}`}
-          aria-label="Conditions treated at PainFix"
+        <HomeCardCarousel
+          label="Conditions treated at PainFix"
+          pauseLabel="conditions"
+          className="painfix-card-slider--reverse"
+          direction="rtl"
         >
-          <div id={sliderId} className="painfix-card-slider__track">
-            {[false, true].map((isDuplicate) => (
-              <div
-                className="painfix-card-slider__group"
-                aria-hidden={isDuplicate ? true : undefined}
-                key={isDuplicate ? "duplicate" : "original"}
-              >
-                {featuredConditions.map((featured) => {
-                  const condition = conditionMap[featured.conditionSlug];
-                  if (!condition) return null;
-                  const image = conditionImages[condition.slug];
-                  const imageAlt =
-                    conditionImageAlt[condition.slug] ?? conditionImageAltFallback(condition.title);
-                  const imageFitClass = conditionImageFitClass[condition.slug] ?? "object-cover";
+          {[false, true].flatMap((isDuplicate) =>
+            featuredConditions.map((featured, index) => {
+              const condition = conditionMap[featured.conditionSlug];
+              if (!condition) return null;
 
-                  return (
-                    <Link
-                      key={`${featured.title}-${featured.conditionSlug}`}
-                      to="/conditions/$slug"
-                      params={{ slug: featured.conditionSlug }}
-                      aria-label={`Learn more about ${featured.title}`}
-                      tabIndex={isDuplicate ? -1 : undefined}
-                      onPointerDown={() => setIsPaused(true)}
-                      className="group painfix-card-slider__card flex h-full flex-col overflow-hidden rounded-2xl border border-white/20 bg-card shadow-soft transition-all hover:-translate-y-0.5 hover:border-secondary/60 hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-[#032e61]"
-                    >
-                      <div className="aspect-[4/3] overflow-hidden bg-surface p-2 sm:p-3">
-                        {image && (
-                          <img
-                            src={image}
-                            alt={imageAlt}
-                            loading="lazy"
-                            decoding="async"
-                            width={700}
-                            height={525}
-                            className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.02] ${imageFitClass}`}
-                          />
-                        )}
-                      </div>
-                      <div className="flex flex-1 flex-col p-3 sm:p-5">
-                        <h3 className="font-heading text-sm font-bold leading-snug text-foreground sm:text-lg">
-                          {featured.title}
-                        </h3>
-                        <p className="mt-2 flex-1 text-xs leading-5 text-muted-foreground sm:text-sm sm:leading-6">
-                          {featured.description}
-                        </p>
-                        <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary transition-colors group-hover:text-secondary sm:text-sm">
-                          {featured.action ?? "Learn More"}
-                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                        </span>
-                      </div>
-                    </Link>
-                  );
-                })}
-              </div>
-            ))}
-          </div>
-          <div className="painfix-card-slider__controls">
-            <button
-              type="button"
-              className="painfix-card-slider__toggle"
-              aria-controls={sliderId}
-              aria-label={
-                isPaused ? "Play automatic conditions slider" : "Pause automatic conditions slider"
-              }
-              aria-pressed={isPaused}
-              onClick={() => setIsPaused((paused) => !paused)}
-            >
-              {isPaused ? (
-                <Play className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <Pause className="h-4 w-4" aria-hidden="true" />
-              )}
-              <span>{isPaused ? "Play" : "Pause"}</span>
-            </button>
-          </div>
-        </div>
+              const image = conditionImages[condition.slug];
+              const imageAlt =
+                conditionImageAlt[condition.slug] ?? conditionImageAltFallback(condition.title);
+              const imageFitClass = conditionImageFitClass[condition.slug] ?? "object-cover";
+
+              return (
+                <div
+                  key={`${featured.conditionSlug}-${isDuplicate ? "duplicate" : "original"}`}
+                  className="painfix-card-slider__slide"
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={`${index + 1} of ${featuredConditions.length}`}
+                  aria-hidden={isDuplicate ? true : undefined}
+                >
+                  <Link
+                    to="/conditions/$slug"
+                    params={{ slug: featured.conditionSlug }}
+                    aria-label={`Learn more about ${featured.title}`}
+                    tabIndex={isDuplicate ? -1 : undefined}
+                    className="group painfix-card-slider__card flex h-full flex-col overflow-hidden rounded-2xl border border-white/20 bg-card shadow-soft transition-all hover:-translate-y-0.5 hover:border-secondary/60 hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-[#032e61]"
+                  >
+                    <div className="aspect-[4/3] overflow-hidden bg-surface p-2 sm:p-3">
+                      {image && (
+                        <img
+                          src={image}
+                          alt={imageAlt}
+                          loading="lazy"
+                          decoding="async"
+                          width={700}
+                          height={525}
+                          className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.02] ${imageFitClass}`}
+                        />
+                      )}
+                    </div>
+                    <div className="flex flex-1 flex-col p-3 sm:p-5">
+                      <h3 className="font-heading text-sm font-bold leading-snug text-foreground sm:text-lg">
+                        {featured.title}
+                      </h3>
+                      <p className="mt-2 flex-1 text-xs leading-5 text-muted-foreground sm:text-sm sm:leading-6">
+                        {featured.description}
+                      </p>
+                      <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary transition-colors group-hover:text-secondary sm:text-sm">
+                        {featured.action ?? "Learn More"}
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      </span>
+                    </div>
+                  </Link>
+                </div>
+              );
+            }),
+          )}
+        </HomeCardCarousel>
       </div>
     </section>
   );
