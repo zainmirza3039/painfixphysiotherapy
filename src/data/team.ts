@@ -79,7 +79,7 @@ export const team: TeamMember[] = [
     profile: {
       metaTitle: "Dr. Zain Ul Abideen PT | Physiotherapist in Multan",
       metaDescription:
-        "Meet Dr. Zain Ul Abideen PT, AHPC-licensed DPT and Founder & Head Physiotherapist at PainFix Physiotherapy Clinic in Multan. Explore his clinical focus and assessment-led rehabilitation approach.",
+        "Dr. Zain Ul Abideen PT is AHPC-licensed and Founder & Head Physiotherapist at PainFix Clinic in Multan. View his DPT profile and clinical focus.",
       intro: [
         "Dr. Zain Ul Abideen PT is a Doctor of Physical Therapy (DPT), AHPC-licensed Clinical Physiotherapist and Founder & Head Physiotherapist at PainFix Physiotherapy Clinic in Multan. He leads clinical care with an emphasis on careful assessment, individualized treatment planning and functional rehabilitation.",
         "His clinical focus includes musculoskeletal and orthopaedic rehabilitation, neurological rehabilitation, pain management, manual therapy and sports-related recovery. Patients in Multan can discuss an individualized assessment and suitable rehabilitation options for back pain, neck pain, sciatica, injury or post-operative recovery.",
@@ -141,7 +141,7 @@ export const team: TeamMember[] = [
     profile: {
       metaTitle: "Dr. Jalal Ud Din PT | Clinical Physiotherapist in Multan",
       metaDescription:
-        "Meet Dr. Jalal Ud Din PT, a DPT-qualified Clinical Physiotherapist at PainFix in Multan, with a clinical focus on neurological, orthopaedic and musculoskeletal rehabilitation.",
+        "Dr. Jalal Ud Din PT is a DPT-qualified Clinical Physiotherapist at PainFix in Multan, focusing on neurological and orthopaedic rehabilitation.",
       intro: [
         "Dr. Jalal Ud Din PT is a Doctor of Physical Therapy (DPT) and Clinical Physiotherapist at PainFix Physiotherapy Clinic in Multan. His clinical work focuses on assessment-led rehabilitation, exercise therapy and individualized care for neurological, orthopaedic and musculoskeletal conditions.",
         "His clinical focus areas include neurological rehabilitation, orthopaedic recovery, pain management and musculoskeletal rehabilitation. Treatment planning considers each patient's presentation, activity limitations and rehabilitation goals.",
