@@ -2408,8 +2408,12 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
 }
 .painfix-card-slider__card {
   /* Four full cards fit in the desktop viewport at once. */
-  width: clamp(13rem, calc((min(100vw, 80rem) - 6rem) / 4), 19rem);
+  width: clamp(13rem, calc((min(100vw, 80rem) - 7rem) / 4), 19rem);
   min-width: 0;
+}
+.painfix-card-slider__card {
+  border-color: color-mix(in srgb, var(--brand-green) 22%, var(--border));
+  box-shadow: 0 8px 24px rgb(3 46 97 / 10%);
 }
 .painfix-card-slider--reverse .painfix-card-slider__card {
   border-color: rgb(255 255 255 / 34%);
@@ -2430,7 +2434,7 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .painfix-card-slider__card { width: min(42vw, 19rem); }
 }
 @media (max-width: 479px) {
