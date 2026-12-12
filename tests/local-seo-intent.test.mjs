@@ -222,7 +222,7 @@ test("local Multan landing pages describe home visits as available citywide", as
     localPages,
     /Selected home visits|Selected home physiotherapy visits|selected home visits/i,
   );
-  assert.match(homeVisit, /PainFix provides home physiotherapy visits across Multan/);
+  assert.match(homeVisit, /PainFix arranges home physiotherapy visits across Multan/);
   assert.match(homeVisit, /تمام علاقوں میں گھر پر فزیوتھراپی وزٹس/);
 });
 
@@ -387,6 +387,7 @@ test("home-visit page strengthens booking intent without competing with homepage
   const route = await read("src/routes/home-visit.tsx");
   const translations = await read("src/i18n/translations.ts");
   const homepage = await read("src/routes/index.tsx");
+  const homePhysio = await read("src/components/site/HomePhysio.tsx");
 
   assert.match(route, /const TITLE = "Home Physiotherapy in Multan \| PainFix Clinic"/);
   assert.match(route, /const DESCRIPTION =/);
@@ -404,5 +405,7 @@ test("home-visit page strengthens booking intent without competing with homepage
   assert.match(translations, /How much does a home physiotherapy visit cost in Multan/);
   assert.match(translations, /Which areas in Multan can request a home visit/);
   assert.match(translations, /گھر پر وزٹ کن افراد کے لیے مفید ہو سکتا ہے/);
-  assert.match(homepage, /Home Physiotherapy in Multan/);
+  assert.match(homepage, /<HomePhysio \/>/);
+  assert.match(homePhysio, /home\.title/);
+  assert.match(translations, /title: "Home Physiotherapy in Multan"/);
 });
