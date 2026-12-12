@@ -181,5 +181,7 @@ export function Conditions() {
             );
           })}
         </MotionRail>
+      </div>
+    </section>
   );
 }
