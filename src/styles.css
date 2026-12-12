@@ -2620,3 +2620,66 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
 .painfix-home #city-services {
   padding-block: clamp(2.5rem, 4.5vw, 4rem);
 }
+
+
+/* Homepage dark-mode correction: preserve readable hierarchy and accessible action contrast. */
+.dark .painfix-home .home-section--navy .home-section-title--light,
+.dark .painfix-home #city-services h2 {
+  color: var(--foreground);
+}
+
+.dark .painfix-home .home-section--navy .home-eyebrow--light,
+.dark .painfix-home .home-section--navy a:not(.painfix-card-slider__card),
+.dark .painfix-home #city-services .home-eyebrow--light,
+.dark .painfix-home #city-services .text-secondary {
+  color: var(--secondary);
+}
+
+.dark .painfix-home .home-section--navy .home-section-title--light + p,
+.dark .painfix-home .home-section--navy .text-white\/75,
+.dark .painfix-home #city-services p {
+  color: var(--muted-foreground);
+}
+
+.dark .painfix-home .home-team-card__credentials,
+.dark .painfix-home .home-team-card__role,
+.dark .painfix-home .home-team-card__link--secondary {
+  color: var(--secondary);
+}
+
+.dark .painfix-home .home-team-card__specialties li {
+  border-color: color-mix(in srgb, var(--secondary) 35%, var(--border));
+  background: color-mix(in srgb, var(--secondary) 10%, var(--card));
+  color: var(--foreground);
+}
+
+.dark .painfix-home .home-team-card__link--primary,
+.dark .painfix-home #city-services a[href^="/book-appointment"] {
+  border-color: #087a4b;
+  background: #087a4b;
+  color: #ffffff;
+}
+
+.dark .painfix-home .home-team-card__link--primary:hover,
+.dark .painfix-home #city-services a[href^="/book-appointment"]:hover {
+  border-color: #09683f;
+  background: #09683f;
+  color: #ffffff;
+}
+
+.dark .painfix-home #city-services a[target="_blank"] {
+  border-color: #607487;
+  background: transparent;
+  color: var(--foreground);
+}
+
+.dark .painfix-home #city-services a[target="_blank"]:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.dark .painfix-home .home-section--navy .painfix-card-slider__card {
+  border-color: var(--border);
+  background: var(--card);
+  color: var(--card-foreground);
+}
