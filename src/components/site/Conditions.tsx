@@ -95,21 +95,21 @@ export function Conditions() {
     <section
       id="conditions"
       aria-labelledby="home-conditions-heading"
-      className="home-section home-section--navy scroll-mt-24"
+      className="home-section scroll-mt-24 bg-background"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-9 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="home-eyebrow home-eyebrow--light">
+            <p className="home-eyebrow">
               <span aria-hidden="true" /> Find a starting point
             </p>
             <h2
               id="home-conditions-heading"
-              className="home-section-title home-section-title--light mt-4"
+              className="home-section-title mt-4"
             >
               Conditions We Treat
             </h2>
-            <p className="mt-4 max-w-2xl text-sm leading-6 text-white/75 sm:text-base">
+            <p className="mt-4 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base">
               Looking for back pain physiotherapy, sciatica treatment, knee or neck pain
               rehabilitation, frozen shoulder care, slipped-disc rehabilitation or stroke
               physiotherapy in Multan? Explore our condition guides below. PainFix plans care around
@@ -118,7 +118,7 @@ export function Conditions() {
           </div>
           <Link
             to="/conditions"
-            className="inline-flex min-h-11 w-fit shrink-0 items-center gap-2 border-b border-secondary pb-1 text-sm font-semibold text-white transition-colors hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="inline-flex min-h-11 w-fit shrink-0 items-center gap-2 border-b border-secondary pb-1 text-sm font-semibold text-primary transition-colors hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             Browse all conditions <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Link>
@@ -151,7 +151,7 @@ export function Conditions() {
                   to="/conditions/$slug"
                   params={{ slug: featured.conditionSlug }}
                   aria-label={`Learn more about ${featured.title}`}
-                  className="group painfix-card-slider__card flex h-full flex-col overflow-hidden rounded-2xl border border-white/20 bg-card shadow-soft transition-all hover:-translate-y-0.5 hover:border-secondary/60 hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-[#032e61]"
+                  className="group painfix-card-slider__card flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card shadow-soft transition-all hover:-translate-y-0.5 hover:border-secondary/60 hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
                   <div className="aspect-[4/3] overflow-hidden bg-surface p-2 sm:p-3">
                     {image && (
