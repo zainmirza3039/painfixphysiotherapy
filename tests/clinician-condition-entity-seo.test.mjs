@@ -9,7 +9,7 @@ test("Dr Zain profile metadata targets clinician-name and local physiotherapist 
   assert.ok(seo.includes('"Dr. Zain Ul Abideen PT | Physiotherapist in Multan"'));
   assert.ok(
     seo.includes(
-      '"Meet Dr. Zain Ul Abideen PT, AHPC-licensed DPT and Founder & Head Physiotherapist at PainFix Physiotherapy Clinic in Multan. Explore his clinical focus and assessment-led rehabilitation approach."',
+      '"Dr. Zain Ul Abideen PT is AHPC-licensed and Founder & Head Physiotherapist at PainFix Clinic in Multan. View his DPT profile and clinical focus."',
     ),
   );
   assert.ok(!seo.includes("? doc.profile.metaTitle ||"));
