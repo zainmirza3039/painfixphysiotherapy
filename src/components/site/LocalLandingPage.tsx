@@ -124,7 +124,7 @@ export function LocalLandingPage({
         <section className="bg-surface py-12 sm:py-16">
           <div className="mx-auto grid max-w-4xl gap-4 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
             <Link
-              to="/physiotherapist-in-multan"
+              to="/"
               className="group rounded-2xl border border-border bg-card p-6 shadow-soft transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <h2 className="font-heading text-lg font-bold text-foreground">
