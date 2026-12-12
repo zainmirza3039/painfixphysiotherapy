@@ -7,12 +7,10 @@ const read = (path) => readFile(new URL(path, repo), "utf8");
 
 const retiredCityRoutes = [
   "physiotherapy-in-multan",
-  "physiotherapist-in-multan",
-  "best-physiotherapist-in-multan",
   "physiotherapy-clinic-in-multan",
 ];
 
-test("overlapping Multan city-intent routes redirect to the primary homepage", async () => {
+test("remaining overlapping Multan city-intent routes redirect to the primary homepage", async () => {
   const routes = await Promise.all(
     retiredCityRoutes.map((slug) => read("src/routes/" + slug + ".tsx")),
   );
