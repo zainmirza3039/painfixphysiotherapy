@@ -382,7 +382,6 @@ test("high-visibility lower-back guides provide clinically gated links to the ba
   assert.match(condition, /slug: "back-pain"/);
 });
 
-
 test("home-visit page strengthens booking intent without competing with homepage ownership", async () => {
   const route = await read("src/routes/home-visit.tsx");
   const translations = await read("src/i18n/translations.ts");
@@ -397,7 +396,10 @@ test("home-visit page strengthens booking intent without competing with homepage
   for (const slug of ["back-pain", "sciatica", "knee-pain", "slipped-disc"]) {
     assert.ok(route.includes(`slug: "${slug}"`), `missing contextual link for ${slug}`);
   }
-  assert.match(route, /confirm travel coverage and physiotherapist availability before scheduling/i);
+  assert.match(
+    route,
+    /confirm travel coverage and physiotherapist availability before scheduling/i,
+  );
   assert.match(route, /PKR 2,500/);
   assert.match(route, /one treatment session and travel/i);
   assert.match(translations, /A home visit shaped around your needs/);
