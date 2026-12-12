@@ -49,8 +49,8 @@ test("calendar marks prevent accidentally scheduling on a blocked date", () => {
 });
 
 test("homepage hero booking actions have clear labels and accessible contrast", () => {
-  assert.match(hero, /Book a clinic appointment/);
-  assert.match(hero, /Book a home visit/);
+  assert.match(hero, /Request a clinic appointment/);
+  assert.match(hero, /Request a home visit/);
   assert.match(
     styles,
     /\.home-hero__appointment[\s\S]*?background: #007a43;[\s\S]*?color: #ffffff;/,
