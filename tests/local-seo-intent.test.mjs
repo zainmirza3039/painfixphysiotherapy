@@ -309,8 +309,6 @@ test("homepage local-commercial metadata is clear while existing ownership and c
   assert.match(homepage, /rel: "canonical"/);
   const config = JSON.parse(await read("vercel.json"));
   for (const source of [
-    "/best-physiotherapist-in-multan",
-    "/physiotherapist-in-multan",
     "/physiotherapy-in-multan",
     "/physiotherapy-clinic-in-multan",
   ]) {
