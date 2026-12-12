@@ -46,7 +46,7 @@ export function DoctorProfile({ doc }: { doc: TeamMember }) {
         </div>
       </section>
 
-      <section className="overflow-hidden border-b border-slate-200 bg-[#EAF2FA] py-10 text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 sm:py-14 lg:py-16">
+      <section className="clinician-profile-hero overflow-hidden border-b border-slate-200 bg-[#EAF2FA] py-10 text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 sm:py-14 lg:py-16">
         <div className="mx-auto grid grid-cols-1 max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(250px,320px)_1fr] lg:gap-12 lg:px-8">
           <Reveal anim="left">
             <div className="mx-auto aspect-[4/5] w-full max-w-[280px] overflow-hidden border border-slate-300 border-l-[5px] border-l-brand-green bg-white dark:border-slate-600 dark:bg-slate-800 sm:max-w-[320px]">
@@ -203,7 +203,7 @@ export function DoctorProfile({ doc }: { doc: TeamMember }) {
           }`}
         >
           <Reveal anim="left">
-            <div className="h-full rounded-lg border border-border border-t-2 border-t-brand-green bg-card p-6 shadow-none sm:p-7">
+            <div className="clinician-profile-panel h-full rounded-lg border border-border border-t-2 border-t-brand-green bg-card p-6 shadow-none sm:p-7">
               <h2 className="flex items-center gap-2 font-heading text-xl font-bold text-foreground">
                 <GraduationCap className="h-5 w-5 text-primary" /> Qualifications
               </h2>
@@ -256,7 +256,7 @@ export function DoctorProfile({ doc }: { doc: TeamMember }) {
                 {doc.profile.conditionsTreated.map((c) => (
                   <li
                     key={c}
-                    className="flex items-start gap-3 rounded-md border border-border bg-card p-4 text-sm text-foreground"
+                    className="clinician-condition-card flex items-start gap-3 rounded-md border border-border bg-card p-4 text-sm text-foreground"
                   >
                     <HeartPulse className="mt-0.5 h-5 w-5 shrink-0 text-secondary" /> {c}
                   </li>

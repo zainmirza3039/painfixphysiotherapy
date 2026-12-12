@@ -3,6 +3,7 @@ import { Activity, ArrowUpRight, Dumbbell, Hand, HeartPulse, Zap } from "lucide-
 import type { LucideIcon } from "lucide-react";
 import { serviceMap } from "@/data/services";
 import { Reveal } from "./Reveal";
+import { MotionRail } from "./MotionRail";
 
 // Illustrative photographs under the Pexels free-use license.
 // Credits: manual/exercise/rehab — Funkcinės Terapijos Centras;
@@ -138,9 +139,18 @@ export function Services() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-5">
+        <MotionRail
+          ariaLabel="PainFix physiotherapy treatment services"
+          className="treatment-rail"
+          duration="46s"
+        >
           {treatmentServices.map((service, index) => (
-            <Reveal key={service.title} anim="up" delay={index * 45}>
+            <Reveal
+              key={service.title}
+              anim="up"
+              delay={index * 45}
+              className="motion-rail__item"
+            >
               {service.slug ? (
                 <Link
                   to="/services/$slug"
@@ -156,7 +166,7 @@ export function Services() {
               ) : null}
             </Reveal>
           ))}
-        </div>
+        </MotionRail>
       </div>
     </section>
   );

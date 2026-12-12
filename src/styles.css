@@ -2376,3 +2376,270 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
   .clinical-condition-content { padding-block: 2.75rem; }
 }
 
+
+
+/* Unified motion system: restrained entrance transitions and slow, pausable rails. */
+@keyframes home-hero-heading-enter {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.home-hero__heading {
+  animation: home-hero-heading-enter 760ms cubic-bezier(0.2, 0.75, 0.25, 1) 80ms both;
+}
+
+.home-hero__topics {
+  position: absolute;
+  z-index: 2;
+  top: clamp(12.5rem, 23vh, 16.5rem);
+  left: 2rem;
+  width: min(40rem, calc(100% - 4rem));
+  overflow: hidden;
+  border-block: 1px solid rgb(255 255 255 / 28%);
+  padding-block: 0.55rem;
+  color: rgb(255 255 255 / 94%);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+
+.home-hero__topics-track,
+.home-hero__topics-group {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.home-hero__topics-track {
+  animation: motion-rail-scroll 38s linear infinite;
+}
+
+.home-hero__topics-group {
+  flex: 0 0 auto;
+  padding-right: 1.4rem;
+}
+
+.home-hero__topics-group span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+}
+
+.home-hero__topics-group span::before {
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: #8ce8b5;
+  content: "";
+}
+
+.home-hero__topics:hover .home-hero__topics-track,
+.home-hero__topics:focus-within .home-hero__topics-track {
+  animation-play-state: paused;
+}
+
+.reveal.is-visible[data-anim="up"] {
+  animation: reveal-up 680ms cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+}
+
+.reveal.is-visible[data-anim="left"] {
+  animation: reveal-left 680ms cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+}
+
+.reveal.is-visible[data-anim="right"] {
+  animation: reveal-right 680ms cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+}
+
+.motion-rail {
+  --motion-rail-gap: 1rem;
+  min-width: 0;
+}
+
+.motion-rail__viewport {
+  overflow: hidden;
+  padding-block: 0.25rem 1rem;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 2.5%,
+    #000 97.5%,
+    transparent 100%
+  );
+}
+
+.motion-rail__track,
+.motion-rail__group {
+  display: flex;
+  width: max-content;
+  align-items: stretch;
+}
+
+.motion-rail__track {
+  gap: 0;
+  animation: motion-rail-scroll var(--motion-rail-duration, 48s) linear infinite;
+  will-change: transform;
+}
+
+.motion-rail__group {
+  flex: 0 0 auto;
+  gap: var(--motion-rail-gap);
+  padding-right: var(--motion-rail-gap);
+}
+
+.motion-rail__viewport--reverse .motion-rail__track {
+  animation-direction: reverse;
+}
+
+.motion-rail__viewport:hover .motion-rail__track,
+.motion-rail__viewport:focus-within .motion-rail__track {
+  animation-play-state: paused;
+}
+
+.motion-rail__item {
+  display: flex;
+  width: clamp(15.5rem, 25vw, 19rem);
+  flex: 0 0 auto;
+}
+
+.motion-rail__item > * {
+  width: 100%;
+}
+
+.treatment-rail .motion-rail__item > a {
+  min-height: 23rem;
+}
+
+.condition-rail .motion-rail__item {
+  width: clamp(17rem, 27vw, 21rem);
+}
+
+.condition-rail .motion-rail__item > a {
+  min-height: 100%;
+}
+
+.home-team-card--editorial {
+  border-radius: 0.55rem;
+  box-shadow: 0 5px 18px rgb(3 46 97 / 6%);
+}
+
+.home-team-card--editorial .home-team-card__media--profile {
+  aspect-ratio: 5 / 4;
+}
+
+.home-team-card--editorial .home-team-card__portrait {
+  object-position: 50% 18%;
+  transition: transform 650ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.home-team-card--editorial:hover .home-team-card__portrait {
+  transform: scale(1.045);
+}
+
+.home-team-card--editorial .home-team-card__content {
+  padding: 1.2rem;
+}
+
+.clinician-profile-hero > div > div:first-child > div {
+  box-shadow: 0 18px 42px rgb(3 46 97 / 12%);
+}
+
+.clinician-profile-panel,
+.clinician-condition-card {
+  transition:
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    transform 220ms ease;
+}
+
+.clinician-profile-panel:hover,
+.clinician-condition-card:hover {
+  border-color: color-mix(in srgb, var(--brand-green) 48%, var(--border));
+  box-shadow: 0 8px 24px rgb(3 46 97 / 7%);
+  transform: translateY(-2px);
+}
+
+@keyframes motion-rail-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 767px) {
+  .home-hero__topics {
+    top: clamp(12rem, 22vh, 14.5rem);
+    left: 1.25rem;
+    width: calc(100% - 2.5rem);
+  }
+}
+
+@media (max-width: 639px) {
+  .motion-rail {
+    --motion-rail-gap: 0.75rem;
+  }
+
+  .motion-rail__item {
+    width: min(78vw, 18rem);
+  }
+
+  .condition-rail .motion-rail__item {
+    width: min(82vw, 19rem);
+  }
+
+  .home-team-card--editorial .home-team-card__media--profile {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero__heading,
+  .home-hero__topics-track {
+    animation: none !important;
+  }
+
+  .home-hero__topics {
+    mask-image: none;
+  }
+
+  .motion-rail__viewport {
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    mask-image: none;
+    scrollbar-width: thin;
+  }
+
+  .motion-rail__track {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .motion-rail__group[aria-hidden="true"] {
+    display: none;
+  }
+
+  .home-team-card--editorial .home-team-card__portrait,
+  .clinician-profile-panel,
+  .clinician-condition-card {
+    transition: none;
+  }
+
+  .clinician-profile-panel:hover,
+  .clinician-condition-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}

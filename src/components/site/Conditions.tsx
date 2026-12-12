@@ -8,6 +8,7 @@ import {
   conditionImageFitClass,
 } from "@/data/conditionImages";
 import { Reveal } from "./Reveal";
+import { MotionRail } from "./MotionRail";
 
 type FeaturedCondition = {
   conditionSlug: string;
@@ -123,7 +124,12 @@ export function Conditions() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 items-stretch gap-3 sm:gap-5 lg:grid-cols-3">
+        <MotionRail
+          ariaLabel="PainFix condition guides"
+          className="condition-rail"
+          duration="64s"
+          reverse
+        >
           {featuredConditions.map((featured, index) => {
             const condition = conditionMap[featured.conditionSlug];
             if (!condition) return null;
@@ -137,12 +143,13 @@ export function Conditions() {
                 key={`${featured.title}-${featured.conditionSlug}`}
                 anim="up"
                 delay={index * 35}
+                className="motion-rail__item"
               >
                 <Link
                   to="/conditions/$slug"
                   params={{ slug: featured.conditionSlug }}
                   aria-label={`Learn more about ${featured.title}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/20 bg-card shadow-soft transition-all hover:-translate-y-0.5 hover:border-secondary/60 hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-[#032e61]"
+                  className="group flex h-full flex-col overflow-hidden rounded-lg border border-white/20 bg-card shadow-soft transition-all hover:-translate-y-1 hover:border-secondary/60 hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-[#032e61]"
                 >
                   <div className="aspect-[4/3] overflow-hidden bg-surface p-2 sm:p-3">
                     {image && (
@@ -153,7 +160,7 @@ export function Conditions() {
                         decoding="async"
                         width={700}
                         height={525}
-                        className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.02] ${imageFitClass}`}
+                        className={`h-full w-full transition-transform duration-700 group-hover:scale-[1.045] ${imageFitClass}`}
                       />
                     )}
                   </div>
@@ -173,8 +180,6 @@ export function Conditions() {
               </Reveal>
             );
           })}
-        </div>
-      </div>
-    </section>
+        </MotionRail>
   );
 }
