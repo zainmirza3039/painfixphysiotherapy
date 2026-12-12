@@ -10,7 +10,7 @@ test("Dr Zain profile metadata uses the requested PT public name while retaining
   assert.match(source, /Dr\. Zain Ul Abideen PT \| Physiotherapist in Multan/);
   assert.match(
     source,
-    /Meet Dr. Zain Ul Abideen PT, Founder & Head Physiotherapist at PainFix Physiotherapy Clinic in Multan/,
+    /Dr\. Zain Ul Abideen PT is AHPC-licensed and Founder & Head Physiotherapist at PainFix Clinic in Multan/,
   );
   assert.doesNotMatch(source, /Dr\. Zain Ul Abideen, DPT \| PainFix Multan/);
   assert.doesNotMatch(source, /trusted physiotherapist|leading physiotherapist/);
@@ -22,7 +22,7 @@ test("Dr Jalal profile metadata reflects his PT public name and retains the DPT 
   assert.match(source, /Dr\. Jalal Ud Din PT \| DPT Physiotherapist in Multan/);
   assert.match(
     source,
-    /Dr\. Jalal Ud Din PT is a Doctor of Physical Therapy \(DPT\) and clinical physiotherapist at PainFix in Multan/,
+    /Dr\. Jalal Ud Din PT is a DPT-qualified Clinical Physiotherapist at PainFix in Multan/,
   );
 });
 

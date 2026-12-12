@@ -53,9 +53,9 @@ export const team: TeamMember[] = [
     role: "Founder & Head Physiotherapist",
     title: "Physiotherapist in Multan | DPT",
     credentials: "DPT (Doctor of Physical Therapy)",
-    bio: "Dr. Zain Ul Abideen leads patient care at PainFix with a focus on evidence-based, personalized rehabilitation. He is dedicated to helping patients overcome pain, recover from injury and restore lasting movement.",
+    bio: "Dr. Zain Ul Abideen PT is the Founder & Head Physiotherapist at PainFix Physiotherapy Clinic in Multan. His work centres on clinical assessment, individualized rehabilitation planning and helping patients restore movement and everyday function.",
     seoBio:
-      "Dr. Zain Ul Abideen PT is a physiotherapist in Multan providing evidence-based physiotherapy and rehabilitation. He treats back pain, neck pain, sciatica, sports injuries and post-surgery recovery using manual therapy and modern rehabilitation.",
+      "Dr. Zain Ul Abideen PT is an AHPC-licensed Doctor of Physical Therapy and Founder & Head Physiotherapist at PainFix Physiotherapy Clinic in Multan. His clinical focus includes musculoskeletal and orthopaedic rehabilitation, neurological rehabilitation, pain management and sports-related recovery.",
     specialties: [
       "Evidence-Based Physiotherapy",
       "Manual Therapy",
@@ -77,18 +77,16 @@ export const team: TeamMember[] = [
     phoneDisplay: "0314-3039582",
     whatsapp: "923143039582",
     profile: {
-      metaTitle: "Dr. Zain Ul Abideen PT | PainFix Multan",
+      metaTitle: "Dr. Zain Ul Abideen PT | Physiotherapist in Multan",
       metaDescription:
-        "Dr. Zain Ul Abideen PT is a physiotherapist at PainFix Physiotherapy Clinic in Multan.",
+        "Dr. Zain Ul Abideen PT is AHPC-licensed and Founder & Head Physiotherapist at PainFix Clinic in Multan. View his DPT profile and clinical focus.",
       intro: [
-        "Dr. Zain Ul Abideen PT is a Doctor of Physical Therapy (DPT) and a physiotherapist in Multan. At PainFix Physiotherapy Clinic he leads patient care with a focus on evidence-based physiotherapy, personalized rehabilitation and long-term recovery.",
-        "Whether you are dealing with persistent back pain, a sports injury or recovering after surgery, Dr. Zain designs individualized treatment plans that target the root cause of your condition — helping you move better and live pain-free.",
+        "Dr. Zain Ul Abideen PT is a Doctor of Physical Therapy (DPT), AHPC-licensed Clinical Physiotherapist and Founder & Head Physiotherapist at PainFix Physiotherapy Clinic in Multan. He leads clinical care with an emphasis on careful assessment, individualized treatment planning and functional rehabilitation.",
+        "His clinical focus includes musculoskeletal and orthopaedic rehabilitation, neurological rehabilitation, pain management, manual therapy and sports-related recovery. Patients in Multan can discuss an individualized assessment and suitable rehabilitation options for back pain, neck pain, sciatica, injury or post-operative recovery.",
       ],
       qualifications: [
         "Doctor of Physical Therapy (DPT)",
-        "Certified in Manual Therapy techniques",
-        "Trained in Sports Injury Rehabilitation",
-        "Experienced in Home Physiotherapy delivery",
+        "Licensed by the Allied Health Professionals Council (AHPC)",
       ],
       expertise: [
         "Evidence-Based Physiotherapy",
@@ -107,8 +105,8 @@ export const team: TeamMember[] = [
         "Post-operative & fracture rehabilitation",
       ],
       approach: [
-        "Every treatment begins with a detailed assessment to understand the true source of your pain, not just the symptoms. From there, Dr. Zain builds a tailored plan combining manual therapy, targeted exercise therapy and patient education.",
-        "The goal is lasting recovery — restoring strength, mobility and confidence so you can return to the activities you love without recurring pain.",
+        "Assessment considers the patient's symptoms, relevant medical history, movement, strength, balance and functional limitations. Findings are used to develop an individualized rehabilitation plan based on the person's presentation and goals.",
+        "Where clinically appropriate, care may combine manual therapy, progressive exercise, movement retraining, pain-management strategies and patient education. Treatment is adapted according to clinical response, with progress reviewed against meaningful functional goals.",
       ],
     },
   },
@@ -118,9 +116,9 @@ export const team: TeamMember[] = [
     role: "Clinical Physiotherapist",
     title: "Physiotherapist in Multan | DPT",
     credentials: "DPT (Doctor of Physical Therapy)",
-    bio: "Dr. Jalal Ud Din specialises in rehabilitation and recovery, designing individualized treatment plans that target the root cause of each patient's condition for long-term results.",
+    bio: "Dr. Jalal Ud Din PT is a Clinical Physiotherapist at PainFix Physiotherapy Clinic in Multan. His clinical work focuses on individualized assessment and rehabilitation for neurological, orthopaedic and musculoskeletal presentations.",
     seoBio:
-      "Dr. Jalal Ud Din PT is a clinical physiotherapist in Multan offering evidence-based physiotherapy and rehabilitation. He treats back pain, neck pain, sciatica, neurological and orthopaedic conditions with individualized, patient-focused care.",
+      "Dr. Jalal Ud Din PT is a DPT-qualified Clinical Physiotherapist at PainFix Physiotherapy Clinic in Multan. His clinical focus includes neurological and orthopaedic rehabilitation, exercise therapy and pain management, with individualized care guided by assessment and functional goals.",
     specialties: [
       "Exercise Therapy",
       "Neurological Rehabilitation",
@@ -141,19 +139,14 @@ export const team: TeamMember[] = [
     phoneDisplay: "0314-3039582",
     whatsapp: "923143039582",
     profile: {
-      metaTitle: "Dr. Jalal Ud Din PT — Physiotherapist in Multan | DPT",
+      metaTitle: "Dr. Jalal Ud Din PT | Clinical Physiotherapist in Multan",
       metaDescription:
-        "Dr. Jalal Ud Din, DPT, provides physiotherapy in Multan for back and neck pain, sciatica, and neurological and orthopaedic rehabilitation at PainFix.",
+        "Dr. Jalal Ud Din PT is a DPT-qualified Clinical Physiotherapist at PainFix in Multan, focusing on neurological and orthopaedic rehabilitation.",
       intro: [
-        "Dr. Jalal Ud Din PT is a clinical physiotherapist in Multan and a Doctor of Physical Therapy (DPT). At PainFix Physiotherapy Clinic he specialises in rehabilitation and recovery, designing individualized treatment plans that address the root cause of each patient's condition.",
-        "From neurological rehabilitation to orthopaedic recovery and pain management, Dr. Jalal is committed to evidence-based physiotherapy that delivers real, long-term results for patients across Multan.",
+        "Dr. Jalal Ud Din PT is a Doctor of Physical Therapy (DPT) and Clinical Physiotherapist at PainFix Physiotherapy Clinic in Multan. His clinical work focuses on assessment-led rehabilitation, exercise therapy and individualized care for neurological, orthopaedic and musculoskeletal conditions.",
+        "His clinical focus areas include neurological rehabilitation, orthopaedic recovery, pain management and musculoskeletal rehabilitation. Treatment planning considers each patient's presentation, activity limitations and rehabilitation goals.",
       ],
-      qualifications: [
-        "Doctor of Physical Therapy (DPT)",
-        "Clinical Physiotherapist",
-        "Trained in Neurological Rehabilitation",
-        "Experienced in Orthopaedic Rehabilitation",
-      ],
+      qualifications: ["Doctor of Physical Therapy (DPT)"],
       expertise: [
         "Exercise Therapy",
         "Neurological Rehabilitation",
@@ -171,8 +164,8 @@ export const team: TeamMember[] = [
         "Chronic pain management",
       ],
       approach: [
-        "Dr. Jalal focuses on individualized, patient-centred care. Each plan starts with a thorough evaluation, followed by a structured combination of exercise therapy, hands-on treatment and clear patient education.",
-        "By targeting the underlying cause rather than just symptoms, he helps patients regain function, reduce pain and achieve durable recovery.",
+        "Care begins with an assessment of the patient's symptoms, relevant history, movement, strength, balance and functional limitations. The findings guide an individualized rehabilitation plan and help establish measurable goals.",
+        "Depending on clinical needs, treatment may include exercise therapy, appropriate hands-on techniques, functional retraining and patient education. The programme is progressed or modified in response to the patient's tolerance, performance and goals.",
       ],
     },
   },
