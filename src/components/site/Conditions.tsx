@@ -128,6 +128,7 @@ export function Conditions() {
           label="Conditions treated at PainFix"
           pauseLabel="conditions"
           className="painfix-card-slider--reverse"
+          direction="rtl"
         >
           {[false, true].flatMap((isDuplicate) =>
             featuredConditions.map((featured) => {
