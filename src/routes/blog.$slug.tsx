@@ -393,6 +393,33 @@ function BlogArticle() {
               </div>
             )}
 
+            {post.slug === "kamar-dard-kab-serious-hota-hai" && (
+              <section
+                className="mt-10 rounded-xl border border-border bg-surface p-6"
+                aria-labelledby="persistent-back-pain-assessment"
+              >
+                <h2
+                  id="persistent-back-pain-assessment"
+                  className="font-heading text-xl font-bold text-foreground"
+                >
+                  Persistent or recurring back pain?
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  If your symptoms are not improving, keep returning, or are limiting walking, sleep
+                  or work, arrange a routine physiotherapy assessment to review your movement,
+                  strength and symptom pattern. This is not a substitute for urgent medical care
+                  when warning signs are present.
+                </p>
+                <Link
+                  to="/book-appointment"
+                  className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                >
+                  Request a physiotherapy assessment in Multan
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </section>
+            )}
+
             {(() => {
               const resources: Record<
                 string,
