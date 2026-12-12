@@ -123,6 +123,21 @@ export function Conditions() {
           </Link>
         </div>
 
+        <div className="painfix-marquee painfix-marquee--light" aria-label="Conditions treated at PainFix">
+          <div className="painfix-marquee__track painfix-marquee__track--reverse">
+            <div className="painfix-marquee__group">
+              {["Disc Bulge", "Sciatica", "Back Pain", "Neck Pain", "Knee Osteoarthritis", "Frozen Shoulder", "Post-Surgical Recovery"].map((item) => (
+                <span className="painfix-marquee__item" key={item}>{item}</span>
+              ))}
+            </div>
+            <div className="painfix-marquee__group" aria-hidden="true">
+              {["Disc Bulge", "Sciatica", "Back Pain", "Neck Pain", "Knee Osteoarthritis", "Frozen Shoulder", "Post-Surgical Recovery"].map((item) => (
+                <span className="painfix-marquee__item" key={item}>{item}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+
         <div className="grid grid-cols-2 items-stretch gap-3 sm:gap-5 lg:grid-cols-3">
           {featuredConditions.map((featured, index) => {
             const condition = conditionMap[featured.conditionSlug];
