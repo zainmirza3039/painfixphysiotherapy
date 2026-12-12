@@ -23,7 +23,6 @@ import {
   ArrowRight,
   Activity,
   MapPin,
-  Navigation,
   type LucideIcon,
 } from "lucide-react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
@@ -402,15 +401,6 @@ export function Navbar({ onlineClinician }: { onlineClinician?: TeamMember }) {
                   Shalimar Colony, Multan
                 </span>
               </span>
-            </a>
-            <a
-              href={MAP_DIRECTIONS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border/60 bg-card/80 px-3 py-1.5 text-[11px] font-semibold text-foreground/80 transition-colors hover:border-secondary/40 hover:bg-secondary/10 hover:text-primary duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:text-xs"
-            >
-              <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Get Directions</span>
             </a>
           </div>
         </div>
