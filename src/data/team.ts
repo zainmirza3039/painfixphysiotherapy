@@ -146,9 +146,7 @@ export const team: TeamMember[] = [
         "Dr. Jalal Ud Din PT is a Doctor of Physical Therapy (DPT) and Clinical Physiotherapist at PainFix Physiotherapy Clinic in Multan. His clinical work focuses on assessment-led rehabilitation, exercise therapy and individualized care for neurological, orthopaedic and musculoskeletal conditions.",
         "His clinical focus areas include neurological rehabilitation, orthopaedic recovery, pain management and musculoskeletal rehabilitation. Treatment planning considers each patient's presentation, activity limitations and rehabilitation goals.",
       ],
-      qualifications: [
-        "Doctor of Physical Therapy (DPT)",
-      ],
+      qualifications: ["Doctor of Physical Therapy (DPT)"],
       expertise: [
         "Exercise Therapy",
         "Neurological Rehabilitation",
