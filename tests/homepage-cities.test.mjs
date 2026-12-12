@@ -10,13 +10,13 @@ test("homepage places Treatment Services and Conditions We Treat directly after 
   assert.match(source, /<Hero\s*\/>\s*<Services\s*\/>\s*<Conditions\s*\/>/);
 });
 
-test("homepage displays the published clinician directory after city services", async () => {
+test("homepage displays the published clinician directory before the city clinic section", async () => {
   const source = await read("src/routes/index.tsx");
   assert.match(source, /loader:\s*\(\)\s*=>\s*listPublicClinicians\(\)/);
   assert.match(source, /const profiles = Route\.useLoaderData\(\);/);
   const cityServices = source.indexOf("<CityServices />");
   const teamSection = source.indexOf("<MeetDoctors initialProfiles={profiles} />");
-  assert.ok(cityServices >= 0 && teamSection > cityServices);
+  assert.ok(teamSection >= 0 && cityServices > teamSection);
 });
 
 test("city section presents only Multan clinic and home visit services", async () => {
