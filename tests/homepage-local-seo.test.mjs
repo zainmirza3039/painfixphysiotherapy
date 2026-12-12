@@ -29,8 +29,11 @@ test("homepage hero keeps the primary local heading, booking actions and clinic 
   const hero = normalize(source("components/site/Hero.tsx"));
   assert.ok(hero.includes('className="home-hero__heading home-hero__heading--top"'));
   assert.ok(hero.includes('Physiotherapist in <span className="home-hero__accent">Multan.'));
-  assert.ok(hero.includes("Book a clinic appointment"));
-  assert.ok(hero.includes("Book a home visit"));
+  assert.ok(hero.includes("Request a clinic appointment"));
+  assert.ok(hero.includes('data-cta-location="homepage_hero_clinic"'));
+  assert.ok(hero.includes("Request a home visit"));
+  assert.ok(hero.includes('data-cta-location="homepage_hero_home_visit"'));
+  assert.ok(hero.includes("Our team will confirm availability"));
   assert.ok(hero.includes("Shalimar Colony, Multan"));
   assert.ok(!hero.includes("home-hero__description"));
 });

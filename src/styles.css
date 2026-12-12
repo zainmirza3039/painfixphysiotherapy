@@ -568,6 +568,13 @@
   color: #ffffff;
 }
 
+.home-hero__request-note {
+  margin: 0.65rem 0 0;
+  color: rgb(255 255 255 / 84%);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
 .home-hero__details {
   display: flex;
   flex-wrap: wrap;
