@@ -6,14 +6,11 @@ import { Navbar } from "@/components/site/Navbar";
 import { Hero } from "@/components/site/Hero";
 import { CityServices } from "@/components/site/CityServices";
 import { MeetDoctors } from "@/components/site/MeetDoctors";
-import { TrustSignals } from "@/components/site/TrustSignals";
 import { Services } from "@/components/site/Services";
 import { Conditions } from "@/components/site/Conditions";
 import { WhyChooseUs } from "@/components/site/WhyChooseUs";
 import { HomePhysio } from "@/components/site/HomePhysio";
-import { PhysioFitness } from "@/components/site/PhysioFitness";
 import { GoogleReviews } from "@/components/site/GoogleReviews";
-import { HomeBmi } from "@/components/site/HomeBmi";
 import { ConsultationFees } from "@/components/site/ConsultationFees";
 import { FAQ } from "@/components/site/FAQ";
 import { homeFaqs } from "@/components/site/home-faqs";
@@ -69,14 +66,11 @@ function Index() {
         <Hero />
         <Services />
         <Conditions />
-        <CityServices />
         <MeetDoctors initialProfiles={profiles} />
+        <CityServices />
         <HomePhysio />
-        <WhyChooseUs />
         <GoogleReviews />
-        <TrustSignals />
-        <PhysioFitness />
-        <HomeBmi />
+        <WhyChooseUs />
         <ConsultationFees />
         <FAQ />
         <CTA />

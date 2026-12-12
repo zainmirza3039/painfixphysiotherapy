@@ -138,24 +138,39 @@ export function Services() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-5">
-          {treatmentServices.map((service, index) => (
-            <Reveal key={service.title} anim="up" delay={index * 45}>
-              {service.slug ? (
-                <Link
-                  to="/services/$slug"
-                  params={{ slug: service.slug }}
-                  className={cardClassName}
-                >
-                  <TreatmentCardContent service={service} />
-                </Link>
-              ) : service.to ? (
-                <Link to={service.to} className={cardClassName}>
-                  <TreatmentCardContent service={service} />
-                </Link>
-              ) : null}
-            </Reveal>
-          ))}
+        <div className="painfix-card-slider" aria-label="PainFix treatment services">
+          <div className="painfix-card-slider__track">
+            {[false, true].map((isDuplicate) => (
+              <div
+                className="painfix-card-slider__group"
+                aria-hidden={isDuplicate ? true : undefined}
+                key={isDuplicate ? "duplicate" : "original"}
+              >
+                {treatmentServices.map((service) =>
+                  service.slug ? (
+                    <Link
+                      key={service.title}
+                      to="/services/$slug"
+                      params={{ slug: service.slug }}
+                      tabIndex={isDuplicate ? -1 : undefined}
+                      className={`${cardClassName} painfix-card-slider__card`}
+                    >
+                      <TreatmentCardContent service={service} />
+                    </Link>
+                  ) : service.to ? (
+                    <Link
+                      key={service.title}
+                      to={service.to}
+                      tabIndex={isDuplicate ? -1 : undefined}
+                      className={`${cardClassName} painfix-card-slider__card`}
+                    >
+                      <TreatmentCardContent service={service} />
+                    </Link>
+                  ) : null,
+                )}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
