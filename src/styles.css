@@ -2494,3 +2494,123 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
   cursor: not-allowed;
   opacity: 0.7;
 }
+
+
+/* Homepage colour hierarchy: quiet neutral surfaces, navy structure, green actions. */
+.painfix-home .home-section--tint {
+  background: var(--background);
+}
+
+.painfix-home .home-section--navy {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.painfix-home .home-section--navy .home-section-title--light {
+  color: var(--primary);
+}
+
+.painfix-home .home-section--navy .home-eyebrow--light {
+  color: var(--secondary);
+}
+
+.painfix-home .home-section--navy .home-section-title--light + p,
+.painfix-home .home-section--navy .text-white\/75 {
+  color: var(--muted-foreground);
+}
+
+.painfix-home .home-section--navy a:not(.painfix-card-slider__card) {
+  color: var(--primary);
+}
+
+.painfix-home .home-section--navy a:not(.painfix-card-slider__card):hover {
+  color: var(--secondary);
+}
+
+.painfix-home .home-section--navy .painfix-card-slider__card {
+  border-color: var(--border);
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+}
+
+.painfix-home .home-section--navy .painfix-card-slider__card:focus-visible {
+  --tw-ring-offset-color: var(--background);
+}
+
+.painfix-home .home-team-card {
+  background: var(--card);
+  border-color: var(--border);
+}
+
+.painfix-home .home-team-card__media {
+  background: var(--surface);
+}
+
+.painfix-home .home-team-card__specialties li {
+  border-color: color-mix(in srgb, var(--brand-green) 22%, var(--border));
+  background: color-mix(in srgb, var(--brand-green) 5%, var(--card));
+}
+
+.painfix-home .home-section + .home-section {
+  border-top: 1px solid var(--border);
+}
+
+.painfix-home .home-hero__content > p:first-child {
+  color: rgb(255 255 255 / 96%);
+}
+
+.painfix-home #city-services {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.painfix-home #city-services .home-eyebrow--light {
+  color: var(--secondary);
+}
+
+.painfix-home #city-services .home-eyebrow--light > span:first-child {
+  background: var(--brand-green);
+}
+
+.painfix-home #city-services h2 {
+  color: var(--primary);
+}
+
+.painfix-home #city-services p,
+.painfix-home #city-services .text-white\/90,
+.painfix-home #city-services .text-white\/85 {
+  color: var(--muted-foreground);
+}
+
+.painfix-home #city-services .border-l-2 {
+  border-color: var(--brand-green);
+}
+
+.painfix-home #city-services .text-secondary {
+  color: var(--secondary);
+}
+
+.painfix-home #city-services a[href^="/book-appointment"] {
+  background: var(--brand-green);
+  border-color: var(--brand-green);
+  color: #ffffff;
+}
+
+.painfix-home #city-services a[target="_blank"] {
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+  color: var(--primary);
+}
+
+.painfix-home #city-services a[target="_blank"]:hover {
+  background: color-mix(in srgb, var(--primary) 5%, transparent);
+}
+
+.dark .painfix-home .home-section--navy .painfix-card-slider__card {
+  border-color: var(--border);
+  background: var(--card);
+}
+
+.dark .painfix-home #city-services a[target="_blank"] {
+  border-color: var(--border);
+  color: var(--foreground);
+}
