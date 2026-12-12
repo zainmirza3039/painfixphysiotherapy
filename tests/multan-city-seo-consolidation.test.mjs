@@ -5,10 +5,7 @@ import test from "node:test";
 const repo = new URL("../", import.meta.url);
 const read = (path) => readFile(new URL(path, repo), "utf8");
 
-const retiredCityRoutes = [
-  "physiotherapy-in-multan",
-  "physiotherapy-clinic-in-multan",
-];
+const retiredCityRoutes = ["physiotherapy-in-multan", "physiotherapy-clinic-in-multan"];
 
 test("remaining overlapping Multan city-intent routes redirect to the primary homepage", async () => {
   const routes = await Promise.all(
