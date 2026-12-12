@@ -7,6 +7,7 @@ type HomeCardCarouselProps = {
   label: string;
   pauseLabel: string;
   className?: string;
+  direction?: "ltr" | "rtl";
 };
 
 const AUTOPLAY_INTERVAL_MS = 6500;
@@ -16,11 +17,13 @@ export function HomeCardCarousel({
   label,
   pauseLabel,
   className = "",
+  direction = "ltr",
 }: HomeCardCarouselProps) {
   const [viewportRef, emblaApi] = useEmblaCarousel({
     align: "start",
     containScroll: "trimSnaps",
     dragFree: false,
+    direction,
     dragThreshold: 8,
     loop: true,
     skipSnaps: false,
@@ -28,6 +31,7 @@ export function HomeCardCarousel({
   });
   const [isPaused, setIsPaused] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
+  const [isInView, setIsInView] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -39,6 +43,19 @@ export function HomeCardCarousel({
 
     return () => mediaQuery.removeEventListener("change", updateMotionPreference);
   }, []);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { threshold: 0.15 },
+    );
+
+    observer.observe(emblaApi.rootNode());
+
+    return () => observer.disconnect();
+  }, [emblaApi]);
 
   useEffect(() => {
     if (!emblaApi) return;
@@ -56,14 +73,14 @@ export function HomeCardCarousel({
   }, [emblaApi]);
 
   useEffect(() => {
-    if (!emblaApi || isPaused || isDragging || prefersReducedMotion) return;
+    if (!emblaApi || isPaused || isDragging || !isInView || prefersReducedMotion) return;
 
     const timer = window.setInterval(() => {
       emblaApi.scrollNext();
     }, AUTOPLAY_INTERVAL_MS);
 
     return () => window.clearInterval(timer);
-  }, [emblaApi, isDragging, isPaused, prefersReducedMotion]);
+  }, [emblaApi, isDragging, isInView, isPaused, prefersReducedMotion]);
 
   return (
     <div
@@ -72,7 +89,7 @@ export function HomeCardCarousel({
       aria-roledescription="carousel"
       aria-label={label}
     >
-      <div className="painfix-card-slider__viewport" ref={viewportRef}>
+      <div className="painfix-card-slider__viewport" dir={direction} ref={viewportRef}>
         <div className="painfix-card-slider__container">{children}</div>
       </div>
       <div className="painfix-card-slider__controls">
