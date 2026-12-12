@@ -22,7 +22,6 @@
     { "path": "/internships/:slug", "title": "Internship Programme" },
     { "path": "/membership", "title": "Membership" },
     { "path": "/our-team", "title": "Our Physiotherapy Team" },
-    { "path": "/physiotherapist-in-multan", "title": "Physiotherapist in Multan" },
     { "path": "/physiotherapy-clinic-in-multan", "title": "Physiotherapy Clinic in Multan" },
     { "path": "/privacy", "title": "Privacy Policy" },
     { "path": "/search", "title": "Search PainFix" },
@@ -34,7 +33,6 @@
     { "path": "/blog", "title": "PainFix Blog" },
     { "path": "/blog/:slug", "title": "PainFix Article" },
     { "path": "/blog/category/:category", "title": "Blog Category" },
-    { "path": "/best-physiotherapist-in-multan", "title": "Choosing a Physiotherapist in Multan" },
     { "path": "/physiotherapy-in-multan", "title": "Physiotherapy in Multan" }
   ]
 }

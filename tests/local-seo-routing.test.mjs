@@ -8,20 +8,20 @@ const sitemap = readFileSync(new URL("src/routes/sitemap[.]xml.ts", root), "utf8
 const translations = readFileSync(new URL("src/i18n/translations.ts", root), "utf8");
 const homeVisitRoute = readFileSync(new URL("src/routes/home-visit.tsx", root), "utf8");
 
-test("broad physiotherapist landing URL permanently redirects to the homepage", () => {
-  assert.ok(
-    vercel.redirects.some(
-      (rule) =>
-        rule.source === "/physiotherapist-in-multan" &&
-        rule.destination === "/" &&
-        (rule.permanent === true || rule.statusCode === 301),
-    ),
+test("retired physiotherapist landing URL returns 404 and is not redirected", () => {
+  assert.equal(
+    vercel.redirects.some((rule) => rule.source === "/physiotherapist-in-multan"),
+    false,
+  );
+  assert.match(
+    readFileSync(new URL("src/routes/physiotherapist-in-multan.tsx", root), "utf8"),
+    /notFound\(\)/,
   );
 });
 
-test("redirected broad local landing pages are excluded from the canonical sitemap", () => {
+test("retired broad local landing URL is excluded from the sitemap", () => {
   assert.ok(sitemap.includes("...localPages.map"));
-  assert.ok(sitemap.includes('"/physiotherapist-in-multan"'));
+  assert.ok(!sitemap.includes('"/physiotherapist-in-multan"'));
   assert.ok(sitemap.includes("redirectedLandingPaths.has(entry.path)"));
 });
 

@@ -25,13 +25,13 @@ The wording introduces a clear local proposition (Shalimar Colony), a relevant c
 - H1: `Physiotherapist in Multan.`
 - Canonical: `https://painfixphysiotherapy.com/`
 - Homepage remains the preferred URL for broad local clinic discovery.
-- `/best-physiotherapist-in-multan`, `/physiotherapist-in-multan`, `/physiotherapy-in-multan` and `/physiotherapy-clinic-in-multan` remain permanent redirects to `/`.
+- `/best-physiotherapist-in-multan` and `/physiotherapist-in-multan` are retired and return 404; no redirect is configured. The other legacy local URLs retain their existing redirects.
 - Home-visit intent remains on `/home-visit`; booking remains on `/book-appointment`.
 - Existing clinic details, clinician profiles, local business schema and page structure remain unchanged.
 
 ## Regression coverage
 
-The local SEO intent test asserts the homepage title, local meta description, H1, canonical, location/appointment cues, broad-local redirect ownership and separation of the booking workflow. It also verifies that clinic and WhatsApp enquiries continue through their existing external destinations.
+The local SEO intent test asserts the homepage title, local meta description, H1, canonical, location/appointment cues, retired-route 404 behavior and remaining redirect ownership and separation of the booking workflow. It also verifies that clinic and WhatsApp enquiries continue through their existing external destinations.
 
 ## Measurement plan after production release
 

@@ -34,7 +34,7 @@ The following publicly indexed PainFix URLs were found:
 | `/home-visit` | Supporting home-visit information and conversion page; currently has title and H1 “Home Physiotherapy in Multan” | Preserve title/H1 pending query-level performance review; strengthen conversion content and internal links |
 | `/services/home-physiotherapy` | Old service URL; Vercel config permanently redirects it to `/home-visit` and sitemap excludes it | Keep redirect; do not re-index or create a duplicate |
 | `/physiotherapy-in-multan` | Broad local landing page; redirects to homepage | Keep redirect; homepage owns broad local discovery |
-| `/physiotherapist-in-multan` | Broad local landing page; redirects to homepage | Keep redirect; homepage owns broad local discovery |
+| `/physiotherapist-in-multan` | Retired route; returns 404 without redirect | Keep retired; homepage owns broad local discovery |
 
 The homepage, `/home-visit`, and the old service URL have all appeared in public search indexes at different crawl dates. An indexed result for a redirected URL may be stale; confirm current status with URL Inspection and live HTTP response before changing redirects.
 

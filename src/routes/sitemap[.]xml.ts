@@ -176,8 +176,6 @@ export const Route = createFileRoute("/sitemap.xml")({
 
         // Redirected root-level SEO landing pages must not be advertised as canonical URLs.
         const redirectedLandingPaths = new Set([
-          "/best-physiotherapist-in-multan",
-          "/physiotherapist-in-multan",
           "/physiotherapy-in-multan",
           "/physiotherapy-clinic-in-multan",
           "/services/home-physiotherapy",
