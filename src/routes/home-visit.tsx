@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ClipboardList,
   PhoneCall,
@@ -100,7 +100,7 @@ function HomeVisitPage() {
               <div className="overflow-hidden rounded-lg border-l-[5px] border-l-brand-green bg-surface">
                 <img
                   src={homeVisitImg}
-                  alt="Home physiotherapy session with a licensed physiotherapist"
+                  alt="PainFix physiotherapist providing an in-home physiotherapy assessment and rehabilitation session"
                   width={1280}
                   height={960}
                   className="h-full w-full object-cover"
@@ -142,6 +142,56 @@ function HomeVisitPage() {
                   </div>
                 </Reveal>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Related condition guides: contextual links for home-visit enquiries */}
+        <section className="py-12 sm:py-16">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <Reveal anim="up">
+              <div className="max-w-3xl">
+                <h2 className="font-heading text-2xl font-extrabold text-foreground sm:text-3xl">
+                  {lang === "ur"
+                    ? "گھر پر وزٹ سے متعلق فزیوتھراپی گائیڈز"
+                    : "Physiotherapy guides for common home-visit needs"}
+                </h2>
+                <p className="mt-3 leading-relaxed text-muted-foreground">
+                  {lang === "ur"
+                    ? "اگر آپ کمر درد، سائٹیکا، گھٹنے کے درد یا ڈسک سے متعلق علامات کے لیے گھر پر فزیوتھراپی پر غور کر رہے ہیں تو پہلے ان گائیڈز سے بنیادی معلومات حاصل کریں۔ گھر وزٹ کی موزونیت کا فیصلہ مریض کی انفرادی تشخیص کے بعد کیا جاتا ہے۔"
+                    : "Considering a home physiotherapy visit for back pain, sciatica, knee pain or disc-related symptoms? These condition guides explain the relevant rehabilitation pathway. Whether a home visit is suitable is confirmed after considering the patient's individual needs."}
+                </p>
+              </div>
+            </Reveal>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                to="/conditions/$slug"
+                params={{ slug: "back-pain" }}
+                className="inline-flex min-h-11 items-center rounded-md border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
+              >
+                {lang === "ur" ? "کمر درد" : "Back pain"}
+              </Link>
+              <Link
+                to="/conditions/$slug"
+                params={{ slug: "sciatica" }}
+                className="inline-flex min-h-11 items-center rounded-md border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
+              >
+                {lang === "ur" ? "سائٹیکا" : "Sciatica"}
+              </Link>
+              <Link
+                to="/conditions/$slug"
+                params={{ slug: "knee-pain" }}
+                className="inline-flex min-h-11 items-center rounded-md border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
+              >
+                {lang === "ur" ? "گھٹنے کا درد" : "Knee pain"}
+              </Link>
+              <Link
+                to="/conditions/$slug"
+                params={{ slug: "slipped-disc" }}
+                className="inline-flex min-h-11 items-center rounded-md border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
+              >
+                {lang === "ur" ? "سلپ ڈسک" : "Slipped disc"}
+              </Link>
             </div>
           </div>
         </section>
@@ -194,8 +244,8 @@ function HomeVisitPage() {
                 </h2>
                 <p className="mt-3 text-base text-muted-foreground">
                   {lang === "ur"
-                    ? "PainFix ملتان کے تمام علاقوں میں گھر پر فزیوتھراپی وزٹس فراہم کرتا ہے۔ اپنے علاقے یا مکمل پتے کے ساتھ رابطہ کریں تاکہ آپ کے مقام پر فزیوتھراپسٹ کی دستیابی چیک کی جا سکے۔"
-                    : "PainFix provides home physiotherapy visits across Multan. Contact us with your area or full address so we can check physiotherapist availability at your location."}
+                    ? "PainFix ملتان میں گھر پر فزیوتھراپی وزٹس فراہم کرتا ہے۔ اپنا علاقہ یا مکمل پتہ بھیجیں تاکہ ہم آپ کے مقام کے لیے سفری کوریج اور فزیوتھراپسٹ کی دستیابی کی تصدیق کر سکیں۔"
+                    : "PainFix arranges home physiotherapy visits across Multan. Share your area or full address so the team can confirm travel coverage and physiotherapist availability before scheduling."}
                 </p>
                 <p className="mt-2 text-sm text-muted-foreground">
                   {lang === "ur"

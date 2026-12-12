@@ -71,16 +71,17 @@ export const en = {
       badge: "Premium Home Healthcare",
       title: "Home Physiotherapy in Multan",
       subtitle:
-        "Expert physiotherapy assessment, treatment and rehabilitation — delivered to your home with professional equipment and care.",
+        "Request a home physiotherapy visit in Multan. We confirm your address, treatment needs and clinician availability before scheduling an assessment-led session at home.",
     },
     intro: {
-      title: "Care that comes to you",
-      body: "Receive professional physiotherapy treatment in the comfort of your home. Our experienced physiotherapists provide personalized assessment, treatment, and rehabilitation for patients who are unable to visit the clinic or prefer treatment at home.",
+      title: "A home visit shaped around your needs",
+      body: "Your physiotherapist begins by assessing the concerns relevant to you, such as pain, movement, strength, balance and everyday activities. Treatment and a rehabilitation plan are then adapted to your goals, home environment and clinical findings.",
     },
-    suitableTitle: "Suitable for",
+    suitableTitle: "Who may benefit from a home visit?",
     how: {
       title: "How Home Visits Work",
-      subtitle: "A simple, guided process from request to recovery.",
+      subtitle:
+        "Share your condition and Multan location. The team checks clinical suitability, travel coverage and appointment availability before confirming a visit.",
       steps: [
         {
           title: "Submit a Request",
@@ -127,6 +128,18 @@ export const en = {
     faq: {
       title: "Frequently Asked Questions",
       items: [
+        {
+          q: "How much does a home physiotherapy visit cost in Multan?",
+          a: "The listed home-visit fee is PKR 2,500. It includes one treatment session and travel. The team confirms availability for your address before scheduling.",
+        },
+        {
+          q: "Which areas in Multan can request a home visit?",
+          a: "Requests are considered from areas including Shalimar Colony, DHA Multan, Bosan Road, Royal Orchard, MDA Chowk, Nagana Chowk and Wapda Town. Share your full address so the team can confirm travel coverage and clinician availability.",
+        },
+        {
+          q: "How do I book a physiotherapist to visit my home?",
+          a: "Use the home-visit request form or contact PainFix by WhatsApp or phone. Share the patient's main concern, Multan address and preferred date and time. The team will contact you to confirm the details.",
+        },
         {
           q: "How long is one home session?",
           a: "A typical home physiotherapy session lasts around 45–60 minutes, depending on your condition and treatment plan.",
@@ -245,7 +258,7 @@ export const ur: Dict = {
       "گھر پر وزٹ بزرگ افراد، آپریشن کے بعد بحالی، فالج کے مریضوں اور حرکت میں دشواری رکھنے والے افراد کے لیے مددگار ہو سکتے ہیں۔ بکنگ سے پہلے اپنا علاقہ بتائیں تاکہ ہم سفری کوریج اور فزیوتھراپسٹ کی دستیابی کی تصدیق کر سکیں۔",
     intro:
       "اپنے گھر کے آرام میں پیشہ ورانہ فزیوتھراپی علاج حاصل کریں۔ ہمارے تجربہ کار فزیوتھراپسٹ ان مریضوں کے لیے ذاتی تشخیص، علاج اور بحالی فراہم کرتے ہیں جو کلینک نہیں آ سکتے یا گھر پر علاج کو ترجیح دیتے ہیں۔",
-    suitableTitle: "کن کے لیے موزوں ہے",
+    suitableTitle: "گھر پر وزٹ کن افراد کے لیے مفید ہو سکتا ہے؟",
     suitable: [
       "بزرگ مریض",
       "فالج کی بحالی",
@@ -273,16 +286,17 @@ export const ur: Dict = {
       badge: "معیاری گھریلو ہیلتھ کیئر",
       title: "ملتان میں گھر پر فزیوتھراپی",
       subtitle:
-        "ماہرانہ فزیوتھراپی تشخیص، علاج اور بحالی — پیشہ ورانہ آلات اور دیکھ بھال کے ساتھ آپ کے گھر پر۔",
+        "ملتان میں گھر پر فزیوتھراپی وزٹ کی درخواست دیں۔ وقت طے کرنے سے پہلے ہم آپ کا پتہ، علاج کی ضرورت اور فزیوتھراپسٹ کی دستیابی کی تصدیق کرتے ہیں۔",
     },
     intro: {
-      title: "علاج جو آپ تک آئے",
-      body: "اپنے گھر کے آرام میں پیشہ ورانہ فزیوتھراپی علاج حاصل کریں۔ ہمارے تجربہ کار فزیوتھراپسٹ ان مریضوں کے لیے ذاتی تشخیص، علاج اور بحالی فراہم کرتے ہیں جو کلینک نہیں آ سکتے یا گھر پر علاج کو ترجیح دیتے ہیں۔",
+      title: "آپ کی ضرورت کے مطابق گھر پر فزیوتھراپی",
+      body: "فزیوتھراپسٹ آپ کی ضرورت کے مطابق درد، حرکت، طاقت، توازن اور روزمرہ سرگرمیوں کا جائزہ لیتا ہے۔ اس کے بعد علاج اور بحالی کا منصوبہ آپ کے اہداف، گھر کے ماحول اور تشخیصی نتائج کے مطابق بنایا جاتا ہے۔",
     },
     suitableTitle: "کن کے لیے موزوں ہے",
     how: {
       title: "گھر وزٹ کیسے کام کرتا ہے",
-      subtitle: "درخواست سے بحالی تک ایک آسان، رہنمائی شدہ عمل۔",
+      subtitle:
+        "اپنی کیفیت اور ملتان میں مقام بتائیں۔ وزٹ کی تصدیق سے پہلے ٹیم طبی موزونیت، سفری کوریج اور اپائنٹمنٹ کی دستیابی چیک کرتی ہے۔",
       steps: [
         {
           title: "درخواست جمع کروائیں",
@@ -320,6 +334,18 @@ export const ur: Dict = {
     faq: {
       title: "اکثر پوچھے جانے والے سوالات",
       items: [
+        {
+          q: "ملتان میں گھر پر فزیوتھراپی وزٹ کی فیس کتنی ہے؟",
+          a: "گھر وزٹ کی درج شدہ فیس 2,500 روپے ہے، جس میں ایک علاج کا سیشن اور سفر شامل ہے۔ وقت طے کرنے سے پہلے ٹیم آپ کے پتے کے لیے دستیابی کی تصدیق کرتی ہے۔",
+        },
+        {
+          q: "ملتان کے کن علاقوں میں گھر پر وزٹ کی درخواست دی جا سکتی ہے؟",
+          a: "شالیمار کالونی، ڈی ایچ اے ملتان، بوسن روڈ، رائل آرچرڈ، ایم ڈی اے چوک، نگانہ چوک اور واپڈا ٹاؤن سمیت مختلف علاقوں سے درخواست دی جا سکتی ہے۔ سفری کوریج اور فزیوتھراپسٹ کی دستیابی کی تصدیق کے لیے اپنا مکمل پتہ بتائیں۔",
+        },
+        {
+          q: "گھر پر فزیوتھراپسٹ بلوانے کا طریقہ کیا ہے؟",
+          a: "گھر وزٹ کا فارم استعمال کریں یا واٹس ایپ اور فون کے ذریعے PainFix سے رابطہ کریں۔ مریض کی بنیادی کیفیت، ملتان کا پتہ اور اپنی ترجیحی تاریخ اور وقت بتائیں۔ ٹیم تفصیلات کی تصدیق کے لیے رابطہ کرے گی۔",
+        },
         {
           q: "ایک گھر سیشن کتنا طویل ہوتا ہے؟",
           a: "عام گھریلو فزیوتھراپی سیشن آپ کی حالت اور علاج پلان کے مطابق تقریباً 45 تا 60 منٹ ہوتا ہے۔",
