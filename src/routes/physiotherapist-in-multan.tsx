@@ -1,9 +1,9 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 
-// Consolidate overlapping Multan city-intent URLs on the primary homepage.
+// This retired local landing URL intentionally returns 404.
 export const Route = createFileRoute("/physiotherapist-in-multan")({
   beforeLoad: () => {
-    throw redirect({ to: "/", statusCode: 301 });
+    throw notFound();
   },
   component: () => null,
 });
