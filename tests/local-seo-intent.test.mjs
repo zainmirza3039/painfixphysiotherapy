@@ -223,7 +223,7 @@ test("local Multan landing pages describe home visits as available citywide", as
     /Selected home visits|Selected home physiotherapy visits|selected home visits/i,
   );
   assert.match(homeVisit, /PainFix arranges home physiotherapy visits across Multan/);
-  assert.match(homeVisit, /تمام علاقوں میں گھر پر فزیوتھراپی وزٹس/);
+  assert.match(homeVisit, /ملتان میں گھر پر فزیوتھراپی وزٹس فراہم کرتا ہے/);
 });
 
 test("lower-back exercise article provides a scannable, non-prescriptive dosage reference", async () => {
