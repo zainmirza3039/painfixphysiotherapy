@@ -141,7 +141,7 @@ export function Services() {
 
         <HomeCardCarousel label="PainFix treatment services" pauseLabel="service">
           {[false, true].flatMap((isDuplicate) =>
-            treatmentServices.map((service) => {
+            treatmentServices.map((service, index) => {
               const card = service.slug ? (
                 <Link
                   to="/services/$slug"
@@ -165,6 +165,9 @@ export function Services() {
                 <div
                   key={`${service.title}-${isDuplicate ? "duplicate" : "original"}`}
                   className="painfix-card-slider__slide"
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={`${index + 1} of ${treatmentServices.length}`}
                   aria-hidden={isDuplicate ? true : undefined}
                 >
                   {card}
