@@ -205,7 +205,7 @@ test("retired broad physiotherapist URLs return not found without redirect rules
     ["/best-physiotherapist-in-multan", "src/routes/best-physiotherapist-in-multan.tsx"],
   ]) {
     assert.equal(config.redirects.some((rule) => rule.source === path), false);
-    assert.match(await read(route), /notFound\\(\\)/);
+    assert.match(await read(route), /notFound\(\)/);
   }
 });
 
