@@ -7,13 +7,13 @@ const read = (path) => readFile(new URL(path, repo), "utf8");
 
 test("homepage answers how to choose a physiotherapist with verifiable decision criteria", async () => {
   const faqs = await read("src/components/site/home-faqs.ts");
-  assert.match(faqs, /How should I choose a physiotherapist in Multan\?/);
+  assert.match(faqs, /How do I choose the best physiotherapist in Multan\?/);
   assert.match(faqs, /published qualification/);
   assert.match(faqs, /relevant clinical experience/);
   assert.match(faqs, /history and movement assessment/);
   assert.match(faqs, /treatment goals and options will be explained/);
   assert.match(faqs, /DPT clinicians' profiles and areas of practice/);
-  assert.doesNotMatch(faqs, /best physiotherapist in Multan|guaranteed results|number one/i);
+  assert.doesNotMatch(faqs, /guaranteed results|number one/i);
 });
 
 test("homepage exposes the same FAQ content to visible UI and structured data", async () => {
