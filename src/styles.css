@@ -2614,3 +2614,9 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
   border-color: var(--border);
   color: var(--foreground);
 }
+
+
+/* Keep the clinic details useful without giving them another full-height feature block. */
+.painfix-home #city-services {
+  padding-block: clamp(2.5rem, 4.5vw, 4rem);
+}
