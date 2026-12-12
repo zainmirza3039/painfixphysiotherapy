@@ -39,7 +39,8 @@ export function WhyChooseUs() {
             </h2>
             <p className="mt-5 max-w-lg text-base leading-7 text-white/75">
               Your assessment guides the treatment plan. We explain the clinical reasoning, agree
-              practical goals and review progress rather than relying on a one-size-fits-all routine.
+              practical goals and review progress rather than relying on a one-size-fits-all
+              routine.
             </p>
           </div>
           <ol className="home-principles">
