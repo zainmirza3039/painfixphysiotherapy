@@ -7,7 +7,9 @@ const navbar = readFileSync(new URL("../src/components/site/Navbar.tsx", import.
 test("compact header keeps one accessible clinic-location Maps link", () => {
   assert.ok(navbar.includes("href={MAP_DIRECTIONS_URL}"));
   assert.ok(
-    navbar.includes("aria-label={`Get directions to PainFix Physiotherapy Clinic: ${CLINIC_ADDRESS}`}"),
+    navbar.includes(
+      "aria-label={`Get directions to PainFix Physiotherapy Clinic: ${CLINIC_ADDRESS}`}",
+    ),
   );
   assert.ok(navbar.includes("Visit PainFix · Multan"));
   assert.ok(navbar.includes("focus-visible:ring-2"));
