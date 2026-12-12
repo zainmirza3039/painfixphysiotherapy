@@ -10,7 +10,7 @@ test("Dr Zain profile metadata uses the requested PT public name while retaining
   assert.match(source, /Dr\. Zain Ul Abideen PT \| Physiotherapist in Multan/);
   assert.match(
     source,
-    /Meet Dr. Zain Ul Abideen PT, Founder & Head Physiotherapist at PainFix Physiotherapy Clinic in Multan/,
+    /Meet Dr. Zain Ul Abideen PT, AHPC-licensed DPT and Founder & Head Physiotherapist at PainFix Physiotherapy Clinic in Multan/,
   );
   assert.doesNotMatch(source, /Dr\. Zain Ul Abideen, DPT \| PainFix Multan/);
   assert.doesNotMatch(source, /trusted physiotherapist|leading physiotherapist/);
