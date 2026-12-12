@@ -128,6 +128,18 @@ export const en = {
       title: "Frequently Asked Questions",
       items: [
         {
+          q: "How much does a home physiotherapy visit cost in Multan?",
+          a: "The listed home-visit fee is PKR 2,500. It includes one treatment session and travel. The team confirms availability for your address before scheduling.",
+        },
+        {
+          q: "Which areas in Multan can request a home visit?",
+          a: "Requests are considered from areas including Shalimar Colony, DHA Multan, Bosan Road, Royal Orchard, MDA Chowk, Nagana Chowk and Wapda Town. Share your full address so the team can confirm travel coverage and clinician availability.",
+        },
+        {
+          q: "How do I book a physiotherapist to visit my home?",
+          a: "Use the home-visit request form or contact PainFix by WhatsApp or phone. Share the patient's main concern, Multan address and preferred date and time. The team will contact you to confirm the details.",
+        },
+        {
           q: "How long is one home session?",
           a: "A typical home physiotherapy session lasts around 45–60 minutes, depending on your condition and treatment plan.",
         },
@@ -320,6 +332,18 @@ export const ur: Dict = {
     faq: {
       title: "اکثر پوچھے جانے والے سوالات",
       items: [
+        {
+          q: "ملتان میں گھر پر فزیوتھراپی وزٹ کی فیس کتنی ہے؟",
+          a: "گھر وزٹ کی درج شدہ فیس 2,500 روپے ہے، جس میں ایک علاج کا سیشن اور سفر شامل ہے۔ وقت طے کرنے سے پہلے ٹیم آپ کے پتے کے لیے دستیابی کی تصدیق کرتی ہے۔",
+        },
+        {
+          q: "ملتان کے کن علاقوں میں گھر پر وزٹ کی درخواست دی جا سکتی ہے؟",
+          a: "شالیمار کالونی، ڈی ایچ اے ملتان، بوسن روڈ، رائل آرچرڈ، ایم ڈی اے چوک، نگانہ چوک اور واپڈا ٹاؤن سمیت مختلف علاقوں سے درخواست دی جا سکتی ہے۔ سفری کوریج اور فزیوتھراپسٹ کی دستیابی کی تصدیق کے لیے اپنا مکمل پتہ بتائیں۔",
+        },
+        {
+          q: "گھر پر فزیوتھراپسٹ بلوانے کا طریقہ کیا ہے؟",
+          a: "گھر وزٹ کا فارم استعمال کریں یا واٹس ایپ اور فون کے ذریعے PainFix سے رابطہ کریں۔ مریض کی بنیادی کیفیت، ملتان کا پتہ اور اپنی ترجیحی تاریخ اور وقت بتائیں۔ ٹیم تفصیلات کی تصدیق کے لیے رابطہ کرے گی۔",
+        },
         {
           q: "ایک گھر سیشن کتنا طویل ہوتا ہے؟",
           a: "عام گھریلو فزیوتھراپی سیشن آپ کی حالت اور علاج پلان کے مطابق تقریباً 45 تا 60 منٹ ہوتا ہے۔",
