@@ -152,7 +152,9 @@ function HomeVisitPage() {
             <Reveal anim="up">
               <div className="max-w-3xl">
                 <h2 className="font-heading text-2xl font-extrabold text-foreground sm:text-3xl">
-                  {lang === "ur" ? "گھر پر وزٹ سے متعلق فزیوتھراپی گائیڈز" : "Physiotherapy guides for common home-visit needs"}
+                  {lang === "ur"
+                    ? "گھر پر وزٹ سے متعلق فزیوتھراپی گائیڈز"
+                    : "Physiotherapy guides for common home-visit needs"}
                 </h2>
                 <p className="mt-3 leading-relaxed text-muted-foreground">
                   {lang === "ur"
@@ -162,16 +164,32 @@ function HomeVisitPage() {
               </div>
             </Reveal>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link to="/conditions/$slug" params={{ slug: "back-pain" }} className="inline-flex min-h-11 items-center rounded-md border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary">
+              <Link
+                to="/conditions/$slug"
+                params={{ slug: "back-pain" }}
+                className="inline-flex min-h-11 items-center rounded-md border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
+              >
                 {lang === "ur" ? "کمر درد" : "Back pain"}
               </Link>
-              <Link to="/conditions/$slug" params={{ slug: "sciatica" }} className="inline-flex min-h-11 items-center rounded-md border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary">
+              <Link
+                to="/conditions/$slug"
+                params={{ slug: "sciatica" }}
+                className="inline-flex min-h-11 items-center rounded-md border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
+              >
                 {lang === "ur" ? "سائٹیکا" : "Sciatica"}
               </Link>
-              <Link to="/conditions/$slug" params={{ slug: "knee-pain" }} className="inline-flex min-h-11 items-center rounded-md border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary">
+              <Link
+                to="/conditions/$slug"
+                params={{ slug: "knee-pain" }}
+                className="inline-flex min-h-11 items-center rounded-md border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
+              >
                 {lang === "ur" ? "گھٹنے کا درد" : "Knee pain"}
               </Link>
-              <Link to="/conditions/$slug" params={{ slug: "slipped-disc" }} className="inline-flex min-h-11 items-center rounded-md border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary">
+              <Link
+                to="/conditions/$slug"
+                params={{ slug: "slipped-disc" }}
+                className="inline-flex min-h-11 items-center rounded-md border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
+              >
                 {lang === "ur" ? "سلپ ڈسک" : "Slipped disc"}
               </Link>
             </div>
