@@ -47,10 +47,9 @@ export function HomeCardCarousel({
   useEffect(() => {
     if (!emblaApi) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => setIsInView(entry.isIntersecting),
-      { threshold: 0.15 },
-    );
+    const observer = new IntersectionObserver(([entry]) => setIsInView(entry.isIntersecting), {
+      threshold: 0.15,
+    });
 
     observer.observe(emblaApi.rootNode());
 
@@ -112,9 +111,7 @@ export function HomeCardCarousel({
           ) : (
             <Pause className="h-4 w-4" aria-hidden="true" />
           )}
-          <span>
-            {prefersReducedMotion ? "Motion off" : isPaused ? "Play" : "Pause"}
-          </span>
+          <span>{prefersReducedMotion ? "Motion off" : isPaused ? "Play" : "Pause"}</span>
         </button>
       </div>
     </div>
