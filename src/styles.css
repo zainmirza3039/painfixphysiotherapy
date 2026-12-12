@@ -2407,15 +2407,34 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
   padding-inline: 0.5rem;
 }
 .painfix-card-slider__card {
-  width: clamp(15rem, 27vw, 21rem);
+  /* Four full cards fit in the desktop viewport at once. */
+  width: clamp(13rem, calc((min(100vw, 80rem) - 6rem) / 4), 19rem);
   min-width: 0;
+}
+.painfix-card-slider--reverse .painfix-card-slider__card {
+  border-color: rgb(255 255 255 / 34%);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+}
+.painfix-card-slider__card > img,
+.painfix-card-slider__card img {
+  transition: transform 500ms ease;
+}
+.painfix-card-slider__card:hover img {
+  transform: scale(1.045);
+}
+.painfix-card-slider__card h3 {
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  line-height: 1.25;
 }
 @keyframes painfix-card-slider-scroll {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
-@media (max-width: 639px) {
-  .painfix-card-slider__card { width: min(78vw, 19rem); }
+@media (max-width: 767px) {
+  .painfix-card-slider__card { width: min(42vw, 19rem); }
+}
+@media (max-width: 479px) {
+  .painfix-card-slider__card { width: min(72vw, 19rem); }
 }
 @media (prefers-reduced-motion: reduce) {
   .painfix-card-slider__track { animation: none !important; transform: none !important; }
