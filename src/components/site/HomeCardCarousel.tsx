@@ -1,4 +1,4 @@
-import { Pause, Play } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import useEmblaCarousel from "embla-carousel-react";
 import { useEffect, useState, type ReactNode } from "react";
 
@@ -24,7 +24,7 @@ export function HomeCardCarousel({
     containScroll: "trimSnaps",
     dragFree: false,
     direction,
-    dragThreshold: 8,
+    dragThreshold: 4,
     loop: true,
     skipSnaps: false,
     slidesToScroll: 1,
@@ -92,6 +92,24 @@ export function HomeCardCarousel({
         <div className="painfix-card-slider__container">{children}</div>
       </div>
       <div className="painfix-card-slider__controls">
+        <div className="painfix-card-slider__navigation">
+          <button
+            type="button"
+            className="painfix-card-slider__arrow"
+            aria-label={`Show previous ${pauseLabel}`}
+            onClick={() => emblaApi?.scrollPrev()}
+          >
+            <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="painfix-card-slider__arrow"
+            aria-label={`Show next ${pauseLabel}`}
+            onClick={() => emblaApi?.scrollNext()}
+          >
+            <ChevronRight className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
         <button
           type="button"
           className="painfix-card-slider__toggle"

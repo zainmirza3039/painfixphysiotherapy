@@ -2436,8 +2436,36 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
 }
 .painfix-card-slider__controls {
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
   margin: 0.25rem 0.5rem 0;
+}
+.painfix-card-slider__navigation {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.painfix-card-slider__arrow {
+  display: inline-grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--card);
+  color: var(--foreground);
+  touch-action: manipulation;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+.painfix-card-slider__arrow:hover {
+  border-color: var(--brand-green);
+  background: var(--accent);
+  color: var(--primary);
+}
+.painfix-card-slider__arrow:focus-visible {
+  outline: 2px solid var(--brand-green);
+  outline-offset: 3px;
 }
 .painfix-card-slider__toggle {
   display: inline-flex;
