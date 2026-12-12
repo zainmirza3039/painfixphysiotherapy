@@ -140,41 +140,36 @@ export function Services() {
         </div>
 
         <HomeCardCarousel label="PainFix treatment services" pauseLabel="service">
-          {[false, true].flatMap((isDuplicate) =>
-            treatmentServices.map((service, index) => {
-              const card = service.slug ? (
-                <Link
-                  to="/services/$slug"
-                  params={{ slug: service.slug }}
-                  tabIndex={isDuplicate ? -1 : undefined}
-                  className={`${cardClassName} painfix-card-slider__card`}
-                >
-                  <TreatmentCardContent service={service} />
-                </Link>
-              ) : service.to ? (
-                <Link
-                  to={service.to}
-                  tabIndex={isDuplicate ? -1 : undefined}
-                  className={`${cardClassName} painfix-card-slider__card`}
-                >
-                  <TreatmentCardContent service={service} />
-                </Link>
-              ) : null;
+          {treatmentServices.map((service, index) => {
+            const card = service.slug ? (
+              <Link
+                to="/services/$slug"
+                params={{ slug: service.slug }}
+                className={`${cardClassName} painfix-card-slider__card`}
+              >
+                <TreatmentCardContent service={service} />
+              </Link>
+            ) : service.to ? (
+              <Link
+                to={service.to}
+                className={`${cardClassName} painfix-card-slider__card`}
+              >
+                <TreatmentCardContent service={service} />
+              </Link>
+            ) : null;
 
-              return (
-                <div
-                  key={`${service.title}-${isDuplicate ? "duplicate" : "original"}`}
-                  className="painfix-card-slider__slide"
-                  role="group"
-                  aria-roledescription="slide"
-                  aria-label={`${index + 1} of ${treatmentServices.length}`}
-                  aria-hidden={isDuplicate ? true : undefined}
-                >
-                  {card}
-                </div>
-              );
-            }),
-          )}
+            return (
+              <div
+                key={service.title}
+                className="painfix-card-slider__slide"
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${index + 1} of ${treatmentServices.length}`}
+              >
+                {card}
+              </div>
+            );
+          })}
         </HomeCardCarousel>
       </div>
     </section>
