@@ -31,6 +31,7 @@ test("GA4 records phone and WhatsApp clicks as contact intent, not submitted lea
   assert.match(source, /href\.includes\("wa\.me"\)/);
   assert.match(source, /href\.includes\("api\.whatsapp\.com"\)/);
   assert.match(source, /appointment_cta_click/);
+  assert.match(source, /cta_location: link\.dataset\.ctaLocation \|\| "unspecified"/);
   assert.match(source, /appointment_details_ready/);
   assert.doesNotMatch(source, /window\.gtag\("event", "generate_lead"/);
   assert.match(source, /transport_type: "beacon"/);
