@@ -677,8 +677,12 @@
   .home-hero__heading {
     top: clamp(7.5rem, 13vh, 9rem);
     left: 1.25rem;
+    width: calc(100% - 2.5rem);
     max-width: calc(100% - 2.5rem);
-    font-size: clamp(1.95rem, 8vw, 2.7rem);
+    font-size: clamp(1.8rem, 7.2vw, 2.35rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
   }
 
   .home-hero__description {
@@ -688,13 +692,27 @@
   }
 
   .home-hero__actions {
+    width: 100%;
+    max-width: 100%;
     grid-template-columns: minmax(0, 1fr);
     gap: 0.6rem;
     margin-top: 1.3rem;
   }
 
+  .home-hero__appointment,
+  .home-hero__home-visit {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+    padding-inline: 0.9rem;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
   .home-hero__home-visit {
     grid-column: auto;
+    justify-self: stretch;
   }
 
   .home-hero__details {
@@ -1411,25 +1429,9 @@ a.home-contact-item:hover .home-contact-item__label {
 }
 
 
-/* Compact, restrained glow for the two persistent booking/contact actions. */
-@keyframes floating-cta-glow {
-  0%,
-  100% {
-    box-shadow: 0 0.25rem 0.9rem rgb(0 168 89 / 22%), 0 0 0 0 rgb(0 168 89 / 0%);
-  }
-  50% {
-    box-shadow: 0 0.25rem 1.15rem rgb(0 168 89 / 36%), 0 0 0 0.2rem rgb(0 168 89 / 10%);
-  }
-}
-
+/* Keep persistent contact actions visually stable; spacing, not pulsing, separates them. */
 .floating-cta-glow {
-  animation: floating-cta-glow 3.2s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .floating-cta-glow {
-    animation: none;
-  }
+  animation: none;
 }
 
 .page-skeleton {
