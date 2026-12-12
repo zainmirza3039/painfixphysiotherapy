@@ -25,7 +25,7 @@ export function Hero() {
           Physiotherapist in <span className="home-hero__accent">Multan.</span>
         </h1>
         <div className="home-hero__content">
-          <p className="mx-auto mb-5 max-w-2xl text-center text-base leading-7 text-white/90 sm:text-lg">
+          <p className="mx-auto mb-5 max-w-2xl text-center text-base leading-7 text-white sm:text-lg">
             Assessment-led physiotherapy for pain, injury and movement difficulties, with clinic
             appointments and home visits in Multan.
           </p>
