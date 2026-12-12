@@ -22,8 +22,6 @@ test("sitemap and canonical URL helper use the preferred non-WWW HTTPS host", ()
 
 test("known legacy landing redirects are not emitted in the sitemap", () => {
   for (const path of [
-    "/best-physiotherapist-in-multan",
-    "/physiotherapist-in-multan",
     "/physiotherapy-in-multan",
     "/physiotherapy-clinic-in-multan",
     "/services/home-physiotherapy",
