@@ -8,7 +8,7 @@ const normalize = (value) => value.replace(/\s+/g, " ").trim();
 test("homepage keeps the primary Multan physiotherapist keyword and canonical URL", () => {
   const home = source("routes/index.tsx");
   const hero = source("components/site/Hero.tsx");
-  assert.ok(home.includes('const TITLE = "Physiotherapist in Multan | PainFix Clinic"'));
+  assert.ok(home.includes('const TITLE = "Best Physiotherapist in Multan | PainFix Clinic"'));
   assert.ok(home.includes('rel: "canonical", href:') && home.includes("SITE_URL"));
   assert.ok(hero.includes("Physiotherapist"));
   assert.ok(hero.includes('home-hero__accent">Multan.'));
@@ -18,11 +18,11 @@ test("homepage metadata identifies PainFix, its Shalimar Colony location and tre
   const home = source("routes/index.tsx");
   assert.ok(
     home.includes(
-      "Need a physiotherapist in Multan? PainFix offers DPT-led assessment in Shalimar Colony",
+      "Looking for the best physiotherapist in Multan? PainFix offers DPT-led assessment, clinic appointments and home visits in Shalimar Colony.",
     ),
   );
   assert.ok(home.includes("DPT-led assessment"));
-  assert.ok(home.includes("clear fees. Request an appointment."));
+  assert.ok(home.includes("clinic appointments and home visits in Shalimar Colony."));
 });
 
 test("homepage hero keeps the primary local heading, booking actions and clinic context", () => {
