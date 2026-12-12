@@ -15,8 +15,9 @@ export function GoogleReviews() {
             <h2 className="home-section-title mt-4">Feedback on Google.</h2>
           </div>
           <p className="max-w-2xl text-base leading-7 text-muted-foreground">
-            Reviews and ratings are kept on Google and displayed through the Google review feed
-            below. You can also visit our Google Business Profile to read more feedback.
+            Read patient feedback on our Google Business Profile. The live review feed is provided
+            by Google’s review partner; if it does not load on your device, use the profile link to
+            see the current reviews directly on Google.
           </p>
         </div>
 
@@ -41,7 +42,12 @@ export function GoogleReviews() {
             <div
               className="grwidget-embed mt-6 w-full"
               data-grwidget-key="swUmP1Xp4nnfkHNj3Ie8f2GW"
+              aria-label="Live Google patient reviews"
             />
+            <p className="mt-3 text-xs leading-5 text-muted-foreground">
+              Review availability and displayed content are controlled by Google and the review
+              feed provider.
+            </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
               <a
