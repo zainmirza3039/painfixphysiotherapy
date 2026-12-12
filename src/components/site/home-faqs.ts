@@ -8,12 +8,12 @@ export const homeFaqs = [
     a: "Initial assessments typically take 45–60 minutes, while follow-up treatment sessions usually last 30–45 minutes depending on your plan and clinical needs.",
   },
   {
-    q: "How many sessions will I need?",
-    a: "The number of sessions depends on your condition, assessment findings and goals. Your physiotherapist will discuss a suitable plan and review progress with you.",
-  },
-  {
     q: "Do you offer home physiotherapy in Multan?",
     a: "Yes. PainFix provides home physiotherapy visits in Multan. Coverage and clinician availability are confirmed before an appointment is accepted.",
+  },
+  {
+    q: "How should I choose a physiotherapist in Multan?",
+    a: "Check the physiotherapist's published qualification, relevant clinical experience and area of practice. Ask whether the first visit includes a proper history and movement assessment, and whether treatment goals and options will be explained before care begins. PainFix publishes its DPT clinicians' profiles and areas of practice; contact the clinic to discuss which clinician's scope best matches your needs and confirm appointment availability.",
   },
   {
     q: "How do I request an appointment?",
