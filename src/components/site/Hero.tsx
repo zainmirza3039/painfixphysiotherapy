@@ -31,15 +31,27 @@ export function Hero() {
         >
           <div className="home-hero__topics-track">
             <div className="home-hero__topics-group">
-              {["Disc-related pain", "Sciatica", "Back pain", "Neck pain", "Knee pain", "Sports injuries"].map(
-                (topic) => (
+              {[
+                "Disc-related pain",
+                "Sciatica",
+                "Back pain",
+                "Neck pain",
+                "Knee pain",
+                "Sports injuries",
+              ].map((topic) => (
                   <span key={topic}>{topic}</span>
                 ),
               )}
             </div>
             <div className="home-hero__topics-group" aria-hidden="true" inert>
-              {["Disc-related pain", "Sciatica", "Back pain", "Neck pain", "Knee pain", "Sports injuries"].map(
-                (topic) => (
+              {[
+                "Disc-related pain",
+                "Sciatica",
+                "Back pain",
+                "Neck pain",
+                "Knee pain",
+                "Sports injuries",
+              ].map((topic) => (
                   <span key={topic}>{topic}</span>
                 ),
               )}
