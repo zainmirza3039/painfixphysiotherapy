@@ -30,7 +30,7 @@ export function CityServices() {
               <MapPin className="mt-1 h-5 w-5 shrink-0 text-secondary" aria-hidden="true" />
               <span>{CLINIC_ADDRESS}</span>
             </p>
-            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
+            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-foreground">
               {OPENING_HOURS.map((hours) => (
                 <span key={hours.days} className="inline-flex items-center gap-2">
                   <Clock3 className="h-4 w-4 text-secondary" aria-hidden="true" />
