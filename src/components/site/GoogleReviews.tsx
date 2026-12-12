@@ -45,8 +45,8 @@ export function GoogleReviews() {
               aria-label="Live Google patient reviews"
             />
             <p className="mt-3 text-xs leading-5 text-muted-foreground">
-              Review availability and displayed content are controlled by Google and the review
-              feed provider.
+              Review availability and displayed content are controlled by Google and the review feed
+              provider.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
