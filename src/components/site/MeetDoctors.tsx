@@ -46,7 +46,11 @@ export function MeetDoctors({ initialProfiles }: { initialProfiles?: PublicClini
           </div>
         </div>
 
-        <div className="home-team-list home-team-list--profiles" aria-live="polite" aria-busy={isLoading}>
+        <div
+          className="home-team-list home-team-list--profiles"
+          aria-live="polite"
+          aria-busy={isLoading}
+        >
           {isLoading &&
             Array.from({ length: 2 }).map((_, index) => (
               <div key={index} aria-hidden="true" className="home-team-card animate-pulse">
