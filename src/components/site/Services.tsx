@@ -142,7 +142,10 @@ export function Services() {
           </Link>
         </div>
 
-        <div className={`painfix-card-slider${isPaused ? " is-paused" : ""}`} aria-label="PainFix treatment services">
+        <div
+          className={`painfix-card-slider${isPaused ? " is-paused" : ""}`}
+          aria-label="PainFix treatment services"
+        >
           <div id={sliderId} className="painfix-card-slider__track">
             {[false, true].map((isDuplicate) => (
               <div
@@ -182,11 +185,17 @@ export function Services() {
               type="button"
               className="painfix-card-slider__toggle"
               aria-controls={sliderId}
-              aria-label={isPaused ? "Play automatic service slider" : "Pause automatic service slider"}
+              aria-label={
+                isPaused ? "Play automatic service slider" : "Pause automatic service slider"
+              }
               aria-pressed={isPaused}
               onClick={() => setIsPaused((paused) => !paused)}
             >
-              {isPaused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
+              {isPaused ? (
+                <Play className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Pause className="h-4 w-4" aria-hidden="true" />
+              )}
               <span>{isPaused ? "Play" : "Pause"}</span>
             </button>
           </div>
