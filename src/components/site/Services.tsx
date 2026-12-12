@@ -150,10 +150,7 @@ export function Services() {
                 <TreatmentCardContent service={service} />
               </Link>
             ) : service.to ? (
-              <Link
-                to={service.to}
-                className={`${cardClassName} painfix-card-slider__card`}
-              >
+              <Link to={service.to} className={`${cardClassName} painfix-card-slider__card`}>
                 <TreatmentCardContent service={service} />
               </Link>
             ) : null;
