@@ -2378,52 +2378,39 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
 
 
 
-/* Site-wide motion layer: restrained reveals, slow service/condition marquees and mobile clinician browsing. */
-.painfix-marquee {
+/* Homepage image-card sliders and mobile clinician browsing. */
+.painfix-card-slider {
   position: relative;
   overflow: hidden;
   margin-block: 1.5rem 2rem;
-  padding-block: 0.85rem;
-  border-block: 1px solid color-mix(in srgb, var(--secondary) 22%, var(--border));
+  padding-block: 0.25rem 1rem;
 }
-.painfix-marquee--light { border-color: rgb(255 255 255 / 22%); }
-.painfix-marquee__track {
+.painfix-card-slider__track {
   display: flex;
   width: max-content;
-  animation: painfix-marquee-scroll 48s linear infinite;
+  animation: painfix-card-slider-scroll 68s linear infinite;
   will-change: transform;
 }
-.painfix-marquee__track--reverse { animation-direction: reverse; animation-duration: 54s; }
-.painfix-marquee:hover .painfix-marquee__track,
-.painfix-marquee:focus-within .painfix-marquee__track { animation-play-state: paused; }
-.painfix-marquee__group {
+.painfix-card-slider--reverse .painfix-card-slider__track {
+  animation-direction: reverse;
+  animation-duration: 92s;
+}
+.painfix-card-slider:hover .painfix-card-slider__track,
+.painfix-card-slider:focus-within .painfix-card-slider__track {
+  animation-play-state: paused;
+}
+.painfix-card-slider__group {
   display: flex;
   flex: 0 0 auto;
-  align-items: center;
-  gap: clamp(1.25rem, 3vw, 2.5rem);
-  padding-inline: 1.25rem;
+  align-items: stretch;
+  gap: 1rem;
+  padding-inline: 0.5rem;
 }
-.painfix-marquee__item {
-  display: inline-flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 0.75rem;
-  color: var(--foreground);
-  font-size: clamp(0.78rem, 1vw, 0.92rem);
-  font-weight: 650;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
+.painfix-card-slider__card {
+  width: clamp(15rem, 27vw, 21rem);
+  min-width: 0;
 }
-.painfix-marquee__item::before {
-  width: 0.42rem;
-  height: 0.42rem;
-  border-radius: 50%;
-  background: var(--brand-green);
-  content: "";
-}
-.painfix-marquee--light .painfix-marquee__item { color: rgb(255 255 255 / 90%); }
-.painfix-marquee--light .painfix-marquee__item::before { background: #8ce8b5; }
-@keyframes painfix-marquee-scroll {
+@keyframes painfix-card-slider-scroll {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
@@ -2444,8 +2431,9 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
     scroll-snap-align: start;
   }
   .home-team-list--profiles .home-team-card { height: 100%; }
+  .painfix-card-slider__card { width: min(78vw, 19rem); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .painfix-marquee__track { animation: none !important; transform: none !important; }
-  .painfix-marquee__group[aria-hidden="true"] { display: none; }
+  .painfix-card-slider__track { animation: none !important; transform: none !important; }
+  .painfix-card-slider__group[aria-hidden="true"] { display: none; }
 }
