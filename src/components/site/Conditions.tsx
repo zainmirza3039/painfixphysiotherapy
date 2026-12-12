@@ -131,7 +131,7 @@ export function Conditions() {
           direction="rtl"
         >
           {[false, true].flatMap((isDuplicate) =>
-            featuredConditions.map((featured) => {
+            featuredConditions.map((featured, index) => {
               const condition = conditionMap[featured.conditionSlug];
               if (!condition) return null;
 
@@ -144,6 +144,9 @@ export function Conditions() {
                 <div
                   key={`${featured.conditionSlug}-${isDuplicate ? "duplicate" : "original"}`}
                   className="painfix-card-slider__slide"
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={`${index + 1} of ${featuredConditions.length}`}
                   aria-hidden={isDuplicate ? true : undefined}
                 >
                   <Link
