@@ -12,12 +12,10 @@ test("retired RYK landing URL returns not found instead of redirecting to the ho
   assert.doesNotMatch(route, /MedicalTherapy|MedicalClinic|Ariba Babar/);
 });
 
-test("retired Multan commercial URLs use explicit permanent 301 redirects to the homepage", async () => {
+test("remaining retired Multan commercial URLs retain their existing 301 redirects", async () => {
   const config = JSON.parse(await read("vercel.json"));
   const redirects = new Map(config.redirects.map((rule) => [rule.source, rule]));
   for (const source of [
-    "/best-physiotherapist-in-multan",
-    "/physiotherapist-in-multan",
     "/physiotherapy-in-multan",
     "/physiotherapy-clinic-in-multan",
   ]) {
@@ -26,6 +24,8 @@ test("retired Multan commercial URLs use explicit permanent 301 redirects to the
     assert.equal("permanent" in redirects.get(source), false);
   }
   assert.equal(redirects.has("/physiotherapy-in-rahim-yar-khan"), false);
+  assert.equal(redirects.has("/best-physiotherapist-in-multan"), false);
+  assert.equal(redirects.has("/physiotherapist-in-multan"), false);
 });
 
 test("RYK is absent from public navigation, sitemap, and site search", async () => {
