@@ -21,8 +21,8 @@ export function CityServices() {
               PainFix Physiotherapy Clinic in Shalimar Colony, Multan
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-primary-foreground/80 sm:text-base">
-              Find our clinic, check the opening hours and request an in-clinic appointment.
-              Home physiotherapy is explained separately in the home-visit section.
+              Find our clinic, check the opening hours and request an in-clinic appointment. Home
+              physiotherapy is explained separately in the home-visit section.
             </p>
           </div>
           <div className="border-l-2 border-secondary pl-5">
