@@ -24,6 +24,8 @@ test("city section focuses on the Multan clinic while home visits remain in thei
   assert.match(source, /Shalimar Colony, Multan/);
   assert.match(source, /CLINIC_ADDRESS/);
   assert.match(source, /OPENING_HOURS/);
+  assert.match(source, /text-sm text-foreground/);
+  assert.match(source, /text-foreground sm:text-base/);
   assert.match(source, /MAP_DIRECTIONS_URL/);
   assert.match(source, /Request a clinic appointment/);
   assert.doesNotMatch(
