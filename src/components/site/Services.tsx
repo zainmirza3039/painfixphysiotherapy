@@ -141,13 +141,31 @@ export function Services() {
         <div className="painfix-marquee" aria-label="PainFix treatment services">
           <div className="painfix-marquee__track">
             <div className="painfix-marquee__group">
-              {["Manual Therapy", "Exercise Therapy", "Electrotherapy", "Sports Rehabilitation", "Post-Surgical Rehabilitation", "Stroke Rehabilitation"].map((item) => (
-                <span className="painfix-marquee__item" key={item}>{item}</span>
+              {[
+                "Manual Therapy",
+                "Exercise Therapy",
+                "Electrotherapy",
+                "Sports Rehabilitation",
+                "Post-Surgical Rehabilitation",
+                "Stroke Rehabilitation",
+              ].map((item) => (
+                <span className="painfix-marquee__item" key={item}>
+                  {item}
+                </span>
               ))}
             </div>
             <div className="painfix-marquee__group" aria-hidden="true">
-              {["Manual Therapy", "Exercise Therapy", "Electrotherapy", "Sports Rehabilitation", "Post-Surgical Rehabilitation", "Stroke Rehabilitation"].map((item) => (
-                <span className="painfix-marquee__item" key={item}>{item}</span>
+              {[
+                "Manual Therapy",
+                "Exercise Therapy",
+                "Electrotherapy",
+                "Sports Rehabilitation",
+                "Post-Surgical Rehabilitation",
+                "Stroke Rehabilitation",
+              ].map((item) => (
+                <span className="painfix-marquee__item" key={item}>
+                  {item}
+                </span>
               ))}
             </div>
           </div>
