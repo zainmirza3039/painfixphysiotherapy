@@ -2399,7 +2399,7 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
 .home-hero__topics {
   position: absolute;
   z-index: 2;
-  top: clamp(12.5rem, 23vh, 16.5rem);
+  top: clamp(15rem, 27vh, 18rem);
   left: 2rem;
   width: min(40rem, calc(100% - 4rem));
   overflow: hidden;
@@ -2580,7 +2580,7 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
 
 @media (max-width: 767px) {
   .home-hero__topics {
-    top: clamp(12rem, 22vh, 14.5rem);
+    top: clamp(13.5rem, 25vh, 15rem);
     left: 1.25rem;
     width: calc(100% - 2.5rem);
   }
