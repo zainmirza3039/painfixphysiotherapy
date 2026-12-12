@@ -192,11 +192,17 @@ export function Conditions() {
               type="button"
               className="painfix-card-slider__toggle"
               aria-controls={sliderId}
-              aria-label={isPaused ? "Play automatic conditions slider" : "Pause automatic conditions slider"}
+              aria-label={
+                isPaused ? "Play automatic conditions slider" : "Pause automatic conditions slider"
+              }
               aria-pressed={isPaused}
               onClick={() => setIsPaused((paused) => !paused)}
             >
-              {isPaused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
+              {isPaused ? (
+                <Play className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Pause className="h-4 w-4" aria-hidden="true" />
+              )}
               <span>{isPaused ? "Play" : "Pause"}</span>
             </button>
           </div>
