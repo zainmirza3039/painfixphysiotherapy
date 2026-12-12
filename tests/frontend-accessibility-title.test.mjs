@@ -11,6 +11,7 @@ test("home-visit floating CTA uses its visible translated label and compact plac
   assert.ok(fab.includes("h-12 w-12"));
   assert.ok(fab.includes("rounded-full"));
   assert.ok(fab.includes("right-[calc(env(safe-area-inset-right,0px)+1.25rem)]"));
+  assert.ok(fab.includes("bottom-[calc(env(safe-area-inset-bottom,0px)+6.5rem)]"));
   assert.ok(fab.includes("floating-cta-glow"));
 });
 
@@ -78,4 +79,23 @@ test("admin dashboard metrics use compact data-led cards", () => {
   assert.ok(card.includes("admin-stat-card__top"));
   assert.ok(card.includes("admin-stat-card__label"));
   assert.ok(card.includes("tabular-nums"));
+});
+
+test("mobile homepage hero keeps its heading and appointment actions inside the viewport", () => {
+  const styles = source("styles.css");
+  assert.match(
+    styles,
+    /width: calc\(100% - 2\.5rem\);[\s\S]*font-size: clamp\(1\.8rem, 7\.2vw, 2\.35rem\)/,
+  );
+  assert.match(
+    styles,
+    /\.home-hero__appointment,[\s\S]*\.home-hero__home-visit \{[\s\S]*width: 100%;[\s\S]*overflow-wrap: anywhere;/,
+  );
+  assert.match(styles, /\.floating-cta-glow \{\s*animation: none;/);
+});
+
+test("homepage location strip keeps one directions action", () => {
+  const navbar = source("components/site/Navbar.tsx");
+  assert.equal((navbar.match(/href=\{MAP_DIRECTIONS_URL\}/g) ?? []).length, 1);
+  assert.ok(!navbar.includes("Get Directions"));
 });
