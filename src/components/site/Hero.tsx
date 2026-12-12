@@ -21,10 +21,10 @@ export function Hero() {
         decoding="async"
       />
       <div className="home-hero__inner">
-        <h1 id="home-heading" className="home-hero__heading home-hero__heading--top home-motion-enter">
+        <h1 id="home-heading" className="home-hero__heading home-hero__heading--top">
           Physiotherapist in <span className="home-hero__accent">Multan.</span>
         </h1>
-        <div className="home-hero__content home-motion-enter home-motion-enter--delayed">
+        <div className="home-hero__content">
           <div className="home-hero__actions">
             <a
               href="/book-appointment?service=clinic"
