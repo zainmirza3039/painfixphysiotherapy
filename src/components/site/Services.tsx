@@ -158,7 +158,6 @@ export function Services() {
                       params={{ slug: service.slug }}
                       tabIndex={isDuplicate ? -1 : undefined}
                       onPointerDown={() => setIsPaused(true)}
-                      onPointerDown={() => setIsPaused(true)}
                       className={`${cardClassName} painfix-card-slider__card`}
                     >
                       <TreatmentCardContent service={service} />
@@ -168,6 +167,7 @@ export function Services() {
                       key={service.title}
                       to={service.to}
                       tabIndex={isDuplicate ? -1 : undefined}
+                      onPointerDown={() => setIsPaused(true)}
                       className={`${cardClassName} painfix-card-slider__card`}
                     >
                       <TreatmentCardContent service={service} />
