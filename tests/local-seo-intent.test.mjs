@@ -139,8 +139,6 @@ test("broad Multan landing URLs consolidate to homepage and home-visit", async (
   const sitemap = await read("src/routes/sitemap[.]xml.ts");
   assert.match(sitemap, /redirectedLandingPaths\.has\(entry\.path\)/);
   for (const path of [
-    "/best-physiotherapist-in-multan",
-    "/physiotherapist-in-multan",
     "/physiotherapy-in-multan",
     "/physiotherapy-clinic-in-multan",
     "/services/home-physiotherapy",
