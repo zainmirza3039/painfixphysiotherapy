@@ -163,7 +163,11 @@ test("service and condition hubs route broad local discovery links to the homepa
 test("homepage owns broad local discovery while booking remains separate", async () => {
   const homepage = await read("src/routes/index.tsx");
   const config = JSON.parse(await read("vercel.json"));
-  assert.ok(homepage.includes('const TITLE = "Best Physiotherapist in Multan | PainFix Clinic"'));
+  assert.ok(
+    homepage.includes(
+      'const TITLE = "Best Physiotherapist in Multan | PainFix Physiotherapy Clinic"',
+    ),
+  );
   assert.ok(!config.redirects.some((rule) => rule.source === "/physiotherapist-in-multan"));
   const booking = await read("src/routes/book-appointment.tsx");
   assert.ok(booking.length > 0);
@@ -292,7 +296,11 @@ test("homepage local-commercial metadata is clear while existing ownership and c
   const homepage = await read("src/routes/index.tsx");
   const hero = await read("src/components/site/Hero.tsx");
   const bookingForm = await read("src/components/site/CityBookingForm.tsx");
-  assert.ok(homepage.includes('const TITLE = "Best Physiotherapist in Multan | PainFix Clinic"'));
+  assert.ok(
+    homepage.includes(
+      'const TITLE = "Best Physiotherapist in Multan | PainFix Physiotherapy Clinic"',
+    ),
+  );
   assert.ok(
     homepage.includes(
       "Looking for the best physiotherapist in Multan? PainFix offers DPT-led assessment, clinic appointments and home visits in Shalimar Colony.",

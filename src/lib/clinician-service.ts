@@ -15,7 +15,7 @@ export function isClinicClinicianInCity(doc: TeamMember, city: string): boolean 
 
 export function clinicianServiceLabel(doc: TeamMember): string {
   return isOnlineClinician(doc)
-    ? `Online physiotherapy · ${doc.city || "Pakistan"}`
+    ? "Online physiotherapy consultation"
     : `Clinic-based physiotherapy · ${doc.city || "Multan"}`;
 }
 

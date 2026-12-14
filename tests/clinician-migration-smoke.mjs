@@ -55,6 +55,10 @@ try {
   const migration = file(
     "supabase/migrations/20261021000000_add_clinician_service_and_cv_fields.sql",
   );
+  const previousRefinement = file("supabase/migrations/20261021050000_refine_ariba_online_seo.sql");
+  const refinement = file(
+    "supabase/migrations/20261215090000_remove_non_multan_online_city_target.sql",
+  );
   // A content failure must roll back the column changes as well as the insert.
   assert.throws(() => sql(migration.replace("'923120102560'", "'invalid-number'")));
   assert.equal(
@@ -69,11 +73,14 @@ try {
   );
   assert.equal(security(), beforeSecurity);
   sql(migration);
+  sql(previousRefinement);
+  sql(refinement);
   assert.equal(
     sql("SELECT count(*) FROM public.clinician_profiles WHERE slug='ariba-babar';"),
     "1",
   );
   sql(migration);
+  sql(refinement);
   assert.equal(security(), beforeSecurity);
   assert.equal(
     sql(
@@ -107,7 +114,7 @@ try {
     sql("SELECT row_to_json(c) FROM public.clinician_profiles c WHERE slug='ariba-babar';"),
   );
   assert.equal(row.service_mode, "online_only");
-  assert.equal(row.city, "Rahim Yar Khan, Pakistan");
+  assert.equal(row.city, "Pakistan");
   assert.equal(row.whatsapp_number, "923120102560");
   assert.equal(row.photo_url, null);
   assert.equal(row.photo_path, null);
@@ -132,11 +139,12 @@ try {
     row.research[0],
     /observational cross-sectional study, University of Sargodha, 2025/,
   );
-  assert.match(row.meta_description, /Rahim Yar Khan/);
+  assert.match(row.meta_description, /online video physiotherapy consultation/i);
+  assert.doesNotMatch(row.meta_description + row.seo_bio + row.meta_title, /Rahim Yar Khan/i);
   assert.doesNotMatch(JSON.stringify({ ...row, training: [] }), /dry needling/i);
   assert.match(row.training.join(" "), /dry needling/);
   assert.doesNotMatch(row.qualifications.join(" "), /dry needling/i);
-  assert.match(row.meta_title, /Online Physiotherapy in Rahim Yar Khan/);
+  assert.equal(row.meta_title, "Ariba Babar DPT | Online Physiotherapy | PainFix");
   sql(
     "UPDATE public.clinician_profiles SET bio='Owner edited biography', is_published=false, city='Owner edited location', whatsapp_number='923001234567', training=ARRAY['Owner updated training'], photo_url='/clinicians/owner-photo.webp' WHERE slug='ariba-babar';",
   );
@@ -144,6 +152,7 @@ try {
     "SELECT row_to_json(c) FROM public.clinician_profiles c WHERE slug='ariba-babar';",
   );
   sql(migration);
+  sql(refinement);
   assert.equal(
     sql("SELECT row_to_json(c) FROM public.clinician_profiles c WHERE slug='ariba-babar';"),
     edited,
@@ -156,7 +165,7 @@ try {
   );
   assert.equal(security(), beforeSecurity);
   console.log(
-    "PASS: local PostgreSQL migration rerun, exact defaults, constraints, transaction rollback and rerun, four existing profiles/security preserved; migration creates Ariba with correct CV/SEO/contact/photo fields and preserves later owner edits. No production connection.",
+    "PASS: local PostgreSQL migration rerun, exact defaults, constraints, transaction rollback and rerun, four existing profiles/security preserved; online clinician remains available with city-neutral SEO and later owner edits preserved. No production connection.",
   );
 } finally {
   if (started) pg("pg_ctl", ["-D", data, "-m", "immediate", "-w", "stop"]);

@@ -12,7 +12,6 @@ export function doctorProfileHead(doc: TeamMember) {
   const path = `/${doc.slug}`;
   const url = `${SITE_URL}${path}`;
   const onlineOnly = isOnlineClinician(doc);
-  const city = doc.city || "Pakistan";
   const isZainProfile = doc.slug === "dr-zain-ul-abideen-pt-multan";
   const isJalalProfile = doc.slug === "dr-jalal-ud-din-pt-multan";
   const metaTitle = onlineOnly
@@ -108,18 +107,15 @@ export function doctorProfileHead(doc: TeamMember) {
             : {}),
           ...(onlineOnly
             ? {
-                homeLocation: { "@type": "Place", name: doc.city || "Pakistan" },
-                areaServed: { "@type": "City", name: doc.city || "Pakistan" },
                 makesOffer: {
                   "@type": "Offer",
                   itemOffered: {
                     "@type": "Service",
                     name: "Online video physiotherapy consultation",
                     serviceType: "Online physiotherapy",
-                    areaServed: { "@type": "City", name: doc.city || "Pakistan" },
                   },
                 },
-                description: `Online-only video physiotherapy consultations. Based in ${doc.city || "Pakistan"}; no physical clinic at this location.`,
+                description: "Online video physiotherapy only; no physical clinic is represented.",
               }
             : {
                 description: metaDescription,

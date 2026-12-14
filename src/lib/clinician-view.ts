@@ -48,7 +48,7 @@ export function toClinicianView(
       metaTitle:
         (isZainProfile ? "Dr. Zain Ul Abideen PT | PainFix Multan" : profile.meta_title) ??
         (onlineOnly
-          ? `${fullName} — Online Physiotherapy${profile.city ? ` in ${profile.city}` : ""} | PainFix`
+          ? `${fullName} — Online Physiotherapy | PainFix`
           : `${fullName} | PainFix Physiotherapy Clinic`),
       metaDescription:
         (isZainProfile

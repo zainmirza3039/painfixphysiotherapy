@@ -12,7 +12,7 @@ test("online-only doctor profile has a scannable consultation and evidence secti
   const profile = await source("src/components/site/DoctorProfile.tsx");
   assert.match(profile, /Online Video Physiotherapy Consultation/);
   assert.match(profile, /online video consultation/);
-  assert.match(profile, /online physiotherapist in/);
+  assert.doesNotMatch(profile, /online physiotherapist in|doc\.city/);
   assert.match(
     profile,
     /Start an online physiotherapy consultation with \$\{doc\.name\} on WhatsApp/,
@@ -26,7 +26,7 @@ test("online-only doctor profile has a scannable consultation and evidence secti
   assert.match(profile, /No physical PainFix/);
 });
 
-test("online SEO keeps the root slug canonical and derives city metadata when needed", async () => {
+test("online SEO keeps the root slug canonical without city targeting", async () => {
   const seo = await source("src/lib/doctor-seo.ts");
   assert.match(seo, /const path = `\/\$\{doc\.slug\}`/);
   assert.match(seo, /canonical\(path\)/);
@@ -37,7 +37,7 @@ test("online SEO keeps the root slug canonical and derives city metadata when ne
     /Online Video Physiotherapy Consultation|online video physiotherapy consultation/i,
   );
   assert.match(seo, /makesOffer/);
-  assert.match(seo, /areaServed/);
+  assert.doesNotMatch(seo, /homeLocation:|areaServed: \{ "@type": "City", name: doc\.city/);
 });
 
 test("online profile source does not add email or clinic address fields", async () => {
