@@ -21,7 +21,7 @@ const profile = {
   credentials: "DPT",
   slug: "dr-ariba-babar-pt",
   service_mode: "online_only",
-  city: "Rahim Yar Khan, Pakistan",
+  city: "Pakistan",
   photo_url: null,
   whatsapp_number: "923120102560",
   phone_display: "+92 312 0102560",
@@ -30,12 +30,12 @@ const profile = {
   research: ["Cross-sectional study"],
 };
 
-test("online view retains managed mode, city, CV sections and AB initials", () => {
+test("online view retains managed mode, location-neutral label, CV sections and AB initials", () => {
   const doc = toClinicianView(profile);
   assert.equal(doc.initials, "AB");
   assert.equal(doc.photo, null);
   assert.equal(isOnlineClinician(doc), true);
-  assert.equal(clinicianServiceLabel(doc), "Online physiotherapy · Rahim Yar Khan, Pakistan");
+  assert.equal(clinicianServiceLabel(doc), "Online physiotherapy consultation");
   assert.deepEqual(doc.profile.experience, profile.experience);
   assert.deepEqual(doc.profile.training, profile.training);
   assert.deepEqual(doc.profile.research, profile.research);
@@ -62,14 +62,14 @@ test("admin conversion round-trips service mode and all CV lists without inventi
   const form = {
     ...emptyClinicianForm(),
     service_mode: "online_only",
-    city: " Rahim Yar Khan, Pakistan ",
+    city: " Pakistan ",
     experienceText: " Supervised internship\n\nSecond placement ",
     trainingText: "Dry needling training",
     researchText: " Cross-sectional study ",
   };
   const input = clinicianFormToInput(form, null);
   assert.equal(input.service_mode, "online_only");
-  assert.equal(input.city, "Rahim Yar Khan, Pakistan");
+  assert.equal(input.city, "Pakistan");
   assert.deepEqual(input.experience, ["Supervised internship", "Second placement"]);
   assert.deepEqual(input.training, ["Dry needling training"]);
   assert.deepEqual(input.research, ["Cross-sectional study"]);
@@ -80,15 +80,15 @@ test("admin conversion round-trips service mode and all CV lists without inventi
 });
 
 test("Multan local pages include only in-person clinicians based in Multan", () => {
-  const onlineRyk = toClinicianView(profile);
-  const onlineMultan = { ...onlineRyk, serviceMode: "online_only", city: "Multan" };
-  const clinicRyk = { ...onlineRyk, serviceMode: "clinic", city: "Rahim Yar Khan, Pakistan" };
-  const clinicMultan = { ...onlineRyk, serviceMode: "clinic", city: "Multan, Punjab, Pakistan" };
-  const legacyMultan = { ...onlineRyk, serviceMode: undefined, city: undefined };
+  const onlineOtherCity = toClinicianView({ ...profile, city: "Other city, Pakistan" });
+  const onlineMultan = { ...onlineOtherCity, serviceMode: "online_only", city: "Multan" };
+  const clinicRyk = { ...onlineRyk, serviceMode: "clinic", city: "Pakistan" };
+  const clinicMultan = { ...onlineOtherCity, serviceMode: "clinic", city: "Multan, Punjab, Pakistan" };
+  const legacyMultan = { ...onlineOtherCity, serviceMode: undefined, city: undefined };
 
-  assert.equal(isClinicClinicianInCity(onlineRyk, "Multan"), false);
+  assert.equal(isClinicClinicianInCity(onlineOtherCity, "Multan"), false);
   assert.equal(isClinicClinicianInCity(onlineMultan, "Multan"), false);
-  assert.equal(isClinicClinicianInCity(clinicRyk, "Multan"), false);
+  assert.equal(isClinicClinicianInCity(clinicOtherCity, "Multan"), false);
   assert.equal(isClinicClinicianInCity(clinicMultan, "Multan"), true);
   assert.equal(isClinicClinicianInCity(legacyMultan, "Multan"), true);
 });
