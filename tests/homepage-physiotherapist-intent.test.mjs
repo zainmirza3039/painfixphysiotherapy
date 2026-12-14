@@ -7,7 +7,7 @@ const read = (path) => readFile(new URL(path, repo), "utf8");
 
 test("homepage owns the primary physiotherapist in Multan search intent", async () => {
   const route = await read("src/routes/index.tsx");
-  const hero = (await read("src/components/site/Hero.tsx")).replace(/\\s+/g, " ");
+  const hero = (await read("src/components/site/Hero.tsx")).replace(/\s+/g, " ");
 
   assert.match(
     route,
@@ -28,22 +28,22 @@ test("retired broad physiotherapist landing URL returns 404 while booking stays 
     false,
   );
   const retiredRoute = await read("src/routes/physiotherapist-in-multan.tsx");
-  assert.match(retiredRoute, /notFound\\(\\)/);
+  assert.match(retiredRoute, /notFound\(\)/);
   const bookingRoute = await read("src/routes/book-appointment.tsx");
   assert.ok(bookingRoute.includes('createFileRoute("/book-appointment")'));
 });
 
 test("homepage search snippet describes the real clinic location and care scope", async () => {
   const route = await read("src/routes/index.tsx");
-  const description = route.match(/const DESCRIPTION =\\s*"([^"]+)"/);
+  const description = route.match(/const DESCRIPTION =\s*"([^"]+)"/);
   assert.ok(description, "homepage description should be declared once");
   assert.equal(
     description[1],
     "Looking for the best physiotherapist in Multan? PainFix offers DPT-led assessment, clinic appointments and home visits in Shalimar Colony.",
   );
   assert.ok(description[1].length <= 160, "homepage description should remain concise");
-  assert.match(route, /\\{ property: "og:description", content: DESCRIPTION \\}/);
-  assert.match(route, /\\{ name: "twitter:description", content: DESCRIPTION \\}/);
+  assert.match(route, /\{ property: "og:description", content: DESCRIPTION \}/);
+  assert.match(route, /\{ name: "twitter:description", content: DESCRIPTION \}/);
   assert.match(route, /rel: "canonical"/);
 });
 
