@@ -3,10 +3,29 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
+export type AdminDraftJson =
+  | string
+  | number
+  | boolean
+  | null
+  | AdminDraftJson[]
+  | { [key: string]: AdminDraftJson };
+export type AdminDraftPayload = Record<string, AdminDraftJson>;
+
+const jsonValueSchema: z.ZodType<AdminDraftJson> = z.lazy(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.null(),
+    z.array(jsonValueSchema),
+    z.record(z.string(), jsonValueSchema),
+  ]),
+);
 const keySchema = z.string().trim().min(1).max(180).regex(/^[a-z0-9:_-]+$/i);
 const draftSchema = z.object({
   key: keySchema,
-  payload: z.record(z.string(), z.unknown()),
+  payload: z.record(z.string(), jsonValueSchema),
 }).strict();
 
 type Context = { supabase: unknown; userId: string };
@@ -24,7 +43,7 @@ export const getAdminFormDraft = createServerFn({ method: "GET" })
       .gt("expires_at", new Date().toISOString())
       .maybeSingle();
     if (error) throw new Error("Unable to recover saved draft");
-    return row as { payload: Record<string, unknown>; updated_at: string } | null;
+    return row as { payload: AdminDraftPayload; updated_at: string } | null;
   });
 
 export const saveAdminFormDraft = createServerFn({ method: "POST" })

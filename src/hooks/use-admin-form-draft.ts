@@ -1,9 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { deleteAdminFormDraft, getAdminFormDraft, saveAdminFormDraft } from "@/lib/admin-drafts.functions";
+import {
+  deleteAdminFormDraft,
+  getAdminFormDraft,
+  saveAdminFormDraft,
+  type AdminDraftPayload,
+} from "@/lib/admin-drafts.functions";
 
 type DraftStatus = "loading" | "idle" | "saving" | "saved" | "restored" | "error";
 
-export function useAdminFormDraft<T extends Record<string, unknown>>(
+export function useAdminFormDraft<T extends object>(
   key: string,
   value: T,
   onRestore: (draft: T) => void,
@@ -68,7 +73,8 @@ export function useAdminFormDraft<T extends Record<string, unknown>>(
     if (timerRef.current) clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => {
       setStatus("saving");
-      const pending = saveAdminFormDraft({ data: { key, payload: value } })
+      const payload = JSON.parse(serialized) as AdminDraftPayload;
+      const pending = saveAdminFormDraft({ data: { key, payload } })
         .then(() => {
           if (!suspendedRef.current) {
             baselineRef.current = serialized;
@@ -89,10 +95,13 @@ export function useAdminFormDraft<T extends Record<string, unknown>>(
     suspendedRef.current = true;
     if (timerRef.current) clearTimeout(timerRef.current);
     await pendingRef.current?.catch(() => undefined);
-    await deleteAdminFormDraft({ data: { key } });
-    baselineRef.current = JSON.stringify(nextValue ?? valueRef.current);
-    setStatus("idle");
-    suspendedRef.current = false;
+    try {
+      await deleteAdminFormDraft({ data: { key } });
+      baselineRef.current = JSON.stringify(nextValue ?? valueRef.current);
+      setStatus("idle");
+    } finally {
+      suspendedRef.current = false;
+    }
   }, [key]);
 
   return { status, clearDraft };
