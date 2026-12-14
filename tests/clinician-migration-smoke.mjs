@@ -55,9 +55,7 @@ try {
   const migration = file(
     "supabase/migrations/20261021000000_add_clinician_service_and_cv_fields.sql",
   );
-  const previousRefinement = file(
-    "supabase/migrations/20261021050000_refine_ariba_online_seo.sql",
-  );
+  const previousRefinement = file("supabase/migrations/20261021050000_refine_ariba_online_seo.sql");
   const refinement = file(
     "supabase/migrations/20261215090000_remove_non_multan_online_city_target.sql",
   );
