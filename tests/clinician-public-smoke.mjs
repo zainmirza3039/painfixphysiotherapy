@@ -51,7 +51,7 @@ let fixtures = [
     name: "Ariba Babar",
     full_name: "ARIBA BABAR, DPT",
     service_mode: "online_only",
-    city: "Rahim Yar Khan, Pakistan",
+    city: "Pakistan",
     phone_display: "+92 312 0102560",
     whatsapp_number: "923120102560",
     years_experience: null,
@@ -61,9 +61,9 @@ let fixtures = [
     experience: ["Supervised hospital internship"],
     training: ["Dry needling training"],
     research: ["Observational cross-sectional study"],
-    meta_title: "Ariba Babar DPT — Online Physiotherapy in Rahim Yar Khan | PainFix",
+    meta_title: "Ariba Babar DPT | Online Physiotherapy | PainFix",
     meta_description:
-      "Online physiotherapy enquiries with Ariba Babar, DPT, based in Rahim Yar Khan, Pakistan.",
+      "Online physiotherapy enquiries with Ariba Babar, DPT. Contact her to confirm availability and suitability.",
   }),
   profile("dr-fixture-draft", { full_name: "HIDDEN_DRAFT_FIXTURE", is_published: false }),
   profile("dr-fixture-inactive", { full_name: "HIDDEN_INACTIVE_FIXTURE", is_active: false }),
@@ -244,6 +244,8 @@ try {
   const appointmentPage = await get("/book-appointment");
   assert.equal(appointmentPage.response.status, 200);
   assert.match(appointmentPage.html, /Book an Appointment|Book an appointment/);
+  assert.match(appointmentPage.html, /Talk to us online/);
+  assert.match(appointmentPage.html, /video consultation from home/);
   const feedbackPage = await get("/success-stories");
   assert.equal(feedbackPage.response.status, 200);
   assert.match(feedbackPage.html, /Read current Google reviews/);
@@ -311,7 +313,7 @@ try {
   );
   const onlineMain = online.html.match(/<main>([\s\S]*?)<\/main>/)?.[1];
   assert.ok(onlineMain);
-  assert.match(onlineMain, /Online physiotherapy · Rahim Yar Khan, Pakistan/);
+  assert.match(onlineMain, /Online physiotherapy consultation/);
   assert.match(onlineMain, />AB<\/span>/);
   assert.match(onlineMain, /Clinical Skills/);
   assert.doesNotMatch(onlineMain, /Areas of Expertise/);
@@ -352,8 +354,8 @@ try {
   assert.equal(person["@type"], "Person");
   assert.equal(person.worksFor, undefined);
   assert.equal(person.address, undefined);
-  assert.equal(person.areaServed.name, "Rahim Yar Khan, Pakistan");
-  assert.equal(person.homeLocation.name, "Rahim Yar Khan, Pakistan");
+  assert.equal(person.areaServed, undefined);
+  assert.equal(person.homeLocation, undefined);
   assert.equal(person.telephone, "+923120102560");
   const refreshedOnline = await get("/dr-ariba-babar-pt");
   assert.equal(refreshedOnline.response.status, 200);
@@ -362,9 +364,9 @@ try {
     /rel="canonical"[^>]+href="https:\/\/painfixphysiotherapy\.com\/dr-ariba-babar-pt"/,
   );
   assert.match(directory.html, /href="\/dr-ariba-babar-pt"/);
-  assert.match(directory.html, /Online physiotherapy · Rahim Yar Khan, Pakistan/);
+  assert.match(directory.html, /Online physiotherapy consultation/);
   console.log(
-    "PASS: existing online-only profile route refreshes, has AB placeholder, direct WhatsApp, canonical and RYK service-area metadata; old path 404s and clinic address/affiliation are excluded",
+    "PASS: existing online-only profile route refreshes, has AB placeholder, direct WhatsApp, canonical and location-neutral online-service metadata; old path 404s and clinic address/affiliation are excluded",
   );
 
   for (const slug of ["dr-fixture-draft", "dr-fixture-inactive", "dr-fixture-missing"]) {
