@@ -91,18 +91,21 @@ export function useAdminFormDraft<T extends object>(
     };
   }, [key, value, enabled, ready]);
 
-  const clearDraft = useCallback(async (nextValue?: T) => {
-    suspendedRef.current = true;
-    if (timerRef.current) clearTimeout(timerRef.current);
-    await pendingRef.current?.catch(() => undefined);
-    try {
-      await deleteAdminFormDraft({ data: { key } });
-      baselineRef.current = JSON.stringify(nextValue ?? valueRef.current);
-      setStatus("idle");
-    } finally {
-      suspendedRef.current = false;
-    }
-  }, [key]);
+  const clearDraft = useCallback(
+    async (nextValue?: T) => {
+      suspendedRef.current = true;
+      if (timerRef.current) clearTimeout(timerRef.current);
+      await pendingRef.current?.catch(() => undefined);
+      try {
+        await deleteAdminFormDraft({ data: { key } });
+        baselineRef.current = JSON.stringify(nextValue ?? valueRef.current);
+        setStatus("idle");
+      } finally {
+        suspendedRef.current = false;
+      }
+    },
+    [key],
+  );
 
   return { status, clearDraft };
 }

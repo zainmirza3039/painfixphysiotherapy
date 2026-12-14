@@ -97,7 +97,12 @@ function PatientsPage() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editing, setEditing] = useState<Patient | null>(null);
   const [form, setForm] = useState({ ...empty });
-  const draft = useAdminFormDraft(`clinic-patient:${editing?.id ?? "new"}`, form, (value) => setForm(value), dialogOpen);
+  const draft = useAdminFormDraft(
+    `clinic-patient:${editing?.id ?? "new"}`,
+    form,
+    (value) => setForm(value),
+    dialogOpen,
+  );
   const [deleteId, setDeleteId] = useState<string | null>(null);
 
   const {
@@ -453,9 +458,30 @@ function PatientsPage() {
                 onChange={(e) => setForm({ ...form, notes: e.target.value })}
               />
             </Field>
-            <div className="sm:col-span-2 text-xs text-muted-foreground">{draft.status === "saving" ? "Saving draft…" : draft.status === "saved" ? "Draft saved securely" : draft.status === "restored" ? "Recovered unsaved draft" : draft.status === "error" ? "Draft save failed. Keep this page open and retry." : ""}</div>
+            <div className="sm:col-span-2 text-xs text-muted-foreground">
+              {draft.status === "saving"
+                ? "Saving draft…"
+                : draft.status === "saved"
+                  ? "Draft saved securely"
+                  : draft.status === "restored"
+                    ? "Recovered unsaved draft"
+                    : draft.status === "error"
+                      ? "Draft save failed. Keep this page open and retry."
+                      : ""}
+            </div>
             <DialogFooter className="sm:col-span-2">
-              {!editing && <Button type="button" variant="ghost" onClick={() => { void draft.clearDraft({ ...empty }); setForm({ ...empty }); }}>Discard draft</Button>}
+              {!editing && (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={() => {
+                    void draft.clearDraft({ ...empty });
+                    setForm({ ...empty });
+                  }}
+                >
+                  Discard draft
+                </Button>
+              )}
               <Button type="button" variant="ghost" onClick={() => setDialogOpen(false)}>
                 Cancel
               </Button>

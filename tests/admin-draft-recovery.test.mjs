@@ -6,7 +6,9 @@ const root = new URL("../", import.meta.url);
 const read = (path) => readFile(new URL(path, root), "utf8");
 
 test("experience approval compares dates using the clinic timezone", async () => {
-  const sql = await read("supabase/migrations/20261215020000_admin_draft_recovery_and_experience_timezone.sql");
+  const sql = await read(
+    "supabase/migrations/20261215020000_admin_draft_recovery_and_experience_timezone.sql",
+  );
   assert.ok(sql.includes("(now() at time zone 'Asia/Karachi')::date"));
   assert.ok(!sql.includes("(p->>'end_date')::date>CURRENT_DATE"));
 });

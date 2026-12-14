@@ -127,7 +127,17 @@ function PersonalPatientsPage() {
   const [email, setEmail] = useState("");
   const [notes, setNotes] = useState("");
   const draftValues = useMemo(() => ({ name, phone, email, notes }), [name, phone, email, notes]);
-  const draft = useAdminFormDraft("personal-patient:new", draftValues, (value) => { setName(value.name); setPhone(value.phone); setEmail(value.email); setNotes(value.notes); }, open);
+  const draft = useAdminFormDraft(
+    "personal-patient:new",
+    draftValues,
+    (value) => {
+      setName(value.name);
+      setPhone(value.phone);
+      setEmail(value.email);
+      setNotes(value.notes);
+    },
+    open,
+  );
   const [showArchived, setShowArchived] = useState(false);
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const t = words[lang];
@@ -660,9 +670,31 @@ function PersonalPatientsPage() {
               <Textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} />
               <p className="text-xs text-muted-foreground">{t.noteHint}</p>
             </div>
-            <p className="text-xs text-muted-foreground">{draft.status === "saving" ? "Saving draft securely…" : draft.status === "saved" ? "Draft saved securely" : draft.status === "restored" ? "Recovered unsaved draft" : draft.status === "error" ? "Draft save failed. Keep this page open and retry." : ""}</p>
+            <p className="text-xs text-muted-foreground">
+              {draft.status === "saving"
+                ? "Saving draft securely…"
+                : draft.status === "saved"
+                  ? "Draft saved securely"
+                  : draft.status === "restored"
+                    ? "Recovered unsaved draft"
+                    : draft.status === "error"
+                      ? "Draft save failed. Keep this page open and retry."
+                      : ""}
+            </p>
             <DialogFooter>
-              <Button type="button" variant="ghost" onClick={() => { void draft.clearDraft({ name: "", phone: "", email: "", notes: "" }); setName(""); setPhone(""); setEmail(""); setNotes(""); }}>{lang === "ur" ? "ڈرافٹ ختم کریں" : "Discard draft"}</Button>
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={() => {
+                  void draft.clearDraft({ name: "", phone: "", email: "", notes: "" });
+                  setName("");
+                  setPhone("");
+                  setEmail("");
+                  setNotes("");
+                }}
+              >
+                {lang === "ur" ? "ڈرافٹ ختم کریں" : "Discard draft"}
+              </Button>
               <Button type="button" variant="outline" onClick={() => setOpen(false)}>
                 {t.cancel}
               </Button>

@@ -22,11 +22,18 @@ const jsonValueSchema: z.ZodType<AdminDraftJson> = z.lazy(() =>
     z.record(z.string(), jsonValueSchema),
   ]),
 );
-const keySchema = z.string().trim().min(1).max(180).regex(/^[a-z0-9:_-]+$/i);
-const draftSchema = z.object({
-  key: keySchema,
-  payload: z.record(z.string(), jsonValueSchema),
-}).strict();
+const keySchema = z
+  .string()
+  .trim()
+  .min(1)
+  .max(180)
+  .regex(/^[a-z0-9:_-]+$/i);
+const draftSchema = z
+  .object({
+    key: keySchema,
+    payload: z.record(z.string(), jsonValueSchema),
+  })
+  .strict();
 
 type Context = { supabase: unknown; userId: string };
 const database = (context: Context) => context.supabase as SupabaseClient;
@@ -52,8 +59,11 @@ export const saveAdminFormDraft = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const db = database(context);
     const now = new Date().toISOString();
-    const { error: cleanupError } = await db.from("admin_form_drafts")
-      .delete().eq("owner_id", context.userId).lt("expires_at", now);
+    const { error: cleanupError } = await db
+      .from("admin_form_drafts")
+      .delete()
+      .eq("owner_id", context.userId)
+      .lt("expires_at", now);
     if (cleanupError) throw new Error("Unable to save form draft");
     const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
     const { error } = await db.from("admin_form_drafts").upsert(

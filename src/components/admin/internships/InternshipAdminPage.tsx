@@ -936,8 +936,28 @@ function ExperienceForm({
   return (
     <form onSubmit={submit} className="grid gap-3 rounded-2xl border bg-card p-5 sm:grid-cols-2">
       <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-        <span>{draft.status === "saving" ? "Saving draft…" : draft.status === "saved" ? "Draft saved securely" : draft.status === "restored" ? "Recovered unsaved draft" : draft.status === "error" ? "Draft save failed. Keep this page open and retry." : "Draft recovery is ready"}</span>
-        <Button type="button" size="sm" variant="ghost" onClick={() => { void draft.clearDraft(experienceToForm(initial)); setForm(experienceToForm(initial)); }}>Discard draft</Button>
+        <span>
+          {draft.status === "saving"
+            ? "Saving draft…"
+            : draft.status === "saved"
+              ? "Draft saved securely"
+              : draft.status === "restored"
+                ? "Recovered unsaved draft"
+                : draft.status === "error"
+                  ? "Draft save failed. Keep this page open and retry."
+                  : "Draft recovery is ready"}
+        </span>
+        <Button
+          type="button"
+          size="sm"
+          variant="ghost"
+          onClick={() => {
+            void draft.clearDraft(experienceToForm(initial));
+            setForm(experienceToForm(initial));
+          }}
+        >
+          Discard draft
+        </Button>
       </div>
       <Field
         label="Full name"
