@@ -231,9 +231,15 @@ function BlogArticle() {
                 aria-labelledby="article-whatsapp-help"
               >
                 <div className="flex items-start gap-3">
-                  <MessageCircle className="mt-1 h-5 w-5 shrink-0 text-secondary" aria-hidden="true" />
+                  <MessageCircle
+                    className="mt-1 h-5 w-5 shrink-0 text-secondary"
+                    aria-hidden="true"
+                  />
                   <div className="min-w-0">
-                    <h2 id="article-whatsapp-help" className="font-heading text-lg font-bold text-foreground">
+                    <h2
+                      id="article-whatsapp-help"
+                      className="font-heading text-lg font-bold text-foreground"
+                    >
                       {post.slug === "best-exercises-for-lower-back-pain"
                         ? "Not sure which exercise is suitable for you?"
                         : "Symptoms keep returning or affecting daily activities?"}
