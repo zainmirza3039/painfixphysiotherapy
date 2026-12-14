@@ -366,21 +366,14 @@ export function Navbar({ onlineClinician }: { onlineClinician?: TeamMember }) {
       <header
         className={`fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background shadow-[0_2px_12px_rgba(22,50,74,0.05)] transition-all duration-300 will-change-transform ${hidden && !open ? "-translate-y-full" : "translate-y-0"}`}
       >
-        {/* High-visibility clinic location and directions action. */}
-        <div className={`border-b border-primary-foreground/15 bg-primary text-primary-foreground ${scrolled ? "min-h-12" : "min-h-14"}`}>
-          <div className="mx-auto flex min-h-12 max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:min-h-14 sm:px-6 lg:px-8">
-            <div className="flex min-w-0 items-center gap-3">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-secondary text-secondary-foreground shadow-sm sm:h-10 sm:w-10">
-                <MapPin className="h-[18px] w-[18px]" aria-hidden="true" />
-              </span>
-              <span className="flex min-w-0 flex-col leading-tight">
-                <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-primary-foreground/75 sm:text-[11px]">
-                  Visit our clinic
-                </span>
-                <span className="truncate text-xs font-semibold sm:text-sm">
-                  <span className="hidden sm:inline">{CLINIC_ADDRESS}</span>
-                  <span className="sm:hidden">Shalimar Colony, Multan</span>
-                </span>
+        {/* Compact clinic location strip with a clear directions action. */}
+        <div className={`border-b border-border/50 bg-surface/60 ${scrolled ? "h-9" : "h-10"}`}>
+          <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+            <div className="flex min-w-0 items-center gap-2">
+              <MapPin className="h-4 w-4 shrink-0 text-secondary" aria-hidden="true" />
+              <span className="truncate text-[11px] font-medium text-foreground sm:text-xs">
+                <span className="hidden sm:inline">{CLINIC_ADDRESS}</span>
+                <span className="sm:hidden">Shalimar Colony, Multan</span>
               </span>
             </div>
             <a
@@ -388,12 +381,10 @@ export function Navbar({ onlineClinician }: { onlineClinician?: TeamMember }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Get directions to PainFix Physiotherapy Clinic: ${CLINIC_ADDRESS}`}
-              className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-md border border-primary-foreground/35 bg-primary-foreground px-3 py-2 text-xs font-bold text-primary shadow-sm transition-colors hover:bg-primary-foreground/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-primary sm:min-h-10 sm:gap-2 sm:px-4 sm:text-sm"
+              className="inline-flex min-h-7 shrink-0 items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold text-primary transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:text-xs"
             >
-              <MapPin className="h-4 w-4" aria-hidden="true" />
-              <span className="hidden sm:inline">Get Directions</span>
-              <span className="sm:hidden">Directions</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Get Directions</span>
+              <ArrowRight className="h-3 w-3" aria-hidden="true" />
             </a>
           </div>
         </div>
