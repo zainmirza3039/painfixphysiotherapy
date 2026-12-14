@@ -82,7 +82,7 @@ test("admin conversion round-trips service mode and all CV lists without inventi
 test("Multan local pages include only in-person clinicians based in Multan", () => {
   const onlineOtherCity = toClinicianView({ ...profile, city: "Other city, Pakistan" });
   const onlineMultan = { ...onlineOtherCity, serviceMode: "online_only", city: "Multan" };
-  const clinicRyk = { ...onlineRyk, serviceMode: "clinic", city: "Pakistan" };
+  const clinicOtherCity = { ...onlineOtherCity, serviceMode: "clinic", city: "Other city, Pakistan" };
   const clinicMultan = { ...onlineOtherCity, serviceMode: "clinic", city: "Multan, Punjab, Pakistan" };
   const legacyMultan = { ...onlineOtherCity, serviceMode: undefined, city: undefined };
 
