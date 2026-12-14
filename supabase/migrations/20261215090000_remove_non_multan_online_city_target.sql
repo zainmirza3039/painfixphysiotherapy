@@ -14,4 +14,4 @@ SET
   ]::text[]
 WHERE slug = 'ariba-babar'
   AND service_mode = 'online_only'
-  AND meta_title = 'Ariba Babar DPT — Online Physiotherapy in Rahim Yar Khan | PainFix';
+  AND meta_title = 'Ariba Babar DPT | Online Physiotherapist in Rahim Yar Khan';
