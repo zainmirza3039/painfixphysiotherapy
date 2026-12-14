@@ -140,16 +140,14 @@ export function DoctorProfile({ doc }: { doc: TeamMember }) {
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="rounded-lg border border-secondary/30 bg-card p-5 sm:p-6">
               <p className="text-xs font-bold uppercase tracking-wider text-secondary">
-                Online-only service · {doc.city || "Pakistan"}
+                Online-only physiotherapy service
               </p>
               <h2 className="mt-2 font-heading text-2xl font-extrabold text-foreground sm:text-3xl">
                 Online Video Physiotherapy Consultation
               </h2>
               <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-                Consult with {doc.fullName} through an online video consultation from{" "}
-                {doc.city || "Pakistan"}. If you are looking for an online physiotherapist in{" "}
-                {doc.city || "Pakistan"}, message on WhatsApp to ask about availability and whether
-                remote care is suitable for you.
+                Consult with {doc.fullName} through an online video consultation. Message on
+                WhatsApp to ask about availability and whether remote care is suitable for you.
               </p>
               {whatsappUrl && (
                 <a
@@ -408,7 +406,7 @@ export function DoctorProfile({ doc }: { doc: TeamMember }) {
                   Consultations with {doc.name} are online only and are arranged as video
                   consultations where clinically suitable. Message her directly on WhatsApp to
                   discuss availability and whether remote care is suitable. No physical PainFix
-                  clinic or walk-in appointments are offered at this location.
+                  clinic or walk-in service is represented by this profile.
                 </p>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                   Hands-on techniques and supervised hospital experience describe clinical training,
