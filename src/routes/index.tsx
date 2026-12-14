@@ -19,7 +19,7 @@ import { Footer } from "@/components/site/Footer";
 import painfixSign960 from "@/assets/painfix-sign-960.webp";
 import painfixSign1800 from "@/assets/painfix-sign-1800.webp";
 
-const TITLE = "Best Physiotherapist in Multan | PainFix Clinic";
+const TITLE = "Best Physiotherapist in Multan | PainFix Physiotherapy Clinic";
 const DESCRIPTION =
   "Looking for the best physiotherapist in Multan? PainFix offers DPT-led assessment, clinic appointments and home visits in Shalimar Colony.";
 
