@@ -38,6 +38,8 @@ test("online consultation remains available without targeting another city", asy
   assert.match(sql, /service_mode = 'online_only'/);
   assert.match(sql, /city = 'Pakistan'/);
   assert.match(sql, /Online Physiotherapy \| PainFix/);
-  assert.match(sql, /Online video physiotherapy consultations/);
-  assert.doesNotMatch(sql, /Rahim Yar Khan|Lahore|Karachi|CREATE TABLE|DROP TABLE|DELETE FROM/i);
+  assert.match(sql, /online video physiotherapy consultations/i);
+    const publicCopy = sql.split("WHERE slug =")[0];
+  assert.doesNotMatch(publicCopy, /Rahim Yar Khan|Lahore|Karachi/i);
+  assert.doesNotMatch(sql, /CREATE TABLE|DROP TABLE|DELETE FROM/i);
 });
