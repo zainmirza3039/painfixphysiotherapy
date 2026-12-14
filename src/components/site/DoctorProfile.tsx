@@ -473,7 +473,7 @@ export function DoctorProfile({ doc }: { doc: TeamMember }) {
         }
         subtitle={
           onlineOnly
-            ? `Contact ${doc.name} directly on WhatsApp for online physiotherapy availability and booking. Based in ${doc.city || "Pakistan"}; online consultations only.`
+            ? `Contact ${doc.name} directly on WhatsApp for online physiotherapy availability and booking. Online consultations only.`
             : `Get evidence-based physiotherapy in Multan with ${doc.name}. Book online, message on WhatsApp or call the clinic today.`
         }
         {...(onlineOnly
