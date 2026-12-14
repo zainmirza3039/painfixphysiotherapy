@@ -224,6 +224,52 @@ function BlogArticle() {
               <p className="mt-2 text-base leading-relaxed text-foreground">{post.quickAnswer}</p>
             </div>
 
+            {(post.slug === "best-exercises-for-lower-back-pain" ||
+              post.slug === "kamar-dard-kab-serious-hota-hai") && (
+              <section
+                className="mt-6 rounded-xl border border-border bg-surface p-5 sm:p-6"
+                aria-labelledby="article-whatsapp-help"
+              >
+                <div className="flex items-start gap-3">
+                  <MessageCircle
+                    className="mt-1 h-5 w-5 shrink-0 text-secondary"
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0">
+                    <h2
+                      id="article-whatsapp-help"
+                      className="font-heading text-lg font-bold text-foreground"
+                    >
+                      {post.slug === "best-exercises-for-lower-back-pain"
+                        ? "Not sure which exercise is suitable for you?"
+                        : "Symptoms keep returning or affecting daily activities?"}
+                    </h2>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      {post.slug === "best-exercises-for-lower-back-pain"
+                        ? "If you are unsure how to adapt an exercise, or your back or leg symptoms are not settling, share your concern with the PainFix team and ask whether an assessment is appropriate."
+                        : "If there are no emergency warning signs but pain is persistent, recurring or limiting walking, sleep or work, contact PainFix to ask about a routine physiotherapy assessment."}
+                    </p>
+                    <a
+                      href={WHATSAPP_CONSULT_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-cta="article-whatsapp"
+                      data-cta-location="quick-answer"
+                      className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                    >
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                      Ask PainFix on WhatsApp
+                    </a>
+                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                      {post.slug === "kamar-dard-kab-serious-hota-hai"
+                        ? "Emergency warning signs need emergency medical assessment first, not a routine WhatsApp or clinic appointment."
+                        : "This is general guidance, not a diagnosis. New or progressive weakness, saddle numbness, or bladder/bowel changes need urgent medical care."}
+                    </p>
+                  </div>
+                </div>
+              </section>
+            )}
+
             {/* Scannable article navigation preserves the original section content and anchors. */}
             {post.sections.some((section) => section.heading) && (
               <nav className="clinical-section-nav mt-7" aria-label="In this article">

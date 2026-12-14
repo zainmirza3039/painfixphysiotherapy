@@ -407,3 +407,17 @@ test("home-visit page strengthens booking intent without competing with homepage
   assert.match(homePhysio, /home\.title/);
   assert.match(translations, /title: "Home Physiotherapy in Multan"/);
 });
+
+test("high-visibility back-pain articles show contextual WhatsApp CTAs without bypassing emergency triage", async () => {
+  const route = await read("src/routes/blog.$slug.tsx");
+  assert.match(route, /data-cta="article-whatsapp"/);
+  assert.match(route, /data-cta-location="quick-answer"/);
+  assert.match(route, /Not sure which exercise is suitable for you\?/);
+  assert.match(route, /Symptoms keep returning or affecting daily activities\?/);
+  assert.match(route, /WHATSAPP_CONSULT_URL/);
+  assert.match(route, /Emergency warning signs need emergency medical assessment first/);
+  assert.match(
+    route,
+    /New or progressive weakness, saddle numbness, or bladder\/bowel changes need urgent medical care/,
+  );
+});
