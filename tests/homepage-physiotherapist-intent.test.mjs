@@ -7,9 +7,12 @@ const read = (path) => readFile(new URL(path, repo), "utf8");
 
 test("homepage owns the primary physiotherapist in Multan search intent", async () => {
   const route = await read("src/routes/index.tsx");
-  const hero = (await read("src/components/site/Hero.tsx")).replace(/\s+/g, " ");
+  const hero = (await read("src/components/site/Hero.tsx")).replace(/\\s+/g, " ");
 
-  assert.match(route, /const TITLE = "Best Physiotherapist in Multan [|] PainFix Clinic"/);
+  assert.match(
+    route,
+    /const TITLE = "Best Physiotherapist in Multan [|] PainFix Physiotherapy Clinic"/,
+  );
   assert.ok(hero.includes("home-hero__heading home-hero__heading--top"));
   assert.ok(hero.includes('Physiotherapist in <span className="home-hero__accent">Multan.'));
   assert.ok(hero.includes("Request a clinic appointment"));
@@ -25,22 +28,22 @@ test("retired broad physiotherapist landing URL returns 404 while booking stays 
     false,
   );
   const retiredRoute = await read("src/routes/physiotherapist-in-multan.tsx");
-  assert.match(retiredRoute, /notFound\(\)/);
+  assert.match(retiredRoute, /notFound\\(\\)/);
   const bookingRoute = await read("src/routes/book-appointment.tsx");
   assert.ok(bookingRoute.includes('createFileRoute("/book-appointment")'));
 });
 
 test("homepage search snippet describes the real clinic location and care scope", async () => {
   const route = await read("src/routes/index.tsx");
-  const description = route.match(/const DESCRIPTION =\s*"([^"]+)"/);
+  const description = route.match(/const DESCRIPTION =\\s*"([^"]+)"/);
   assert.ok(description, "homepage description should be declared once");
   assert.equal(
     description[1],
     "Looking for the best physiotherapist in Multan? PainFix offers DPT-led assessment, clinic appointments and home visits in Shalimar Colony.",
   );
   assert.ok(description[1].length <= 160, "homepage description should remain concise");
-  assert.match(route, /\{ property: "og:description", content: DESCRIPTION \}/);
-  assert.match(route, /\{ name: "twitter:description", content: DESCRIPTION \}/);
+  assert.match(route, /\\{ property: "og:description", content: DESCRIPTION \\}/);
+  assert.match(route, /\\{ name: "twitter:description", content: DESCRIPTION \\}/);
   assert.match(route, /rel: "canonical"/);
 });
 
@@ -50,7 +53,10 @@ test("homepage gives home physiotherapy in Multan clear secondary service intent
   const translations = await read("src/i18n/translations.ts");
   const faqs = await read("src/components/site/home-faqs.ts");
 
-  assert.match(route, /const TITLE = "Best Physiotherapist in Multan [|] PainFix Clinic"/);
+  assert.match(
+    route,
+    /const TITLE = "Best Physiotherapist in Multan [|] PainFix Physiotherapy Clinic"/,
+  );
   assert.ok(route.includes('rel: "canonical", href: `${SITE_URL}/`'));
   assert.match(translations, /title: "Home Physiotherapy in Multan"/);
   assert.match(translations, /title: "ملتان میں گھر پر فزیوتھراپی"/);
