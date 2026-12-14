@@ -26,3 +26,18 @@ test("Ariba SEO copy does not imply a Rahim Yar Khan physical clinic", async () 
   assert.match(sql, /no physical PainFix clinic or walk-in appointment/);
   assert.doesNotMatch(sql, /Rahim Yar Khan (clinic|branch)/i);
 });
+
+const refinement = new URL(
+  "../supabase/migrations/20261215090000_remove_non_multan_online_city_target.sql",
+  import.meta.url,
+);
+
+test("online consultation remains available without targeting another city", async () => {
+  const sql = await readFile(refinement, "utf8");
+  assert.match(sql, /UPDATE public\.clinician_profiles/);
+  assert.match(sql, /service_mode = 'online_only'/);
+  assert.match(sql, /city = 'Pakistan'/);
+  assert.match(sql, /Online Physiotherapy \| PainFix/);
+  assert.match(sql, /Online video physiotherapy consultations/);
+  assert.doesNotMatch(sql, /Rahim Yar Khan|Lahore|Karachi|CREATE TABLE|DROP TABLE|DELETE FROM/i);
+});
