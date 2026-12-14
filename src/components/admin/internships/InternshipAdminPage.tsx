@@ -1,4 +1,5 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useAdminFormDraft } from "@/hooks/use-admin-form-draft";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
@@ -909,6 +910,8 @@ function ExperienceForm({
   close: () => void;
 }) {
   const [form, setForm] = useState<ExperienceForm>(() => experienceToForm(initial));
+  const restoreDraft = useCallback((draft: ExperienceForm) => setForm(draft), []);
+  const draft = useAdminFormDraft(`experience-record:${initial?.id ?? "new"}`, form, restoreDraft);
   const set = <K extends keyof ExperienceForm>(key: K, value: ExperienceForm[K]) =>
     setForm((current) => ({ ...current, [key]: value }));
   const submit = async (event: FormEvent) => {
@@ -922,6 +925,7 @@ function ExperienceForm({
       return;
     try {
       await save({ data: experienceFormToPayload(form) });
+      await draft.clearDraft();
       invalidate();
       toast.success("Experience record saved");
       close();
@@ -931,6 +935,30 @@ function ExperienceForm({
   };
   return (
     <form onSubmit={submit} className="grid gap-3 rounded-2xl border bg-card p-5 sm:grid-cols-2">
+      <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+        <span>
+          {draft.status === "saving"
+            ? "Saving draft…"
+            : draft.status === "saved"
+              ? "Draft saved securely"
+              : draft.status === "restored"
+                ? "Recovered unsaved draft"
+                : draft.status === "error"
+                  ? "Draft save failed. Keep this page open and retry."
+                  : "Draft recovery is ready"}
+        </span>
+        <Button
+          type="button"
+          size="sm"
+          variant="ghost"
+          onClick={() => {
+            void draft.clearDraft(experienceToForm(initial));
+            setForm(experienceToForm(initial));
+          }}
+        >
+          Discard draft
+        </Button>
+      </div>
       <Field
         label="Full name"
         required
