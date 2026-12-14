@@ -116,6 +116,7 @@ test("AI discovery facts identify the clinic and distinguish clinic-based from o
   assert.match(doctorSeo, /worksFor/);
   assert.match(llms, /Primary local-intent page/);
   assert.match(llms, /Google Business Profile/);
-  assert.match(llms, /online service; it should not be interpreted as a PainFix physical clinic/);
+  assert.match(llms, /Online consultation is a remote service, not a physical clinic or branch/);
+  assert.match(llms, /Multan remains PainFix.s only local clinic and home-visit service area/);
   assert.match(llms, /Monday–Saturday, 11:00 AM–4:00 PM Pakistan Standard Time/);
 });
