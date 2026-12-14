@@ -55,6 +55,9 @@ try {
   const migration = file(
     "supabase/migrations/20261021000000_add_clinician_service_and_cv_fields.sql",
   );
+  const previousRefinement = file(
+    "supabase/migrations/20261021050000_refine_ariba_online_seo.sql",
+  );
   const refinement = file(
     "supabase/migrations/20261215090000_remove_non_multan_online_city_target.sql",
   );
@@ -72,6 +75,7 @@ try {
   );
   assert.equal(security(), beforeSecurity);
   sql(migration);
+  sql(previousRefinement);
   sql(refinement);
   assert.equal(
     sql("SELECT count(*) FROM public.clinician_profiles WHERE slug='ariba-babar';"),
