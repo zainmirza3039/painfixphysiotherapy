@@ -78,6 +78,7 @@ try {
     "1",
   );
   sql(migration);
+  sql(refinement);
   assert.equal(security(), beforeSecurity);
   assert.equal(
     sql(
