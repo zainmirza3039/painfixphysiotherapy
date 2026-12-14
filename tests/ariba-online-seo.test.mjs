@@ -39,7 +39,7 @@ test("online consultation remains available without targeting another city", asy
   assert.match(sql, /city = 'Pakistan'/);
   assert.match(sql, /Online Physiotherapy \| PainFix/);
   assert.match(sql, /online video physiotherapy consultations/i);
-    const publicCopy = sql.split("WHERE slug =")[0];
+  const publicCopy = sql.split("WHERE slug =")[0];
   assert.doesNotMatch(publicCopy, /Rahim Yar Khan|Lahore|Karachi/i);
   assert.doesNotMatch(sql, /CREATE TABLE|DROP TABLE|DELETE FROM/i);
 });
