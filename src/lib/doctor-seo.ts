@@ -115,7 +115,7 @@ export function doctorProfileHead(doc: TeamMember) {
                     serviceType: "Online physiotherapy",
                   },
                 },
-                description: "Online-only video physiotherapy; no physical PainFix clinic or walk-in service is represented.",
+                description: "Online video physiotherapy only; no physical PainFix clinic or walk-in service.",
               }
             : {
                 description: metaDescription,
