@@ -10,7 +10,9 @@ test("experience approval compares dates using the clinic timezone", async () =>
     "supabase/migrations/20261215020000_admin_draft_recovery_and_experience_timezone.sql",
   );
   assert.ok(sql.includes("(now() at time zone 'Asia/Karachi')::date"));
+  assert.ok(sql.includes("exp.end_date>(now() at time zone 'Asia/Karachi')::date"));
   assert.ok(!sql.includes("(p->>'end_date')::date>CURRENT_DATE"));
+  assert.ok(!sql.includes("exp.end_date>CURRENT_DATE"));
 });
 
 test("draft storage is authenticated, owner-scoped and expires after 30 days", async () => {
