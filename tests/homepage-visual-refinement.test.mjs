@@ -94,7 +94,6 @@ test("homepage service and condition discovery cards share the editorial visual 
   assert.match(styles, /flex: 0 0 calc\(\(100% - 1rem\) \/ 2\)/);
 });
 
-
 test("homepage clinician, Google review and care-process sections use the Phase 5 trust system", async () => {
   const [clinicians, reviews, process, styles] = await Promise.all([
     readFile(new URL("src/components/site/MeetDoctors.tsx", repo), "utf8"),
