@@ -495,7 +495,7 @@
 }
 
 .home-hero__heading {
-  max-width: 12ch;
+  max-width: none;
   margin: 0;
   color: #ffffff;
   font-family: var(--font-heading);
@@ -504,6 +504,11 @@
   line-height: 0.98;
   letter-spacing: -0.045em;
   text-wrap: balance;
+}
+
+.home-hero__title-line,
+.home-hero__accent {
+  display: block;
 }
 
 .home-hero__accent {
@@ -679,7 +684,7 @@
   }
 
   .home-hero__heading {
-    max-width: 11ch;
+    max-width: none;
     font-size: clamp(2.7rem, 12vw, 4rem);
     line-height: 1;
   }
