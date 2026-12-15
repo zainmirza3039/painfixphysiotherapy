@@ -2506,6 +2506,15 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
   color: var(--muted-foreground);
 }
 
+/* Keep care-process step copy aligned with the active homepage theme. */
+.painfix-home .home-trust-section--process .home-principle h3 {
+  color: var(--foreground);
+}
+
+.painfix-home .home-trust-section--process .home-principle p {
+  color: var(--muted-foreground);
+}
+
 .painfix-home .home-section--navy a:not(.painfix-card-slider__card) {
   color: var(--primary);
 }

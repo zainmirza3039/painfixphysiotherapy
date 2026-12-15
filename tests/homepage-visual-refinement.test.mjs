@@ -115,6 +115,14 @@ test("homepage clinician, Google review and care-process sections use the Phase 
   assert.match(styles, /grid-template-columns: minmax\(7rem, 0\.34fr\) minmax\(0, 0\.66fr\)/);
   assert.match(styles, /\.home-review-panel/);
   assert.match(styles, /\.home-trust-section--process \.home-principle/);
+  assert.match(
+    styles,
+    /\.home-trust-section--process \.home-principle h3 \{\s*color: var\(--foreground\)/,
+  );
+  assert.match(
+    styles,
+    /\.home-trust-section--process \.home-principle p \{\s*color: var\(--muted-foreground\)/,
+  );
   assert.match(styles, /@media \(prefers-reduced-motion: reduce\)/);
 });
 
