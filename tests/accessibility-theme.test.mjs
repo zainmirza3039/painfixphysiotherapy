@@ -4,7 +4,8 @@ import test from "node:test";
 
 const css = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
 const declarations = (selector) => {
-  const block = css.match(new RegExp(selector + "\\s*\\{([^}]+)\\}"))?.[1];
+  const blocks = [...css.matchAll(new RegExp(selector + "\\s*\\{([^}]+)\\}", "g"))];
+  const block = blocks.at(-1)?.[1];
   assert.ok(block, "theme block " + selector + " exists");
   return Object.fromEntries(
     [...block.matchAll(/--([\\w-]+):\\s*([^;]+);/gi)].map((match) => [match[1], match[2].trim()]),
