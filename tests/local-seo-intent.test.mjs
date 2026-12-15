@@ -464,11 +464,11 @@ test("back-pain article cluster links exercise and symptom queries to their inte
   const route = await read("src/routes/blog.$slug.tsx");
   assert.match(
     route,
-    /targetSlug: "best-exercises-for-lower-back-pain", anchorText: "kamar exercise"/,
+    /targetSlug: "best-exercises-for-lower-back-pain",\s*anchorText: "kamar exercise"/,
   );
   assert.match(
     route,
-    /targetSlug: "best-exercises-for-lower-back-pain", anchorText: "kamar dard ki exercise"/,
+    /targetSlug: "best-exercises-for-lower-back-pain",\s*anchorText: "kamar dard ki exercise"/,
   );
   assert.match(
     route,
