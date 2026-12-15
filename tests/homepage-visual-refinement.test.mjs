@@ -47,7 +47,7 @@ test("homepage hero uses a responsive full-bleed signboard background with reada
   assert.ok(styles.includes(".home-hero__background {"));
   assert.ok(styles.includes("object-fit: cover;"));
   const headingStart = styles.indexOf(".home-hero__heading {");
-  const accentStart = styles.indexOf(".home-hero__accent {");
+  const accentStart = styles.lastIndexOf(".home-hero__accent {");
   assert.ok(
     styles.slice(headingStart, styles.indexOf("}", headingStart)).includes("font-weight: 700;"),
   );
