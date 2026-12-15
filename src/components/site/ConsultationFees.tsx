@@ -22,17 +22,20 @@ const buttonClass =
 
 export function ConsultationFees() {
   return (
-    <section id="fees" className="home-section home-section--tint scroll-mt-24">
+    <section
+      id="fees"
+      className="home-section home-section--tint home-conversion-section home-conversion-section--fees scroll-mt-24"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Clinic, home and video fees"
           title="Know the fee before you book."
           subtitle="Confirmed fees for in-clinic appointments, home visits and video consultations."
         />
-        <div className="mx-auto mt-10 max-w-5xl divide-y divide-border border-y border-border">
+        <div className="home-fee-list mx-auto mt-10 max-w-5xl divide-y divide-border border-y border-border">
           {fees.map(({ icon: Icon, fee, cta }, index) => (
             <Reveal key={fee.name} anim="up" delay={index * 60}>
-              <article className="home-fee-row">
+              <article className={`home-fee-row home-fee-row--${cta}`}>
                 <div className="home-fee-row__title">
                   <Icon className="h-5 w-5 shrink-0 text-secondary" aria-hidden="true" />
                   <div>
@@ -46,7 +49,7 @@ export function ConsultationFees() {
                   Amount shown in PKR.
                 </p>
                 <div className="home-fee-row__action">
-                  <p className="font-heading text-3xl font-semibold text-primary">
+                  <p className="home-fee-row__price font-heading text-3xl font-semibold text-primary">
                     {fee.displayPrice}
                   </p>
                   {cta === "whatsapp" ? (

@@ -9,25 +9,28 @@ import {
 
 export function CTA() {
   return (
-    <section className="home-cta-section" aria-labelledby="clinic-location-heading">
+    <section
+      className="home-cta-section home-conversion-section home-conversion-section--final"
+      aria-labelledby="clinic-location-heading"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal anim="up">
-          <div className="home-cta grid gap-8 lg:grid-cols-[1fr_0.9fr] lg:items-center">
+          <div className="home-cta home-final-cta grid gap-8 lg:grid-cols-[1fr_0.9fr] lg:items-center">
             <div className="max-w-2xl">
               <p className="home-eyebrow home-eyebrow--light">
                 <span aria-hidden="true" /> Find our clinic
               </p>
               <h2
                 id="clinic-location-heading"
-                className="mt-4 font-heading text-4xl font-semibold leading-tight tracking-[-0.025em] text-white sm:text-5xl"
+                className="home-final-cta__heading mt-4 font-heading text-4xl font-semibold leading-tight tracking-[-0.025em] text-white sm:text-5xl"
               >
                 Visit PainFix Physiotherapy Clinic
               </h2>
-              <p className="mt-4 flex items-start gap-2 text-base leading-7 text-white/80">
+              <p className="home-final-cta__address mt-4 flex items-start gap-2 text-base leading-7 text-white/80">
                 <MapPin className="mt-1 h-5 w-5 shrink-0" aria-hidden="true" />
                 <span>{CLINIC_ADDRESS}</span>
               </p>
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="home-final-cta__actions mt-6 flex flex-wrap gap-3">
                 <a
                   href="/book-appointment?service=clinic"
                   data-cta-location="homepage_final_cta"
@@ -61,7 +64,7 @@ export function CTA() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Open directions to PainFix Physiotherapy Clinic on Google Maps"
-              className="block min-h-56 overflow-hidden rounded-xl border border-white/20 bg-white/10 shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy sm:min-h-72"
+              className="home-final-cta__map block min-h-56 overflow-hidden rounded-md border border-white/20 bg-white/10 shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy sm:min-h-72"
             >
               <iframe
                 src={MAP_EMBED_URL}

@@ -2897,3 +2897,157 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
     transition: none;
   }
 }
+
+
+/* Phase 6: fee clarity, FAQ scanning and final appointment conversion. */
+.painfix-home .home-conversion-section__heading {
+  text-wrap: balance;
+}
+
+.painfix-home .home-fee-list {
+  border-color: var(--border);
+}
+
+.painfix-home .home-fee-row {
+  grid-template-columns: minmax(0, 1.1fr) minmax(9rem, 0.8fr) minmax(12rem, 0.85fr);
+  gap: clamp(1rem, 2vw, 2rem);
+  padding-block: 1.6rem;
+  transition: background-color var(--motion-fast) var(--motion-ease);
+}
+
+.painfix-home .home-fee-row:hover {
+  background: color-mix(in srgb, var(--brand-green-soft) 38%, transparent);
+}
+
+.painfix-home .home-fee-row__title h3 {
+  font-size: clamp(1.05rem, 1.4vw, 1.35rem);
+  line-height: 1.25;
+}
+
+.painfix-home .home-fee-row__price {
+  font-size: clamp(1.65rem, 2.3vw, 2.15rem);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.painfix-home .home-fee-row__action {
+  gap: 0.65rem;
+}
+
+.painfix-home .home-fee-row__action > a:first-of-type {
+  min-height: 2.65rem;
+  white-space: nowrap;
+}
+
+.painfix-home .home-faq-list {
+  border-color: var(--border);
+}
+
+.painfix-home .home-faq-item {
+  border-color: var(--border);
+  transition: background-color var(--motion-fast) var(--motion-ease);
+}
+
+.painfix-home .home-faq-item:has(.home-faq-item__trigger[aria-expanded="true"]) {
+  background: color-mix(in srgb, var(--brand-green-soft) 28%, transparent);
+}
+
+.painfix-home .home-faq-item__trigger {
+  padding-inline: clamp(0.15rem, 1vw, 0.85rem);
+  text-decoration: none;
+}
+
+.painfix-home .home-faq-item__question {
+  max-width: 58rem;
+  font-size: clamp(1.05rem, 1.55vw, 1.35rem);
+}
+
+.painfix-home .home-faq-item__answer {
+  padding-inline: clamp(0.15rem, 1vw, 0.85rem);
+}
+
+.painfix-home .home-faq-item__answer p {
+  max-width: 54rem;
+  font-size: 0.96rem;
+  line-height: 1.8;
+}
+
+.painfix-home .home-final-cta {
+  border-left-width: 5px;
+  border-color: var(--brand-green);
+  padding: clamp(1.5rem, 4vw, 3.25rem);
+}
+
+.painfix-home .home-final-cta__heading {
+  max-width: 16ch;
+  text-wrap: balance;
+}
+
+.painfix-home .home-final-cta__actions a {
+  min-height: 2.9rem;
+}
+
+.painfix-home .home-final-cta__map {
+  border-radius: 0.35rem;
+  box-shadow: none;
+}
+
+@media (max-width: 767px) {
+  .painfix-home .home-fee-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+    padding-block: 1.35rem;
+  }
+
+  .painfix-home .home-fee-row__title,
+  .painfix-home .home-fee-row__details,
+  .painfix-home .home-fee-row__action {
+    grid-column: auto;
+  }
+
+  .painfix-home .home-fee-row__action {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem 1rem;
+  }
+
+  .painfix-home .home-fee-row__price {
+    flex-basis: 100%;
+  }
+
+  .painfix-home .home-fee-row__action > a:first-of-type {
+    white-space: normal;
+  }
+
+  .painfix-home .home-faq-item__trigger {
+    gap: 0.85rem;
+    padding-block: 1.1rem;
+  }
+
+  .painfix-home .home-faq-item__question {
+    font-size: 1.05rem;
+  }
+
+  .painfix-home .home-final-cta {
+    gap: 1.5rem;
+    padding: 1.25rem;
+  }
+
+  .painfix-home .home-final-cta__actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .painfix-home .home-final-cta__actions a {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .painfix-home .home-fee-row,
+  .painfix-home .home-faq-item {
+    transition: none;
+  }
+}
