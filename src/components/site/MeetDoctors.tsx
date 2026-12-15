@@ -19,7 +19,10 @@ export function MeetDoctors({ initialProfiles }: { initialProfiles?: PublicClini
     );
 
   return (
-    <section id="doctors" className="home-section home-trust-section home-trust-section--clinicians scroll-mt-24 bg-background">
+    <section
+      id="doctors"
+      className="home-section home-trust-section home-trust-section--clinicians scroll-mt-24 bg-background"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="home-trust-section__header mb-9 grid gap-4 md:grid-cols-[0.9fr_1.1fr] md:items-end md:gap-12">
           <div>
