@@ -52,7 +52,9 @@ test("homepage hero uses a responsive full-bleed signboard background with reada
     styles.slice(headingStart, styles.indexOf("}", headingStart)).includes("font-weight: 700;"),
   );
   assert.ok(
-    styles.slice(accentStart, styles.indexOf("}", accentStart)).includes("color: var(--inverse-accent);"),
+    styles
+      .slice(accentStart, styles.indexOf("}", accentStart))
+      .includes("color: var(--inverse-accent);"),
   );
   assert.ok(styles.includes("object-position: 58% 45%;"));
   assert.ok(styles.includes("@media (max-width: 767px)"));
