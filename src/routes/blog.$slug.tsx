@@ -205,7 +205,9 @@ function BlogArticle() {
         ];
       case "best-exercises-for-lower-back-pain":
       case "safe-kamar-dard-exercises":
-        return [{ targetSlug: "kamar-dard-kab-serious-hota-hai", anchorText: "kamar dard symptoms" }];
+        return [
+          { targetSlug: "kamar-dard-kab-serious-hota-hai", anchorText: "kamar dard symptoms" },
+        ];
       default:
         return [];
     }
