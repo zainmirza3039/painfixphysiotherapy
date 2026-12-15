@@ -7,10 +7,10 @@ const repo = new URL("../", import.meta.url);
 test("Dr Zain profile metadata uses the requested PT public name while retaining his DPT qualification", async () => {
   const source = await readFile(new URL("src/lib/doctor-seo.ts", repo), "utf8");
   assert.match(source, /isZainProfile = doc\.slug === "dr-zain-ul-abideen-pt-multan"/);
-  assert.match(source, /Dr\. Zain Ul Abideen PT \| Physiotherapist in Multan/);
+  assert.match(source, /Dr Zain Ul Abideen PT, Physiotherapist in Multan \| PainFix/);
   assert.match(
     source,
-    /Dr\. Zain Ul Abideen PT is AHPC-licensed and Founder & Head Physiotherapist at PainFix Clinic in Multan/,
+    /Meet Dr Zain Ul Abideen PT, Founder & Head Physiotherapist at PainFix Multan/,
   );
   assert.doesNotMatch(source, /Dr\. Zain Ul Abideen, DPT \| PainFix Multan/);
   assert.doesNotMatch(source, /trusted physiotherapist|leading physiotherapist/);
