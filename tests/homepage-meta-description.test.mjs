@@ -10,7 +10,7 @@ test("homepage meta description is concise and accurately identifies the clinic 
   assert.ok(match, "homepage DESCRIPTION constant should exist");
   assert.ok(match[1].length <= 160, `description is ${match[1].length} characters`);
   assert.match(match[1], /physiotherapist in Multan/);
-  assert.match(match[1], /DPT-led assessment/);
-  assert.match(match[1], /clinic appointments and home visits/);
-  assert.match(match[1], /Shalimar Colony/);
+  assert.match(match[1], /sciatica/);
+  assert.match(match[1], /sports injuries and stroke rehabilitation/);
+  assert.match(match[1], /Book today/);
 });
