@@ -27,7 +27,7 @@ const principles = [
 
 export function WhyChooseUs() {
   return (
-    <section className="home-section home-section--navy">
+    <section className="home-section home-section--navy home-trust-section home-trust-section--process">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
           <div>
