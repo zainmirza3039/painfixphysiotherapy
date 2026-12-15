@@ -55,8 +55,5 @@ test("homepage hero booking actions have clear labels and accessible contrast", 
     styles,
     /\.home-hero__appointment[\s\S]*?background: var\(--brand-green-action\);[\s\S]*?color: #ffffff;/,
   );
-  assert.match(
-    styles,
-    /\.home-hero__home-visit[\s\S]*?border-color: rgb\(255 255 255 \/ 64%\)/,
-  );
+  assert.match(styles, /\.home-hero__home-visit[\s\S]*?border-color: rgb\(255 255 255 \/ 64%\)/);
 });
