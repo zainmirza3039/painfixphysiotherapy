@@ -1977,7 +1977,7 @@ export const blogPosts: BlogPost[] = [
     title: "Kamar Exercise: 6 Exercises for Kamar Dard",
     seoTitle: "Kamar Exercise: 6 Easy Moves with Reps | PainFix",
     metaDescription:
-      "Kamar exercise aur kamar dard ki 6 movements seekhein: pelvic tilts, cat-cow, bridge, bird-dog aur dead bug. Sahi position, repetitions aur safe technique ke saath.",
+      "Kamar exercise aur kamar dard ki 6 movements: pelvic tilts, cat-cow, bridge, bird-dog aur dead bug. Sahi form, reps aur safe technique.",
     category: "exercise-therapy",
     tags: [
       "kamar dard ki exercise",
