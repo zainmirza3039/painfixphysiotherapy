@@ -25,9 +25,9 @@ export function Hero() {
         <div className="home-hero__copy">
           <p className="home-hero__eyebrow">
             <span aria-hidden="true" />
-            PainFix Physiotherapy Clinic{" "}
-            <span className="home-hero__eyebrow-divider">/</span>{" "}
-            Multan
+            <span>PainFix Physiotherapy Clinic</span>
+            <span className="home-hero__eyebrow-divider">/</span>
+            <span>Multan</span>
           </p>
           <h1 id="home-heading" className="home-hero__heading">
             <span className="home-hero__title-line">Physiotherapist in</span>
