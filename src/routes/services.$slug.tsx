@@ -147,6 +147,19 @@ function ServiceDetail() {
         </div>
       </section>
 
+      {service.slug === "exercise-therapy" && (
+        <section className="pb-10">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <p className="text-sm text-muted-foreground">
+              Looking for local clinical care? Visit PainFix, your{" "}
+              <Link to="/" className="font-semibold text-primary underline underline-offset-4">
+                physiotherapist in Multan
+              </Link>
+              , to explore the clinic, clinicians and appointment options.
+            </p>
+          </div>
+        </section>
+      )}
       {/* Who Can Benefit */}
       {benefitAudience.length > 0 && (
         <section className="bg-surface py-14 sm:py-20">

@@ -176,6 +176,42 @@ function BlogArticle() {
   const conditions = post.relatedConditions.map((c) => conditionMap[c]).filter(Boolean);
   const shareUrl = `${SITE_URL}/blog/${post.slug}`;
   const visual = getBlogVisual(post.category, post.heroImage, post.slug);
+  const searchIntentLinks = (() => {
+    switch (post.slug) {
+      case "kamar-dard-kab-serious-hota-hai":
+        return [
+          {
+            targetSlug: "best-exercises-for-lower-back-pain",
+            anchorText: "kamar exercise",
+          },
+        ];
+      case "kamar-dard-vs-sciatica-slipped-disc-nishaniyan":
+        return [
+          {
+            targetSlug: "best-exercises-for-lower-back-pain",
+            anchorText: "kamar dard ki exercise",
+          },
+        ];
+      case "best-exercises-for-neck-pain":
+        return [
+          {
+            targetSlug: "best-exercises-for-lower-back-pain",
+            anchorText: "kamar dard ki exercise",
+          },
+          {
+            targetSlug: "kamar-dard-kab-serious-hota-hai",
+            anchorText: "kamar dard symptoms",
+          },
+        ];
+      case "best-exercises-for-lower-back-pain":
+      case "safe-kamar-dard-exercises":
+        return [
+          { targetSlug: "kamar-dard-kab-serious-hota-hai", anchorText: "kamar dard symptoms" },
+        ];
+      default:
+        return [];
+    }
+  })();
 
   return (
     <PageLayout>
@@ -224,6 +260,32 @@ function BlogArticle() {
               <p className="mt-2 text-base leading-relaxed text-foreground">{post.quickAnswer}</p>
             </div>
 
+            {post.slug === "best-physiotherapist-in-multan" && (
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                Looking for local physiotherapy care? Explore PainFix as a{" "}
+                <Link to="/" className="font-semibold text-primary underline underline-offset-4">
+                  physiotherapist in Multan
+                </Link>
+                .
+              </p>
+            )}
+            {searchIntentLinks.length > 0 && (
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                Related guide:{" "}
+                {searchIntentLinks.map((item, index) => (
+                  <span key={item.targetSlug}>
+                    {index > 0 ? " · " : ""}
+                    <Link
+                      to="/blog/$slug"
+                      params={{ slug: item.targetSlug }}
+                      className="font-semibold text-primary underline underline-offset-4"
+                    >
+                      {item.anchorText}
+                    </Link>
+                  </span>
+                ))}
+              </p>
+            )}
             {(post.slug === "best-exercises-for-lower-back-pain" ||
               post.slug === "kamar-dard-kab-serious-hota-hai") && (
               <section

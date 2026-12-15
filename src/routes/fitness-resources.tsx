@@ -108,6 +108,55 @@ function FitnessResources() {
         </div>
       </section>
 
+      <section className="border-y border-border py-10 sm:py-12">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-heading text-xl font-bold text-foreground sm:text-2xl">
+            Explore structured fitness programmes
+          </h2>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Follow a programme that matches your goal, or review the recovery guidance before
+            starting.
+          </p>
+          <ul className="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+            <li>
+              <Link
+                to="/fitness/$slug"
+                params={{ slug: "30-day-mobility" }}
+                className="font-semibold text-primary underline underline-offset-4"
+              >
+                30-Day Mobility Programme
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/fitness/$slug"
+                params={{ slug: "4-week-weight-management" }}
+                className="font-semibold text-primary underline underline-offset-4"
+              >
+                4-Week Weight Management Programme
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/fitness/$slug"
+                params={{ slug: "cool-down-guide" }}
+                className="font-semibold text-primary underline underline-offset-4"
+              >
+                Cool-down Guide
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/fitness/$slug"
+                params={{ slug: "back-pain-recovery" }}
+                className="font-semibold text-primary underline underline-offset-4"
+              >
+                Back Pain Recovery Programme
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </section>
       <section className="bg-surface py-14 sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <h2 className="flex items-center gap-2 font-heading text-2xl font-extrabold text-foreground sm:text-3xl">

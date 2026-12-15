@@ -426,3 +426,50 @@ test("high-visibility back-pain articles show contextual WhatsApp CTAs without b
     /New or progressive weakness, saddle numbness, or bladder\/bowel changes need urgent medical care/,
   );
 });
+test("local discovery internal links point to the homepage from supporting pages", async () => {
+  const blog = await read("src/routes/blog.$slug.tsx");
+  const service = await read("src/routes/services.$slug.tsx");
+  assert.match(blog, /post\.slug === "best-physiotherapist-in-multan"/);
+  assert.match(blog, /<Link to="\/"[^>]*>[\s\S]*physiotherapist in Multan/);
+  assert.match(service, /service\.slug === "exercise-therapy"/);
+  assert.match(service, /<Link to="\/"[^>]*>[\s\S]*physiotherapist in Multan/);
+});
+
+test("fitness resources hub links to its priority programme pages", async () => {
+  const source = await read("src/routes/fitness-resources.tsx");
+  for (const slug of [
+    "30-day-mobility",
+    "4-week-weight-management",
+    "cool-down-guide",
+    "back-pain-recovery",
+  ]) {
+    assert.ok(source.includes(`params={{ slug: "${slug}" }}`), `missing link to ${slug}`);
+  }
+});
+
+test("Dr Zain profile snippet prioritises his entity and clinic identity", async () => {
+  const source = await read("src/lib/doctor-seo.ts");
+  assert.ok(source.includes('"Dr Zain Ul Abideen PT, Physiotherapist in Multan | PainFix"'));
+  assert.ok(
+    source.includes(
+      '"Meet Dr Zain Ul Abideen PT, Founder & Head Physiotherapist at PainFix Multan. View his qualifications, clinical focus and appointment options."',
+    ),
+  );
+});
+
+test("back-pain article cluster links exercise and symptom queries to their intended guides", async () => {
+  const route = await read("src/routes/blog.$slug.tsx");
+  assert.match(
+    route,
+    /targetSlug: "best-exercises-for-lower-back-pain",\s*anchorText: "kamar exercise"/,
+  );
+  assert.match(
+    route,
+    /targetSlug: "best-exercises-for-lower-back-pain",\s*anchorText: "kamar dard ki exercise"/,
+  );
+  assert.match(
+    route,
+    /targetSlug: "kamar-dard-kab-serious-hota-hai", anchorText: "kamar dard symptoms"/,
+  );
+  assert.match(route, /to="\/blog\/\$slug"/);
+});
