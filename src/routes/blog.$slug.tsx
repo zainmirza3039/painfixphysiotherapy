@@ -224,6 +224,15 @@ function BlogArticle() {
               <p className="mt-2 text-base leading-relaxed text-foreground">{post.quickAnswer}</p>
             </div>
 
+            {post.slug === "best-physiotherapist-in-multan" && (
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                Looking for local physiotherapy care? Explore PainFix as a{" "}
+                <Link to="/" className="font-semibold text-primary underline underline-offset-4">
+                  physiotherapist in Multan
+                </Link>
+                .
+              </p>
+            )}
             {(post.slug === "best-exercises-for-lower-back-pain" ||
               post.slug === "kamar-dard-kab-serious-hota-hai") && (
               <section
