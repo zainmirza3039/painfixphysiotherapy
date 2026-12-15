@@ -303,7 +303,7 @@ test("homepage local-commercial metadata is clear while existing ownership and c
   );
   assert.ok(
     homepage.includes(
-      "Looking for the best physiotherapist in Multan? PainFix offers DPT-led assessment, clinic appointments and home visits in Shalimar Colony.",
+      "Need a physiotherapist in Multan? PainFix provides care for back pain, sciatica, neck and knee pain, sports injuries and stroke rehabilitation. Book today.",
     ),
   );
   assert.match(hero, /Physiotherapist in <span[^>]*>Multan\.<\/span>/);
