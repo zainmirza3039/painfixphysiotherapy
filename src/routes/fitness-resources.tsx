@@ -117,10 +117,10 @@ function FitnessResources() {
             Follow a programme that matches your goal, or review the recovery guidance before starting.
           </p>
           <ul className="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2">
-            <li><Link to="/fitness/30-day-mobility" className="font-semibold text-primary underline underline-offset-4">30-Day Mobility Programme</Link></li>
-            <li><Link to="/fitness/4-week-weight-management" className="font-semibold text-primary underline underline-offset-4">4-Week Weight Management Programme</Link></li>
-            <li><Link to="/fitness/cool-down-guide" className="font-semibold text-primary underline underline-offset-4">Cool-down Guide</Link></li>
-            <li><Link to="/fitness/back-pain-recovery" className="font-semibold text-primary underline underline-offset-4">Back Pain Recovery Programme</Link></li>
+            <li><Link to="/fitness/$slug" params={{ slug: "30-day-mobility" }} className="font-semibold text-primary underline underline-offset-4">30-Day Mobility Programme</Link></li>
+            <li><Link to="/fitness/$slug" params={{ slug: "4-week-weight-management" }} className="font-semibold text-primary underline underline-offset-4">4-Week Weight Management Programme</Link></li>
+            <li><Link to="/fitness/$slug" params={{ slug: "cool-down-guide" }} className="font-semibold text-primary underline underline-offset-4">Cool-down Guide</Link></li>
+            <li><Link to="/fitness/$slug" params={{ slug: "back-pain-recovery" }} className="font-semibold text-primary underline underline-offset-4">Back Pain Recovery Programme</Link></li>
           </ul>
         </div>
       </section>
