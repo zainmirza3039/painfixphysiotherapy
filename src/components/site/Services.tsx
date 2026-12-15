@@ -3,7 +3,6 @@ import { Activity, ArrowUpRight, Dumbbell, Hand, HeartPulse, Zap } from "lucide-
 import type { LucideIcon } from "lucide-react";
 import { serviceMap } from "@/data/services";
 import { HomeCardCarousel } from "./HomeCardCarousel";
-import { Reveal } from "./Reveal";
 
 // Illustrative photographs under the Pexels free-use license.
 // Credits: manual/exercise/rehab — Funkcinės Terapijos Centras;
@@ -70,7 +69,7 @@ const treatmentServices: TreatmentService[] = [
 ];
 
 const cardClassName =
-  "group flex h-full min-h-44 flex-col rounded-lg border border-border border-t-[3px] border-t-secondary bg-card p-4 transition-colors hover:border-secondary hover:bg-accent/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:p-5";
+  "group home-discovery__card flex h-full min-h-44 flex-col border border-border border-t-[3px] border-t-secondary bg-card p-4 transition-colors hover:border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:p-5";
 
 function TreatmentCardContent({ service }: { service: TreatmentService }) {
   const Icon = service.icon;
@@ -91,7 +90,7 @@ function TreatmentCardContent({ service }: { service: TreatmentService }) {
     imageAltByTitle[service.title] ?? `${service.title} treatment; illustrative photograph.`;
   return (
     <>
-      <span className="-mx-4 -mt-4 mb-1 block aspect-[4/3] overflow-hidden rounded-t-md bg-surface sm:-mx-5 sm:-mt-5">
+      <span className="home-discovery__media -mx-4 -mt-4 mb-1 block aspect-[16/9] overflow-hidden bg-surface sm:-mx-5 sm:-mt-5">
         <img
           src={image}
           alt={imageAlt}
@@ -104,16 +103,16 @@ function TreatmentCardContent({ service }: { service: TreatmentService }) {
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
       </span>
-      <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent text-secondary">
+      <span className="home-discovery__icon grid h-10 w-10 place-items-center bg-accent text-secondary">
         <Icon className="h-5 w-5" aria-hidden="true" />
       </span>
-      <span className="mt-3 block font-heading text-base font-semibold leading-snug text-foreground">
+      <span className="home-discovery__title mt-3 block font-heading text-base font-semibold leading-snug text-foreground">
         {service.title}
       </span>
-      <span className="mt-2 block flex-1 text-xs leading-5 text-muted-foreground sm:text-sm">
+      <span className="home-discovery__description mt-2 block flex-1 text-xs leading-5 text-muted-foreground sm:text-sm">
         {service.description}
       </span>
-      <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary transition-colors group-hover:text-secondary sm:text-sm">
+      <span className="home-discovery__action mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary transition-colors group-hover:text-secondary sm:text-sm">
         {service.action} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
       </span>
     </>
@@ -122,9 +121,9 @@ function TreatmentCardContent({ service }: { service: TreatmentService }) {
 
 export function Services() {
   return (
-    <section id="services" className="home-section scroll-mt-24 bg-background">
+    <section id="services" className="home-section home-discovery-section home-discovery-section--services scroll-mt-24 bg-background">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="home-discovery-section__header mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="home-eyebrow">
               <span aria-hidden="true" /> How we can help
