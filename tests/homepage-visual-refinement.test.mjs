@@ -73,8 +73,6 @@ test("homepage treatment cards use real treatment-specific Pexels photos and def
   assert.match(source, /fetchPriority="low"/);
   assert.match(source, /sizes="\(min-width: 1280px\) 20vw/);
 });
-
-
 test("homepage service and condition discovery cards share the editorial visual system", async () => {
   const [services, conditions, styles] = await Promise.all([
     readFile(new URL("src/components/site/Services.tsx", repo), "utf8"),
