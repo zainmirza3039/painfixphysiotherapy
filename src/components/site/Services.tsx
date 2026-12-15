@@ -121,7 +121,10 @@ function TreatmentCardContent({ service }: { service: TreatmentService }) {
 
 export function Services() {
   return (
-    <section id="services" className="home-section home-discovery-section home-discovery-section--services scroll-mt-24 bg-background">
+    <section
+      id="services"
+      className="home-section home-discovery-section home-discovery-section--services scroll-mt-24 bg-background"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="home-discovery-section__header mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
