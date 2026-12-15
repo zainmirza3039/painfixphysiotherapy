@@ -134,4 +134,3 @@ test("Cervical radiculopathy guidance avoids universal traction and recovery pro
   assert.doesNotMatch(text, /most people improve substantially within 6–12 weeks/);
   assert.doesNotMatch(text, /treatment relieves the pressure/);
 });
-
