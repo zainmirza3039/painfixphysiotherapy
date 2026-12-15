@@ -8,7 +8,7 @@ const declarations = (selector) => {
   const block = blocks.at(-1)?.[1];
   assert.ok(block, "theme block " + selector + " exists");
   return Object.fromEntries(
-    [...block.matchAll(/--([\\w-]+):\\s*([^;]+);/gi)].map((match) => [match[1], match[2].trim()]),
+    [...block.matchAll(/--([\w-]+):\s*([^;]+);/gi)].map((match) => [match[1], match[2].trim()]),
   );
 };
 const resolve = (name, values, seen = new Set()) => {
