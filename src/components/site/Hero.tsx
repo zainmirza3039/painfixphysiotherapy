@@ -1,8 +1,9 @@
-import { CalendarDays, Clock3, MapPin } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Clock3, MapPin, Navigation } from "lucide-react";
 import painfixSign960 from "@/assets/painfix-sign-960.webp";
 import painfixSign1800 from "@/assets/painfix-sign-1800.webp";
+import { MAP_DIRECTIONS_URL } from "./constants";
 
-const SIGN_SRCSET = `${painfixSign960} 960w, ${painfixSign1800} 1800w`;
+const SIGN_SRCSET = painfixSign960 + " 960w, " + painfixSign1800 + " 1800w";
 
 export function Hero() {
   return (
@@ -21,28 +22,37 @@ export function Hero() {
         decoding="async"
       />
       <div className="home-hero__inner">
-        <h1 id="home-heading" className="home-hero__heading home-hero__heading--top">
-          Physiotherapist in <span className="home-hero__accent">Multan.</span>
-        </h1>
-        <div className="home-hero__content">
-          <p className="mx-auto mb-5 max-w-2xl text-center text-base leading-7 text-white sm:text-lg">
+        <div className="home-hero__copy">
+          <p className="home-hero__eyebrow">
+            <span aria-hidden="true" />
+            PainFix Physiotherapy Clinic <span className="home-hero__eyebrow-divider">/</span> Multan
+          </p>
+          <h1 id="home-heading" className="home-hero__heading">
+            Physiotherapist in <span className="home-hero__accent">Multan</span>
+          </h1>
+          <p className="home-hero__description">
             Assessment-led physiotherapy for pain, injury and movement difficulties, with clinic
             appointments and home visits in Multan.
           </p>
+
           <div className="home-hero__actions">
             <a
               href="/book-appointment?service=clinic"
               className="home-hero__appointment"
               data-cta-location="homepage_hero_clinic"
             >
-              <CalendarDays className="h-4 w-4" aria-hidden="true" /> Request a clinic appointment
+              <CalendarDays className="h-4 w-4" aria-hidden="true" />
+              Request a clinic appointment
+              <ArrowUpRight className="home-hero__action-arrow h-4 w-4" aria-hidden="true" />
             </a>
             <a
               href="/book-appointment?service=home_visit"
               className="home-hero__home-visit"
               data-cta-location="homepage_hero_home_visit"
             >
-              <MapPin className="h-4 w-4" aria-hidden="true" /> Request a home visit
+              <MapPin className="h-4 w-4" aria-hidden="true" />
+              Request a home visit
+              <ArrowUpRight className="home-hero__action-arrow h-4 w-4" aria-hidden="true" />
             </a>
           </div>
 
@@ -52,13 +62,17 @@ export function Hero() {
 
           <div className="home-hero__details">
             <span>
-              <MapPin className="home-hero__detail-icon h-4 w-4 shrink-0" aria-hidden="true" />
+              <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
               Shalimar Colony, Multan
             </span>
             <span>
-              <Clock3 className="home-hero__detail-icon h-4 w-4 shrink-0" aria-hidden="true" />
+              <Clock3 className="h-4 w-4 shrink-0" aria-hidden="true" />
               Mon–Sat, 11:00 AM–4:00 PM
             </span>
+            <a href={MAP_DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">
+              <Navigation className="h-4 w-4 shrink-0" aria-hidden="true" />
+              Get directions
+            </a>
           </div>
           <p className="home-hero__hours-note">Sunday by appointment</p>
         </div>
