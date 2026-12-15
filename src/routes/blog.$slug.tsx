@@ -179,13 +179,29 @@ function BlogArticle() {
   const searchIntentLinks = (() => {
     switch (post.slug) {
       case "kamar-dard-kab-serious-hota-hai":
-        return [{ targetSlug: "best-exercises-for-lower-back-pain", anchorText: "kamar exercise" }];
+        return [
+          {
+            targetSlug: "best-exercises-for-lower-back-pain",
+            anchorText: "kamar exercise",
+          },
+        ];
       case "kamar-dard-vs-sciatica-slipped-disc-nishaniyan":
-        return [{ targetSlug: "best-exercises-for-lower-back-pain", anchorText: "kamar dard ki exercise" }];
+        return [
+          {
+            targetSlug: "best-exercises-for-lower-back-pain",
+            anchorText: "kamar dard ki exercise",
+          },
+        ];
       case "best-exercises-for-neck-pain":
         return [
-          { targetSlug: "best-exercises-for-lower-back-pain", anchorText: "kamar dard ki exercise" },
-          { targetSlug: "kamar-dard-kab-serious-hota-hai", anchorText: "kamar dard symptoms" },
+          {
+            targetSlug: "best-exercises-for-lower-back-pain",
+            anchorText: "kamar dard ki exercise",
+          },
+          {
+            targetSlug: "kamar-dard-kab-serious-hota-hai",
+            anchorText: "kamar dard symptoms",
+          },
         ];
       case "best-exercises-for-lower-back-pain":
       case "safe-kamar-dard-exercises":
