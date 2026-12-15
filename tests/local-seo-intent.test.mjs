@@ -32,13 +32,13 @@ test("Kamar Dard exercise guide targets the exercise query with practical safety
   const end = source.indexOf("\n  },", start);
   const article = source.slice(start, end);
 
-  assert.ok(article.includes('title: "Kamar Dard Ki 6 Exercises: Reps, Form & Safety"'));
-  assert.ok(article.includes('seoTitle: "Kamar Dard Ki Exercise: 6 Exercises & Reps | PainFix"'));
+  assert.ok(article.includes('title: "Kamar Exercise: 6 Exercises for Kamar Dard"'));
+  assert.ok(article.includes('seoTitle: "Kamar Exercise: 6 Easy Moves with Reps | PainFix"'));
   assert.match(article, /updated: "2026-12-07"/);
   assert.match(article, /Kamar dard ki exercise/i);
   assert.match(
     article,
-    /Kamar dard ki exercise guide: 6 lower-back movements with clear positions, repetitions and safety cues/i,
+    /Kamar exercise aur kamar dard ki 6 movements: pelvic tilts, cat-cow, bridge, bird-dog aur dead bug/i,
   );
   assert.match(article, /1–2 comfortable movements/);
   assert.match(article, /leg symptoms ka aur neeche spread hona/);
@@ -50,7 +50,7 @@ test("Kamar Dard exercise guide targets the exercise query with practical safety
   const safetyArticle = source.slice(safetyStart, safetyEnd);
   assert.ok(
     article.includes(
-      'metaDescription:\n      "Kamar dard ki exercise guide: 6 lower-back movements with clear positions, repetitions and safety cues. Learn how to start comfortably and progress safely.",',
+      'metaDescription:\n      "Kamar exercise aur kamar dard ki 6 movements: pelvic tilts, cat-cow, bridge, bird-dog aur dead bug. Sahi form, reps aur safe technique.",',
     ),
   );
   assert.doesNotMatch(safetyArticle, /tags: \[[\s\S]*?kamar dard ki exercise/);
@@ -336,11 +336,8 @@ test("kamar dard symptoms article aligns its search snippet with the existing sy
   assert.notEqual(start, -1);
   const end = source.indexOf("\n  },", start);
   const article = source.slice(start, end);
-  assert.match(
-    article,
-    /seoTitle: "Kamar Dard Symptoms & Causes: Kab Serious Hota Hai\? \| PainFix"/,
-  );
-  assert.match(article, /metaDescription:[\s\S]*Kamar dard ki wajah, symptoms aur red flags/);
+  assert.match(article, /seoTitle: "Kamar Dard Symptoms: Causes & Red Flags \\| PainFix"/);
+  assert.match(article, /metaDescription:[\s\S]*Kamar dard symptoms, common causes aur red flags/);
   assert.match(article, /updated: "2026-12-07"/);
   assert.match(article, /medicalReviewerKey: "JD"/);
 });

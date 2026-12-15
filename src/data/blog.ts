@@ -1974,10 +1974,10 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "best-exercises-for-lower-back-pain",
-    title: "Kamar Dard Ki 6 Exercises: Reps, Form & Safety",
-    seoTitle: "Kamar Dard Ki Exercise: 6 Exercises & Reps | PainFix",
+    title: "Kamar Exercise: 6 Exercises for Kamar Dard",
+    seoTitle: "Kamar Exercise: 6 Easy Moves with Reps | PainFix",
     metaDescription:
-      "Kamar dard ki exercise guide: 6 lower-back movements with clear positions, repetitions and safety cues. Learn how to start comfortably and progress safely.",
+      "Kamar exercise aur kamar dard ki 6 movements: pelvic tilts, cat-cow, bridge, bird-dog aur dead bug. Sahi form, reps aur safe technique.",
     category: "exercise-therapy",
     tags: [
       "kamar dard ki exercise",
@@ -3122,10 +3122,10 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "kamar-dard-kab-serious-hota-hai",
-    title: "Kamar Dard Kab Serious Hota Hai? Causes, Red Flags and Next Steps",
-    seoTitle: "Kamar Dard Symptoms & Causes: Kab Serious Hota Hai? | PainFix",
+    title: "Kamar Dard Symptoms: Kab Serious Hota Hai?",
+    seoTitle: "Kamar Dard Symptoms: Causes & Red Flags | PainFix",
     metaDescription:
-      "Kamar dard ki wajah, symptoms aur red flags samjhein. Jaanein kab home care theek hai aur kab urgent medical assessment zaroori hai.",
+      "Kamar dard symptoms, common causes aur red flags samjhein. Jaanein kab self-care theek hai aur kab urgent medical assessment zaroori hai.",
     category: "back-pain",
     tags: ["kamar dard", "red flags", "back pain causes", "self-triage", "Roman Urdu"],
     excerpt:
@@ -3139,7 +3139,7 @@ export const blogPosts: BlogPost[] = [
     sections: [
       {
         paragraphs: [
-          "Kamar dard ki wajahen mukhtalif ho sakti hain. Achanak lifting, unfamiliar activity, prolonged sitting, sleep disruption, stress, joint or disc-related pain, and nerve irritation can all contribute. Har kamar dard slipped disc nahi hota, aur symptoms akelay exact structure confirm nahi karte.",
+          "Kamar dard symptoms mein lower-back ache, stiffness, movement ke sath pain, buttock ya leg mein pain, tingling ya numbness shamil ho sakte hain. Har patient mein pattern mukhtalif hota hai; symptoms akelay slipped disc ya kisi specific structure ki diagnosis confirm nahi karte. Achanak lifting, unfamiliar activity, prolonged sitting, sleep disruption, stress, joint or disc-related pain, and nerve irritation possible contributors hain.",
           "Is guide ka maqsad self-diagnosis nahi. Note karein ke pain kab shuru hua, kahan hai, leg tak jata hai ya nahi, kis activity se badhta hai, aur numbness ya weakness hai ya nahi. Is information se clinician ko next step decide karne mein madad milti hai.",
         ],
       },
