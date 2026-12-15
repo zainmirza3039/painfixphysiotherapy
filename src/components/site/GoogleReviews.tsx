@@ -5,7 +5,10 @@ import { GOOGLE_BUSINESS_PROFILE_URL } from "./constants";
 
 export function GoogleReviews() {
   return (
-    <section id="testimonials" className="home-section home-trust-section home-trust-section--reviews scroll-mt-24 bg-surface">
+    <section
+      id="testimonials"
+      className="home-section home-trust-section home-trust-section--reviews scroll-mt-24 bg-surface"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="home-trust-section__header mb-9 grid gap-4 md:grid-cols-[0.9fr_1.1fr] md:items-end md:gap-12">
           <div>
