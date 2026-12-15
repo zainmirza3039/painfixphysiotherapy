@@ -3,14 +3,53 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 
 const css = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
-const tokens = (selector) => {
-  const block = css.match(new RegExp(`${selector} \\{([^}]+)\\}`))[1];
+const declarations = (selector) => {
+  const blocks = [...css.matchAll(new RegExp(selector + "\\s*\\{([^}]+)\\}", "g"))];
+  const block = blocks.at(-1)?.[1];
+  assert.ok(block, "theme block " + selector + " exists");
   return Object.fromEntries(
-    [...block.matchAll(/--([\w-]+): (#[\da-f]{6});/gi)].map((m) => [m[1], m[2]]),
+    [...block.matchAll(/--([\w-]+):\s*([^;]+);/gi)].map((match) => [match[1], match[2].trim()]),
   );
 };
-const light = tokens(":root");
-const dark = { ...light, ...tokens("\\.dark") };
+const resolve = (name, values, seen = new Set()) => {
+  assert.ok(!seen.has(name), "cyclic CSS token reference: " + name);
+  const value = values[name];
+  assert.ok(value, "CSS token --" + name + " exists");
+  const reference = value.match(/^var\((--[\w-]+)\)$/);
+  if (!reference) return value;
+  return resolve(reference[1].slice(2), values, new Set([...seen, name]));
+};
+const colorRoles = [
+  "background",
+  "foreground",
+  "surface",
+  "card",
+  "card-foreground",
+  "popover",
+  "popover-foreground",
+  "primary",
+  "primary-foreground",
+  "primary-glow",
+  "secondary",
+  "secondary-foreground",
+  "secondary-glow",
+  "brand-green",
+  "muted",
+  "muted-foreground",
+  "accent",
+  "accent-foreground",
+  "destructive",
+  "destructive-foreground",
+  "border",
+  "input",
+  "ring",
+];
+const theme = (values) =>
+  Object.fromEntries(colorRoles.map((role) => [role, resolve(role, values)]));
+const lightValues = declarations(":root");
+const darkValues = { ...lightValues, ...declarations("\\.dark") };
+const light = theme(lightValues);
+const dark = theme(darkValues);
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const luminance = (color) =>
   color
