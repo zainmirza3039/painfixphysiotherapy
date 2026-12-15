@@ -9,7 +9,10 @@ import {
 
 export function CTA() {
   return (
-    <section className="home-cta-section home-conversion-section home-conversion-section--final" aria-labelledby="clinic-location-heading">
+    <section
+      className="home-cta-section home-conversion-section home-conversion-section--final"
+      aria-labelledby="clinic-location-heading"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal anim="up">
           <div className="home-cta home-final-cta grid gap-8 lg:grid-cols-[1fr_0.9fr] lg:items-center">
