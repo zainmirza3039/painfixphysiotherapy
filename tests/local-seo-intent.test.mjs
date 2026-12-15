@@ -462,8 +462,17 @@ test("Dr Zain profile snippet prioritises his entity and clinic identity", async
 
 test("back-pain article cluster links exercise and symptom queries to their intended guides", async () => {
   const route = await read("src/routes/blog.$slug.tsx");
-  assert.match(route, /targetSlug: "best-exercises-for-lower-back-pain", anchorText: "kamar exercise"/);
-  assert.match(route, /targetSlug: "best-exercises-for-lower-back-pain", anchorText: "kamar dard ki exercise"/);
-  assert.match(route, /targetSlug: "kamar-dard-kab-serious-hota-hai", anchorText: "kamar dard symptoms"/);
+  assert.match(
+    route,
+    /targetSlug: "best-exercises-for-lower-back-pain", anchorText: "kamar exercise"/,
+  );
+  assert.match(
+    route,
+    /targetSlug: "best-exercises-for-lower-back-pain", anchorText: "kamar dard ki exercise"/,
+  );
+  assert.match(
+    route,
+    /targetSlug: "kamar-dard-kab-serious-hota-hai", anchorText: "kamar dard symptoms"/,
+  );
   assert.match(route, /to="\/blog\/\$slug"/);
 });
