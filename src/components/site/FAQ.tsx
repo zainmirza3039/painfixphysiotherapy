@@ -8,7 +8,10 @@ export function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="home-section home-conversion-section home-conversion-section--faq scroll-mt-24">
+    <section
+      id="faq"
+      className="home-section home-conversion-section home-conversion-section--faq scroll-mt-24"
+    >
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <SectionHeading eyebrow="Questions, answered" title="Before your first visit." />
         <div className="home-faq-list mt-10 border-t border-border">
