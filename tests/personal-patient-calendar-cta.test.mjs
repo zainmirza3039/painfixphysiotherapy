@@ -57,6 +57,6 @@ test("homepage hero booking actions have clear labels and accessible contrast", 
   );
   assert.match(
     styles,
-    /\.home-hero__home-visit[\s\S]*?border: 1px solid rgb\(255 255 255 \/ 78%\)/,
+    /\.home-hero__home-visit[\s\S]*?border-color: rgb\(255 255 255 \/ 64%\)/,
   );
 });
