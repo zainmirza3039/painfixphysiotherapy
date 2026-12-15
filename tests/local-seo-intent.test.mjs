@@ -441,7 +441,7 @@ test("local discovery internal links point to the homepage from supporting pages
 test("fitness resources hub links to its priority programme pages", async () => {
   const source = await read("src/routes/fitness-resources.tsx");
   for (const slug of ["30-day-mobility", "4-week-weight-management", "cool-down-guide", "back-pain-recovery"]) {
-    assert.ok(source.includes(`to="/fitness/${slug}"`), `missing link to ${slug}`);
+    assert.ok(source.includes(`params={{ slug: "${slug}" }}`), `missing link to ${slug}`);
   }
 });
 
