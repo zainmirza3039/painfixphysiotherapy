@@ -336,10 +336,7 @@ test("kamar dard symptoms article aligns its search snippet with the existing sy
   assert.notEqual(start, -1);
   const end = source.indexOf("\n  },", start);
   const article = source.slice(start, end);
-  assert.match(
-    article,
-    /seoTitle: "Kamar Dard Symptoms: Causes & Red Flags \| PainFix"/,
-  );
+  assert.match(article, /seoTitle: "Kamar Dard Symptoms: Causes & Red Flags \\| PainFix"/);
   assert.match(article, /metaDescription:[\s\S]*Kamar dard symptoms, common causes aur red flags/);
   assert.match(article, /updated: "2026-12-07"/);
   assert.match(article, /medicalReviewerKey: "JD"/);
