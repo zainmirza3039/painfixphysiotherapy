@@ -36,15 +36,15 @@
   --color-ring: var(--ring);
   --color-surface: var(--surface);
 
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-heading: "Newsreader", Georgia, serif;
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-display);
   --color-brand-green: var(--brand-green);
-  --color-brand-navy: #032e61;
-  --color-inverse-accent: #8ce8b5;
+  --color-brand-navy: var(--brand-navy);
+  --color-inverse-accent: var(--inverse-accent);
 
-  --shadow-soft: 0 1px 5px color-mix(in oklab, var(--primary) 9%, transparent);
-  --shadow-card: 0 4px 14px -4px color-mix(in oklab, var(--primary) 13%, transparent);
-  --shadow-glow: 0 3px 10px color-mix(in oklab, var(--secondary) 18%, transparent);
+  --shadow-soft: var(--shadow-interactive);
+  --shadow-card: var(--shadow-elevated);
+  --shadow-glow: var(--shadow-accent);
 }
 
 @layer base {
@@ -207,60 +207,133 @@
 
 /* PainFix homepage art direction: editorial type, real clinic imagery, precise rules and quiet surfaces. */
 :root {
+  /* Brand primitives: keep these stable across every public and clinical surface. */
+  --brand-navy: #032e61;
+  --brand-green: #00a859;
+  --brand-green-action: #007a43;
+  --brand-green-soft: #e7f2eb;
+  --inverse-accent: #8ce8b5;
+
+  /* Semantic light-theme surfaces and text. */
+  --surface-page: #fafaf7;
+  --surface-subtle: #f0f4f1;
+  --surface-muted: #eef2ef;
+  --surface-raised: #ffffff;
+  --text-primary: #16324a;
+  --text-secondary: #526477;
+  --border-subtle: #d7e1de;
+  --border-control: #718579;
+
+  /* Layout, typography and component geometry. */
+  --content-width: 80rem;
+  --page-gutter: clamp(1.25rem, 4vw, 2rem);
+  --section-space: clamp(4rem, 8vw, 7.25rem);
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Newsreader", Georgia, serif;
   --radius: 0.5rem;
-  --background: #fafaf7;
-  --foreground: #16324a;
-  --surface: #f0f4f1;
-  --card: #ffffff;
-  --card-foreground: #16324a;
-  --popover: #ffffff;
-  --popover-foreground: #16324a;
-  --primary: #032e61;
+  --radius-control: 0.4rem;
+  --radius-panel: 0.75rem;
+
+  /* Motion and elevation are deliberately restrained. */
+  --motion-fast: 160ms;
+  --motion-standard: 220ms;
+  --motion-enter: 420ms;
+  --motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
+  --shadow-interactive: 0 1px 5px rgb(3 46 97 / 9%);
+  --shadow-elevated: 0 4px 14px -4px rgb(3 46 97 / 13%);
+  --shadow-accent: 0 3px 10px rgb(0 122 67 / 18%);
+
+  /* Existing Tailwind/shadcn semantic aliases remain API-compatible. */
+  --background: var(--surface-page);
+  --foreground: var(--text-primary);
+  --surface: var(--surface-subtle);
+  --card: var(--surface-raised);
+  --card-foreground: var(--text-primary);
+  --popover: var(--surface-raised);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--brand-navy);
   --primary-foreground: #ffffff;
   --primary-glow: #0b4f87;
-  --secondary: #007a43;
+  --secondary: var(--brand-green-action);
   --secondary-foreground: #ffffff;
-  --secondary-glow: #00a859;
-  --brand-green: #00a859;
-  --muted: #eef2ef;
-  --muted-foreground: #526477;
-  --accent: #e7f2eb;
-  --accent-foreground: #032e61;
+  --secondary-glow: var(--brand-green);
+  --muted: var(--surface-muted);
+  --muted-foreground: var(--text-secondary);
+  --accent: var(--brand-green-soft);
+  --accent-foreground: var(--brand-navy);
   --destructive: #b42318;
   --destructive-foreground: #ffffff;
-  --border: #d7e1de;
+  --border: var(--border-subtle);
   /* Control boundaries must remain distinct from decorative dividers. */
-  --input: #718579;
-  --ring: #007a43;
+  --input: var(--border-control);
+  --ring: var(--brand-green-action);
 }
 
 .dark {
-  --background: #0b1622;
-  --foreground: #f5f8f7;
-  --surface: #101f2c;
-  --card: #152434;
-  --card-foreground: #f5f8f7;
-  --popover: #152434;
-  --popover-foreground: #f5f8f7;
-  /* A restrained tint of brand navy for links and controls, not a new cyan identity. */
+  /* Dark surfaces are neutral navy/slate; brand colours remain accents, not fills. */
+  --surface-page: #0b1622;
+  --surface-subtle: #101f2c;
+  --surface-muted: #1c3042;
+  --surface-raised: #152434;
+  --text-primary: #f5f8f7;
+  --text-secondary: #adbdca;
+  --border-subtle: #3b5063;
+  --border-control: #8296a6;
+
+  --background: var(--surface-page);
+  --foreground: var(--text-primary);
+  --surface: var(--surface-subtle);
+  --card: var(--surface-raised);
+  --card-foreground: var(--text-primary);
+  --popover: var(--surface-raised);
+  --popover-foreground: var(--text-primary);
+  /* A restrained tint of brand navy for readable links and controls. */
   --primary: #b3c9e1;
   --primary-foreground: #032e61;
   --primary-glow: #8daed1;
   --secondary: #65d6a2;
   --secondary-foreground: #09261a;
-  --secondary-glow: #8ce8b5;
-  /* Keep the exact brand green on rules and markers; use secondary for text. */
-  --brand-green: #00a859;
+  --secondary-glow: var(--inverse-accent);
+  --muted: var(--surface-muted);
+  --muted-foreground: var(--text-secondary);
+  --accent: #12382f;
+  --accent-foreground: var(--text-primary);
   --destructive: #ff8a80;
   --destructive-foreground: #0b1622;
-  --muted: #1c3042;
-  --muted-foreground: #adbdca;
-  --accent: #12382f;
-  --accent-foreground: #f5f8f7;
-  /* Decorative dividers stay quiet; input and focus tokens carry UI contrast. */
-  --border: #3b5063;
-  --input: #8296a6;
-  --ring: #8ce8b5;
+  --border: var(--border-subtle);
+  --input: var(--border-control);
+  --ring: var(--inverse-accent);
+}
+
+/* Reusable layout primitives for the next page-level redesign phase. */
+.site-container {
+  width: min(100% - (2 * var(--page-gutter)), var(--content-width));
+  margin-inline: auto;
+}
+
+.section-shell {
+  padding-block: var(--section-space);
+}
+
+.surface-panel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.interactive-surface {
+  transition:
+    border-color var(--motion-standard) ease,
+    background-color var(--motion-standard) ease,
+    box-shadow var(--motion-standard) ease,
+    transform var(--motion-fast) ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interactive-surface {
+    transition: none;
+  }
 }
 
 /* Missing clinician portraits use a quiet, solid brand surface. */
