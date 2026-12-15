@@ -73,3 +73,23 @@ test("homepage treatment cards use real treatment-specific Pexels photos and def
   assert.match(source, /fetchPriority="low"/);
   assert.match(source, /sizes="\(min-width: 1280px\) 20vw/);
 });
+test("homepage service and condition discovery cards share the editorial visual system", async () => {
+  const [services, conditions, styles] = await Promise.all([
+    readFile(new URL("src/components/site/Services.tsx", repo), "utf8"),
+    readFile(new URL("src/components/site/Conditions.tsx", repo), "utf8"),
+    readFile(new URL("src/styles.css", repo), "utf8"),
+  ]);
+  for (const source of [services, conditions]) {
+    assert.match(source, /home-discovery-section/);
+    assert.match(source, /home-discovery__card/);
+    assert.match(source, /home-discovery__media/);
+    assert.match(source, /home-discovery__title/);
+    assert.match(source, /home-discovery__description/);
+    assert.match(source, /HomeCardCarousel/);
+  }
+  assert.match(styles, /\.painfix-home \.home-discovery__card/);
+  assert.match(styles, /border-radius: 0\.35rem/);
+  assert.match(styles, /@media \(max-width: 767px\)/);
+  assert.match(styles, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.match(styles, /flex: 0 0 calc\(\(100% - 1rem\) \/ 2\)/);
+});
