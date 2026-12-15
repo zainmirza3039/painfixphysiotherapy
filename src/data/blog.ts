@@ -1974,10 +1974,10 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "best-exercises-for-lower-back-pain",
-    title: "Kamar Dard Ki 6 Exercises: Reps, Form & Safety",
-    seoTitle: "Kamar Dard Ki Exercise: 6 Exercises & Reps | PainFix",
+    title: "Kamar Dard Ki Exercise: 6 Exercises, Reps & Form",
+    seoTitle: "Kamar Dard Ki Exercise: 6 Easy Moves with Reps | PainFix",
     metaDescription:
-      "Kamar dard ki exercise guide: 6 lower-back movements with clear positions, repetitions and safety cues. Learn how to start comfortably and progress safely.",
+      "Kamar dard ki exercise seekhein: pelvic tilts, cat-cow, bridge, bird-dog aur dead bug. Har exercise ki sahi position, repetitions aur safe technique ke saath.",
     category: "exercise-therapy",
     tags: [
       "kamar dard ki exercise",
