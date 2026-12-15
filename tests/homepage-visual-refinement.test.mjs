@@ -93,3 +93,27 @@ test("homepage service and condition discovery cards share the editorial visual 
   assert.match(styles, /@media \(prefers-reduced-motion: reduce\)/);
   assert.match(styles, /flex: 0 0 calc\(\(100% - 1rem\) \/ 2\)/);
 });
+
+test("homepage clinician, Google review and care-process sections use the Phase 5 trust system", async () => {
+  const [clinicians, reviews, process, styles] = await Promise.all([
+    readFile(new URL("src/components/site/MeetDoctors.tsx", repo), "utf8"),
+    readFile(new URL("src/components/site/GoogleReviews.tsx", repo), "utf8"),
+    readFile(new URL("src/components/site/WhyChooseUs.tsx", repo), "utf8"),
+    readFile(new URL("src/styles.css", repo), "utf8"),
+  ]);
+  assert.match(clinicians, /home-trust-section--clinicians/);
+  assert.match(clinicians, /home-team-card--editorial/);
+  assert.match(clinicians, /usePublishedClinicians/);
+  assert.match(clinicians, /clinicianWhatsAppUrl/);
+  assert.match(reviews, /home-trust-section--reviews/);
+  assert.match(reviews, /home-review-panel/);
+  assert.match(reviews, /GOOGLE_BUSINESS_PROFILE_URL/);
+  assert.match(reviews, /grwidget-embed/);
+  assert.match(process, /home-trust-section--process/);
+  assert.match(process, /Assessment first\. A plan built around you\./);
+  assert.match(styles, /\.home-team-card--editorial/);
+  assert.match(styles, /grid-template-columns: minmax\(7rem, 0\.34fr\) minmax\(0, 0\.66fr\)/);
+  assert.match(styles, /\.home-review-panel/);
+  assert.match(styles, /\.home-trust-section--process \.home-principle/);
+  assert.match(styles, /@media \(prefers-reduced-motion: reduce\)/);
+});

@@ -2731,3 +2731,169 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
     transition: none;
   }
 }
+
+
+/* Phase 5: clinician, review and care-process trust sections. */
+.painfix-home .home-trust-section__header {
+  align-items: end;
+}
+
+.painfix-home .home-trust-section--clinicians .home-team-list {
+  max-width: 76rem;
+  gap: 1rem;
+}
+
+.painfix-home .home-team-card--editorial {
+  display: grid;
+  grid-template-columns: minmax(8.5rem, 0.72fr) minmax(0, 1.28fr);
+  min-height: 19rem;
+  border-color: var(--border);
+  border-radius: 0.35rem;
+  box-shadow: none;
+}
+
+.painfix-home .home-team-card--editorial:hover {
+  border-color: color-mix(in srgb, var(--brand-green) 55%, var(--border));
+  box-shadow: 0 8px 24px rgb(3 46 97 / 8%);
+}
+
+.painfix-home .home-team-card--editorial .home-team-card__media {
+  height: 100%;
+  min-height: 19rem;
+  aspect-ratio: auto;
+  border-right: 1px solid var(--border);
+}
+
+.painfix-home .home-team-card--editorial .home-team-card__portrait {
+  object-position: 50% 20%;
+}
+
+.painfix-home .home-team-card--editorial .home-team-card__content {
+  padding: clamp(0.9rem, 1.5vw, 1.3rem);
+}
+
+.painfix-home .home-team-card--editorial .home-team-card__name {
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+}
+
+.painfix-home .home-team-card--editorial .home-team-card__specialties {
+  min-height: 0;
+}
+
+.painfix-home .home-team-card--editorial .home-team-card__link {
+  min-height: 2.65rem;
+  font-size: 0.75rem;
+}
+
+.painfix-home .home-trust-section--reviews .home-trust-section__header {
+  margin-bottom: 2rem;
+}
+
+.painfix-home .home-review-panel {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  background: var(--card);
+  padding: clamp(1rem, 2.5vw, 2rem);
+}
+
+.painfix-home .home-review-panel .grwidget-embed {
+  min-width: 0;
+}
+
+.painfix-home .home-trust-section--process .home-principles {
+  border-top-color: rgb(255 255 255 / 22%);
+}
+
+.painfix-home .home-trust-section--process .home-principle {
+  grid-template-columns: 2.25rem 2.75rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 1.55rem;
+}
+
+.painfix-home .home-trust-section--process .home-principle__icon {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 0.25rem;
+}
+
+@media (max-width: 767px) {
+  .painfix-home .home-trust-section--clinicians .home-team-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  .painfix-home .home-team-card--editorial {
+    grid-template-columns: minmax(7rem, 0.34fr) minmax(0, 0.66fr);
+    min-height: 15rem;
+  }
+
+  .painfix-home .home-team-card--editorial .home-team-card__media {
+    min-height: 15rem;
+  }
+
+  .painfix-home .home-team-card--editorial .home-team-card__content {
+    padding: 0.9rem;
+  }
+
+  .painfix-home .home-team-card--editorial .home-team-card__credentials {
+    font-size: 0.56rem;
+  }
+
+  .painfix-home .home-team-card--editorial .home-team-card__specialties li {
+    font-size: 0.58rem;
+  }
+
+  .painfix-home .home-trust-section--reviews .home-review-panel {
+    padding: 1rem;
+  }
+
+  .painfix-home .home-trust-section--process .home-principle {
+    grid-template-columns: 1.8rem 2.4rem minmax(0, 1fr);
+    gap: 0.7rem;
+    padding-block: 1.15rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .painfix-home .home-team-card--editorial {
+    grid-template-columns: 6.25rem minmax(0, 1fr);
+    min-height: 13rem;
+  }
+
+  .painfix-home .home-team-card--editorial .home-team-card__media {
+    min-height: 13rem;
+  }
+
+  .painfix-home .home-team-card--editorial .home-team-card__content {
+    padding: 0.7rem;
+  }
+
+  .painfix-home .home-team-card--editorial .home-team-card__name {
+    font-size: 0.92rem;
+  }
+
+  .painfix-home .home-team-card--editorial .home-team-card__meta {
+    font-size: 0.57rem;
+  }
+
+  .painfix-home .home-team-card--editorial .home-team-card__specialties {
+    gap: 0.2rem;
+  }
+
+  .painfix-home .home-team-card--editorial .home-team-card__specialties li {
+    padding: 0.18rem 0.28rem;
+    font-size: 0.52rem;
+  }
+
+  .painfix-home .home-team-card--editorial .home-team-card__link {
+    min-height: 2.2rem;
+    font-size: 0.62rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .painfix-home .home-team-card--editorial {
+    transition: none;
+  }
+}

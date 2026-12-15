@@ -19,9 +19,12 @@ export function MeetDoctors({ initialProfiles }: { initialProfiles?: PublicClini
     );
 
   return (
-    <section id="doctors" className="home-section scroll-mt-24 bg-background">
+    <section
+      id="doctors"
+      className="home-section home-trust-section home-trust-section--clinicians scroll-mt-24 bg-background"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-9 grid gap-4 md:grid-cols-[0.9fr_1.1fr] md:items-end md:gap-12">
+        <div className="home-trust-section__header mb-9 grid gap-4 md:grid-cols-[0.9fr_1.1fr] md:items-end md:gap-12">
           <div>
             <p className="home-eyebrow">
               <span aria-hidden="true" /> The clinicians
@@ -89,7 +92,7 @@ export function MeetDoctors({ initialProfiles }: { initialProfiles?: PublicClini
 
               return (
                 <Reveal key={doc.slug} anim="up" delay={index * 45}>
-                  <article className="home-team-card">
+                  <article className="home-team-card home-team-card--editorial">
                     <div className="home-team-card__media">
                       <ClinicianPortrait
                         photo={doc.photo}
