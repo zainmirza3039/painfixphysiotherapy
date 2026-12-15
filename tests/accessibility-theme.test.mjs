@@ -192,7 +192,7 @@ test("public visual system uses a restrained radius scale and avoids decorative 
   assert.ok(css.includes("--radius-3xl: calc(var(--radius) + 8px);"));
   assert.ok(!css.includes("--gradient-hero"));
   assert.ok(!css.includes("--gradient-brand-soft"));
-  const cssOutsideHeroOverlay = css.replace(/\.home-hero::before\s*\{[^}]*\}/s, "");
+  const cssOutsideHeroOverlay = css.replace(/\.home-hero::before\s*\{[^}]*\}/gs, "");
   assert.ok(!cssOutsideHeroOverlay.includes("linear-gradient("));
 });
 
