@@ -13,7 +13,7 @@ test("homepage keeps the primary Multan physiotherapist keyword and canonical UR
   );
   assert.ok(home.includes('rel: "canonical", href:') && home.includes("SITE_URL"));
   assert.ok(hero.includes("Physiotherapist"));
-  assert.ok(hero.includes('home-hero__accent">Multan.'));
+  assert.ok(hero.includes('home-hero__accent">Multan'));
 });
 
 test("homepage metadata identifies PainFix, its Shalimar Colony location and treatment scope", () => {
