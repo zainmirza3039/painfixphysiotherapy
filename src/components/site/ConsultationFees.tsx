@@ -22,7 +22,10 @@ const buttonClass =
 
 export function ConsultationFees() {
   return (
-    <section id="fees" className="home-section home-section--tint home-conversion-section home-conversion-section--fees scroll-mt-24">
+    <section
+      id="fees"
+      className="home-section home-section--tint home-conversion-section home-conversion-section--fees scroll-mt-24"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Clinic, home and video fees"
