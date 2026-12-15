@@ -29,7 +29,7 @@ test("homepage metadata identifies PainFix, its Shalimar Colony location and tre
 
 test("homepage hero keeps the primary local heading, booking actions and clinic context", () => {
   const hero = normalize(source("components/site/Hero.tsx"));
-  assert.ok(hero.includes('className="home-hero__heading home-hero__heading--top"'));
+  assert.ok(hero.includes('className="home-hero__heading"'));
   assert.ok(hero.includes('Physiotherapist in <span className="home-hero__accent">Multan.'));
   assert.ok(hero.includes("Request a clinic appointment"));
   assert.ok(hero.includes('data-cta-location="homepage_hero_clinic"'));
