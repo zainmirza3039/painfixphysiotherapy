@@ -83,10 +83,7 @@ test("admin dashboard metrics use compact data-led cards", () => {
 
 test("mobile homepage hero keeps its heading and appointment actions inside the viewport", () => {
   const styles = source("styles.css");
-  assert.match(
-    styles,
-    /\.home-hero__heading \{[\s\S]*font-size: clamp\(2\.7rem, 12vw, 4rem\)/,
-  );
+  assert.match(styles, /\.home-hero__heading \{[\s\S]*font-size: clamp\(2\.7rem, 12vw, 4rem\)/);
   assert.match(
     styles,
     /\.home-hero__appointment,[\s\S]*\.home-hero__home-visit \{[\s\S]*width: 100%;/,
