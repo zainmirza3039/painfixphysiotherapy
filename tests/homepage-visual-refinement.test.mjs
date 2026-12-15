@@ -117,3 +117,40 @@ test("homepage clinician, Google review and care-process sections use the Phase 
   assert.match(styles, /\.home-trust-section--process \.home-principle/);
   assert.match(styles, /@media \(prefers-reduced-motion: reduce\)/);
 });
+
+
+test("homepage fees, FAQ and final clinic CTA use the Phase 6 conversion system without changing destinations or facts", async () => {
+  const [fees, faq, faqData, cta, styles, facts] = await Promise.all([
+    readFile(new URL("src/components/site/ConsultationFees.tsx", repo), "utf8"),
+    readFile(new URL("src/components/site/FAQ.tsx", repo), "utf8"),
+    readFile(new URL("src/components/site/home-faqs.ts", repo), "utf8"),
+    readFile(new URL("src/components/site/CTA.tsx", repo), "utf8"),
+    readFile(new URL("src/styles.css", repo), "utf8"),
+    readFile(new URL("src/data/serviceFees.ts", repo), "utf8"),
+  ]);
+  assert.match(fees, /home-conversion-section--fees/);
+  assert.match(fees, /home-fee-row--\$\{cta\}/);
+  assert.match(fees, /SERVICE_FEES\.clinic/);
+  assert.match(fees, /SERVICE_FEES\.homeVisit/);
+  assert.match(fees, /SERVICE_FEES\.video/);
+  assert.match(fees, /homepage_fees_clinic/);
+  assert.match(faq, /home-conversion-section--faq/);
+  assert.match(faq, /aria-expanded=\{isOpen\}/);
+  assert.match(faq, /aria-controls=\{answerId\}/);
+  assert.match(faqData, /Do I need a doctor's referral to book an appointment\?/);
+  assert.match(faqData, /Submitting a request does not itself confirm an appointment/);
+  assert.match(cta, /home-conversion-section--final/);
+  assert.match(cta, /home-final-cta/);
+  assert.match(cta, /homepage_final_cta/);
+  assert.match(cta, /MAP_DIRECTIONS_URL/);
+  assert.match(cta, /MAP_EMBED_URL/);
+  assert.match(cta, /WHATSAPP_CONSULT_URL/);
+  assert.match(styles, /\.home-fee-row__price/);
+  assert.match(styles, /\.home-faq-item__trigger/);
+  assert.match(styles, /\.home-final-cta__map/);
+  assert.match(styles, /@media \(max-width: 767px\)/);
+  assert.match(styles, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.match(facts, /amount: 2000/);
+  assert.match(facts, /amount: 2500/);
+  assert.match(facts, /amount: 1000/);
+});
