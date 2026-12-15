@@ -38,7 +38,7 @@ test("homepage hero keeps the primary local heading, booking actions and clinic 
   assert.ok(hero.includes('data-cta-location="homepage_hero_home_visit"'));
   assert.ok(hero.includes("Our team will confirm availability"));
   assert.ok(hero.includes("Shalimar Colony, Multan"));
-  assert.ok(!hero.includes("home-hero__description"));
+  assert.ok(hero.includes("home-hero__description"));
 });
 
 test("homepage links priority condition keywords to their own dedicated condition URLs", () => {
