@@ -13,7 +13,7 @@ test("homepage keeps the primary Multan physiotherapist keyword and canonical UR
   );
   assert.ok(home.includes('rel: "canonical", href:') && home.includes("SITE_URL"));
   assert.ok(hero.includes("Physiotherapist"));
-  assert.ok(hero.includes('home-hero__accent">Multan.'));
+  assert.ok(hero.includes('home-hero__accent">Multan'));
 });
 
 test("homepage metadata identifies PainFix, its Shalimar Colony location and treatment scope", () => {
@@ -30,15 +30,16 @@ test("homepage metadata identifies PainFix, its Shalimar Colony location and tre
 
 test("homepage hero keeps the primary local heading, booking actions and clinic context", () => {
   const hero = normalize(source("components/site/Hero.tsx"));
-  assert.ok(hero.includes('className="home-hero__heading home-hero__heading--top"'));
-  assert.ok(hero.includes('Physiotherapist in <span className="home-hero__accent">Multan.'));
+  assert.ok(hero.includes('className="home-hero__heading"'));
+  assert.ok(hero.includes('<span className="home-hero__title-line">Physiotherapist in</span>'));
+  assert.ok(hero.includes('<span className="home-hero__accent">Multan</span>'));
   assert.ok(hero.includes("Request a clinic appointment"));
   assert.ok(hero.includes('data-cta-location="homepage_hero_clinic"'));
   assert.ok(hero.includes("Request a home visit"));
   assert.ok(hero.includes('data-cta-location="homepage_hero_home_visit"'));
   assert.ok(hero.includes("Our team will confirm availability"));
   assert.ok(hero.includes("Shalimar Colony, Multan"));
-  assert.ok(!hero.includes("home-hero__description"));
+  assert.ok(hero.includes("home-hero__description"));
 });
 
 test("homepage links priority condition keywords to their own dedicated condition URLs", () => {

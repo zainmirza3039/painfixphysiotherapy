@@ -306,7 +306,7 @@ test("homepage local-commercial metadata is clear while existing ownership and c
       "Need a physiotherapist in Multan? PainFix provides care for back pain, sciatica, neck and knee pain, sports injuries and stroke rehabilitation. Book today.",
     ),
   );
-  assert.match(hero, /Physiotherapist in <span[^>]*>Multan\.<\/span>/);
+  assert.match(hero, /home-hero__title-line">Physiotherapist in[\s\S]*home-hero__accent">Multan/);
   assert.match(hero, /Shalimar Colony, Multan/);
   assert.match(hero, /Request a clinic appointment/);
   assert.match(hero, /Request a home visit/);
