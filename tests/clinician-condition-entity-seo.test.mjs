@@ -6,10 +6,10 @@ const source = (path) => readFileSync(new URL("../src/" + path, import.meta.url)
 
 test("Dr Zain profile metadata targets clinician-name and local physiotherapist search intent", () => {
   const seo = source("lib/doctor-seo.ts");
-  assert.ok(seo.includes('"Dr. Zain Ul Abideen PT | Physiotherapist in Multan"'));
+  assert.ok(seo.includes('"Dr Zain Ul Abideen PT, Physiotherapist in Multan | PainFix"'));
   assert.ok(
     seo.includes(
-      '"Dr. Zain Ul Abideen PT is AHPC-licensed and Founder & Head Physiotherapist at PainFix Clinic in Multan. View his DPT profile and clinical focus."',
+      '"Meet Dr Zain Ul Abideen PT, Founder & Head Physiotherapist at PainFix Multan. View his qualifications, clinical focus and appointment options."',
     ),
   );
   assert.ok(!seo.includes("? doc.profile.metaTitle ||"));
