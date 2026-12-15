@@ -440,7 +440,12 @@ test("local discovery internal links point to the homepage from supporting pages
 
 test("fitness resources hub links to its priority programme pages", async () => {
   const source = await read("src/routes/fitness-resources.tsx");
-  for (const slug of ["30-day-mobility", "4-week-weight-management", "cool-down-guide", "back-pain-recovery"]) {
+  for (const slug of [
+    "30-day-mobility",
+    "4-week-weight-management",
+    "cool-down-guide",
+    "back-pain-recovery",
+  ]) {
     assert.ok(source.includes(`params={{ slug: "${slug}" }}`), `missing link to ${slug}`);
   }
 });
@@ -448,7 +453,11 @@ test("fitness resources hub links to its priority programme pages", async () => 
 test("Dr Zain profile snippet prioritises his entity and clinic identity", async () => {
   const source = await read("src/lib/doctor-seo.ts");
   assert.ok(source.includes('"Dr Zain Ul Abideen PT, Physiotherapist in Multan | PainFix"'));
-  assert.ok(source.includes('"Meet Dr Zain Ul Abideen PT, Founder & Head Physiotherapist at PainFix Multan. View his qualifications, clinical focus and appointment options."'));
+  assert.ok(
+    source.includes(
+      '"Meet Dr Zain Ul Abideen PT, Founder & Head Physiotherapist at PainFix Multan. View his qualifications, clinical focus and appointment options."',
+    ),
+  );
 });
 
 test("back-pain article cluster links exercise and symptom queries to their intended guides", async () => {
