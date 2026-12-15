@@ -138,7 +138,7 @@ test("homepage fees, FAQ and final clinic CTA use the Phase 6 conversion system 
   assert.match(faq, /aria-expanded=\{isOpen\}/);
   assert.match(faq, /aria-controls=\{answerId\}/);
   assert.match(faqData, /Do I need a doctor's referral to book an appointment\?/);
-  assert.match(faqData, /Submitting a request does not itself confirm an appointment/);
+  assert.match(faqData, /submitting a request does not itself confirm an appointment/);
   assert.match(cta, /home-conversion-section--final/);
   assert.match(cta, /home-final-cta/);
   assert.match(cta, /homepage_final_cta/);
