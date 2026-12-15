@@ -38,7 +38,8 @@ test("homepage hero uses a responsive full-bleed signboard background with reada
   assert.ok(hero.includes("painfix-sign-960.webp"));
   assert.ok(hero.includes("painfix-sign-1800.webp"));
   assert.ok(hero.includes('fetchPriority="high"'));
-  assert.ok(hero.includes('className="home-hero__heading home-hero__heading--top"'));
+  assert.ok(hero.includes('className="home-hero__heading"'));
+  assert.ok(hero.includes("home-hero__title-line"));
   assert.ok(route.includes('type: "image/webp"'));
   assert.ok(route.includes("painfixSign960"));
   assert.ok(styles.includes(".home-hero::before {"));
