@@ -32,7 +32,7 @@ test("Kamar Dard exercise guide targets the exercise query with practical safety
   const end = source.indexOf("\n  },", start);
   const article = source.slice(start, end);
 
-  assert.ok(article.includes('title: "Kamar Dard Ki Exercise: 6 Exercises, Reps & Form"'));
+  assert.ok(article.includes('title: "Kamar Exercise: 6 Exercises for Kamar Dard"'));
   assert.ok(article.includes('seoTitle: "Kamar Dard Ki Exercise: 6 Exercises & Reps | PainFix"'));
   assert.match(article, /updated: "2026-12-07"/);
   assert.match(article, /Kamar dard ki exercise/i);
