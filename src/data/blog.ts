@@ -2740,89 +2740,116 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "cervical-radiculopathy-treatment",
-    title: "Cervical Radiculopathy Treatment | Gardan Ki Nerve Dabne Ka Ilaj",
-    seoTitle: "Cervical Radiculopathy | Gardan Ki Nerve Dabna — PainFix",
+    title: "Gardan Ki Nas Dabne Ka Ilaj | Cervical Radiculopathy",
+    seoTitle: "Gardan Ki Nas Dabne Ka Ilaj | Cervical Radiculopathy",
     metaDescription:
-      "Cervical radiculopathy (gardan ki nerve dabna) can cause arm pain. Learn the symptoms and how physiotherapy may help.",
+      "Gardan ki nas dabne se bazu mein dard, sunn pan ya jhanjhanahat ho sakti hai. Learn assessment, treatment options and warning signs.",
     category: "neck-pain",
-    tags: ["cervical radiculopathy", "gardan ki nerve dabna", "pinched nerve", "arm pain", "neck"],
+    tags: [
+      "gardan ki nas dabne ka ilaj",
+      "gardan ki nas dabna",
+      "cervical radiculopathy",
+      "pinched nerve in neck",
+      "arm pain",
+      "neck nerve pain",
+    ],
     excerpt:
-      "A pinched nerve in the neck (gardan ki nerve dabna) can send pain down the arm. Here's how physiotherapy treats cervical radiculopathy.",
+      "Neck nerve-root irritation can cause pain, tingling, numbness or weakness into the arm. Learn how it is assessed and managed safely.",
     quickAnswer:
-      "Cervical radiculopathy (gardan ki nerve dabne ka ilaj) is a pinched or irritated nerve in the neck that causes pain, numbness or weakness radiating into the arm. Physiotherapy relieves it with nerve-mobilising exercises, gentle traction, manual therapy and strengthening. Most cases improve within 6–12 weeks without surgery, which is reserved for severe or persistent nerve compression.",
+      "Gardan ki nas dabna (cervical radiculopathy) tab hota hai jab neck se nikalne wali nerve root irritate ya compress ho, jis se shoulder, bazu ya haath mein dard, jhanjhanahat, sunn pan ya weakness ho sakti hai. Har neck ya arm pain pinched nerve nahi hota; shoulder aur peripheral nerve problems bhi milti-julti symptoms de sakti hain. Treatment examination ke mutabiq hota hai and may include education, comfortable movement, progressive exercise and selected manual therapy. Progressive weakness or signs of spinal-cord involvement need prompt medical assessment.",
     date: "2026-03-26",
-    updated: "2026-05-20",
+    updated: "2026-12-15",
     authorKey: "ZA",
     sections: [
       {
         paragraphs: [
-          "Cervical radiculopathy occurs when a nerve root in the neck is compressed or irritated, often by a disc bulge or age-related changes. The hallmark is pain, tingling or weakness that travels from the neck into the arm. Most cases respond well to physiotherapy.",
+          "Cervical radiculopathy means irritation or compression of a nerve root as it leaves the neck. It can cause pain that travels into the shoulder, arm or hand, sometimes with tingling, altered sensation or muscle weakness. The exact pattern varies with the nerve involved.",
+          "A person may describe this as gardan ki nas dabna, lekin arm pain alone does not confirm nerve-root compression. Shoulder disorders, peripheral nerve entrapment and other conditions can produce overlapping symptoms. History and a focused neurological and musculoskeletal examination help determine the likely source.",
         ],
       },
       {
-        heading: "Symptoms",
-        paragraphs: ["Symptoms typically follow the path of the affected nerve into the arm."],
-        list: [
-          "Neck pain radiating into the shoulder, arm or hand",
-          "Numbness or tingling in the arm or fingers",
-          "Arm or grip weakness",
-          "Pain that changes with neck position",
-        ],
-      },
-      {
-        heading: "How physiotherapy treats it",
+        heading: "Common symptoms of a pinched neck nerve",
         paragraphs: [
-          "We identify positions that ease your symptoms and use nerve-mobilising techniques, gentle traction and manual therapy to reduce nerve irritation. Progressive strengthening and posture correction restore function and prevent recurrence.",
+          "Symptoms may be felt in the neck, shoulder, arm or hand. They can change with neck or arm position and may affect sensation, strength or everyday tasks. No single symptom or online test can confirm which nerve is involved.",
         ],
         list: [
-          "Nerve-gliding exercises",
-          "Gentle cervical traction",
-          "Manual therapy for mobility and pain",
-          "Deep neck and postural strengthening",
-          "Posture and ergonomic advice",
+          "Pain travelling from the neck or shoulder into the arm",
+          "Pins and needles or numbness in part of the arm or hand",
+          "Weakness affecting specific arm or hand movements",
+          "Symptoms that vary with neck position or sustained activity",
+          "Difficulty with tasks such as gripping, lifting or reaching when symptoms are active",
         ],
       },
       {
-        heading: "Recovery and surgery",
+        heading: "How cervical radiculopathy is assessed",
         paragraphs: [
-          "Most people improve substantially within 6–12 weeks. Surgery is considered only for severe, progressive or persistent nerve compression that does not respond to conservative care. We screen for the signs that need referral.",
+          "Assessment includes the history, symptom distribution, neck and shoulder movement, relevant strength and sensation testing, reflexes when indicated, and checks for signs of spinal-cord involvement. The clinician also considers peripheral nerve and shoulder conditions that can mimic radicular symptoms.",
+          "MRI is not automatically required for every episode. A medical practitioner considers imaging when there are red flags, significant or progressive neurological deficits, persistent symptoms despite appropriate care, or when the result is likely to change management.",
+        ],
+      },
+      {
+        heading: "Physiotherapy and treatment options",
+        paragraphs: [
+          "Management is individualised. It may include explanation and reassurance where appropriate, advice on modifying aggravating activities, comfortable neck and arm movement, and progressive strengthening for the neck, shoulder girdle and upper limb. Exercise selection and loading depend on irritability, neurological findings and functional goals.",
+          "Manual therapy may be considered as an adjunct when examination suggests it is appropriate and the patient tolerates it. Cervical traction is not suitable for everyone and should not be applied as a routine treatment without screening and reassessment. Neither manual therapy nor traction should be described as physically putting a nerve or disc back into place.",
+          "The aim is to improve symptoms, movement and function while monitoring neurological status. Treatment should be modified or stopped if arm pain spreads, numbness increases or new weakness appears.",
+        ],
+      },
+      {
+        heading: "When to seek medical assessment",
+        paragraphs: [
+          "Arrange prompt medical assessment for new or progressive arm or hand weakness, worsening numbness, loss of hand dexterity, or symptoms that are not settling. New difficulty with balance or walking, clumsy hands, symptoms in both arms or legs, or new bladder/bowel dysfunction may indicate spinal-cord involvement and need urgent assessment.",
+          "Seek emergency care for sudden stroke-like symptoms, major trauma with neurological symptoms, or rapidly worsening weakness. Do not rely on home exercises or massage when these warning signs are present.",
+        ],
+      },
+      {
+        heading: "Recovery and expected progress",
+        paragraphs: [
+          "The course varies with the cause, symptom duration, severity, neurological findings and general health. Many people improve with non-surgical care, but a fixed 6–12 week recovery promise is not appropriate for everyone. Review progress through pain distribution, strength, sensation, sleep, work and daily function.",
+          "If symptoms worsen, objective weakness develops, or meaningful progress is absent, the plan and need for medical or specialist review should be reconsidered.",
+        ],
+      },
+      {
+        heading: "Physiotherapy assessment at PainFix",
+        paragraphs: [
+          "PainFix Physiotherapy Clinic in Shalimar Colony, Multan can assess neck and arm symptoms, screen relevant neurological signs and discuss whether physiotherapy is appropriate or medical review should come first. Treatment is selected after assessment rather than using the same traction, massage or exercise routine for every person. Contact the clinic to arrange an appointment.",
         ],
       },
     ],
     faqs: [
       {
-        q: "What is cervical radiculopathy?",
-        a: "A pinched or irritated nerve in the neck that causes pain, numbness or weakness radiating into the arm.",
+        q: "Gardan ki nas dabne ki kya alamat hoti hain?",
+        a: "Neck se shoulder, bazu ya haath tak dard, jhanjhanahat, sunn pan ya weakness ho sakti hai. Lekin ye symptoms shoulder aur peripheral nerve conditions mein bhi aa sakti hain; examination se likely cause assess hota hai.",
       },
       {
-        q: "Can physiotherapy treat a pinched neck nerve?",
-        a: "Yes. Most cases improve with nerve mobilisation, traction, manual therapy and strengthening — usually without surgery.",
+        q: "Gardan ki nas dabne ka ilaj physiotherapy se ho sakta hai?",
+        a: "Selected cases mein physiotherapy symptoms aur function improve karne mein madad kar sakti hai. Plan examination ke mutabiq education, activity modification, exercise aur zaroorat par selected manual therapy par mabni hota hai. Progressive weakness mein pehle prompt medical assessment zaroori hai.",
       },
       {
-        q: "How long does cervical radiculopathy take to heal?",
-        a: "Most cases improve within 6–12 weeks of consistent physiotherapy.",
+        q: "Kya cervical traction har patient ke liye zaroori hai?",
+        a: "Nahi. Traction har patient ke liye suitable nahi hoti aur routine mein apply nahi karni chahiye. Clinician screening, examination aur patient response ke mutabiq decide karta hai.",
       },
       {
-        q: "Do I need surgery for a pinched nerve in the neck?",
-        a: "Usually not. Surgery is reserved for severe or persistent nerve compression that doesn't respond to conservative treatment.",
+        q: "Gardan ki nas dabne mein kitna time lagta hai?",
+        a: "Recovery ka time cause, severity, symptoms ki duration aur neurological findings par depend karta hai. Har patient ke liye fixed 6–12 weeks ka promise accurate nahi; progress ko symptoms, strength aur daily function se monitor kiya jata hai.",
       },
       {
-        q: "What makes cervical radiculopathy worse?",
-        a: "Certain neck positions and prolonged poor posture can increase symptoms; we identify and modify these.",
+        q: "Kya gardan ki nas dabne se haath kamzor ho sakta hai?",
+        a: "Haan, cervical nerve-root involvement se arm ya hand weakness ho sakti hai. Nayi ya barhti hui weakness, hand clumsiness ya balance/walking changes mein prompt medical assessment lein.",
       },
       {
-        q: "Is arm weakness serious?",
-        a: "Progressive or significant weakness should be assessed promptly, as it may indicate more significant nerve compression.",
+        q: "Kya MRI zaroori hai?",
+        a: "Har case mein MRI zaroori nahi hoti. Imaging ka decision red flags, neurological examination, symptom course aur is baat par hota hai ke result treatment ko change karega ya nahi.",
       },
     ],
     keyTakeaways: [
-      "Cervical radiculopathy is a pinched neck nerve causing arm symptoms.",
-      "Physiotherapy relieves most cases without surgery.",
-      "Nerve mobilisation and strengthening are key.",
-      "Recovery usually takes 6–12 weeks.",
+      "Gardan ki nas dabna nerve-root irritation ya compression ko describe karta hai, lekin har arm pain cervical radiculopathy nahi hota.",
+      "Assessment mein strength, sensation, reflexes when indicated, neck/shoulder function and spinal-cord warning signs check kiye jate hain.",
+      "Exercise, education and selected manual therapy may help; traction is not a routine treatment for everyone.",
+      "Progressive weakness, hand clumsiness or balance/walking changes need prompt medical assessment.",
     ],
     relatedServices: ["manual-therapy", "exercise-therapy", "pain-management"],
-    relatedConditions: ["cervical-radiculopathy", "neck-pain", "sciatica"],
+    relatedConditions: ["cervical-radiculopathy", "neck-pain"],
   },
   {
     slug: "what-is-hijama-cupping-therapy",
