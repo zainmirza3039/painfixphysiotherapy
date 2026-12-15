@@ -53,7 +53,7 @@ test("homepage hero booking actions have clear labels and accessible contrast", 
   assert.match(hero, /Request a home visit/);
   assert.match(
     styles,
-    /\.home-hero__appointment[\s\S]*?background: #007a43;[\s\S]*?color: #ffffff;/,
+    /\.home-hero__appointment[\s\S]*?background: var\(--brand-green-action\);[\s\S]*?color: #ffffff;/,
   );
   assert.match(
     styles,
