@@ -118,7 +118,6 @@ test("homepage clinician, Google review and care-process sections use the Phase 
   assert.match(styles, /@media \(prefers-reduced-motion: reduce\)/);
 });
 
-
 test("homepage fees, FAQ and final clinic CTA use the Phase 6 conversion system without changing destinations or facts", async () => {
   const [fees, faq, faqData, cta, styles, facts] = await Promise.all([
     readFile(new URL("src/components/site/ConsultationFees.tsx", repo), "utf8"),
