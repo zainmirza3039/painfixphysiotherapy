@@ -52,14 +52,13 @@ test("homepage hero uses a responsive full-bleed signboard background with reada
     styles.slice(headingStart, styles.indexOf("}", headingStart)).includes("font-weight: 700;"),
   );
   assert.ok(
-    styles.slice(accentStart, styles.indexOf("}", accentStart)).includes("font-weight: 700;"),
+    styles.slice(accentStart, styles.indexOf("}", accentStart)).includes("color: var(--inverse-accent);"),
   );
-  assert.ok(styles.includes("transform: translateY(1.25rem) scale(1.35);"));
-  assert.ok(!styles.includes("scale(1.75)"));
-  assert.ok(styles.includes("scale(1.15)"));
-  assert.ok(styles.includes("scale(1.08)"));
+  assert.ok(styles.includes("object-position: 58% 45%;"));
+  assert.ok(styles.includes("@media (max-width: 767px)"));
   assert.ok(styles.includes("@media (prefers-reduced-motion: reduce)"));
-  assert.ok(styles.includes("animation: none !important;"));
+  assert.ok(styles.includes(".home-hero__copy,"));
+  assert.ok(styles.includes("transition: none;"));
 });
 
 test("homepage treatment cards use real treatment-specific Pexels photos and defer image loading", async () => {
