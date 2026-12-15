@@ -120,3 +120,18 @@ test("Surgery-avoidance copy does not generalise outcomes across diagnoses", () 
   assert.match(text, /no universal trial duration/);
   assert.doesNotMatch(text, /outcomes comparable to surgery in most patients/);
 });
+
+test("Cervical radiculopathy guidance avoids universal traction and recovery promises", () => {
+  const text = articleText("cervical-radiculopathy-treatment").toLowerCase();
+  assert.match(text, /gardan ki nas dabne ka ilaj/);
+  assert.match(text, /shoulder disorders, peripheral nerve entrapment/);
+  assert.match(text, /traction is not suitable for everyone/);
+  assert.match(text, /manual therapy may be considered as an adjunct/);
+  assert.match(text, /progressive arm or hand weakness/);
+  assert.match(text, /spinal-cord involvement/);
+  assert.match(text, /fixed 6–12 week recovery promise is not appropriate/);
+  assert.doesNotMatch(text, /most cases respond well to physiotherapy/);
+  assert.doesNotMatch(text, /most people improve substantially within 6–12 weeks/);
+  assert.doesNotMatch(text, /treatment relieves the pressure/);
+});
+
