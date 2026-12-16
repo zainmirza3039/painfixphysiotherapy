@@ -1,22 +1,29 @@
 import { Link } from "@tanstack/react-router";
-import { Activity, ArrowUpRight, Dumbbell, Hand, HeartPulse, Zap } from "lucide-react";
+import {
+  Activity,
+  ArrowUpRight,
+  Brain,
+  Dumbbell,
+  Hand,
+  HeartPulse,
+  Home,
+  Zap,
+} from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { serviceMap } from "@/data/services";
-import { HomeCardCarousel } from "./HomeCardCarousel";
 
-// Illustrative photographs under the Pexels free-use license.
-// Credits: manual/exercise/rehab — Funkcinės Terapijos Centras;
-// taping — Antoni Shkraba; electrotherapy — Cansu Hangül.
 const TREATMENT_IMAGES: Record<string, string> = {
   "Manual Therapy":
     "https://images.pexels.com/photos/20860597/pexels-photo-20860597.jpeg?auto=compress&cs=tinysrgb&w=720",
   "Exercise Therapy":
     "https://images.pexels.com/photos/20860594/pexels-photo-20860594.jpeg?auto=compress&cs=tinysrgb&w=720",
-  "Kinesiology Taping":
-    "https://images.pexels.com/photos/6076134/pexels-photo-6076134.jpeg?auto=compress&cs=tinysrgb&w=720",
   Electrotherapy:
     "https://images.pexels.com/photos/30483049/pexels-photo-30483049.jpeg?auto=compress&cs=tinysrgb&w=720",
-  Rehabilitation:
+  "Sports Rehabilitation":
+    "https://images.pexels.com/photos/20860580/pexels-photo-20860580.jpeg?auto=compress&cs=tinysrgb&w=720",
+  "Home Physiotherapy":
+    "https://images.pexels.com/photos/20860580/pexels-photo-20860580.jpeg?auto=compress&cs=tinysrgb&w=720",
+  "Stroke Rehabilitation":
     "https://images.pexels.com/photos/20860580/pexels-photo-20860580.jpeg?auto=compress&cs=tinysrgb&w=720",
 };
 
@@ -24,73 +31,73 @@ type TreatmentService = {
   title: string;
   description: string;
   icon: LucideIcon;
+  slug: string;
   action: string;
-} & (
-  | { slug: string; href?: never; to?: never }
-  | { to: "/contact" | "/services"; href?: never; slug?: never }
-);
+};
 
 const treatmentServices: TreatmentService[] = [
   {
-    title: "Manual Therapy",
-    description: serviceMap["manual-therapy"].tagline,
+    title: "Manual Therapy (Hands-on Treatment)",
+    description:
+      "Joint mobilisation aur soft-tissue techniques, jab assessment ke mutabiq pain ya stiffness mein madadgar hon.",
     icon: Hand,
     slug: "manual-therapy",
-    action: "Learn more",
+    action: "Manual therapy in Multan",
   },
   {
-    title: "Exercise Therapy",
-    description: serviceMap["exercise-therapy"].tagline,
+    title: "Exercise Therapy (Rehab Exercises)",
+    description:
+      "Strength, flexibility, balance aur movement behtar karne ke liye patient-specific exercise programme.",
     icon: Dumbbell,
     slug: "exercise-therapy",
-    action: "Learn more",
+    action: "Exercise therapy in Multan",
   },
   {
-    title: "Kinesiology Taping",
-    description: "Ask the PainFix team whether taping is suitable for your care plan.",
-    icon: Activity,
-    to: "/contact",
-    action: "Ask our team",
-  },
-  {
-    title: "Electrotherapy",
-    description: serviceMap.electrotherapy.tagline,
+    title: "Electrotherapy (TENS, IFT & EMS)",
+    description:
+      "Selected cases mein pain modulation ya muscle activation ke liye modality-based support, active rehab ke sath.",
     icon: Zap,
     slug: "electrotherapy",
-    action: "Learn more",
+    action: "Electrotherapy in Multan",
   },
   {
-    title: "Rehabilitation",
-    description: "Explore physiotherapy and rehabilitation options for different recovery goals.",
-    icon: HeartPulse,
-    to: "/services",
-    action: "Browse services",
+    title: "Sports Injury Rehabilitation",
+    description:
+      "Sprain, muscle strain aur sports injury ke baad strength, control aur sport mein graded return.",
+    icon: Activity,
+    slug: "sports-rehabilitation",
+    action: "Sports physiotherapy in Multan",
+  },
+  {
+    title: "Home Physiotherapy (Ghar Par Physio)",
+    description:
+      "Jo patients clinic nahi aa sakte, un ke liye ghar par assessment aur individual rehabilitation.",
+    icon: Home,
+    slug: "home-physiotherapy",
+    action: "Home physiotherapy in Multan",
+  },
+  {
+    title: "Stroke Rehab (Falij Rehabilitation)",
+    description:
+      "Falij ke baad walking, balance, transfers, bazu ke istemal aur daily activities ki task-specific practice.",
+    icon: Brain,
+    slug: "stroke-rehabilitation",
+    action: "Stroke physiotherapy in Multan",
   },
 ];
 
 const cardClassName =
-  "group home-discovery__card flex h-full min-h-44 flex-col border border-border border-t-[3px] border-t-secondary bg-card p-4 transition-colors hover:border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:p-5";
+  "group home-discovery__card flex h-full min-w-0 flex-col overflow-hidden border border-border border-t-[3px] border-t-secondary bg-card transition-colors hover:border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
 
 function TreatmentCardContent({ service }: { service: TreatmentService }) {
   const Icon = service.icon;
   const image = TREATMENT_IMAGES[service.title];
-  const imageAltByTitle: Record<string, string> = {
-    "Manual Therapy":
-      "Physiotherapist performing hands-on treatment on a patient's leg in a clinical setting; illustrative photograph.",
-    "Exercise Therapy":
-      "Physiotherapist instructing a patient during a supervised rehabilitation exercise session; illustrative photograph.",
-    "Kinesiology Taping":
-      "Physiotherapist applying kinesiology tape to a patient's shoulder; illustrative photograph.",
-    Electrotherapy:
-      "Electrotherapy applied during a knee physiotherapy session; illustrative photograph.",
-    Rehabilitation:
-      "Physiotherapist assisting a patient with rehabilitation exercises on a treatment table; illustrative photograph.",
-  };
   const imageAlt =
-    imageAltByTitle[service.title] ?? `${service.title} treatment; illustrative photograph.`;
+    `${service.title} physiotherapy session; illustrative photograph.`;
+
   return (
     <>
-      <span className="home-discovery__media -mx-4 -mt-4 mb-1 block aspect-[16/9] overflow-hidden bg-surface sm:-mx-5 sm:-mt-5">
+      <span className="home-discovery__media block aspect-[16/10] overflow-hidden bg-surface">
         <img
           src={image}
           alt={imageAlt}
@@ -99,21 +106,23 @@ function TreatmentCardContent({ service }: { service: TreatmentService }) {
           loading="lazy"
           decoding="async"
           fetchPriority="low"
-          sizes="(min-width: 1280px) 20vw, (min-width: 768px) 33vw, 50vw"
+          sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 50vw"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
       </span>
-      <span className="home-discovery__icon grid h-10 w-10 place-items-center bg-accent text-secondary">
-        <Icon className="h-5 w-5" aria-hidden="true" />
-      </span>
-      <span className="home-discovery__title mt-3 block font-heading text-base font-semibold leading-snug text-foreground">
-        {service.title}
-      </span>
-      <span className="home-discovery__description mt-2 block flex-1 text-xs leading-5 text-muted-foreground sm:text-sm">
-        {service.description}
-      </span>
-      <span className="home-discovery__action mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary transition-colors group-hover:text-secondary sm:text-sm">
-        {service.action} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+      <span className="flex flex-1 flex-col p-3 sm:p-5">
+        <span className="home-discovery__icon grid h-10 w-10 place-items-center bg-accent text-secondary">
+          <Icon className="h-5 w-5" aria-hidden="true" />
+        </span>
+        <span className="home-discovery__title mt-3 block font-heading text-sm font-semibold leading-snug text-foreground sm:text-lg">
+          {service.title}
+        </span>
+        <span className="home-discovery__description mt-2 block flex-1 text-xs leading-5 text-muted-foreground sm:text-sm sm:leading-6">
+          {service.description}
+        </span>
+        <span className="home-discovery__action mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary transition-colors group-hover:text-secondary sm:text-sm">
+          {service.action} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+        </span>
       </span>
     </>
   );
@@ -123,53 +132,50 @@ export function Services() {
   return (
     <section
       id="services"
+      aria-labelledby="home-services-heading"
       className="home-section home-discovery-section home-discovery-section--services scroll-mt-24 bg-background"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="home-discovery-section__header mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="home-eyebrow">
-              <span aria-hidden="true" /> How we can help
+              <span aria-hidden="true" /> Physiotherapy treatment options
             </p>
-            <h2 className="home-section-title mt-4">Treatment Services</h2>
+            <h2 id="home-services-heading" className="home-section-title mt-4">
+              Physiotherapy Treatments in Multan
+            </h2>
+            <p className="mt-4 max-w-3xl text-sm leading-6 text-muted-foreground sm:text-base">
+              PainFix mein manual therapy, exercise therapy, electrotherapy, sports injury rehab,
+              home physiotherapy aur falij rehabilitation ke options. Treatment ka intikhab
+              assessment, medical history aur aap ke functional goals ke mutabiq hota hai.
+            </p>
           </div>
           <Link
             to="/services"
             className="inline-flex min-h-11 w-fit items-center gap-2 border-b border-secondary pb-1 text-sm font-semibold text-primary transition-colors hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            Explore all services <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            All treatments <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
 
-        <HomeCardCarousel label="PainFix treatment services" pauseLabel="service">
-          {treatmentServices.map((service, index) => {
-            const card = service.slug ? (
-              <Link
-                to="/services/$slug"
-                params={{ slug: service.slug }}
-                className={`${cardClassName} painfix-card-slider__card`}
-              >
-                <TreatmentCardContent service={service} />
-              </Link>
-            ) : service.to ? (
-              <Link to={service.to} className={`${cardClassName} painfix-card-slider__card`}>
-                <TreatmentCardContent service={service} />
-              </Link>
-            ) : null;
+        <div className="grid grid-cols-2 items-stretch gap-3 sm:gap-5 lg:grid-cols-3">
+          {treatmentServices.map((service) => {
+            const isAvailable = Boolean(serviceMap[service.slug]);
+            if (!isAvailable) return null;
 
             return (
-              <div
-                key={service.title}
-                className="painfix-card-slider__slide"
-                role="group"
-                aria-roledescription="slide"
-                aria-label={`${index + 1} of ${treatmentServices.length}`}
+              <Link
+                key={service.slug}
+                to="/services/$slug"
+                params={{ slug: service.slug }}
+                className={cardClassName}
+                aria-label={`Explore ${service.title}`}
               >
-                {card}
-              </div>
+                <TreatmentCardContent service={service} />
+              </Link>
             );
           })}
-        </HomeCardCarousel>
+        </div>
       </div>
     </section>
   );
