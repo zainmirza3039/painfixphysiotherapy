@@ -25,9 +25,9 @@ export const conditions: Condition[] = [
     title: "Back Pain",
     summary: "Relief from aching, stiffness and pain that limits everyday movement.",
     icon: "🩺",
-    metaTitle: "Back Pain Treatment in Multan | PainFix Physiotherapy",
+    metaTitle: "Back Pain Treatment in Multan | Physiotherapy — PainFix",
     metaDescription:
-      "Back pain and kamar dard assessment in Multan. Learn about common causes, warning signs and physiotherapy options at PainFix, with a plan based on your symptoms and function.",
+      "Back pain and kamar dard assessment in Multan. Causes, warning signs and physiotherapy options at PainFix, guided by your symptoms and function.",
     intro: [
       "Lower back pain can arise from several interacting factors, including muscle or connective-tissue strain, joint or disc-related pain, nerve irritation and changes in activity or load. Symptoms alone do not identify one exact structure.",
       "Most episodes do not indicate serious spinal damage. Physiotherapy can help when the assessment supports it by improving confidence with movement, restoring activity and building strength. The plan should be based on symptoms, function, relevant medical history and examination findings.",
@@ -175,7 +175,7 @@ export const conditions: Condition[] = [
     icon: "⚡",
     metaTitle: "Sciatica Treatment in Multan | Physiotherapy — PainFix",
     metaDescription:
-      "Sciatica treatment in Multan for kamar se tang tak jane wala dard. Learn about nerve-related symptoms, warning signs and assessment-led rehabilitation at PainFix.",
+      "Sciatica treatment in Multan for kamar se tang tak jane wala dard. Learn warning signs and assessment-led rehabilitation options at PainFix.",
     intro: [
       "Sciatica is a term commonly used for pain travelling from the lower back or buttock into the leg, often associated with irritation of a lumbosacral nerve root. Hip and peripheral-nerve conditions can produce similar symptoms, so the pattern and examination matter.",
       "Physiotherapy may help improve activity tolerance and function. Assessment considers symptom distribution, strength, sensation, reflexes when indicated, aggravating movements and any features that require medical referral.",
@@ -247,7 +247,7 @@ export const conditions: Condition[] = [
     title: "Frozen Shoulder",
     summary: "Restore movement and reduce the stiffness of a frozen shoulder.",
     icon: "💪",
-    metaTitle: "Frozen Shoulder Treatment in Multan | PainFix Physiotherapy",
+    metaTitle: "Frozen Shoulder in Multan | PainFix Physiotherapy",
     metaDescription:
       "Frozen shoulder treatment in Multan. Restore shoulder movement and relieve stiffness and pain with expert physiotherapy at PainFix.",
     intro: [
@@ -310,7 +310,7 @@ export const conditions: Condition[] = [
     icon: "🦵",
     metaTitle: "Knee Pain Treatment in Multan | Physiotherapy — PainFix",
     metaDescription:
-      "Knee pain and ghutno ke dard ki physiotherapy in Multan. Assessment-led care for osteoarthritis, stiffness, swelling and difficulty walking or using stairs at PainFix.",
+      "Knee pain and ghutno ke dard ki physiotherapy in Multan. Assessment-led care for stiffness, swelling and difficulty walking or using stairs at PainFix.",
     intro: [
       "Knee pain may arise from osteoarthritis, patellofemoral pain, tendon problems, meniscal or ligament injury, referred pain or other causes. Pain during stairs or squatting does not by itself confirm a meniscal tear or cartilage damage.",
       "Physiotherapy can help many people improve knee strength, mobility, balance and tolerance for walking and stairs. The programme should match the diagnosis or working clinical impression, irritability, goals and medical factors.",
@@ -597,7 +597,7 @@ export const conditions: Condition[] = [
     icon: "🧠",
     metaTitle: "Stroke Rehabilitation in Multan | Physiotherapy — PainFix",
     metaDescription:
-      "Stroke and falij rehabilitation in Multan with task-specific physiotherapy for mobility, balance, transfers and daily activities. Care begins after medical stability and an individual assessment.",
+      "Stroke and falij rehabilitation in Multan. Task-specific physiotherapy for mobility, balance, transfers and daily activities after medical clearance at PainFix.",
     intro: [
       "After a stroke, physiotherapy may help address weakness, reduced balance, walking difficulty, arm and hand limitations and challenges with daily activities. Rehabilitation starts when the person is medically stable and the treating stroke team considers activity safe.",
       "The programme is individualised and may include repeated, task-specific practice of transfers, standing, walking, reaching and daily activities, alongside strength, balance and mobility work. Goals and intensity are adjusted to fatigue, cognition, medical status and functional ability.",
