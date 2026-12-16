@@ -4,6 +4,7 @@ export interface BlogSection {
   heading?: string;
   paragraphs: string[];
   list?: string[];
+  image?: { src: string; alt: string };
 }
 
 export interface BlogPost {
