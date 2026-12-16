@@ -108,11 +108,15 @@ const conditionPageHeadings: Record<string, string> = {
 };
 
 const blocks = [
-  { key: "symptoms", title: "Common Symptoms", icon: AlertCircle },
-  { key: "causes", title: "Causes", icon: Activity },
-  { key: "riskFactors", title: "Risk Factors", icon: ShieldAlert },
-  { key: "whenToSee", title: "When to See a Physiotherapist", icon: Stethoscope },
-  { key: "howWeTreat", title: "How We Treat It", icon: HeartPulse },
+  { key: "symptoms", title: (condition: string) => `Symptoms of ${condition}`, icon: AlertCircle },
+  { key: "causes", title: (condition: string) => `Possible causes of ${condition}`, icon: Activity },
+  { key: "riskFactors", title: (condition: string) => `Factors that may contribute to ${condition}`, icon: ShieldAlert },
+  { key: "whenToSee", title: (condition: string) => `When to seek assessment for ${condition}`, icon: Stethoscope },
+  {
+    key: "howWeTreat",
+    title: (condition: string) => `Physiotherapy treatment for ${condition} in Multan`,
+    icon: HeartPulse,
+  },
 ] as const;
 
 function ConditionDetail() {
@@ -185,12 +189,19 @@ function ConditionDetail() {
             </div>
           )}
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2">
+          <section className="mt-12" aria-labelledby="condition-assessment-heading">
+            <h2
+              id="condition-assessment-heading"
+              className="font-heading text-2xl font-extrabold text-foreground sm:text-3xl"
+            >
+              Symptoms, assessment and physiotherapy options for {c.title}
+            </h2>
+            <div className="mt-6 grid gap-6 sm:grid-cols-2">
             {blocks.map((b, i) => (
               <Reveal key={b.key} anim="up" delay={(i % 2) * 70}>
                 <div className="h-full rounded-xl border border-border bg-card p-7 shadow-soft">
                   <h3 className="flex items-center gap-2 font-heading text-lg font-bold text-foreground">
-                    <b.icon className="h-5 w-5 text-primary" /> {b.title}
+                    <b.icon className="h-5 w-5 text-primary" /> {b.title(c.title)}
                   </h3>
                   <ul className="mt-4 space-y-2.5">
                     {c[b.key].map((item) => (
@@ -205,7 +216,8 @@ function ConditionDetail() {
                 </div>
               </Reveal>
             ))}
-          </div>
+            </div>
+          </section>
 
           {c.urgentWarning && (
             <div
