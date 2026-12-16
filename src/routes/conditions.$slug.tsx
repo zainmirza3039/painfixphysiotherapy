@@ -197,25 +197,25 @@ function ConditionDetail() {
               Symptoms, assessment and physiotherapy options for {c.title}
             </h2>
             <div className="mt-6 grid gap-6 sm:grid-cols-2">
-            {blocks.map((b, i) => (
-              <Reveal key={b.key} anim="up" delay={(i % 2) * 70}>
-                <div className="h-full rounded-xl border border-border bg-card p-7 shadow-soft">
-                  <h3 className="flex items-center gap-2 font-heading text-lg font-bold text-foreground">
-                    <b.icon className="h-5 w-5 text-primary" /> {b.title(c.title)}
-                  </h3>
-                  <ul className="mt-4 space-y-2.5">
-                    {c[b.key].map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2.5 text-sm text-muted-foreground"
-                      >
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-secondary" /> {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Reveal>
-            ))}
+              {blocks.map((b, i) => (
+                <Reveal key={b.key} anim="up" delay={(i % 2) * 70}>
+                  <div className="h-full rounded-xl border border-border bg-card p-7 shadow-soft">
+                    <h3 className="flex items-center gap-2 font-heading text-lg font-bold text-foreground">
+                      <b.icon className="h-5 w-5 text-primary" /> {b.title(c.title)}
+                    </h3>
+                    <ul className="mt-4 space-y-2.5">
+                      {c[b.key].map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2.5 text-sm text-muted-foreground"
+                        >
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-secondary" /> {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </Reveal>
+              ))}
             </div>
           </section>
 
