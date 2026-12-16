@@ -84,3 +84,11 @@ test("home-visit metadata remains stable pending query-level evidence", async ()
   assert.ok(audit.includes("81 impressions, 0 clicks"));
   assert.ok(audit.includes("Preserve `/home-visit` title/H1 for now"));
 });
+
+
+test("homepage FAQ covers clinic location and local physiotherapy clinic intent", async () => {
+  const faqs = await read("src/components/site/home-faqs.ts");
+  assert.match(faqs, /Where is PainFix Physiotherapy Clinic located in Multan\?/);
+  assert.match(faqs, /Usman Raja Market, near Khair Ul Maarif School, Shalimar Colony, Multan/);
+  assert.match(faqs, /Monday to Saturday, 11:00 AM to 4:00 PM/);
+});
