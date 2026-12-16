@@ -34,14 +34,14 @@ export const Route = createFileRoute("/book-appointment")({
         ? serviceTitles[loaderData.service]
         : "Book a Physiotherapy Appointment in Multan | PainFix";
     return {
-    meta: pageMeta({ title, description: DESCRIPTION, path: "/book-appointment" }),
-    links: canonical("/book-appointment"),
-    scripts: [
-      breadcrumbLd([
-        { label: "Home", path: "/" },
-        { label: "Book an appointment", path: "/book-appointment" },
-      ]),
-    ],
+      meta: pageMeta({ title, description: DESCRIPTION, path: "/book-appointment" }),
+      links: canonical("/book-appointment"),
+      scripts: [
+        breadcrumbLd([
+          { label: "Home", path: "/" },
+          { label: "Book an appointment", path: "/book-appointment" },
+        ]),
+      ],
     };
   },
   component: BookAppointmentPage,
