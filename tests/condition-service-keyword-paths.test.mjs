@@ -56,7 +56,8 @@ test("sciatica page avoids claiming manual therapy physically reduces nerve comp
     conditions.includes(
       "Recovery varies with the cause, duration, severity and presence of neurological deficits.",
     ),
-  );});
+  );
+});
 
 test("existing condition keyword ownership and canonical route remain unchanged", () => {
   const conditions = source("data/conditions.ts");
