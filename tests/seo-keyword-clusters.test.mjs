@@ -24,7 +24,7 @@ test("home-visit snippet targets home visit intent without changing its primary 
   const route = await read("src/routes/home-visit.tsx");
   assert.match(route, /const TITLE = "Home Physiotherapy in Multan \| PainFix Clinic"/);
   assert.match(route, /Home visit physiotherapy in Multan for PKR 2,500/);
-  assert.match(route, /rel: "canonical"/);
+  assert.match(route, /canonical\(" \/home-visit"\)/);
 });
 
 test("keyword cluster document records one owner for core query intents", async () => {
