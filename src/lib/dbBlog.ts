@@ -3,23 +3,66 @@ import { blogCategoryMap } from "@/data/blog";
 import type { PublicDbPost } from "./blog.functions";
 import { slugify } from "@/admin/utils";
 
-/** Split free-text CMS content into renderable paragraphs / sections. */
+/** Convert CMS Markdown into the structured sections consumed by the article renderer. */
 function toSections(content: string | null, title: string): BlogSection[] {
-  if (!content) return [{ paragraphs: [] }];
-  const blocks = content
-    .split(/\n{2,}/)
-    .map((b) => b.trim())
-    .filter(Boolean);
-  const source =
-    blocks.length > 1
-      ? blocks
-      : content
-          .split(/\n/)
-          .map((b) => b.trim())
-          .filter(Boolean);
-  // Drop a leading paragraph that merely repeats the title.
-  const paragraphs = source.filter((p) => p.toLowerCase() !== title.toLowerCase());
-  return [{ paragraphs: paragraphs.length ? paragraphs : source }];
+  if (!content?.trim()) return [{ paragraphs: [] }];
+  const lines = content.replace(/\r\n?/g, "\n").split("\n");
+  const sections: BlogSection[] = [];
+  let current: BlogSection = { paragraphs: [] };
+  let paragraph: string[] = [];
+  let list: string[] = [];
+
+  const flushParagraph = () => {
+    if (paragraph.length) {
+      current.paragraphs.push(paragraph.join(" ").trim());
+      paragraph = [];
+    }
+  };
+  const flushList = () => {
+    if (list.length) {
+      current.list = [...(current.list ?? []), ...list];
+      list = [];
+    }
+  };
+  const flushSection = () => {
+    flushParagraph();
+    flushList();
+    if (current.heading || current.paragraphs.length || current.list?.length || current.image) {
+      sections.push(current);
+    }
+    current = { paragraphs: [] };
+  };
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) {
+      flushParagraph();
+      flushList();
+      continue;
+    }
+    if (/^#{1,2}\s+/.test(line)) {
+      flushSection();
+      const heading = line.replace(/^#{1,2}\s+/, "").trim();
+      if (heading.toLowerCase() !== title.toLowerCase()) current.heading = heading;
+      continue;
+    }
+    const imageMatch = line.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+    if (imageMatch) {
+      flushParagraph();
+      flushList();
+      current.image = { alt: imageMatch[1] || "Stroke rehabilitation", src: imageMatch[2] };
+      continue;
+    }
+    if (/^[-*]\s+/.test(line)) {
+      flushParagraph();
+      list.push(line.replace(/^[-*]\s+/, "").trim());
+      continue;
+    }
+    flushList();
+    paragraph.push(line.replace(/^>\s?/, ""));
+  }
+  flushSection();
+  return sections.length ? sections : [{ paragraphs: [content.trim()] }];
 }
 
 /** Resolve a CMS category string to a known category slug (or a slugified fallback). */
