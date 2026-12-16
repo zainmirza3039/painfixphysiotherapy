@@ -11,17 +11,30 @@ import { toClinicianView } from "@/lib/clinician-view";
 import type { BookingService } from "@/lib/city-booking";
 import { breadcrumbLd, canonical, pageMeta } from "@/lib/seo";
 
-const TITLE = "Book a Physiotherapy Appointment in Multan | PainFix";
 const DESCRIPTION =
   "Book a physiotherapy appointment in Multan with PainFix. Choose a clinic visit, request home physiotherapy, or enquire about an online consultation.";
 
 export const Route = createFileRoute("/book-appointment")({
   validateSearch: parseBookingSearch,
-  loaderDeps: ({ search }) => ({ clinicianSlug: search.clinician }),
-  loader: async ({ deps }) =>
-    deps.clinicianSlug ? getPublicClinicianBySlug(deps.clinicianSlug) : null,
-  head: () => ({
-    meta: pageMeta({ title: TITLE, description: DESCRIPTION, path: "/book-appointment" }),
+  loaderDeps: ({ search }) => ({ clinicianSlug: search.clinician, service: search.service }),
+  loader: async ({ deps }) => ({
+    clinician: deps.clinicianSlug ? await getPublicClinicianBySlug(deps.clinicianSlug) : null,
+    service: deps.service,
+  }),
+  head: ({ loaderData }) => {
+    const clinician = loaderData?.clinician ? toClinicianView(loaderData.clinician) : null;
+    const serviceTitles: Record<BookingService, string> = {
+      clinic: "Book a Clinic Physiotherapy Appointment in Multan | PainFix",
+      home_visit: "Request Home Physiotherapy at Home in Multan | PainFix",
+      online: "Book an Online Physiotherapy Consultation | PainFix",
+    };
+    const title = clinician
+      ? `Book a Physiotherapy Appointment with ${clinician.name} | PainFix`
+      : loaderData?.service
+        ? serviceTitles[loaderData.service]
+        : "Book a Physiotherapy Appointment in Multan | PainFix";
+    return {
+    meta: pageMeta({ title, description: DESCRIPTION, path: "/book-appointment" }),
     links: canonical("/book-appointment"),
     scripts: [
       breadcrumbLd([
@@ -29,7 +42,8 @@ export const Route = createFileRoute("/book-appointment")({
         { label: "Book an appointment", path: "/book-appointment" },
       ]),
     ],
-  }),
+    };
+  },
   component: BookAppointmentPage,
 });
 
@@ -72,8 +86,8 @@ const SERVICE_OPTIONS: {
 
 function BookAppointmentPage() {
   const { service } = Route.useSearch();
-  const selectedProfile = Route.useLoaderData();
-  const selectedClinician = selectedProfile ? toClinicianView(selectedProfile) : null;
+  const loaderData = Route.useLoaderData();
+  const selectedClinician = loaderData.clinician ? toClinicianView(loaderData.clinician) : null;
   const consultationHours = selectedClinician?.consultationHoursEnabled
     ? (selectedClinician.consultationHours ?? [])
     : [];
