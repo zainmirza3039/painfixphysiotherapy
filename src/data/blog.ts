@@ -3127,7 +3127,15 @@ export const blogPosts: BlogPost[] = [
     metaDescription:
       "Kamar dard ki wajah, symptoms aur red flags samjhein. Jaanein kab self-care theek hai aur kab urgent medical assessment zaroori hai.",
     category: "back-pain",
-    tags: ["kamar dard", "kamar dard ki wajah", "kamar dard symptoms", "red flags", "back pain causes", "self-triage", "Roman Urdu"],
+    tags: [
+      "kamar dard",
+      "kamar dard ki wajah",
+      "kamar dard symptoms",
+      "red flags",
+      "back pain causes",
+      "self-triage",
+      "Roman Urdu",
+    ],
     excerpt:
       "Har kamar dard slipped disc nahi hota. Yeh English aur Roman Urdu guide symptoms ko samajhne, red flags pehchanne aur sahi next step choose karne mein madad karti hai.",
     quickAnswer:
