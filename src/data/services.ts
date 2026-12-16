@@ -194,7 +194,7 @@ export const services: Service[] = [
     title: "Electrotherapy",
     shortTitle: "Electrotherapy",
     icon: Zap,
-    tagline: "Modern modalities to accelerate healing and control pain",
+    tagline: "Selected electrotherapy options for pain modulation and muscle activation",
     metaTitle: "Electrotherapy in Multan | TENS, Ultrasound & More — PainFix",
     metaDescription:
       "Electrotherapy in Multan, including TENS and ultrasound, may support pain management within an individual physiotherapy plan at PainFix.",
@@ -598,7 +598,7 @@ export const services: Service[] = [
     title: "Posture & Ergonomic Assessment",
     shortTitle: "Posture & Ergonomics",
     icon: PersonStanding,
-    tagline: "Correct posture and workspace habits to prevent pain",
+    tagline: "Workstation and movement advice to support comfort at work",
     metaTitle: "Posture Assessment in Multan | PainFix Physio",
     metaDescription:
       "Posture and ergonomic assessment in Multan. Identify and correct posture and workplace habits that cause pain. Practical, personalized advice at PainFix.",
@@ -619,7 +619,7 @@ export const services: Service[] = [
       "Practical workstation improvements",
       "Reduced strain during work and study",
       "Targeted corrective exercises",
-      "Prevents recurring problems",
+      "Supports practical strategies for managing recurring symptoms",
     ],
     process: [
       {
