@@ -1,5 +1,9 @@
 export const homeFaqs = [
   {
+    q: "Where is PainFix Physiotherapy Clinic located in Multan?",
+    a: "PainFix Physiotherapy Clinic is at Usman Raja Market, near Khair Ul Maarif School, Shalimar Colony, Multan. Clinic appointments are available Monday to Saturday, 11:00 AM to 4:00 PM, with Sunday visits by appointment. Contact the clinic to confirm availability before visiting.",
+  },
+  {
     q: "Do I need a doctor's referral to book an appointment?",
     a: "No referral is required. You can request a physiotherapy assessment directly with PainFix. Our team will confirm availability and guide you through the next step.",
   },
