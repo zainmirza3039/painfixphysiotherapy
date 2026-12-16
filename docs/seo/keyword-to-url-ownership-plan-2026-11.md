@@ -481,3 +481,14 @@ Do not change ownership of these proven informational queries without new eviden
 8. Verify redirect behavior, run tests, lint, typecheck and production build, and inspect preview before production release.
 
 **Condition pages, modality pages and informational exercise/symptom blogs are not included in these redirects.**
+
+
+## 6. Local clinic FAQ expansion — 17 December 2026
+
+- Added one factual homepage FAQ: “Where is PainFix Physiotherapy Clinic located in Multan?”
+- The answer uses the existing verified clinic address and published opening hours, and tells patients to confirm availability before visiting.
+- This supports the secondary local-intent cluster “physiotherapy clinic in Multan” without changing the homepage title, H1, canonical, URL, schema, redirects, or clinician profiles.
+- The homepage remains the owner of broad local clinic discovery. Condition-specific and home-visit queries remain assigned to their existing pages.
+- No new landing page was created. No keyword was inserted repetitively. The FAQ is included in the existing visible FAQ and FAQ JSON-LD source because both use `homeFaqs`.
+- Regression test: `tests/homepage-physiotherapist-intent.test.mjs` checks the local FAQ wording, address, and hours.
+- Release gate: CI, lint, typecheck, production build, and preview QA must pass before merge/deployment.
