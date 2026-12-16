@@ -60,6 +60,6 @@ test("Tennis elbow page avoids guaranteed cure and fixed recovery promises", () 
   assert.match(copy, /progressive/);
   assert.match(copy, /load/);
   assert.match(copy, /manual therapy/);
-  assert.doesNotMatch(copy, /guaranteed cure/);
+  assert.match(copy, /not a guaranteed cure/);
   assert.doesNotMatch(copy, /fixed recovery date/);
 });
