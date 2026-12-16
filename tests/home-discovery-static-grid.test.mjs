@@ -8,7 +8,7 @@ const readHomeSection = async (file) =>
 test("homepage condition cards are a six-item static grid with local-language search terms", async () => {
   const source = await readHomeSection("Conditions.tsx");
   assert.match(source, /const featuredConditions: FeaturedCondition\[\] = \[/);
-  assert.equal((source.match(/conditionSlug:/g) ?? []).length, 6);
+  assert.equal((source.match(/conditionSlug: "/g) ?? []).length, 6);
   assert.match(source, /grid-cols-2[\s\S]*lg:grid-cols-3/);
   assert.doesNotMatch(source, /HomeCardCarousel|painfix-card-slider|aria-roledescription="slide"/);
   for (const phrase of ["Kamar Dard", "Gardan Dard", "Sciatica", "Slip Disc", "Ghutnon Ka Dard", "Falij"]) {
