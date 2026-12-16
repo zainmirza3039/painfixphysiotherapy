@@ -38,7 +38,7 @@ test("Kamar Dard exercise guide targets the exercise query with practical safety
   assert.match(article, /Kamar dard ki exercise/i);
   assert.match(
     article,
-    /Kamar exercise aur kamar dard ki 6 movements: pelvic tilts, cat-cow, bridge, bird-dog aur dead bug/i,
+    /Kamar dard ki exercise: 6 movements with reps, including pelvic tilts, cat-cow, bridge, bird-dog and dead bug/i,
   );
   assert.match(article, /1–2 comfortable movements/);
   assert.match(article, /leg symptoms ka aur neeche spread hona/);
