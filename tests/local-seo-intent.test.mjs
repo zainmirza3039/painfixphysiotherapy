@@ -50,7 +50,7 @@ test("Kamar Dard exercise guide targets the exercise query with practical safety
   const safetyArticle = source.slice(safetyStart, safetyEnd);
   assert.ok(
     article.includes(
-      'metaDescription:\n      "Kamar dard ki exercise: 6 movements with reps, including pelvic tilts, cat-cow, bridge, bird-dog and dead bug. Learn safe form and technique. Sahi form, reps aur safe technique.",',
+      'metaDescription:\n      "Kamar dard ki exercise: 6 movements with reps, including pelvic tilts, cat-cow, bridge, bird-dog and dead bug. Learn safe form and technique.",',
     ),
   );
   assert.doesNotMatch(safetyArticle, /tags: \[[\s\S]*?kamar dard ki exercise/);
