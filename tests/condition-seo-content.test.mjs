@@ -36,13 +36,17 @@ test("stroke and frozen-shoulder copy avoids unsafe or guaranteed recovery claim
     ...stroke.howWeTreat,
     stroke.recovery,
     ...stroke.faqs.flatMap((faq) => [faq.q, faq.a]),
-  ].join(" ").toLowerCase();
+  ]
+    .join(" ")
+    .toLowerCase();
   const frozenText = [
     ...frozen.intro,
     ...frozen.howWeTreat,
     frozen.recovery,
     ...frozen.faqs.flatMap((faq) => [faq.q, faq.a]),
-  ].join(" ").toLowerCase();
+  ]
+    .join(" ")
+    .toLowerCase();
 
   assert.match(strokeText, /medically stable/);
   assert.match(strokeText, /timing and dose/);
@@ -60,7 +64,9 @@ test("cervical radiculopathy copy does not promise mechanical nerve decompressio
     ...condition.howWeTreat,
     condition.recovery,
     ...condition.faqs.flatMap((faq) => [faq.q, faq.a]),
-  ].join(" ").toLowerCase();
+  ]
+    .join(" ")
+    .toLowerCase();
 
   assert.match(text, /neurological/);
   assert.match(text, /manual therapy only when appropriate/);
@@ -70,7 +76,10 @@ test("cervical radiculopathy copy does not promise mechanical nerve decompressio
 });
 
 test("condition page heading hierarchy names the condition and local treatment intent", async () => {
-  const route = await readFile(new URL("../src/routes/conditions.$slug.tsx", import.meta.url), "utf8");
+  const route = await readFile(
+    new URL("../src/routes/conditions.$slug.tsx", import.meta.url),
+    "utf8",
+  );
   assert.match(route, /Symptoms, assessment and physiotherapy options for \{c\.title\}/);
   assert.match(route, /Symptoms of \$\{condition\}/);
   assert.match(route, /Physiotherapy treatment for \$\{condition\} in Multan/);
