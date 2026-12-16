@@ -105,6 +105,8 @@ const conditionPageHeadings: Record<string, string> = {
   "post-surgical-rehabilitation": "Post-Surgical Rehabilitation in Multan",
   "slipped-disc": "Slipped Disc Treatment in Multan",
   "shoulder-pain": "Shoulder Pain Treatment in Multan",
+  "tennis-elbow": "Tennis Elbow Treatment in Multan",
+  "bells-palsy": "Bell's Palsy Rehabilitation in Multan",
 };
 
 const blocks = [
