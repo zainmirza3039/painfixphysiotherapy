@@ -1975,9 +1975,9 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "best-exercises-for-lower-back-pain",
     title: "Kamar Exercise: 6 Exercises for Kamar Dard",
-    seoTitle: "Kamar Exercise: 6 Easy Moves with Reps | PainFix",
+    seoTitle: "Kamar Dard Ki Exercise: 6 Easy Moves with Reps | PainFix",
     metaDescription:
-      "Kamar exercise aur kamar dard ki 6 movements: pelvic tilts, cat-cow, bridge, bird-dog aur dead bug. Sahi form, reps aur safe technique.",
+      "Kamar dard ki exercise: 6 movements with reps, including pelvic tilts, cat-cow, bridge, bird-dog and dead bug. Learn safe form and technique.",
     category: "exercise-therapy",
     tags: [
       "kamar dard ki exercise",
@@ -3123,11 +3123,11 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "kamar-dard-kab-serious-hota-hai",
     title: "Kamar Dard Symptoms: Kab Serious Hota Hai?",
-    seoTitle: "Kamar Dard Symptoms: Causes & Red Flags | PainFix",
+    seoTitle: "Kamar Dard Symptoms: Wajah, Causes & Red Flags | PainFix",
     metaDescription:
-      "Kamar dard symptoms, common causes aur red flags samjhein. Jaanein kab self-care theek hai aur kab urgent medical assessment zaroori hai.",
+      "Kamar dard ki wajah, symptoms aur red flags samjhein. Jaanein kab self-care theek hai aur kab urgent medical assessment zaroori hai.",
     category: "back-pain",
-    tags: ["kamar dard", "red flags", "back pain causes", "self-triage", "Roman Urdu"],
+    tags: ["kamar dard", "kamar dard ki wajah", "kamar dard symptoms", "red flags", "back pain causes", "self-triage", "Roman Urdu"],
     excerpt:
       "Har kamar dard slipped disc nahi hota. Yeh English aur Roman Urdu guide symptoms ko samajhne, red flags pehchanne aur sahi next step choose karne mein madad karti hai.",
     quickAnswer:
@@ -3176,6 +3176,10 @@ export const blogPosts: BlogPost[] = [
       {
         q: "What are the emergency warning signs of lower back pain?",
         a: "New bladder or bowel dysfunction, inability to pass urine with saddle-area numbness, or rapidly progressive leg weakness requires emergency medical assessment.",
+      },
+      {
+        q: "Kamar dard ki wajah kya ho sakti hai?",
+        a: "Kamar dard ki wajah muscle ya connective-tissue strain, joint ya disc-related pain, nerve irritation, unfamiliar activity, ya activity aur load mein tabdeeli ho sakti hai. Sirf symptoms se exact cause confirm nahi hota; persistent, recurrent ya leg symptoms ke saath pain mein clinical assessment karwayein.",
       },
       {
         q: "Does every episode of back pain mean a slipped disc?",
