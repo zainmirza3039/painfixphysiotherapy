@@ -20,7 +20,7 @@ const featuredConditions: FeaturedCondition[] = [
     conditionSlug: "back-pain",
     title: "Kamar Dard (Back Pain)",
     description:
-      "Kamar dard, lower-back stiffness aur Multan mein movement-related limitations ke liye assessment-led physiotherapy.",
+      "Kamar dard, lower-back stiffness aur movement-related limitations in Multan ke liye assessment-led physiotherapy.",
     action: "Back pain treatment in Multan",
   },
   {
