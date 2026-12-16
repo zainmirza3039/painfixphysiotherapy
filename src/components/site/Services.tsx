@@ -20,7 +20,7 @@ const TREATMENT_IMAGES: Record<string, string> = {
   Electrotherapy:
     "https://images.pexels.com/photos/30483049/pexels-photo-30483049.jpeg?auto=compress&cs=tinysrgb&w=720",
   "Sports Rehabilitation":
-    "https://images.pexels.com/photos/20860580/pexels-photo-20860580.jpeg?auto=compress&cs=tinysrgb&w=720",
+    "https://images.pexels.com/photos/6076134/pexels-photo-6076134.jpeg?auto=compress&cs=tinysrgb&w=720",
   "Home Physiotherapy":
     "https://images.pexels.com/photos/20860580/pexels-photo-20860580.jpeg?auto=compress&cs=tinysrgb&w=720",
   "Stroke Rehabilitation":
