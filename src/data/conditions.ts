@@ -973,7 +973,7 @@ export const conditions: Condition[] = [
       "pain-management",
       "posture-ergonomic-assessment",
     ],
-  },,
+  },
   {
     slug: "tennis-elbow",
     title: "Tennis Elbow (Lateral Elbow Pain)",
