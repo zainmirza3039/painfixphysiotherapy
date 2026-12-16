@@ -610,10 +610,9 @@ export const conditions: Condition[] = [
       "Reduced hand or arm function",
     ],
     causes: [
-      "Interrupted blood supply to the brain",
-      "Ischaemic stroke",
-      "Haemorrhagic stroke",
-      "Transient ischaemic attack (TIA)",
+      "Ischaemic stroke caused by interruption of blood flow",
+      "Haemorrhagic stroke caused by bleeding",
+      "The specific mechanism and contributing factors identified by the stroke team",
     ],
     riskFactors: [
       "High blood pressure",
@@ -636,6 +635,8 @@ export const conditions: Condition[] = [
       "Strengthening and mobility work",
       "Independence and daily-activity training",
     ],
+    urgentWarning:
+      "Sudden new facial drooping, arm or leg weakness, speech difficulty, vision loss or severe new balance/coordination problems may indicate another stroke. Seek emergency medical help immediately; do not wait for a physiotherapy appointment.",
     recovery:
       "Stroke recovery varies with lesion characteristics, initial severity, medical complications, cognition, mood, support and rehabilitation opportunities. Improvement can continue beyond the early recovery period, but no fixed timeline or outcome can be promised. Progress should be measured against meaningful goals such as transfers, walking, arm use, balance and daily independence.",
     faqs: [
