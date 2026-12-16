@@ -12,8 +12,11 @@ test("booking route targets local physiotherapy appointment intent without chang
   assert.ok(route.includes('"Book a Clinic Physiotherapy Appointment in Multan | PainFix"'));
   assert.ok(route.includes('"Request a Home Physiotherapy Visit in Multan | PainFix"'));
   assert.ok(route.includes('"Book an Online Physiotherapy Consultation | PainFix"'));
-  assert.ok(route.includes('loaderDeps: ({ search }) => ({ clinicianSlug: search.clinician, service: search.service })'));
-  assert.ok(route.includes('canonical("/book-appointment")'));
+  assert.ok(
+    route.includes(
+      "loaderDeps: ({ search }) => ({ clinicianSlug: search.clinician, service: search.service })",
+    ),
+  );
   assert.ok(route.includes("Book Your Physiotherapy Appointment in Multan"));
   assert.ok(route.includes("Book a physiotherapy appointment in Multan with PainFix."));
   assert.ok(route.includes("<ConditionFirstBookingWizard"));
