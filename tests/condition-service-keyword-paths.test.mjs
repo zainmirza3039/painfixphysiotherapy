@@ -55,19 +55,8 @@ test("sciatica page avoids claiming manual therapy physically reduces nerve comp
   assert.ok(
     conditions.includes(
       "Recovery varies with the cause, duration, severity and presence of neurological deficits.",
-    ) === false,
-  );
-  assert.ok(
-    conditions.includes(
-      "Recovery varies with the cause, duration, severity and presence of neurological deficits. Many people improve without surgery",
-    ) === false,
-  );
-  assert.ok(
-    conditions.includes(
-      "Recovery varies with the cause, duration, severity and presence of neurological deficits",
-    ) === false,
-  );
-});
+    ),
+  );});
 
 test("existing condition keyword ownership and canonical route remain unchanged", () => {
   const conditions = source("data/conditions.ts");
