@@ -373,6 +373,20 @@ function BlogArticle() {
                         </p>
                       ))}
                     </div>
+                    {s.image && (
+                      <figure className="my-6 overflow-hidden rounded-xl border border-border bg-surface">
+                        <img
+                          src={s.image.src}
+                          alt={s.image.alt}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-auto w-full object-cover"
+                        />
+                        <figcaption className="px-4 py-3 text-sm text-muted-foreground">
+                          {s.image.alt}
+                        </figcaption>
+                      </figure>
+                    )}
                     {s.list && (
                       <ul className="mt-4 space-y-2.5">
                         {s.list.map((item) => (
