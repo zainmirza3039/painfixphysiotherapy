@@ -25,9 +25,9 @@ export const conditions: Condition[] = [
     title: "Back Pain",
     summary: "Relief from aching, stiffness and pain that limits everyday movement.",
     icon: "🩺",
-    metaTitle: "Back Pain Treatment in Multan | Physiotherapy — PainFix",
+    metaTitle: "Back Pain Treatment in Multan | PainFix Physiotherapy",
     metaDescription:
-      "Effective back pain treatment in Multan. Understand causes, symptoms and how our evidence-based physiotherapy relieves back pain and restores movement.",
+      "Back pain and kamar dard assessment in Multan. Learn about common causes, warning signs and physiotherapy options at PainFix, with a plan based on your symptoms and function.",
     intro: [
       "Lower back pain can arise from several interacting factors, including muscle or connective-tissue strain, joint or disc-related pain, nerve irritation and changes in activity or load. Symptoms alone do not identify one exact structure.",
       "Most episodes do not indicate serious spinal damage. Physiotherapy can help when the assessment supports it by improving confidence with movement, restoring activity and building strength. The plan should be based on symptoms, function, relevant medical history and examination findings.",
@@ -41,10 +41,10 @@ export const conditions: Condition[] = [
     ],
     causes: [
       "Muscle or ligament strain",
-      "Poor posture and prolonged sitting",
-      "Disc problems",
-      "Heavy or incorrect lifting",
-      "Weak core and back muscles",
+      "A sudden increase or repeated change in physical load",
+      "Disc-related or nerve-related conditions in some people",
+      "Repetitive lifting or work demands that exceed current capacity",
+      "Less common medical causes that require appropriate screening",
     ],
     riskFactors: [
       "Sedentary lifestyle",
@@ -61,10 +61,10 @@ export const conditions: Condition[] = [
     ],
     howWeTreat: [
       "Detailed assessment to identify the cause",
-      "Manual therapy to relieve pain and stiffness",
-      "Personalized core and back strengthening",
-      "Posture and ergonomic correction",
-      "Education to prevent future episodes",
+      "Education and advice to remain active within tolerable limits",
+      "Manual therapy, when appropriate, as an adjunct to active rehabilitation",
+      "Progressive trunk, hip and lower-limb strengthening",
+      "Graded return to lifting, work and daily activities",
     ],
     recovery:
       "Recovery time varies with the cause, symptom duration, health factors, work demands and starting function. Many uncomplicated episodes improve over time, but no fixed number of sessions or weeks can be guaranteed. Progress is reviewed using pain behaviour, activity tolerance, strength and meaningful functional goals.",
@@ -101,7 +101,7 @@ export const conditions: Condition[] = [
     icon: "🦴",
     metaTitle: "Neck Pain Treatment in Multan | Physiotherapy — PainFix",
     metaDescription:
-      "Neck pain treatment in Multan. Relieve stiffness, headaches and pain from poor posture or injury with evidence-based physiotherapy at PainFix.",
+      "Neck pain and gardan dard assessment in Multan. Explore possible causes, arm-symptom warning signs and individualised physiotherapy at PainFix.",
     intro: [
       "Neck pain can be associated with muscle or joint irritation, sustained or unfamiliar loading, injury, headache disorders or cervical nerve-root involvement. Screen use may influence symptoms, but posture alone is rarely a complete explanation.",
       "Physiotherapy may help improve movement, strength, activity tolerance and self-management. The approach depends on symptom behaviour, medical history and examination, including a neurological screen when arm symptoms are present.",
@@ -134,11 +134,11 @@ export const conditions: Condition[] = [
       "Do not assume that every arm symptom is caused by a cervical disc; shoulder, peripheral nerve and other conditions can produce overlapping symptoms.",
     ],
     howWeTreat: [
-      "Manual therapy and mobilization",
-      "Posture correction and ergonomic advice",
-      "Targeted neck and shoulder exercises",
-      "Electrotherapy for pain relief",
-      "Guidance to prevent recurrence",
+      "Assessment of neck movement, shoulder function and neurological signs when indicated",
+      "Manual therapy, when suitable, as an adjunct to exercise and self-management",
+      "Progressive deep neck-flexor and shoulder-girdle strengthening",
+      "Graded movement and activity modification",
+      "Advice on symptom monitoring and when medical review is needed",
     ],
     recovery:
       "Recovery depends on the underlying presentation, symptom duration, neurological involvement and daily demands. Some episodes settle over time, while persistent or nerve-related symptoms may need a longer, monitored plan. No fixed number of sessions can be promised; progress is measured through pain, movement, strength and function.",
@@ -175,10 +175,10 @@ export const conditions: Condition[] = [
     icon: "⚡",
     metaTitle: "Sciatica Treatment in Multan | Physiotherapy — PainFix",
     metaDescription:
-      "Sciatica treatment in Multan. Relieve nerve pain radiating from the back into the leg with targeted, evidence-based physiotherapy at PainFix.",
+      "Sciatica treatment in Multan for kamar se tang tak jane wala dard. Learn about nerve-related symptoms, warning signs and assessment-led rehabilitation at PainFix.",
     intro: [
-      "Sciatica is pain that travels along the sciatic nerve — from the lower back through the buttock and down the leg. It is usually caused by irritation or compression of the nerve.",
-      "Physiotherapy can help manage sciatica symptoms, improve movement tolerance and rebuild strength. The plan depends on the likely pain source, neurological findings and how symptoms respond to movement.",
+      "Sciatica is a term commonly used for pain travelling from the lower back or buttock into the leg, often associated with irritation of a lumbosacral nerve root. Hip and peripheral-nerve conditions can produce similar symptoms, so the pattern and examination matter.",
+      "Physiotherapy may help improve activity tolerance and function. Assessment considers symptom distribution, strength, sensation, reflexes when indicated, aggravating movements and any features that require medical referral.",
     ],
     symptoms: [
       "Pain radiating from the back into the leg",
@@ -188,11 +188,10 @@ export const conditions: Condition[] = [
       "Pain worsened by sitting",
     ],
     causes: [
-      "Herniated or bulging disc",
-      "Spinal narrowing (stenosis)",
-      "Piriformis muscle tightness",
-      "Poor posture",
-      "Prolonged sitting",
+      "Lumbar disc herniation with nerve-root involvement",
+      "Narrowing around a spinal nerve (foraminal or central stenosis)",
+      "Other spinal or peripheral-nerve conditions that can mimic sciatica",
+      "Hip or deep-gluteal disorders that can refer pain into the leg",
     ],
     riskFactors: [
       "Sedentary lifestyle",
@@ -209,10 +208,11 @@ export const conditions: Condition[] = [
     ],
     howWeTreat: [
       "Assessment to locate the source of irritation",
-      "Appropriate manual techniques, when indicated, to support symptom relief and movement tolerance",
-      "Nerve mobility and stretching exercises",
-      "Core and back strengthening",
-      "Posture and activity modification",
+      "Education and activity modification based on symptom response",
+      "Manual therapy, if indicated, as an adjunct rather than a stand-alone treatment",
+      "Individually selected movement and nerve-mobility exercises when tolerated",
+      "Progressive trunk, hip and lower-limb strengthening",
+      "Monitoring of neurological signs and functional progress",
     ],
     recovery:
       "Recovery varies with the cause, duration, severity and presence of neurological deficits. Many people improve without surgery, but physiotherapy is not a guaranteed cure and does not replace medical review when weakness progresses. Track walking tolerance, sleep, leg symptoms, strength and daily function.",
@@ -247,12 +247,12 @@ export const conditions: Condition[] = [
     title: "Frozen Shoulder",
     summary: "Restore movement and reduce the stiffness of a frozen shoulder.",
     icon: "💪",
-    metaTitle: "Frozen Shoulder in Multan | PainFix Physiotherapy",
+    metaTitle: "Frozen Shoulder Treatment in Multan | PainFix Physiotherapy",
     metaDescription:
       "Frozen shoulder treatment in Multan. Restore shoulder movement and relieve stiffness and pain with expert physiotherapy at PainFix.",
     intro: [
       "Frozen shoulder (adhesive capsulitis) causes pain and progressive stiffness that limits shoulder movement, often making daily tasks difficult.",
-      "Physiotherapy is central to recovery — reducing pain and gradually restoring the shoulder's range of motion and strength.",
+      "Physiotherapy can support symptom management and functional recovery. Treatment is adjusted to the stage and irritability of the condition; forceful stretching during a highly painful phase may aggravate symptoms.",
     ],
     symptoms: [
       "Gradual loss of shoulder movement",
@@ -283,18 +283,18 @@ export const conditions: Condition[] = [
       "Loss of function",
     ],
     howWeTreat: [
-      "Pain relief with manual therapy and electrotherapy",
-      "Gentle mobilization to restore movement",
-      "Progressive stretching and strengthening",
-      "Home exercise programme",
-      "Guidance through each recovery stage",
+      "Education about the variable course and symptom-sensitive loading",
+      "Gentle, tolerable mobility work during a painful or irritable phase",
+      "Joint mobilisation or soft-tissue techniques when appropriate and tolerated",
+      "Progressive range-of-motion and strengthening as irritability allows",
+      "Home exercises adjusted to pain response, sleep and daily function",
     ],
     recovery:
-      "Frozen shoulder recovers in stages; consistent physiotherapy shortens the process and restores function.",
+      "Frozen shoulder often follows a prolonged and variable course, and recovery may take many months. Physiotherapy cannot guarantee that the condition will resolve faster. The plan should match pain irritability and functional restriction, with progress monitored through sleep, dressing, reaching, external rotation and other patient-specific tasks.",
     faqs: [
       {
-        q: "How long does frozen shoulder last?",
-        a: "It varies, but physiotherapy speeds recovery and reduces pain at every stage.",
+        q: "How long does frozen shoulder take to improve?",
+        a: "The course varies considerably and may last many months. Age, diabetes, symptom irritability and functional restriction can influence recovery. Treatment is adjusted over time; no fixed recovery date can be promised.",
       },
       {
         q: "Can I prevent stiffness?",
@@ -310,7 +310,7 @@ export const conditions: Condition[] = [
     icon: "🦵",
     metaTitle: "Knee Pain Treatment in Multan | Physiotherapy — PainFix",
     metaDescription:
-      "Knee pain and knee arthritis treatment in Multan. Physiotherapy for osteoarthritis, stiffness and mobility limits, with an individual assessment at PainFix.",
+      "Knee pain and ghutno ke dard ki physiotherapy in Multan. Assessment-led care for osteoarthritis, stiffness, swelling and difficulty walking or using stairs at PainFix.",
     intro: [
       "Knee pain may arise from osteoarthritis, patellofemoral pain, tendon problems, meniscal or ligament injury, referred pain or other causes. Pain during stairs or squatting does not by itself confirm a meniscal tear or cartilage damage.",
       "Physiotherapy can help many people improve knee strength, mobility, balance and tolerance for walking and stairs. The programme should match the diagnosis or working clinical impression, irritability, goals and medical factors.",
@@ -344,10 +344,11 @@ export const conditions: Condition[] = [
     ],
     howWeTreat: [
       "Assessment of the knee and movement patterns",
-      "Manual therapy to reduce pain and stiffness",
-      "Strengthening for the thigh and hip muscles",
-      "Balance and functional training",
-      "Load and activity guidance",
+      "Education and load management matched to the cause of knee pain",
+      "Manual therapy, when appropriate, as an adjunct to active rehabilitation",
+      "Progressive quadriceps, hip and calf strengthening",
+      "Balance, walking, stair and sit-to-stand practice",
+      "Return-to-activity planning and home exercise progression",
     ],
     recovery:
       "Recovery depends on the cause, severity, baseline strength, activity demands and consistency of rehabilitation. Some presentations improve over weeks, while osteoarthritis and significant injuries often need longer-term load management. Review progress using walking, stairs, swelling, range of motion, strength and patient-specific goals.",
@@ -596,10 +597,10 @@ export const conditions: Condition[] = [
     icon: "🧠",
     metaTitle: "Stroke Rehabilitation in Multan | Physiotherapy — PainFix",
     metaDescription:
-      "Stroke rehabilitation in Multan. Regain movement, balance and independence after stroke with specialised neuro-physiotherapy at PainFix.",
+      "Stroke and falij rehabilitation in Multan with task-specific physiotherapy for mobility, balance, transfers and daily activities. Care begins after medical stability and an individual assessment.",
     intro: [
-      "After a stroke, physiotherapy helps rebuild movement, balance, coordination and independence. Early and consistent rehabilitation gives the best outcomes.",
-      "Our neuro-focused programmes retrain the body through task-specific practice, strengthening and balance training — in clinic or at home.",
+      "After a stroke, physiotherapy may help address weakness, reduced balance, walking difficulty, arm and hand limitations and challenges with daily activities. Rehabilitation starts when the person is medically stable and the treating stroke team considers activity safe.",
+      "The programme is individualised and may include repeated, task-specific practice of transfers, standing, walking, reaching and daily activities, alongside strength, balance and mobility work. Goals and intensity are adjusted to fatigue, cognition, medical status and functional ability.",
     ],
     symptoms: [
       "Weakness on one side",
@@ -622,11 +623,11 @@ export const conditions: Condition[] = [
       "Previous stroke or heart disease",
     ],
     whenToSee: [
-      "As soon as medically stable",
-      "Difficulty moving or walking",
-      "Balance problems",
-      "Loss of independence",
-      "Muscle stiffness",
+      "Ask the stroke team when mobilisation and rehabilitation are medically appropriate",
+      "New or persistent difficulty with transfers, standing or walking after discharge",
+      "Reduced arm, hand or leg function affecting daily tasks",
+      "Falls, near-falls or difficulty maintaining balance",
+      "Changes in tone, stiffness, pain or fatigue that limit function",
     ],
     howWeTreat: [
       "Detailed neurological assessment",
@@ -636,15 +637,15 @@ export const conditions: Condition[] = [
       "Independence and daily-activity training",
     ],
     recovery:
-      "Recovery is gradual and individual; consistent rehabilitation over months achieves the greatest gains.",
+      "Stroke recovery varies with lesion characteristics, initial severity, medical complications, cognition, mood, support and rehabilitation opportunities. Improvement can continue beyond the early recovery period, but no fixed timeline or outcome can be promised. Progress should be measured against meaningful goals such as transfers, walking, arm use, balance and daily independence.",
     faqs: [
       {
-        q: "When should stroke rehab start?",
-        a: "As early as it is safe — early rehabilitation improves recovery.",
+        q: "When should physiotherapy start after a stroke?",
+        a: "The stroke team determines when mobilisation and rehabilitation are safe. Starting too early or with excessive intensity is not automatically better; timing and dose depend on medical stability and the person's condition.",
       },
       {
-        q: "Can it be done at home?",
-        a: "Yes, we provide home-based neuro rehabilitation for patients who cannot travel.",
+        q: "Can stroke rehabilitation be provided at home?",
+        a: "Home-based rehabilitation may be appropriate after an assessment of medical stability, mobility, transfer safety, home environment and available support. The plan should match the person's goals and level of assistance required.",
       },
     ],
     relatedServices: ["stroke-rehabilitation", "home-physiotherapy", "exercise-therapy"],
@@ -656,10 +657,10 @@ export const conditions: Condition[] = [
     icon: "⚡",
     metaTitle: "Cervical Radiculopathy Treatment in Multan | PainFix",
     metaDescription:
-      "Cervical radiculopathy treatment in Multan. Relieve pinched-nerve pain radiating from the neck into the arm with expert physiotherapy at PainFix.",
+      "Cervical radiculopathy and gardan ki nas ke dard ka assessment in Multan. Learn about arm pain, tingling, weakness and when medical review is needed at PainFix.",
     intro: [
-      "Cervical radiculopathy occurs when a nerve in the neck is compressed or irritated, causing pain, numbness or weakness that radiates into the shoulder, arm or hand.",
-      "Physiotherapy relieves nerve pressure, reduces symptoms and restores neck and arm function.",
+      "Cervical radiculopathy describes symptoms caused by irritation or dysfunction of a cervical nerve root. It can produce neck-related pain, tingling, altered sensation or weakness into the shoulder, arm or hand; shoulder and peripheral-nerve disorders can mimic it.",
+      "Assessment considers symptom distribution, myotomal strength, sensation, reflexes and signs of possible spinal-cord involvement. Physiotherapy may support movement and function, but progressive neurological deficit requires prompt medical review.",
     ],
     symptoms: [
       "Pain radiating into the arm",
@@ -690,22 +691,22 @@ export const conditions: Condition[] = [
       "Worsening neurological signs",
     ],
     howWeTreat: [
-      "Assessment to identify the affected nerve",
-      "Manual therapy to reduce compression",
-      "Nerve mobility exercises",
-      "Postural correction and strengthening",
-      "Pain-relief modalities",
+      "Neurological and musculoskeletal assessment, including myotomes, dermatomes and reflexes when indicated",
+      "Manual therapy only when appropriate, as an adjunct to active care",
+      "Graded cervical and upper-limb movement based on symptom response",
+      "Progressive neck, scapular and upper-limb strengthening",
+      "Education on activity modification and signs that require medical review",
     ],
     recovery:
-      "Most cases improve with physiotherapy over several weeks, avoiding the need for surgery.",
+      "Recovery depends on the cause, severity, duration and presence of neurological deficit. Some cases improve with conservative care, while persistent or progressive weakness needs medical assessment. Physiotherapy cannot guarantee avoidance of surgery; progress is reviewed through pain, sensation, strength, reflex findings when indicated and daily function.",
     faqs: [
       {
-        q: "Is surgery necessary?",
-        a: "Most patients recover well with physiotherapy without needing surgery.",
+        q: "Does cervical radiculopathy always require surgery?",
+        a: "No. Many people are initially managed non-operatively, but the decision depends on symptoms, neurological findings, imaging when indicated and response to care. Progressive weakness, signs of spinal-cord involvement or severe persistent symptoms require medical or specialist review.",
       },
       {
-        q: "Why does my arm feel numb?",
-        a: "Nerve irritation in the neck can refer symptoms into the arm; treatment relieves the pressure.",
+        q: "Why can a neck problem cause arm tingling or numbness?",
+        a: "A cervical nerve root contributes sensation and motor function to parts of the arm and hand. Irritation can therefore cause radiating pain, tingling, numbness or weakness. A clinical examination helps distinguish this from shoulder or peripheral-nerve conditions.",
       },
     ],
     relatedServices: ["manual-therapy", "posture-ergonomic-assessment", "pain-management"],
