@@ -20,7 +20,7 @@ const featuredConditions: FeaturedCondition[] = [
     conditionSlug: "back-pain",
     title: "Kamar Dard (Back Pain)",
     description:
-      "Kamar dard, lower-back stiffness aur jhukne, uthne ya chalne mein takleef ke liye assessment-led physiotherapy.",
+      "Kamar dard, lower-back stiffness aur Multan mein movement-related limitations ke liye assessment-led physiotherapy.",
     action: "Back pain treatment in Multan",
   },
   {
@@ -78,9 +78,7 @@ export function Conditions() {
             </h2>
             <p className="mt-4 max-w-3xl text-sm leading-6 text-muted-foreground sm:text-base">
               Multan mein kamar dard, gardan dard, sciatica, slip disc, ghutnon ke dard aur falij
-              ke baad rehabilitation ke liye PainFix mein assessment-led physiotherapy. Apni
-              condition select karein aur symptoms, treatment options aur warning signs ke bare
-              mein parhein.
+              ke baad rehabilitation ke liye PainFix mein assessment-led physiotherapy. Apni condition select karein aur symptoms, treatment options aur warning signs ke bare mein parhein. Frozen shoulder aur shoulder pain ke guides bhi available hain.
             </p>
           </div>
           <Link
