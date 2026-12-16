@@ -51,13 +51,13 @@ export const services: Service[] = [
     title: "Manual Therapy",
     shortTitle: "Manual Therapy",
     icon: Hand,
-    tagline: "Hands-on techniques to restore movement and relieve pain",
+    tagline: "Hands-on care to support comfortable movement as part of rehabilitation",
     metaTitle: "Manual Therapy in Multan | Hands-On Physiotherapy — PainFix",
     metaDescription:
       "Manual therapy in Multan for joint stiffness, restricted movement and pain. Care may include joint mobilisation and soft-tissue techniques at PainFix.",
     overview: [
-      "Manual therapy is a specialised, hands-on approach to assessing and treating pain and stiffness in the muscles, joints and soft tissues. Our physiotherapists use skilled techniques to reduce pain, improve range of motion and restore natural movement.",
-      "Every session begins with a detailed assessment so treatment is precisely targeted to the source of your problem — not just the symptoms. Manual therapy is often combined with exercise and education for lasting results.",
+      "Manual therapy uses hands-on techniques such as joint mobilisation and soft-tissue techniques to address pain, stiffness or movement restriction when the assessment indicates they may help. Effects vary, and treatment is selected according to the person's presentation, preferences and response.",
+      "Assessment considers symptoms, movement, relevant medical history and functional goals. Manual therapy may be used as a short-term adjunct to support movement or comfort, alongside education and progressive exercise; it is not a stand-alone solution or a guaranteed route to lasting relief.",
     ],
     conditionsTreated: [
       "Neck and back pain",
@@ -68,11 +68,11 @@ export const services: Service[] = [
       "Headaches of cervical origin",
     ],
     benefits: [
-      "Immediate reduction in pain and stiffness",
-      "Improved joint mobility and flexibility",
-      "Better posture and movement patterns",
-      "Faster recovery from injury",
-      "Drug-free, non-invasive pain relief",
+      "Possible short-term change in pain or movement for some presentations",
+      "Support for comfortable movement when clinically appropriate",
+      "A hands-on option within a broader rehabilitation plan",
+      "Individualised treatment based on assessment and response",
+      "Non-invasive techniques, with suitability and precautions checked first",
     ],
     process: [
       {
@@ -97,15 +97,15 @@ export const services: Service[] = [
     faqs: [
       {
         q: "Is manual therapy painful?",
-        a: "Techniques are gentle and adjusted to your comfort. Mild soreness afterwards is normal and settles quickly.",
+        a: "The sensation depends on the technique and your presentation. Treatment should be discussed and adjusted to your comfort; tell your physiotherapist if symptoms increase or you feel unwell.",
       },
       {
         q: "How many sessions will I need?",
-        a: "Most patients notice improvement within 3–6 sessions, though this depends on your condition and goals.",
+        a: "There is no reliable fixed session count. The number and frequency of visits depend on the condition, goals, response to treatment and the role of active rehabilitation. Progress is reviewed rather than promised in advance.",
       },
       {
         q: "Can it be combined with exercise?",
-        a: "Yes — manual therapy works best alongside a personalized exercise programme for long-term results.",
+        a: "It may be combined with an individual exercise programme when appropriate. Exercise, education and self-management remain important parts of care.",
       },
     ],
     related: ["exercise-therapy", "pain-management", "post-surgical-rehabilitation"],
@@ -222,11 +222,11 @@ export const services: Service[] = [
       "Slow-healing injuries",
     ],
     benefits: [
-      "Effective, drug-free pain relief",
-      "Reduced inflammation and swelling",
-      "Faster tissue healing",
-      "Improved muscle activation",
-      "Comfortable and non-invasive",
+      "TENS may provide short-term pain modulation for some people",
+      "Electrical stimulation may assist muscle activation in selected cases",
+      "Effects depend on the modality, condition and individual response",
+      "Used as an adjunct when it supports a defined rehabilitation goal",
+      "Suitability and precautions are checked before treatment",
     ],
     process: [
       {
@@ -255,15 +255,15 @@ export const services: Service[] = [
     faqs: [
       {
         q: "Does electrotherapy hurt?",
-        a: "No. You feel a mild tingling or warmth, and intensity is always kept comfortable.",
+        a: "Sensation varies by modality and setting. TENS commonly produces a tingling sensation; ultrasound and muscle stimulation feel different. Tell the clinician if treatment is painful, uncomfortable or causes unexpected symptoms.",
       },
       {
         q: "Is it safe?",
-        a: "Yes, when applied by trained physiotherapists after screening for contraindications.",
+        a: "Safety depends on the modality, body region, equipment settings and individual health factors. A physiotherapist should screen for relevant precautions and explain the expected sensation and limitations.",
       },
       {
         q: "Will it cure my problem alone?",
-        a: "It works best as part of a complete plan that includes exercise and manual therapy.",
+        a: "It is not a cure on its own. When appropriate, it may be used alongside exercise, education and other care selected for your condition.",
       },
     ],
     related: ["pain-management", "manual-therapy", "sports-rehabilitation"],
@@ -408,7 +408,7 @@ export const services: Service[] = [
     metaDescription:
       "Post-surgical rehabilitation in Multan after orthopaedic surgery. Restore strength, mobility and daily function with physiotherapy at PainFix.",
     overview: [
-      "Post-surgical rehabilitation is essential to regain strength, movement and function after an operation. A structured programme helps you heal safely, avoid complications and return to your normal life sooner.",
+      "Post-surgical rehabilitation can help restore movement, strength and function after an operation. Timing and progression depend on the procedure, tissue healing, medical status and the surgeon's precautions; rehabilitation cannot guarantee prevention of complications or a faster return to normal activities.",
       "We work in stages — protecting the healing tissue, restoring range of motion, and progressively rebuilding strength — always guided by your surgeon's protocol and your progress.",
     ],
     conditionsTreated: [
@@ -420,11 +420,11 @@ export const services: Service[] = [
       "Tendon repair recovery",
     ],
     benefits: [
-      "Faster, safer recovery",
-      "Reduced pain and swelling",
-      "Restored range of motion",
-      "Rebuilt strength and function",
-      "Lower risk of complications",
+      "Progressive restoration of movement within surgical precautions",
+      "Support with pain and swelling management where appropriate",
+      "Gradual rebuilding of strength and functional capacity",
+      "Task-specific preparation for daily activities",
+      "Monitoring for concerns that need surgical or medical review",
     ],
     process: [
       {
@@ -452,7 +452,7 @@ export const services: Service[] = [
     faqs: [
       {
         q: "When should I start rehab after surgery?",
-        a: "Often within days, following your surgeon's guidance. Early, safe movement improves outcomes.",
+        a: "Timing varies by operation and the person's medical status. Start only when the treating team says mobilisation is appropriate, and follow the surgeon's protocol and weight-bearing or movement precautions.",
       },
       {
         q: "Do you follow my surgeon's protocol?",
@@ -475,8 +475,8 @@ export const services: Service[] = [
     metaDescription:
       "Stroke rehabilitation in Multan. Specialised neuro-physiotherapy to restore movement, balance and independence after stroke. Clinic and home visits at PainFix.",
     overview: [
-      "Stroke rehabilitation helps patients regain movement, balance, coordination and independence after a stroke. Early, consistent and specialised physiotherapy is key to maximising recovery.",
-      "Our neuro-focused programmes retrain the brain and body through repetitive, task-specific practice, strengthening and balance work — available both in clinic and at home.",
+      "Stroke rehabilitation addresses movement, balance, coordination and daily function after stroke. It begins when the person is medically stable and the stroke team considers mobilisation safe. Timing, intensity and goals are individualised.",
+      "Rehabilitation may include repeated, task-specific practice, strengthening, balance and mobility training. The programme is adjusted for medical status, fatigue, cognition, communication, goals and the level of assistance required; clinic or home suitability is assessed individually.",
     ],
     conditionsTreated: [
       "Weakness on one side (hemiplegia)",
@@ -520,7 +520,7 @@ export const services: Service[] = [
     faqs: [
       {
         q: "When should stroke rehab begin?",
-        a: "As early as it is medically safe. Early rehabilitation leads to better recovery.",
+        a: "The stroke team determines when rehabilitation is safe and what intensity is appropriate. Very early or excessive mobilisation is not automatically better; timing and dose depend on the person's condition.",
       },
       {
         q: "Can rehab be done at home?",
@@ -528,7 +528,7 @@ export const services: Service[] = [
       },
       {
         q: "How long does recovery take?",
-        a: "Recovery is gradual and individual; consistent therapy over months gives the best results.",
+        a: "Recovery varies with stroke severity, lesion characteristics, complications, cognition, mood, support and rehabilitation opportunities. Improvement may continue over time, but no fixed timeline or outcome can be promised.",
       },
     ],
     related: ["home-physiotherapy", "exercise-therapy", "manual-therapy"],
@@ -543,7 +543,7 @@ export const services: Service[] = [
     metaDescription:
       "Physiotherapy-led pain management in Multan for acute and persistent pain, focused on function, movement and individual goals at PainFix.",
     overview: [
-      "Our pain management approach treats the root cause of your pain, not just the symptoms. We combine manual therapy, exercise, electrotherapy and education to provide lasting, drug-free relief.",
+      "Pain management begins with assessment of the person's symptoms, function, health history and possible contributing factors. Care may combine education, graded activity, exercise and selected adjuncts such as manual therapy or electrotherapy when appropriate; no single approach guarantees lasting relief.",
       "Whether your pain is recent or long-standing, we build a personalized plan that helps you move better, feel better and return to the activities you enjoy.",
     ],
     conditionsTreated: [
@@ -580,7 +580,7 @@ export const services: Service[] = [
     faqs: [
       {
         q: "Can physiotherapy really reduce chronic pain?",
-        a: "Yes — evidence shows active, personalized physiotherapy is highly effective for chronic pain.",
+        a: "Physiotherapy can help some people with persistent pain improve function, activity tolerance and self-management. Response varies, and the plan should be tailored to the person's presentation and reviewed over time.",
       },
       {
         q: "Will I become dependent on treatment?",
@@ -603,8 +603,8 @@ export const services: Service[] = [
     metaDescription:
       "Posture and ergonomic assessment in Multan. Identify and correct posture and workplace habits that cause pain. Practical, personalized advice at PainFix.",
     overview: [
-      "Poor posture and workstation setup are among the most common causes of neck, back and shoulder pain. Our posture and ergonomic assessment identifies the habits and positions driving your discomfort.",
-      "You receive practical, personalized recommendations — from workstation adjustments to targeted exercises — to reduce strain and prevent recurring pain.",
+      "Workstation setup and sustained positions can influence comfort for some people, but posture alone does not explain most neck, back or shoulder pain. An ergonomic assessment reviews work demands, symptom behaviour and practical adjustments that may improve comfort and task tolerance.",
+      "You receive practical recommendations such as workstation adjustments, movement breaks and exercises where indicated. These may help manage symptoms and work demands, but cannot guarantee prevention of future pain.",
     ],
     conditionsTreated: [
       "Neck and shoulder pain",
@@ -644,7 +644,7 @@ export const services: Service[] = [
       },
       {
         q: "Can better posture really reduce pain?",
-        a: "Yes — correcting posture and workstation habits significantly reduces strain and pain.",
+        a: "Adjusting a workstation or varying positions may improve comfort for some people. There is no single ideal posture, and changes should be based on the person's symptoms, tasks and preferences.",
       },
       {
         q: "Do you assess home offices?",
