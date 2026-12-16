@@ -108,10 +108,26 @@ const conditionPageHeadings: Record<string, string> = {
 };
 
 const blocks = [
-  { key: "symptoms", title: (condition: string) => `Symptoms of ${condition}`, icon: AlertCircle },
-  { key: "causes", title: (condition: string) => `Possible causes of ${condition}`, icon: Activity },
-  { key: "riskFactors", title: (condition: string) => `Factors that may contribute to ${condition}`, icon: ShieldAlert },
-  { key: "whenToSee", title: (condition: string) => `When to seek assessment for ${condition}`, icon: Stethoscope },
+  {
+    key: "symptoms",
+    title: (condition: string) => `Symptoms of ${condition}`,
+    icon: AlertCircle,
+  },
+  {
+    key: "causes",
+    title: (condition: string) => `Possible causes of ${condition}`,
+    icon: Activity,
+  },
+  {
+    key: "riskFactors",
+    title: (condition: string) => `Factors that may contribute to ${condition}`,
+    icon: ShieldAlert,
+  },
+  {
+    key: "whenToSee",
+    title: (condition: string) => `When to seek assessment for ${condition}`,
+    icon: Stethoscope,
+  },
   {
     key: "howWeTreat",
     title: (condition: string) => `Physiotherapy treatment for ${condition} in Multan`,
