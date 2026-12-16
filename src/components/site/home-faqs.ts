@@ -12,8 +12,20 @@ export const homeFaqs = [
     a: "Yes. PainFix provides home physiotherapy visits in Multan. Coverage and clinician availability are confirmed before an appointment is accepted.",
   },
   {
-    q: "How do I choose the best physiotherapist in Multan?",
+    q: "How do I choose a good physiotherapist?",
     a: "Check the physiotherapist's published qualification, relevant clinical experience and area of practice. Ask whether the first visit includes a proper history and movement assessment, and whether treatment goals and options will be explained before care begins. PainFix publishes its DPT clinicians' profiles and areas of practice; contact the clinic to discuss which clinician's scope best matches your needs and confirm appointment availability.",
+  },
+  {
+    q: "How much does a physiotherapy session cost at PainFix?",
+    a: "The in-clinic appointment fee is PKR 2,000. A home visit is PKR 2,500, including one treatment session and travel, and a video consultation is PKR 1,000. Fees are based on appointment type, not a separate hourly tariff. Initial assessments typically take 45–60 minutes; follow-up sessions usually last 30–45 minutes depending on clinical needs. The team confirms availability before an appointment is accepted.",
+  },
+  {
+    q: "How much does a one-hour physiotherapy session cost?",
+    a: "PainFix does not list a separate hourly rate. The in-clinic appointment fee is PKR 2,000. Initial assessments typically take 45–60 minutes, while follow-up sessions usually last 30–45 minutes. Home visits are PKR 2,500, including one treatment session and travel, and video consultations are PKR 1,000. Confirm the appointment type and availability with the clinic before booking.",
+  },
+  {
+    q: "Is physiotherapy good for pain?",
+    a: "Physiotherapy can help many musculoskeletal conditions by improving movement, strength, activity tolerance and function. The appropriate plan depends on the cause of symptoms and an individual assessment. Care may combine education, exercise and selected hands-on treatment, with progress reviewed and the plan adjusted when needed. Severe, unexplained or rapidly worsening symptoms, new or progressive weakness, or other warning signs need medical assessment rather than relying on physiotherapy alone.",
   },
   {
     q: "How do I request an appointment?",
