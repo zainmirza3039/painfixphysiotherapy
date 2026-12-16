@@ -35,7 +35,7 @@ test("electrotherapy page distinguishes modalities and avoids healing guarantees
   assert.match(text, /modality/);
   assert.doesNotMatch(text, /faster tissue healing/);
   assert.doesNotMatch(text, /reduced inflammation and swelling/);
-  assert.doesNotMatch(text, /cure on its own/);
+  assert.match(text, /not a cure on its own/);
 });
 
 test("stroke rehabilitation page avoids blanket early-intensity and outcome claims", () => {
