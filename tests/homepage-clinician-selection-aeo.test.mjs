@@ -7,7 +7,7 @@ const read = (path) => readFile(new URL(path, repo), "utf8");
 
 test("homepage answers how to choose a physiotherapist with verifiable decision criteria", async () => {
   const faqs = await read("src/components/site/home-faqs.ts");
-  assert.match(faqs, /How do I choose a good physiotherapist\\?/);
+  assert.match(faqs, /How do I choose a good physiotherapist\?/);
   assert.match(faqs, /published qualification/);
   assert.match(faqs, /relevant clinical experience/);
   assert.match(faqs, /history and movement assessment/);
