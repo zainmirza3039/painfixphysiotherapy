@@ -1050,7 +1050,8 @@ export const conditions: Condition[] = [
   {
     slug: "bells-palsy",
     title: "Bell's Palsy",
-    summary: "Facial rehabilitation guidance following medical assessment for one-sided facial weakness.",
+    summary:
+      "Facial rehabilitation guidance following medical assessment for one-sided facial weakness.",
     icon: "🧠",
     metaTitle: "Bell's Palsy Physiotherapy in Multan | PainFix",
     metaDescription:
@@ -1117,7 +1118,7 @@ export const conditions: Condition[] = [
       },
     ],
     relatedServices: ["stroke-rehabilitation", "exercise-therapy", "home-physiotherapy"],
-  }
+  },
 ];
 
 export const conditionMap = Object.fromEntries(conditions.map((c) => [c.slug, c]));
