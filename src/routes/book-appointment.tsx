@@ -25,7 +25,7 @@ export const Route = createFileRoute("/book-appointment")({
     const clinician = loaderData?.clinician ? toClinicianView(loaderData.clinician) : null;
     const serviceTitles: Record<BookingService, string> = {
       clinic: "Book a Clinic Physiotherapy Appointment in Multan | PainFix",
-      home_visit: "Request Home Physiotherapy at Home in Multan | PainFix",
+      home_visit: "Request a Home Physiotherapy Visit in Multan | PainFix",
       online: "Book an Online Physiotherapy Consultation | PainFix",
     };
     const title = clinician
