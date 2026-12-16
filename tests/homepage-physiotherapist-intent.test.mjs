@@ -68,14 +68,14 @@ test("homepage gives home physiotherapy in Multan clear secondary service intent
   assert.match(faqs, /home physiotherapy visits in Multan/i);
 });
 
-test("home-visit metadata remains stable pending query-level evidence", async () => {
+test("home-visit metadata retains its primary title while covering the home-visit query variant", async () => {
   const homeVisit = await read("src/routes/home-visit.tsx");
   const translations = await read("src/i18n/translations.ts");
   const ownership = await read("docs/seo/keyword-to-url-ownership-plan-2026-11.md");
   const audit = await read("docs/seo/competitor-home-physiotherapy-multan-2026-12-02.md");
 
   assert.match(homeVisit, /const TITLE = "Home Physiotherapy in Multan [|] PainFix Clinic"/);
-  assert.match(homeVisit, /Home physiotherapy in Multan for PKR 2,500/);
+  assert.match(homeVisit, /Home visit physiotherapy in Multan for PKR 2,500/);
   assert.match(homeVisit, /label: "Home Physiotherapy in Multan"/);
   assert.match(translations, /title: "Home Physiotherapy in Multan"/);
   assert.match(translations, /title: "ملتان میں گھر پر فزیوتھراپی"/);
