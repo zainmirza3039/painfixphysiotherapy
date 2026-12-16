@@ -85,7 +85,7 @@ test("homepage service and condition discovery cards share the editorial visual 
     assert.match(source, /home-discovery__media/);
     assert.match(source, /home-discovery__title/);
     assert.match(source, /home-discovery__description/);
-    assert.match(source, /grid-cols-2[\\s\\S]*lg:grid-cols-3/);
+    assert.match(source, /grid-cols-2[\s\S]*lg:grid-cols-3/);
     assert.doesNotMatch(source, /HomeCardCarousel|painfix-card-slider/);
   }
   assert.match(styles, /\.painfix-home \.home-discovery__card/);
