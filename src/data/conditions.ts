@@ -973,7 +973,151 @@ export const conditions: Condition[] = [
       "pain-management",
       "posture-ergonomic-assessment",
     ],
+  },,
+  {
+    slug: "tennis-elbow",
+    title: "Tennis Elbow (Lateral Elbow Pain)",
+    summary: "Assessment and progressive rehabilitation for pain on the outer side of the elbow.",
+    icon: "💪",
+    metaTitle: "Tennis Elbow Treatment in Multan | PainFix Physiotherapy",
+    metaDescription:
+      "Tennis elbow physiotherapy in Multan for outer-elbow pain, gripping difficulty and loading intolerance. Assessment-led rehabilitation at PainFix.",
+    intro: [
+      "Tennis elbow, commonly called lateral elbow tendinopathy, is associated with pain around the outer elbow that is often aggravated by gripping, lifting or repeated wrist use. It can occur without playing tennis and is not always caused by a single tendon injury.",
+      "Assessment considers symptom location, grip and wrist-loading tolerance, work or sport demands, neck and nerve contributions, and other possible causes of elbow pain. Physiotherapy focuses on graded loading and return to useful activity.",
+    ],
+    symptoms: [
+      "Pain or tenderness around the outer elbow",
+      "Discomfort when gripping, lifting a kettle or carrying a bag",
+      "Pain with resisted wrist extension or repeated forearm use",
+      "Reduced tolerance for work, sport or household tasks",
+      "Occasional pain extending into the forearm",
+    ],
+    causes: [
+      "Repeated or increased loading of the wrist extensor muscle-tendon unit",
+      "Sudden increase in gripping, lifting or repetitive work",
+      "Insufficient recovery between demanding tasks",
+      "A combination of occupational, sporting and individual factors",
+      "Other elbow, cervical or peripheral-nerve conditions that can mimic lateral elbow tendinopathy",
+    ],
+    riskFactors: [
+      "Repetitive gripping or lifting at work",
+      "Sudden increase in racquet, gym or manual-work activity",
+      "Prolonged or high-volume wrist and forearm loading",
+      "Previous episodes of elbow pain",
+      "Limited opportunity to vary tasks or recover between loads",
+    ],
+    whenToSee: [
+      "Pain that persists, recurs or limits gripping, lifting, work or sport",
+      "Marked loss of elbow movement or function",
+      "New numbness, tingling or progressive weakness in the arm or hand",
+      "Significant swelling, redness, warmth or fever around the elbow",
+      "Urgent medical assessment after major trauma, visible deformity or inability to use the arm",
+    ],
+    howWeTreat: [
+      "Assessment of elbow movement, grip tolerance, resisted wrist loading and relevant neck or nerve signs",
+      "Education and temporary modification of aggravating loads without unnecessary prolonged rest",
+      "Progressive wrist-extensor and forearm strengthening, adjusted to irritability and capacity",
+      "Manual therapy as an optional short-term adjunct when appropriate, not a stand-alone tendon treatment",
+      "Graded return to gripping, lifting, work and sport with progress reviewed against functional goals",
+    ],
+    recovery:
+      "Recovery varies with symptom duration, loading demands, general health and the person's response to progressive rehabilitation. Improvement is usually judged by better grip and task tolerance over time; no fixed session count or recovery date can be guaranteed.",
+    faqs: [
+      {
+        q: "Do I need to play tennis to develop tennis elbow?",
+        a: "No. The name is misleading. It can affect people whose work, hobbies or daily activities involve repeated gripping, lifting or wrist loading.",
+      },
+      {
+        q: "Should I completely rest my arm?",
+        a: "Usually not for a prolonged period. Reducing the most provocative loads and gradually rebuilding capacity is generally more useful than complete inactivity. The starting load should match your symptoms and function.",
+      },
+      {
+        q: "Which exercises help tennis elbow?",
+        a: "Progressive wrist-extensor loading is commonly used, with the type and dose adjusted to irritability and capacity. Grip and functional loading are added as tolerated; no single exercise suits everyone.",
+      },
+      {
+        q: "Can manual therapy cure tennis elbow?",
+        a: "Manual therapy may be considered as a short-term adjunct for selected people, but it is not a guaranteed cure. Education, load management and progressive exercise are central parts of rehabilitation.",
+      },
+      {
+        q: "Could outer-elbow pain come from the neck or a nerve?",
+        a: "Yes. Cervical or peripheral-nerve conditions can sometimes produce similar symptoms. Assessment should consider the full symptom pattern rather than relying on one elbow test.",
+      },
+    ],
+    relatedServices: ["manual-therapy", "exercise-therapy", "pain-management"],
   },
+  {
+    slug: "bells-palsy",
+    title: "Bell's Palsy",
+    summary: "Facial rehabilitation guidance following medical assessment for one-sided facial weakness.",
+    icon: "🧠",
+    metaTitle: "Bell's Palsy Physiotherapy in Multan | PainFix",
+    metaDescription:
+      "Bell's palsy rehabilitation in Multan. Learn about facial weakness, urgent medical assessment, eye care and individualised facial rehabilitation at PainFix.",
+    intro: [
+      "Bell's palsy is a diagnosis of acute peripheral facial nerve weakness that affects one side of the face. New facial weakness must not automatically be assumed to be Bell's palsy because a stroke and other medical conditions can cause facial asymmetry.",
+      "A clinician should assess new facial weakness promptly. Physiotherapy is considered after medical assessment and diagnosis, with facial rehabilitation tailored to the pattern of weakness, movement control, eye symptoms and stage of recovery.",
+    ],
+    symptoms: [
+      "Weakness or reduced movement on one side of the face",
+      "Difficulty closing one eye or raising an eyebrow",
+      "Reduced movement around the mouth or difficulty retaining liquids",
+      "Changes in taste or sensitivity to sound in some people",
+      "Eye dryness, watering or irritation when eyelid closure is affected",
+    ],
+    causes: [
+      "Inflammation or dysfunction of the facial nerve",
+      "A presumed viral-associated process in many cases, although the exact cause is not always established",
+      "Other neurological or medical conditions that can resemble Bell's palsy and must be considered during diagnosis",
+    ],
+    riskFactors: [
+      "Diabetes",
+      "Pregnancy, particularly later pregnancy or the early post-partum period",
+      "Recent viral illness in some cases",
+      "Other individual health factors assessed by the treating clinician",
+    ],
+    whenToSee: [
+      "Seek emergency medical help immediately for sudden facial weakness, especially with arm or leg weakness, speech difficulty, confusion, vision loss, severe imbalance or a sudden severe headache; these may be signs of stroke.",
+      "Arrange urgent same-day medical assessment for new facial weakness even if it appears isolated, so the diagnosis and time-sensitive treatment options can be considered.",
+      "Seek prompt eye-care advice if the affected eye does not close fully, becomes painful, red, very dry or develops blurred vision.",
+      "Arrange review if facial movement worsens, new neurological symptoms appear, or recovery is not progressing as expected.",
+    ],
+    howWeTreat: [
+      "Review of the medical diagnosis, onset, facial movement pattern, eye protection needs and relevant symptoms before starting rehabilitation",
+      "Education on eye protection and adherence to medical advice; eye symptoms require appropriate medical or eye-care review",
+      "Individualised facial movement retraining with gentle, accurate movements and feedback when indicated",
+      "Avoidance of forceful repetitive facial exercises or unsupervised electrical stimulation as routine treatment",
+      "Monitoring of facial symmetry, movement control, eye closure and functional tasks such as speaking and eating",
+    ],
+    recovery:
+      "Many people improve, but the degree and timing of recovery vary. Prognosis depends on factors such as initial severity, eye involvement and associated symptoms. Some people experience residual weakness or involuntary linked movements; no fixed recovery timeline or complete recovery can be promised.",
+    urgentWarning:
+      "Sudden facial weakness can be a stroke. If it is accompanied by arm or leg weakness, speech or vision changes, severe imbalance, confusion or a sudden severe headache, seek emergency medical help immediately. Do not wait for a physiotherapy appointment.",
+    faqs: [
+      {
+        q: "Is every case of facial paralysis Bell's palsy?",
+        a: "No. Stroke and other neurological or medical conditions can cause facial weakness. New facial weakness needs prompt medical assessment; sudden symptoms with other stroke signs require emergency help.",
+      },
+      {
+        q: "When should physiotherapy start for Bell's palsy?",
+        a: "First obtain prompt medical assessment and follow the treating clinician's advice. Facial rehabilitation is selected according to the diagnosis, severity, movement pattern and stage of recovery rather than a fixed start date.",
+      },
+      {
+        q: "What if I cannot close my eye?",
+        a: "An eye that does not close fully can be at risk of dryness and injury. Seek prompt medical or eye-care advice about appropriate protection, and obtain urgent review for pain, redness or blurred vision.",
+      },
+      {
+        q: "Do facial exercises or electrical stimulation guarantee recovery?",
+        a: "No. There is no guaranteed exercise or electrical-stimulation protocol. Rehabilitation should be individualised, avoid forceful overtraining and be guided by facial movement control and clinical assessment.",
+      },
+      {
+        q: "How long does Bell's palsy take to recover?",
+        a: "Recovery varies. Some people improve over weeks to months, while others have persistent weakness or synkinesis. Your treating clinician can review progress and discuss the individual prognosis.",
+      },
+    ],
+    relatedServices: ["stroke-rehabilitation", "exercise-therapy", "home-physiotherapy"],
+  }
 ];
 
 export const conditionMap = Object.fromEntries(conditions.map((c) => [c.slug, c]));
