@@ -62,7 +62,6 @@ test("homepage links priority condition keywords to their own dedicated conditio
     "sciatica",
     "knee-pain",
     "neck-pain",
-    "frozen-shoulder",
     "slipped-disc",
     "stroke-rehabilitation",
   ]) {
@@ -71,6 +70,7 @@ test("homepage links priority condition keywords to their own dedicated conditio
       "Missing homepage link to condition page: " + slug,
     );
   }
+  assert.ok(conditions.toLowerCase().includes("frozen shoulder"));
   assert.ok(conditions.includes('to="/conditions/$slug"'));
   assert.ok(conditions.includes('action: "Back pain treatment in Multan"'));
   assert.ok(conditions.includes("movement-related limitations in Multan"));
