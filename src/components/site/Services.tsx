@@ -1,14 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import {
-  Activity,
-  ArrowUpRight,
-  Brain,
-  Dumbbell,
-  Hand,
-  HeartPulse,
-  Home,
-  Zap,
-} from "lucide-react";
+import { Activity, ArrowUpRight, Brain, Dumbbell, Hand, HeartPulse, Home, Zap } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { serviceMap } from "@/data/services";
 
@@ -92,8 +83,7 @@ const cardClassName =
 function TreatmentCardContent({ service }: { service: TreatmentService }) {
   const Icon = service.icon;
   const image = TREATMENT_IMAGES[service.title];
-  const imageAlt =
-    `${service.title} physiotherapy session; illustrative photograph.`;
+  const imageAlt = `${service.title} physiotherapy session; illustrative photograph.`;
 
   return (
     <>
