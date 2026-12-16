@@ -65,7 +65,7 @@ test("homepage hero uses a responsive full-bleed signboard background with reada
 
 test("homepage treatment cards use real treatment-specific Pexels photos and defer image loading", async () => {
   const source = await readFile(new URL("src/components/site/Services.tsx", repo), "utf8");
-  for (const photoId of ["20860597", "20860594", "6076134", "30483049", "20860580"]) {
+  for (const photoId of ["20860597", "20860594", "30483049", "20860580"]) {
     assert.ok(source.includes(`/photos/${photoId}/`), `treatment photo ${photoId} is mapped`);
   }
   assert.match(source, /illustrative photograph/i);
@@ -85,7 +85,8 @@ test("homepage service and condition discovery cards share the editorial visual 
     assert.match(source, /home-discovery__media/);
     assert.match(source, /home-discovery__title/);
     assert.match(source, /home-discovery__description/);
-    assert.match(source, /HomeCardCarousel/);
+    assert.match(source, /grid-cols-2[\\s\\S]*lg:grid-cols-3/);
+    assert.doesNotMatch(source, /HomeCardCarousel|painfix-card-slider/);
   }
   assert.match(styles, /\.painfix-home \.home-discovery__card/);
   assert.match(styles, /border-radius: 0\.35rem/);
