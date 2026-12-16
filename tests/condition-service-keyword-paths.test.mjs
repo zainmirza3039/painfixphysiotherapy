@@ -49,7 +49,7 @@ test("sciatica page avoids claiming manual therapy physically reduces nerve comp
   assert.ok(!conditions.includes("Manual therapy to reduce nerve compression"));
   assert.ok(
     conditions.includes(
-      "Appropriate manual techniques, when indicated, to support symptom relief and movement tolerance",
+      "Manual therapy, if indicated, as an adjunct rather than a stand-alone treatment",
     ),
   );
   assert.ok(
