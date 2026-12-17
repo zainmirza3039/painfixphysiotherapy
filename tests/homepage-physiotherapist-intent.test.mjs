@@ -9,10 +9,7 @@ test("homepage owns the primary physiotherapist in Multan search intent", async 
   const route = await read("src/routes/index.tsx");
   const hero = (await read("src/components/site/Hero.tsx")).replace(/\s+/g, " ");
 
-  assert.match(
-    route,
-    /const TITLE = "Best Physiotherapist in Multan [|] PainFix Clinic"/,
-  );
+  assert.match(route, /const TITLE = "Best Physiotherapist in Multan [|] PainFix Clinic"/);
   assert.ok(hero.includes("home-hero__heading"));
   assert.ok(hero.includes('<span className="home-hero__title-line">Physiotherapist in</span>'));
   assert.ok(hero.includes('<span className="home-hero__accent">Multan</span>'));
