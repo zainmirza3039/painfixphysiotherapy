@@ -82,7 +82,7 @@ const NAV: NavItem[] = [
   { to: "/admin/calculators", label: "Calculators", icon: Calculator, gate: "content" },
   { to: "/admin/media", label: "Media library", icon: FileImage, gate: "content" },
   { to: "/admin/gallery", label: "Website gallery", icon: FileImage, gate: "admin" },
-  { to: "/admin/reports", label: "Reports", icon: BarChart3, gate: "admin" },
+  { to: "/admin/reports", label: "Analysis Report", icon: BarChart3, gate: "admin" },
   { to: "/admin/users", label: "Team & permissions", icon: ShieldCheck, gate: "admin" },
   { to: "/admin/clinicians", label: "Clinician profiles", icon: Stethoscope, gate: "admin" },
   { to: "/admin/internships", label: "Internship programs", icon: BookOpen, gate: "admin" },
@@ -140,13 +140,19 @@ const SECTIONS = [
 function useDarkMode() {
   const [dark, setDark] = useState(false);
   useEffect(() => {
-    const saved = localStorage.getItem("painfix-admin-theme");
-    const next = saved
-      ? saved === "dark"
-      : window.matchMedia("(prefers-color-scheme: dark)").matches;
-    setDark(next);
-    document.documentElement.classList.toggle("dark", next);
-    return () => document.documentElement.classList.remove("dark");
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const applyPreference = () => {
+      const saved = localStorage.getItem("painfix-admin-theme");
+      const next = saved === "dark" ? true : saved === "light" ? false : media.matches;
+      setDark(next);
+      document.documentElement.classList.toggle("dark", next);
+    };
+    applyPreference();
+    media.addEventListener("change", applyPreference);
+    return () => {
+      media.removeEventListener("change", applyPreference);
+      document.documentElement.classList.remove("dark");
+    };
   }, []);
   const toggle = () =>
     setDark((previous) => {
@@ -326,6 +332,15 @@ export function AdminShell({ children }: { children: ReactNode }) {
         ))}
       </nav>
       <div className="admin-sidebar__footer">
+        <button
+          type="button"
+          onClick={toggle}
+          className="admin-sidebar__footer-link admin-sidebar__theme"
+          aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+        >
+          {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          <span>{dark ? "Light appearance" : "Dark appearance"}</span>
+        </button>
         <a href="/" target="_blank" rel="noreferrer" className="admin-sidebar__footer-link">
           <ExternalLink className="h-4 w-4" /> View website{" "}
           <ArrowUpRight className="ml-auto h-3.5 w-3.5" />
@@ -424,19 +439,6 @@ export function AdminShell({ children }: { children: ReactNode }) {
                   {totalNotifications > 0 && <span className="admin-notification-dot" />}
                 </Link>
               )}
-              <Button
-                variant="ghost"
-                size="icon"
-                className="admin-icon-button"
-                onClick={toggle}
-                aria-label="Toggle theme"
-              >
-                {dark ? (
-                  <Sun className="h-[18px] w-[18px]" />
-                ) : (
-                  <Moon className="h-[18px] w-[18px]" />
-                )}
-              </Button>
               <span className="admin-topbar__email hidden xl:block">{user?.email}</span>
             </div>
           </div>
