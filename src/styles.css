@@ -42,6 +42,7 @@
   --color-brand-navy: var(--brand-navy);
   --color-brand-teal: var(--brand-teal);
   --color-brand-teal-action: var(--brand-teal-action);
+  --color-brand-teal-soft: var(--brand-teal-soft);
   --color-inverse-accent: var(--inverse-accent);
 
   --shadow-soft: var(--shadow-interactive);
@@ -833,7 +834,7 @@
 .home-service-row__number {
   width: 2rem;
   flex: 0 0 2rem;
-  color: var(--secondary);
+  color: var(--brand-teal-action);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
