@@ -1125,7 +1125,7 @@ export const conditions: Condition[] = [
     summary: "Individualised rehabilitation after GBS, focusing on safe mobility, strength, fatigue and daily function.",
     icon: "🧠",
     metaTitle: "GBS Rehabilitation in Multan | Guillain–Barré Physiotherapy — PainFix",
-    metaDescription: "Guillain–Barré syndrome (GBS) rehabilitation in Multan. Physiotherapy support for mobility, weakness, fatigue, balance and daily activities after medical stabilisation.",
+    metaDescription: "GBS rehabilitation in Multan at PainFix. Physiotherapy for weakness, mobility, balance and fatigue after medical stabilisation.",
     intro: [
       "Guillain–Barré syndrome (GBS) is an acute immune-mediated disorder of the peripheral nerves. It can cause rapidly progressive weakness, altered sensation, pain and, in some cases, breathing, swallowing, heart-rate or blood-pressure complications. Suspected GBS is a medical emergency and requires hospital assessment; physiotherapy does not replace acute medical care.",
       "After medical stabilisation, rehabilitation is individualised to the person's neurological status, respiratory and cardiovascular tolerance, fatigue, pain, mobility and functional goals. Recovery can be prolonged and variable, so loading and progression must be carefully monitored."
