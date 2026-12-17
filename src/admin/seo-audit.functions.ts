@@ -83,7 +83,7 @@ function decodeXml(value: string): string {
 
 function getAttribute(tag: string, name: string): string | null {
   const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const match = tag.match(new RegExp("\\b" + escaped + "\\s*=\\s*(["'])(.*?)\\1", "i"));
+  const match = tag.match(new RegExp("\\b" + escaped + "\\s*=\\s*([\"'])(.*?)\\1", "i"));
   return match?.[2]?.trim() ?? null;
 }
 
