@@ -186,6 +186,9 @@ const assertStaticDirectory = (html) => {
 const assertStaticProfile = (html, name, slug) => {
   assert.match(html, new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   assert.match(html, new RegExp(`https://painfixphysiotherapy.com/${slug}`));
+  if (slug === "dr-zain-ul-abideen-pt-multan") {
+    assert.match(html, /Dr Zain Ul Abideen PT is an AHPC-licensed DPT physiotherapist in Multan and Founder &amp; Head Physiotherapist at PainFix/);
+  }
   assert.match(
     html,
     new RegExp(
