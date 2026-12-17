@@ -5,7 +5,9 @@ import { useTheme } from "./ThemeProvider";
 export function ThemeToggle({ className = "" }: { className?: string }) {
   const { theme, toggle } = useTheme();
   const isDark = theme === "dark";
-  const label = isDark ? "Dark mode is on. Switch to light mode" : "Dark mode is off. Switch to dark mode";
+  const label = isDark
+    ? "Dark mode is on. Switch to light mode"
+    : "Dark mode is off. Switch to dark mode";
 
   return (
     <button
