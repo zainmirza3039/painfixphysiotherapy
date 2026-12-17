@@ -92,7 +92,7 @@ export const conditions: Condition[] = [
         a: "New bladder or bowel control changes, inability to pass urine with saddle numbness, or rapidly progressive leg weakness require emergency medical assessment.",
       },
     ],
-    relatedServices: ["manual-therapy", "exercise-therapy", "pain-management"],
+    relatedServices: ["manual-therapy", "exercise-therapy", "pain-management", "acupuncture"],
   },
   {
     slug: "neck-pain",
@@ -166,7 +166,7 @@ export const conditions: Condition[] = [
         a: "Major trauma, progressive neurological deficit, new gait disturbance, fever with severe neck stiffness or new bladder/bowel dysfunction warrants urgent medical assessment.",
       },
     ],
-    relatedServices: ["manual-therapy", "posture-ergonomic-assessment", "pain-management"],
+    relatedServices: ["manual-therapy", "posture-ergonomic-assessment", "pain-management", "acupuncture"],
   },
   {
     slug: "sciatica",
@@ -376,7 +376,7 @@ export const conditions: Condition[] = [
         a: "A hot swollen knee with fever, major injury with inability to bear weight, deformity, a locked knee or rapidly increasing swelling needs urgent medical assessment.",
       },
     ],
-    relatedServices: ["exercise-therapy", "manual-therapy", "pain-management"],
+    relatedServices: ["exercise-therapy", "manual-therapy", "pain-management", "acupuncture"],
   },
   {
     slug: "osteoarthritis",
