@@ -23,11 +23,18 @@ function readStored(): Theme | null {
   }
 }
 
+function getSystemTheme(): Theme {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return "light";
+  try {
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  } catch {
+    return "light";
+  }
+}
+
 function getInitialTheme(): Theme {
-  if (typeof window === "undefined") return "light";
   const stored = readStored();
-  if (stored) return stored;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return stored ?? getSystemTheme();
 }
 
 /**
@@ -57,6 +64,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   // Follow OS changes only when the user hasn't made an explicit choice.
   useEffect(() => {
+    if (typeof window.matchMedia !== "function") return;
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     const onChange = (e: MediaQueryListEvent) => {
       if (readStored()) return;
