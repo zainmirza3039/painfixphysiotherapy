@@ -11,7 +11,7 @@ test("homepage owns the primary physiotherapist in Multan search intent", async 
 
   assert.match(
     route,
-    /const TITLE = "Best Physiotherapist in Multan [|] PainFix Physiotherapy Clinic"/,
+    /const TITLE = "Best Physiotherapist in Multan [|] PainFix Clinic"/,
   );
   assert.ok(hero.includes("home-hero__heading"));
   assert.ok(hero.includes('<span className="home-hero__title-line">Physiotherapist in</span>'));
@@ -59,7 +59,7 @@ test("homepage gives home physiotherapy in Multan clear secondary service intent
 
   assert.match(
     route,
-    /const TITLE = "Best Physiotherapist in Multan [|] PainFix Physiotherapy Clinic"/,
+    /const TITLE = "Best Physiotherapist in Multan [|] PainFix Clinic"/,
   );
   assert.ok(route.includes('rel: "canonical", href: `${SITE_URL}/`'));
   assert.match(translations, /title: "Home Physiotherapy in Multan"/);
