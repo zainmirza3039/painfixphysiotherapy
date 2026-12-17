@@ -6,7 +6,6 @@ import { Navbar } from "@/components/site/Navbar";
 import { Hero } from "@/components/site/Hero";
 import { CityServices } from "@/components/site/CityServices";
 import { MeetDoctors } from "@/components/site/MeetDoctors";
-import { Services } from "@/components/site/Services";
 import { Conditions } from "@/components/site/Conditions";
 import { WhyChooseUs } from "@/components/site/WhyChooseUs";
 import { HomePhysio } from "@/components/site/HomePhysio";
@@ -64,7 +63,6 @@ function Index() {
       <Navbar />
       <main>
         <Hero />
-        <Services />
         <Conditions />
         <MeetDoctors initialProfiles={profiles} />
         <CityServices />

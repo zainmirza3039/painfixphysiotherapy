@@ -223,11 +223,11 @@ try {
   await startApp();
   const homepage = await get("/");
   assert.equal(homepage.response.status, 200);
-  const treatmentSection = homepage.html.indexOf("Treatment Services");
-  const conditionsSection = homepage.html.indexOf("Conditions We Treat");
+  const conditionsSection = homepage.html.indexOf('id="conditions"');
   const teamSection = homepage.html.indexOf('id="doctors"');
-  assert.ok(treatmentSection >= 0 && conditionsSection > treatmentSection);
-  assert.ok(teamSection > conditionsSection);
+  assert.ok(conditionsSection >= 0, "homepage renders the condition-card section");
+  assert.ok(teamSection > conditionsSection, "clinician directory follows condition cards");
+  assert.doesNotMatch(homepage.html, /Treatment Services|Physiotherapy Treatments in Multan/);
   assert.match(homepage.html, /Meet the people behind your care\./);
   assert.match(homepage.html, /href="\/dr-ariba-babar-pt"/);
   for (const fee of ["PKR 2,000", "PKR 2,500", "PKR 1,000"])
@@ -254,7 +254,7 @@ try {
     /Ahmed R\.|Real Recovery Journeys|genuine reviews from people/,
   );
   console.log(
-    "PASS: homepage team/fee SSR, section order, home-visit fee, review page, and appointment pages render; all checks are read-only GETs",
+    "PASS: homepage conditions/team/fee SSR, home-visit fee, review page, and appointment pages render; all checks are read-only GETs",
   );
 
   let directory = await get("/our-team");
