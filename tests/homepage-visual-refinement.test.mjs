@@ -63,7 +63,7 @@ test("homepage hero uses a responsive full-bleed signboard background with reada
   assert.ok(styles.includes("transition: none;"));
 });
 
-test("homepage treatment cards use real treatment-specific Pexels photos and defer image loading", async () => {
+test("treatment catalogue component retains treatment-specific imagery for its dedicated routes", async () => {
   const source = await readFile(new URL("src/components/site/Services.tsx", repo), "utf8");
   for (const photoId of ["20860597", "20860594", "30483049", "20860580"]) {
     assert.ok(source.includes(`/photos/${photoId}/`), `treatment photo ${photoId} is mapped`);
@@ -73,26 +73,24 @@ test("homepage treatment cards use real treatment-specific Pexels photos and def
   assert.match(source, /fetchPriority="low"/);
   assert.match(source, /sizes="\(min-width: 1280px\) 33vw/);
 });
-test("homepage service and condition discovery cards share the editorial visual system", async () => {
-  const [services, conditions, styles] = await Promise.all([
-    readFile(new URL("src/components/site/Services.tsx", repo), "utf8"),
+test("homepage condition cards use the editorial static-grid visual system", async () => {
+  const [route, conditions, styles] = await Promise.all([
+    readFile(new URL("src/routes/index.tsx", repo), "utf8"),
     readFile(new URL("src/components/site/Conditions.tsx", repo), "utf8"),
     readFile(new URL("src/styles.css", repo), "utf8"),
   ]);
-  for (const source of [services, conditions]) {
-    assert.match(source, /home-discovery-section/);
-    assert.match(source, /home-discovery__card/);
-    assert.match(source, /home-discovery__media/);
-    assert.match(source, /home-discovery__title/);
-    assert.match(source, /home-discovery__description/);
-    assert.match(source, /grid-cols-2[\s\S]*lg:grid-cols-3/);
-    assert.doesNotMatch(source, /HomeCardCarousel|painfix-card-slider/);
-  }
-  assert.match(styles, /\.painfix-home \.home-discovery__card/);
-  assert.match(styles, /border-radius: 0\.35rem/);
-  assert.match(styles, /@media \(max-width: 767px\)/);
-  assert.match(styles, /@media \(prefers-reduced-motion: reduce\)/);
-  assert.match(styles, /flex: 0 0 calc\(\(100% - 1rem\) \/ 2\)/);
+  assert.doesNotMatch(route, /import \\{ Services \\}|<Services\\s*\\/>/);
+  assert.match(conditions, /home-discovery-section/);
+  assert.match(conditions, /home-discovery__card/);
+  assert.match(conditions, /home-discovery__media/);
+  assert.match(conditions, /home-discovery__title/);
+  assert.match(conditions, /home-discovery__description/);
+  assert.match(conditions, /grid-cols-2[\\s\\S]*lg:grid-cols-3/);
+  assert.doesNotMatch(conditions, /HomeCardCarousel|painfix-card-slider/);
+  assert.match(styles, /\\.painfix-home \\.home-discovery__card/);
+  assert.match(styles, /border-radius: 0\\.35rem/);
+  assert.match(styles, /@media \\(max-width: 767px\\)/);
+  assert.match(styles, /@media \\(prefers-reduced-motion: reduce\\)/);
 });
 
 test("homepage clinician, Google review and care-process sections use the Phase 5 trust system", async () => {
