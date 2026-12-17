@@ -89,11 +89,11 @@ function getAttribute(tag: string, name: string): string | null {
 
 function plainText(value: string): string {
   return value.replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&")
-    .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\\s+/g, " ").trim();
+    .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, " ").trim();
 }
 
 function extractMeta(html: string, name: string): string | null {
-  const tags = html.match(/<meta\\b[^>]*>/gi) ?? [];
+  const tags = html.match(/<meta\b[^>]*>/gi) ?? [];
   const tag = tags.find((item) => {
     const key = getAttribute(item, "name") ?? getAttribute(item, "property");
     return key?.toLowerCase() === name.toLowerCase();
@@ -115,12 +115,12 @@ async function readSitemap(warnings: string[]): Promise<string[]> {
       const { response } = await fetchSiteUrl(sitemapUrl);
       if (!response.ok) continue;
       const xml = await response.text();
-      const locations = [...xml.matchAll(/<loc>\\s*([\\s\\S]*?)\\s*<\\/loc>/gi)]
+      const locations = [...xml.matchAll(/<loc>\s*([\s\S]*?)\s*<\/loc>/gi)]
         .map((match) => decodeXml(match[1]))
         .filter(isAllowedSiteUrl);
       if (!locations.length) continue;
 
-      const sitemapFiles = locations.filter((url) => /sitemap[^/]*\\.xml(?:$|\\?)/i.test(url));
+      const sitemapFiles = locations.filter((url) => /sitemap[^/]*\.xml(?:$|\?)/i.test(url));
       if (sitemapFiles.length) {
         const nested: string[] = [];
         for (const nestedUrl of sitemapFiles.slice(0, 10)) {
@@ -128,7 +128,7 @@ async function readSitemap(warnings: string[]): Promise<string[]> {
             const nestedResult = await fetchSiteUrl(nestedUrl);
             if (!nestedResult.response.ok) continue;
             const nestedXml = await nestedResult.response.text();
-            nested.push(...[...nestedXml.matchAll(/<loc>\\s*([\\s\\S]*?)\\s*<\\/loc>/gi)]
+            nested.push(...[...nestedXml.matchAll(/<loc>\s*([\s\S]*?)\s*<\/loc>/gi)]
               .map((match) => decodeXml(match[1])).filter(isAllowedSiteUrl));
           } catch {
             warnings.push("A nested sitemap could not be fetched: " + nestedUrl);
@@ -200,13 +200,13 @@ async function auditPage(url: string, findings: SeoAuditFinding[]) {
   }
 
   const html = (await response.text()).slice(0, MAX_HTML_BYTES);
-  const title = plainText(html.match(/<title\\b[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1] ?? "");
+  const title = plainText(html.match(/<title\b[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1] ?? "");
   const description = extractMeta(html, "description");
-  const h1s = [...html.matchAll(/<h1\\b[^>]*>([\\s\\S]*?)<\\/h1>/gi)].map((m) => plainText(m[1]));
-  const canonicalTag = (html.match(/<link\\b[^>]*rel\\s*=\\s*["'][^"']*canonical[^"']*["'][^>]*>/i) ?? [])[0];
+  const h1s = [...html.matchAll(/<h1\b[^>]*>([\\s\\S]*?)<\\/h1>/gi)].map((m) => plainText(m[1]));
+  const canonicalTag = (html.match(/<link\b[^>]*rel\\s*=\\s*["'][^"']*canonical[^"']*["'][^>]*>/i) ?? [])[0];
   const canonical = canonicalTag ? getAttribute(canonicalTag, "href") : null;
   const robots = extractMeta(html, "robots") ?? extractMeta(html, "googlebot");
-  const images = html.match(/<img\\b[^>]*>/gi) ?? [];
+  const images = html.match(/<img\b[^>]*>/gi) ?? [];
   const missingAlt = images.filter((img) => getAttribute(img, "alt") === null).length;
 
   if (!title) addFinding(findings, {
@@ -279,7 +279,7 @@ async function auditPage(url: string, findings: SeoAuditFinding[]) {
     recommendation: "Check hosting response time and repeat with field or lab performance tools. This is not a Core Web Vitals measurement.",
   });
 
-  const links = [...html.matchAll(/<a\\b[^>]*href\\s*=\\s*(["'])(.*?)\\1/gi)]
+  const links = [...html.matchAll(/<a\b[^>]*href\\s*=\\s*(["'])(.*?)\\1/gi)]
     .map((match) => {
       try { return new URL(match[2], finalUrl).toString(); } catch { return ""; }
     })
@@ -342,7 +342,7 @@ export const runLiveSeoAudit = createServerFn({ method: "POST" })
     const descriptionOwners = new Map<string, string[]>();
     for (const page of pages) {
       if (!page.html) continue;
-      const title = plainText(page.html.match(/<title\\b[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1] ?? "");
+      const title = plainText(page.html.match(/<title\b[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1] ?? "");
       const description = extractMeta(page.html, "description") ?? "";
       if (title) titleOwners.set(title.toLowerCase(), [...(titleOwners.get(title.toLowerCase()) ?? []), page.url]);
       if (description) descriptionOwners.set(description.toLowerCase(), [...(descriptionOwners.get(description.toLowerCase()) ?? []), page.url]);
