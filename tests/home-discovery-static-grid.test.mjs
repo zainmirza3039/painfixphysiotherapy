@@ -23,7 +23,11 @@ test("homepage condition cards are a six-item static grid with local-language se
   ]) {
     assert.ok(source.includes(phrase), `Expected local search phrase: ${phrase}`);
   }
-  for (const englishLabel of ["Common problems we assess", "All conditions", "Back pain treatment in Multan"]) {
+  for (const englishLabel of [
+    "Common problems we assess",
+    "All conditions",
+    "Back pain treatment in Multan",
+  ]) {
     assert.ok(!source.includes(englishLabel), `Unexpected English card label: ${englishLabel}`);
   }
 });
