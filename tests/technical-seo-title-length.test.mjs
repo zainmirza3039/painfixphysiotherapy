@@ -50,7 +50,7 @@ test("the homepage title targets the primary local commercial query", async () =
   const homepage = await read("src/routes/index.tsx");
   assert.ok(
     homepage.includes(
-      'const TITLE = "Best Physiotherapist in Multan | PainFix Physiotherapy Clinic"',
+      'const TITLE = "Best Physiotherapist in Multan | PainFix Clinic"',
     ),
   );
 });
