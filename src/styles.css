@@ -40,6 +40,8 @@
   --font-heading: var(--font-display);
   --color-brand-green: var(--brand-green);
   --color-brand-navy: var(--brand-navy);
+  --color-brand-teal: var(--brand-teal);
+  --color-brand-teal-action: var(--brand-teal-action);
   --color-inverse-accent: var(--inverse-accent);
 
   --shadow-soft: var(--shadow-interactive);
@@ -212,12 +214,15 @@
   --brand-green: #00a859;
   --brand-green-action: #007a43;
   --brand-green-soft: #e7f2eb;
+  --brand-teal: #16a6a1;
+  --brand-teal-action: #0f766e;
+  --brand-teal-soft: #e5f4f2;
   --inverse-accent: #8ce8b5;
 
   /* Semantic light-theme surfaces and text. */
   --surface-page: #fafaf7;
-  --surface-subtle: #f0f4f1;
-  --surface-muted: #eef2ef;
+  --surface-subtle: #eaf2f8;
+  --surface-muted: #f4f7f5;
   --surface-raised: #ffffff;
   --text-primary: #16324a;
   --text-secondary: #526477;
@@ -275,6 +280,9 @@
   --surface-subtle: #101f2c;
   --surface-muted: #1c3042;
   --surface-raised: #152434;
+  --brand-teal: #55c9c1;
+  --brand-teal-action: #65d6cf;
+  --brand-teal-soft: #123b3a;
   --text-primary: #f5f8f7;
   --text-secondary: #adbdca;
   --border-subtle: #3b5063;
