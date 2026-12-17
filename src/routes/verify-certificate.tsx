@@ -8,8 +8,8 @@ import { canonical, pageMeta } from "@/lib/seo";
 import { z } from "zod";
 
 const searchSchema = z.object({
-  reference: z.string().max(160).optional().default(""),
-  type: z.enum(["certificate", "treatment"]).optional().default("certificate"),
+  reference: z.string().max(160).optional(),
+  type: z.enum(["certificate", "treatment"]).optional(),
 });
 type TreatmentVerificationResult = {
   status: "valid" | "revoked" | "superseded" | "not_found";

@@ -103,15 +103,15 @@ test("AI discovery facts identify the clinic and distinguish clinic-based from o
     read("src/lib/doctor-seo.ts"),
     read("public/llms.txt"),
   ]);
-  for (const slug of [
-    "dr-zain-ul-abideen-pt-multan",
-    "dr-jalal-ud-din-pt-multan",
-    "dr-fatima-iqbal-dpt-multan",
-  ]) {
-    assert.match(root, new RegExp(slug + "#person"));
-    assert.match(localSeo, new RegExp(slug + "#person"));
-    assert.match(llms, new RegExp(slug));
-  }
+  assert.ok(root.includes('"@type": ["MedicalClinic", "LocalBusiness"]'));
+  assert.doesNotMatch(root, /employee:\s*\[/);
+  assert.match(localSeo, /dr-zain-ul-abideen-pt-multan#person/);
+  const team = await read("src/routes/our-team.tsx");
+  assert.match(team, /"@type": "ItemList"/);
+  assert.match(team, /loaderData/);
+  assert.match(team, /worksFor/);
+  assert.match(llms, /published clinician roster can change/i);
+  assert.ok(llms.includes("https://painfixphysiotherapy.com/our-team"));
   assert.match(doctorSeo, /\$\{url\}#person/);
   assert.match(doctorSeo, /worksFor/);
   assert.match(llms, /Primary local-intent page/);

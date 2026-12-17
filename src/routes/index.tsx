@@ -18,7 +18,7 @@ import { Footer } from "@/components/site/Footer";
 import painfixSign960 from "@/assets/painfix-sign-960.webp";
 import painfixSign1800 from "@/assets/painfix-sign-1800.webp";
 
-const TITLE = "Best Physiotherapist in Multan | PainFix Physiotherapy Clinic";
+const TITLE = "Best Physiotherapist in Multan | PainFix Clinic";
 const DESCRIPTION =
   "Need a physiotherapist in Multan? PainFix provides care for back pain, sciatica, neck and knee pain, sports injuries and stroke rehabilitation. Book today.";
 

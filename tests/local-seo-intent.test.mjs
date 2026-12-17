@@ -165,11 +165,7 @@ test("service and condition hubs route broad local discovery links to the homepa
 test("homepage owns broad local discovery while booking remains separate", async () => {
   const homepage = await read("src/routes/index.tsx");
   const config = JSON.parse(await read("vercel.json"));
-  assert.ok(
-    homepage.includes(
-      'const TITLE = "Best Physiotherapist in Multan | PainFix Physiotherapy Clinic"',
-    ),
-  );
+  assert.ok(homepage.includes('const TITLE = "Best Physiotherapist in Multan | PainFix Clinic"'));
   assert.ok(!config.redirects.some((rule) => rule.source === "/physiotherapist-in-multan"));
   const booking = await read("src/routes/book-appointment.tsx");
   assert.ok(booking.length > 0);
@@ -298,11 +294,7 @@ test("homepage local-commercial metadata is clear while existing ownership and c
   const homepage = await read("src/routes/index.tsx");
   const hero = await read("src/components/site/Hero.tsx");
   const bookingForm = await read("src/components/site/CityBookingForm.tsx");
-  assert.ok(
-    homepage.includes(
-      'const TITLE = "Best Physiotherapist in Multan | PainFix Physiotherapy Clinic"',
-    ),
-  );
+  assert.ok(homepage.includes('const TITLE = "Best Physiotherapist in Multan | PainFix Clinic"'));
   assert.ok(
     homepage.includes(
       "Need a physiotherapist in Multan? PainFix provides care for back pain, sciatica, neck and knee pain, sports injuries and stroke rehabilitation. Book today.",
@@ -454,7 +446,7 @@ test("Dr Zain profile snippet prioritises his entity and clinic identity", async
   assert.ok(source.includes('"Dr Zain Ul Abideen PT, Physiotherapist in Multan | PainFix"'));
   assert.ok(
     source.includes(
-      '"Meet Dr Zain Ul Abideen PT, Founder & Head Physiotherapist at PainFix Multan. View his qualifications, clinical focus and appointment options."',
+      '"Dr Zain Ul Abideen PT is an AHPC-licensed DPT physiotherapist in Multan and Founder & Head Physiotherapist at PainFix. Explore his clinical focus and request an appointment."',
     ),
   );
 });
