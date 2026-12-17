@@ -41,7 +41,6 @@ import { clinicianWhatsAppUrl, isOnlineClinician } from "@/lib/clinician-service
 // NOTE: LanguageToggle intentionally not rendered in the public header.
 // The i18n architecture (LanguageProvider, translations, LanguageToggle) is kept
 // so an Urdu switch can be re-enabled once a complete Urdu version is ready.
-import { ThemeToggle } from "./ThemeToggle";
 import { SiteSearch } from "./SiteSearch";
 
 type ServicesMenuItem = (typeof SERVICES_MENU)[number];
@@ -656,7 +655,6 @@ export function Navbar({ onlineClinician }: { onlineClinician?: TeamMember }) {
           {/* ---------- Right controls ---------- */}
           <div className="flex items-center gap-1.5">
             <SiteSearch />
-            <ThemeToggle />
 
             {/* Auth (desktop) */}
             {signedIn ? (
@@ -947,6 +945,11 @@ export function Navbar({ onlineClinician }: { onlineClinician?: TeamMember }) {
               >
                 Contact
               </Link>
+
+              <div className="my-2 border-t border-border" />
+              <div className="px-4 py-2">
+                <ThemeToggle />
+              </div>
 
               {/* Auth (mobile) */}
               <div className="my-2 border-t border-border" />
