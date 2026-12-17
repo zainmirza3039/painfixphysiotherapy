@@ -1,4 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/integrations/supabase/types";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 const SITE_ORIGIN = "https://painfixphysiotherapy.com";
@@ -288,7 +290,7 @@ async function auditPage(url: string, findings: SeoAuditFinding[]) {
 }
 
 async function assertSeoAuditAdmin(context: {
-  supabase: { rpc: (name: string, args: Record<string, string>) => Promise<{ data: boolean | null; error: unknown }> };
+  supabase: SupabaseClient<Database>;
   userId: string;
 }) {
   const [admin, superAdmin] = await Promise.all([
