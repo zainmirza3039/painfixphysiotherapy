@@ -355,7 +355,7 @@ export const runLiveSeoAudit = createServerFn({ method: "POST" })
     }
     for (const [title, owners] of titleOwners) if (owners.length > 1) addFinding(findings, {
       severity: "medium", category: "on-page", issue: "Duplicate page titles", url: owners[0],
-      evidence: '"' + title + '" appears on " + owners.length + " crawled URLs: " + owners.slice(0, 5).join(", "),
+      evidence: '"' + title + '" appears on ' + owners.length + ' crawled URLs: ' + owners.slice(0, 5).join(", "),
       recommendation: "Give each indexable page a distinct title aligned with its own search intent.",
     });
     for (const [description, owners] of descriptionOwners) if (owners.length > 1) addFinding(findings, {
