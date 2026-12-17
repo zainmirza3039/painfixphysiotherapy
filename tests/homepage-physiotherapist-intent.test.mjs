@@ -54,10 +54,7 @@ test("homepage gives home physiotherapy in Multan clear secondary service intent
   const translations = await read("src/i18n/translations.ts");
   const faqs = await read("src/components/site/home-faqs.ts");
 
-  assert.match(
-    route,
-    /const TITLE = "Best Physiotherapist in Multan [|] PainFix Clinic"/,
-  );
+  assert.match(route, /const TITLE = "Best Physiotherapist in Multan [|] PainFix Clinic"/);
   assert.ok(route.includes('rel: "canonical", href: `${SITE_URL}/`'));
   assert.match(translations, /title: "Home Physiotherapy in Multan"/);
   assert.match(translations, /title: "ملتان میں گھر پر فزیوتھراپی"/);
