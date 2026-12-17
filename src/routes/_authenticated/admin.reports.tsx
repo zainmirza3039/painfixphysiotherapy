@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import {
   Users,
@@ -14,7 +15,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { runLiveSeoAudit, type SeoAuditFinding } from "@/admin/seo-audit.functions";
+import { runLiveSeoAudit, type SeoAuditFinding, type SeoAuditReport } from "@/admin/seo-audit.functions";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { AdminOnly } from "@/components/admin/AdminOnly";
 import { StatCard } from "@/components/admin/StatCard";
@@ -45,6 +46,17 @@ function severityVariant(severity: SeoAuditFinding["severity"]) {
 }
 
 function ReportsPage() {
+  const [savedAudit, setSavedAudit] = useState<SeoAuditReport | null>(null);
+  useEffect(() => {
+    const stored = localStorage.getItem("painfix-live-seo-audit");
+    if (!stored) return;
+    try {
+      setSavedAudit(JSON.parse(stored) as SeoAuditReport);
+    } catch {
+      localStorage.removeItem("painfix-live-seo-audit");
+    }
+  }, []);
+
   const { data, isLoading } = useQuery({
     queryKey: ["admin", "reports"],
     queryFn: async () => {
@@ -68,6 +80,11 @@ function ReportsPage() {
 
   const seoAudit = useMutation({
     mutationFn: () => runLiveSeoAudit(),
+    onSuccess: (report) => {
+      setSavedAudit(report);
+      localStorage.setItem("painfix-live-seo-audit", JSON.stringify(report));
+      toast.success("Live website SEO audit completed.");
+    },
     onError: (error) => {
       toast.error(error instanceof Error ? error.message : "Live SEO audit could not be completed.");
     },
@@ -91,7 +108,7 @@ function ReportsPage() {
   const visitStatus = countBy(data.visits, (v) => v.status ?? "new");
   const totalViews = data.posts.reduce((s, p) => s + (p.views ?? 0), 0);
   const publishedPosts = data.posts.filter((p) => p.status === "published").length;
-  const audit = seoAudit.data;
+  const audit = seoAudit.data ?? savedAudit;
   const findings = audit?.findings ?? [];
   const severityCounts = findings.reduce<Record<string, number>>((acc, finding) => {
     acc[finding.severity] = (acc[finding.severity] ?? 0) + 1;
@@ -169,7 +186,7 @@ function ReportsPage() {
               Crawling sitemap pages and checking internal links.
             </div>
             <p className="mt-2 text-sm text-muted-foreground">
-              The scan is limited to the PainFix domain and checks up to 50 sitemap pages plus 40 internal links.
+              The scan is limited to the PainFix domain and checks up to 25 sitemap pages plus 20 internal links.
             </p>
             <div className="mt-4 space-y-2">
               <Skeleton className="h-3 w-full" />
