@@ -55,7 +55,7 @@ function DashboardPage() {
     refetchOnWindowFocus: true,
   });
 
-  if (!loading && hasRole("clinical_physiotherapist")) {
+  if (!loading && hasRole("clinical_physiotherapist") && !isStaff) {
     return <Navigate to="/admin/personal-patients" replace />;
   }
 
