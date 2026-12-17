@@ -305,7 +305,7 @@ function auditLocalBusinessSchema(html: string, findings: SeoAuditFinding[]): vo
     const rawType = object["@type"];
     const types = (Array.isArray(rawType) ? rawType : [rawType])
       .filter((item): item is string => typeof item === "string");
-    if (types.some((type) => /(?:^|\\/)(LocalBusiness|MedicalClinic|MedicalBusiness|MedicalOrganization|HealthAndBeautyBusiness)$/i.test(type))) {
+    if (types.some((type) => /^(LocalBusiness|MedicalClinic|MedicalBusiness|MedicalOrganization|HealthAndBeautyBusiness)$/i.test(type.split("/").pop() ?? type))) {
       entities.push(object);
     }
     if (object["@graph"]) visit(object["@graph"]);
@@ -318,6 +318,16 @@ function auditLocalBusinessSchema(html: string, findings: SeoAuditFinding[]): vo
   }
 
   const homepage = SITE_ORIGIN + "/";
+
+  const visibleHtml = html.replace(/<script\b[\s\S]*?<\/script>/gi, " ").replace(/<style\b[\s\S]*?<\/style>/gi, " ");
+  if (!/\bmultan\b/i.test(plainText(visibleHtml))) addFinding(findings, {
+    severity: "low",
+    category: "local-seo",
+    issue: "Homepage lacks a visible Multan location signal",
+    url: homepage,
+    evidence: "The visible homepage text returned by the crawler does not contain the word Multan.",
+    recommendation: "If the clinic serves Multan, state the service location naturally in visible homepage copy and contact details.",
+  });
 
   if (entities.length === 0) {
     addFinding(findings, {
@@ -359,15 +369,7 @@ function auditLocalBusinessSchema(html: string, findings: SeoAuditFinding[]): vo
     recommendation: "Set addressLocality to Multan and verify the full postal address against the clinic's real-world NAP details.",
   });
 
-  const visibleHtml = html.replace(/<script\b[\s\S]*?<\/script>/gi, " ").replace(/<style\b[\s\S]*?<\/style>/gi, " ");
-  if (!/\bmultan\b/i.test(plainText(visibleHtml))) addFinding(findings, {
-    severity: "low",
-    category: "local-seo",
-    issue: "Homepage lacks a visible Multan location signal",
-    url: homepage,
-    evidence: "The visible homepage text returned by the crawler does not contain the word Multan.",
-    recommendation: "If the clinic serves Multan, state the service location naturally in visible homepage copy and contact details.",
-  });
+
 }
 
 async function assertSeoAuditAdmin(context: {
