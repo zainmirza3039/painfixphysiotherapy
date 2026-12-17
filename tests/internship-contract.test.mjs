@@ -122,7 +122,7 @@ test("verification route is canonical, uncached, and noindex", () => {
   assert.match(verifyRoute, /X-Robots-Tag.*noindex/i);
   assert.match(verifyRoute, /Referrer-Policy.*no-referrer/i);
   assert.match(verifyRoute, /reference/);
-  assert.match(verifyRoute, /reference: z\\.string\\(\\)\\.max\\(160\\)\\.optional\\(\\)/);
-  assert.match(verifyRoute, /type: z\\.enum\\(\\["certificate", "treatment"\\]\\)\\.optional\\(\\)/);
-  assert.doesNotMatch(verifyRoute, /\\.optional\\(\\)\\.default\\(/);
+  assert.ok(verifyRoute.includes("reference: z.string().max(160).optional()"));
+  assert.ok(verifyRoute.includes('type: z.enum(["certificate", "treatment"]).optional()'));
+  assert.ok(!verifyRoute.includes(".optional().default("));
 });
