@@ -72,8 +72,8 @@ test("homepage links priority condition keywords to their own dedicated conditio
   }
   assert.ok(conditions.toLowerCase().includes("frozen shoulder"));
   assert.ok(conditions.includes('to="/conditions/$slug"'));
-  assert.ok(conditions.includes('action: "Back pain treatment in Multan"'));
-  assert.ok(conditions.includes("movement-related limitations in Multan"));
+  assert.ok(conditions.includes('action: "Kamar dard ke bare mein mazeed jaanain"'));
+  assert.ok(conditions.includes("Kamar ki akran, uthne-baithne mein dard"));
 });
 
 test("dedicated condition pages retain canonical metadata and are included through the sitemap data", () => {
