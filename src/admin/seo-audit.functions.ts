@@ -305,7 +305,7 @@ function auditLocalBusinessSchema(html: string, findings: SeoAuditFinding[]): vo
     const rawType = object["@type"];
     const types = (Array.isArray(rawType) ? rawType : [rawType])
       .filter((item): item is string => typeof item === "string");
-    if (types.some((type) => /^(LocalBusiness|MedicalClinic|MedicalOrganization|HealthAndBeautyBusiness)$/i.test(type))) {
+    if (types.some((type) => /(?:^|\\/)(LocalBusiness|MedicalClinic|MedicalBusiness|MedicalOrganization|HealthAndBeautyBusiness)$/i.test(type))) {
       entities.push(object);
     }
     if (object["@graph"]) visit(object["@graph"]);
@@ -318,6 +318,7 @@ function auditLocalBusinessSchema(html: string, findings: SeoAuditFinding[]): vo
   }
 
   const homepage = SITE_ORIGIN + "/";
+
   if (entities.length === 0) {
     addFinding(findings, {
       severity: "medium",
