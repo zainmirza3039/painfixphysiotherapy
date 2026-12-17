@@ -102,7 +102,7 @@ export function Conditions() {
                 key={featured.conditionSlug}
                 to="/conditions/$slug"
                 params={{ slug: featured.conditionSlug }}
-                aria-label={`${featured.title} ke bare mein parhein`
+                aria-label={`${featured.title} ke bare mein parhein`}
                 className="group home-discovery__card flex h-full min-w-0 flex-col overflow-hidden border border-border bg-card transition-colors hover:border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 <div className="home-discovery__media aspect-[16/10] overflow-hidden bg-surface">
