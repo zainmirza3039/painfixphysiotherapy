@@ -23,7 +23,10 @@ test("public theme control is in the mobile navigation sidebar, not the header",
 });
 
 test("system preference is the default and missing preference support falls back to light", () => {
-  assert.match(themeProvider, /return window\.matchMedia\("\(prefers-color-scheme: dark\)"\)\.matches \? "dark" : "light";/);
+  assert.match(
+    themeProvider,
+    /return window\.matchMedia\("\(prefers-color-scheme: dark\)"\)\.matches \? "dark" : "light";/,
+  );
   assert.match(themeProvider, /typeof window\.matchMedia !== "function"\) return "light"/);
   assert.match(themeProvider, /return stored \?\? getSystemTheme\(\);/);
   assert.match(themeProvider, /if \(readStored\(\)\) return;/);
