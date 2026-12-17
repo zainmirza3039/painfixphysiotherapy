@@ -76,7 +76,7 @@ export function Conditions() {
               Kamar Dard, Gardan Dard aur Doosri Takaleef ke Liye Physiotherapy
             </h2>
             <p className="mt-4 max-w-3xl text-sm leading-6 text-muted-foreground sm:text-base">
-              Multan mein kamar dard, gardan dard, sciatica, slip disc, ghutnon ke dard aur falij ke baad recovery ke liye PainFix mein physiotherapy milti hai. Apni takleef select karein aur alamat, mumkin asbaab, ilaj aur khatre ki alamat ke bare mein tafseel se parhein. Kandhay ke jam jane aur kandhay ke dard ki rehnumai bhi mojood hai.
+              Multan mein kamar dard, gardan dard, sciatica, slip disc, ghutnon ke dard aur falij ke baad recovery ke liye PainFix mein physiotherapy milti hai. Apni takleef select karein aur alamat, mumkin asbaab, ilaj aur khatre ki alamat ke bare mein tafseel se parhein. Kandhay ka jam jana (frozen shoulder) aur kandhay ka dard (shoulder pain) samajhne ke liye rehnumai bhi mojood hai.
             </p>
           </div>
           <Link
