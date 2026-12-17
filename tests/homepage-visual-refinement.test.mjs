@@ -79,18 +79,18 @@ test("homepage condition cards use the editorial static-grid visual system", asy
     readFile(new URL("src/components/site/Conditions.tsx", repo), "utf8"),
     readFile(new URL("src/styles.css", repo), "utf8"),
   ]);
-  assert.doesNotMatch(route, /import \\{ Services \\}|<Services\\s*\\/>/);
+  assert.doesNotMatch(route, /import \{ Services \}|<Services\s*\/>/);
   assert.match(conditions, /home-discovery-section/);
   assert.match(conditions, /home-discovery__card/);
   assert.match(conditions, /home-discovery__media/);
   assert.match(conditions, /home-discovery__title/);
   assert.match(conditions, /home-discovery__description/);
-  assert.match(conditions, /grid-cols-2[\\s\\S]*lg:grid-cols-3/);
+  assert.match(conditions, /grid-cols-2[\s\S]*lg:grid-cols-3/);
   assert.doesNotMatch(conditions, /HomeCardCarousel|painfix-card-slider/);
-  assert.match(styles, /\\.painfix-home \\.home-discovery__card/);
-  assert.match(styles, /border-radius: 0\\.35rem/);
-  assert.match(styles, /@media \\(max-width: 767px\\)/);
-  assert.match(styles, /@media \\(prefers-reduced-motion: reduce\\)/);
+  assert.match(styles, /\.painfix-home \.home-discovery__card/);
+  assert.match(styles, /border-radius: 0\.35rem/);
+  assert.match(styles, /@media \(max-width: 767px\)/);
+  assert.match(styles, /@media \(prefers-reduced-motion: reduce\)/);
 });
 
 test("homepage clinician, Google review and care-process sections use the Phase 5 trust system", async () => {
