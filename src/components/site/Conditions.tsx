@@ -20,42 +20,43 @@ const featuredConditions: FeaturedCondition[] = [
     conditionSlug: "back-pain",
     title: "Kamar Dard (Back Pain)",
     description:
-      "Kamar dard, lower-back stiffness aur movement-related limitations in Multan ke liye assessment-led physiotherapy.",
-    action: "Back pain treatment in Multan",
+      "Kamar ki akran, uthne-baithne mein dard aur harkat ki mushkil ke liye muaina ke baad physiotherapy.",
+    action: "Kamar dard ke bare mein mazeed jaanain",
   },
   {
     conditionSlug: "neck-pain",
     title: "Gardan Dard (Neck Pain)",
     description:
-      "Gardan ki jakran, sar dard aur kandhay ya bazu tak jane wali takleef ka clinical assessment.",
-    action: "Neck pain treatment in Multan",
+      "Gardan ki jakran, sar dard ya kandhay aur bazu tak phailne wali takleef ka jaiza.",
+    action: "Gardan dard ke bare mein mazeed jaanain",
   },
   {
     conditionSlug: "sciatica",
-    title: "Sciatica (Kamar Se Tang Tak Dard)",
-    description: "Kamar ya hip se tang aur paon tak jane wala dard, jalan, sunpan ya jhanjhanahat.",
-    action: "Sciatica treatment in Multan",
+    title: "Sciatica (Kamar se Tang Tak Dard)",
+    description:
+      "Kamar ya koolhay se tang aur paon tak phailta dard, jalan, sunpan ya jhanjhanahat.",
+    action: "Sciatica ke bare mein mazeed jaanain",
   },
   {
     conditionSlug: "slipped-disc",
-    title: "Slip Disc (Disc Herniation)",
+    title: "Slip Disc (Reerh ki Disc ka Masla)",
     description:
-      "Disc-related kamar ya gardan ke dard, nerve symptoms aur movement limitations ki assessment.",
-    action: "Slip disc physiotherapy in Multan",
+      "Reerh ki disc ke maslay se mutaliq kamar ya gardan ka dard, sunpan aur harkat ki mushkil ka jaiza.",
+    action: "Slip disc ke bare mein mazeed jaanain",
   },
   {
     conditionSlug: "knee-pain",
     title: "Ghutnon Ka Dard (Knee Pain)",
     description:
-      "Ghutne ke dard, soojan, arthritis aur seedhiyan charhne ya chalne mein mushkil ke liye rehabilitation.",
-    action: "Knee pain treatment in Multan",
+      "Ghutnon ka dard, soojan, ghutnon ki ghisawat aur chalne ya seedhiyan charhne mein mushkil.",
+    action: "Ghutnon ke dard ke bare mein mazeed jaanain",
   },
   {
     conditionSlug: "stroke-rehabilitation",
-    title: "Falij (Stroke Rehabilitation)",
+    title: "Falij ke Baad Rehabilitation (Stroke Rehab)",
     description:
-      "Stroke ke baad kamzori, balance, chalne, bazu aur rozmarrah ke kaamon ki task-specific rehabilitation.",
-    action: "Stroke rehabilitation in Multan",
+      "Falij ke baad kamzori, tawazun, chalne, bazu ke istemal aur rozmarrah ke kaamon ki mashq.",
+    action: "Falij ke baad rehabilitation ke bare mein jaanain",
   },
 ];
 
@@ -70,23 +71,24 @@ export function Conditions() {
         <div className="home-discovery-section__header mb-9 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="home-eyebrow">
-              <span aria-hidden="true" /> Common problems we assess
+              <span aria-hidden="true" /> Aam takaleef jin ka hum jaiza lete hain
             </p>
             <h2 id="home-conditions-heading" className="home-section-title mt-4">
-              Physiotherapy for Kamar Dard, Gardan Dard & Other Conditions
+              Kamar Dard, Gardan Dard aur Doosri Takaleef ke Liye Physiotherapy
             </h2>
             <p className="mt-4 max-w-3xl text-sm leading-6 text-muted-foreground sm:text-base">
               Multan mein kamar dard, gardan dard, sciatica, slip disc, ghutnon ke dard aur falij ke
-              baad rehabilitation ke liye PainFix mein assessment-led physiotherapy. Apni condition
-              select karein aur symptoms, treatment options aur warning signs ke bare mein parhein.
-              Frozen shoulder aur shoulder pain ke guides bhi available hain.
+              baad recovery ke liye PainFix mein physiotherapy milti hai. Apni takleef select karein
+              aur alamat, mumkin asbaab, ilaj aur khatre ki alamat ke bare mein tafseel se parhein.
+              Kandhay ka jam jana (frozen shoulder) aur kandhay ka dard (shoulder pain) samajhne ke
+              liye rehnumai bhi mojood hai.
             </p>
           </div>
           <Link
             to="/conditions"
             className="inline-flex min-h-11 w-fit shrink-0 items-center gap-2 border-b border-secondary pb-1 text-sm font-semibold text-primary transition-colors hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            All conditions <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            Tamam takaleef dekhein <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
 
@@ -105,7 +107,7 @@ export function Conditions() {
                 key={featured.conditionSlug}
                 to="/conditions/$slug"
                 params={{ slug: featured.conditionSlug }}
-                aria-label={`Read about ${featured.title}`}
+                aria-label={`${featured.title} ke bare mein parhein`}
                 className="group home-discovery__card flex h-full min-w-0 flex-col overflow-hidden border border-border bg-card transition-colors hover:border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 <div className="home-discovery__media aspect-[16/10] overflow-hidden bg-surface">
