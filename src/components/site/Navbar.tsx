@@ -42,6 +42,7 @@ import { clinicianWhatsAppUrl, isOnlineClinician } from "@/lib/clinician-service
 // The i18n architecture (LanguageProvider, translations, LanguageToggle) is kept
 // so an Urdu switch can be re-enabled once a complete Urdu version is ready.
 import { SiteSearch } from "./SiteSearch";
+import { ThemeToggle } from "./ThemeToggle";
 
 type ServicesMenuItem = (typeof SERVICES_MENU)[number];
 type ConditionsMenuItem = (typeof CONDITIONS_MENU)[number];
