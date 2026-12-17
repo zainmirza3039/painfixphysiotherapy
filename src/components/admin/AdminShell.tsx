@@ -82,7 +82,7 @@ const NAV: NavItem[] = [
   { to: "/admin/calculators", label: "Calculators", icon: Calculator, gate: "content" },
   { to: "/admin/media", label: "Media library", icon: FileImage, gate: "content" },
   { to: "/admin/gallery", label: "Website gallery", icon: FileImage, gate: "admin" },
-  { to: "/admin/reports", label: "Reports", icon: BarChart3, gate: "admin" },
+  { to: "/admin/reports", label: "Analysis Report", icon: BarChart3, gate: "admin" },
   { to: "/admin/users", label: "Team & permissions", icon: ShieldCheck, gate: "admin" },
   { to: "/admin/clinicians", label: "Clinician profiles", icon: Stethoscope, gate: "admin" },
   { to: "/admin/internships", label: "Internship programs", icon: BookOpen, gate: "admin" },
