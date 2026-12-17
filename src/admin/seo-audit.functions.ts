@@ -83,7 +83,7 @@ function decodeXml(value: string): string {
 
 function getAttribute(tag: string, name: string): string | null {
   const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const match = tag.match(new RegExp("\\b" + escaped + "\\s*=\\s*([\"'])(.*?)\\1", "i"));
+  const match = tag.match(new RegExp("\b" + escaped + "\s*=\s*([\"'])(.*?)\1", "i"));
   return match?.[2]?.trim() ?? null;
 }
 
@@ -200,10 +200,10 @@ async function auditPage(url: string, findings: SeoAuditFinding[]) {
   }
 
   const html = (await response.text()).slice(0, MAX_HTML_BYTES);
-  const title = plainText(html.match(/<title\b[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1] ?? "");
+  const title = plainText(html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "");
   const description = extractMeta(html, "description");
-  const h1s = [...html.matchAll(/<h1\b[^>]*>([\\s\\S]*?)<\\/h1>/gi)].map((m) => plainText(m[1]));
-  const canonicalTag = (html.match(/<link\b[^>]*rel\\s*=\\s*["'][^"']*canonical[^"']*["'][^>]*>/i) ?? [])[0];
+  const h1s = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map((m) => plainText(m[1]));
+  const canonicalTag = (html.match(/<link\b[^>]*rel\s*=\s*["'][^"']*canonical[^"']*["'][^>]*>/i) ?? [])[0];
   const canonical = canonicalTag ? getAttribute(canonicalTag, "href") : null;
   const robots = extractMeta(html, "robots") ?? extractMeta(html, "googlebot");
   const images = html.match(/<img\b[^>]*>/gi) ?? [];
@@ -254,7 +254,7 @@ async function auditPage(url: string, findings: SeoAuditFinding[]) {
       evidence: "Canonical URL resolves to " + canonicalUrl,
       recommendation: "Correct the canonical to the intended PainFix URL unless cross-domain canonicalization is deliberate.",
     });
-    else if (new URL(canonicalUrl).pathname.replace(/\\/$/, "") !== new URL(finalUrl).pathname.replace(/\\/$/, "")) addFinding(findings, {
+    else if (new URL(canonicalUrl).pathname.replace(/\/$/, "") !== new URL(finalUrl).pathname.replace(/\/$/, "")) addFinding(findings, {
       severity: "medium", category: "indexing", issue: "Canonical points to a different path", url,
       evidence: "Canonical URL is " + canonicalUrl,
       recommendation: "Confirm that the destination is the preferred duplicate-free URL and returns HTTP 200.",
@@ -279,7 +279,7 @@ async function auditPage(url: string, findings: SeoAuditFinding[]) {
     recommendation: "Check hosting response time and repeat with field or lab performance tools. This is not a Core Web Vitals measurement.",
   });
 
-  const links = [...html.matchAll(/<a\b[^>]*href\\s*=\\s*(["'])(.*?)\\1/gi)]
+  const links = [...html.matchAll(/<a\b[^>]*href\s*=\s*(["'])(.*?)\1/gi)]
     .map((match) => {
       try { return new URL(match[2], finalUrl).toString(); } catch { return ""; }
     })
@@ -317,7 +317,7 @@ export const runLiveSeoAudit = createServerFn({ method: "POST" })
     } else {
       const robots = await robotsResult.response.text();
       if (!/sitemap:\\s*https?:\\/\\//i.test(robots)) warnings.push("robots.txt does not declare a Sitemap URL.");
-      if (/user-agent:\\s*\\*[^]*?disallow:\\s*\\//i.test(robots)) addFinding(findings, {
+      if (/user-agent:\s*\*[^]*?disallow:\s*\//i.test(robots)) addFinding(findings, {
         severity: "critical", category: "indexing", issue: "robots.txt blocks all crawlers site-wide",
         url: SITE_ORIGIN + "/robots.txt", evidence: "A wildcard user-agent group contains Disallow: /.",
         recommendation: "Remove the site-wide block if public PainFix pages are intended to be crawlable.",
@@ -342,7 +342,7 @@ export const runLiveSeoAudit = createServerFn({ method: "POST" })
     const descriptionOwners = new Map<string, string[]>();
     for (const page of pages) {
       if (!page.html) continue;
-      const title = plainText(page.html.match(/<title\b[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1] ?? "");
+      const title = plainText(page.html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "");
       const description = extractMeta(page.html, "description") ?? "";
       if (title) titleOwners.set(title.toLowerCase(), [...(titleOwners.get(title.toLowerCase()) ?? []), page.url]);
       if (description) descriptionOwners.set(description.toLowerCase(), [...(descriptionOwners.get(description.toLowerCase()) ?? []), page.url]);
