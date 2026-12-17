@@ -291,7 +291,7 @@ async function auditPage(url: string, findings: SeoAuditFinding[]) {
 }
 
 function auditLocalBusinessSchema(html: string, findings: SeoAuditFinding[]): void {
-  const scripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)]
+  const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
     .filter((match) => (getAttribute("<script " + match[1] + ">", "type") ?? "").toLowerCase() === "application/ld+json");
   const entities: Record<string, unknown>[] = [];
 
@@ -358,8 +358,8 @@ function auditLocalBusinessSchema(html: string, findings: SeoAuditFinding[]): vo
     recommendation: "Set addressLocality to Multan and verify the full postal address against the clinic's real-world NAP details.",
   });
 
-  const visibleHtml = html.replace(/<script\\b[\\s\\S]*?<\\/script>/gi, " ").replace(/<style\\b[\\s\\S]*?<\\/style>/gi, " ");
-  if (!/\\bmultan\\b/i.test(plainText(visibleHtml))) addFinding(findings, {
+  const visibleHtml = html.replace(/<script\b[\s\S]*?<\/script>/gi, " ").replace(/<style\b[\s\S]*?<\/style>/gi, " ");
+  if (!/\bmultan\b/i.test(plainText(visibleHtml))) addFinding(findings, {
     severity: "low",
     category: "local-seo",
     issue: "Homepage lacks a visible Multan location signal",
