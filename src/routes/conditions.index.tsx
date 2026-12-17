@@ -15,7 +15,7 @@ import { pageMeta, canonical, breadcrumbLd } from "@/lib/seo";
 
 const TITLE = "Conditions We Treat in Multan | PainFix Physiotherapy Clinic";
 const DESCRIPTION =
-  "From back pain and sciatica to sports injuries and stroke rehabilitation — explore the conditions we treat with evidence-based physiotherapy in Multan.";
+  "Explore physiotherapy conditions in Multan, including back pain, sports injuries, stroke, GBS and neurological rehabilitation at PainFix.";
 
 export const Route = createFileRoute("/conditions/")({
   head: () => ({
@@ -37,7 +37,7 @@ function ConditionsIndex() {
       <PageHero
         eyebrow="Conditions We Treat"
         title="Expert Care for a Wide Range of Conditions"
-        subtitle="Learn about the conditions we treat and how our physiotherapists can help you recover and move freely again."
+        subtitle="Explore musculoskeletal, orthopaedic and neurological rehabilitation conditions, including stroke, GBS, spinal cord injury and Parkinson’s disease. Care is planned after assessment and medical clearance where required."
         crumbs={[
           { label: "Home", path: "/" },
           { label: "Conditions", path: "/conditions" },
