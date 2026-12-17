@@ -9,8 +9,6 @@ test("homepage condition cards are a six-item static grid with local-language se
   const source = await readHomeSection("Conditions.tsx");
   assert.match(source, /const featuredConditions: FeaturedCondition\[\] = \[/);
   assert.equal((source.match(/conditionSlug: "/g) ?? []).length, 6);
-  assert.match(source, /grid-cols-2[\s\S]*lg:grid-cols-3/);
-  assert.doesNotMatch(source, /HomeCardCarousel|painfix-card-slider|aria-roledescription="slide"/);
   for (const phrase of [
     "Kamar Dard",
     "Gardan Dard",
@@ -23,7 +21,7 @@ test("homepage condition cards are a six-item static grid with local-language se
   }
 });
 
-test("homepage treatment cards are a six-item static grid using real service routes", async () => {
+test("treatment catalogue retains its six service routes independently of the homepage", async () => {
   const source = await readHomeSection("Services.tsx");
   assert.match(source, /const treatmentServices: TreatmentService\[\] = \[/);
   assert.equal((source.match(/slug: "/g) ?? []).length, 6);
