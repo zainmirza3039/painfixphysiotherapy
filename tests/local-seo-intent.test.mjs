@@ -294,11 +294,7 @@ test("homepage local-commercial metadata is clear while existing ownership and c
   const homepage = await read("src/routes/index.tsx");
   const hero = await read("src/components/site/Hero.tsx");
   const bookingForm = await read("src/components/site/CityBookingForm.tsx");
-  assert.ok(
-    homepage.includes(
-      'const TITLE = "Best Physiotherapist in Multan | PainFix Clinic"',
-    ),
-  );
+  assert.ok(homepage.includes('const TITLE = "Best Physiotherapist in Multan | PainFix Clinic"'));
   assert.ok(
     homepage.includes(
       "Need a physiotherapist in Multan? PainFix provides care for back pain, sciatica, neck and knee pain, sports injuries and stroke rehabilitation. Book today.",
