@@ -54,15 +54,21 @@ function ConditionsIndex() {
                   className="group flex h-full flex-col overflow-hidden rounded-lg border border-border border-t-2 border-t-brand-green bg-card transition-colors hover:border-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 >
                   <div className="aspect-[4/3] overflow-hidden bg-surface">
-                    <img
-                      src={conditionImages[c.slug]}
-                      alt={conditionImageAlt[c.slug] ?? conditionImageAltFallback(c.title)}
-                      loading="lazy"
-                      decoding="async"
-                      width={700}
-                      height={525}
-                      className={`h-full w-full ${conditionImageFitClass[c.slug] ?? "object-cover"} motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.02]`}
-                    />
+                    {conditionImages[c.slug] ? (
+                      <img
+                        src={conditionImages[c.slug]}
+                        alt={conditionImageAlt[c.slug] ?? conditionImageAltFallback(c.title)}
+                        loading="lazy"
+                        decoding="async"
+                        width={700}
+                        height={525}
+                        className={`h-full w-full ${conditionImageFitClass[c.slug] ?? "object-cover"} motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.02]`}
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center bg-surface text-5xl" aria-hidden="true">
+                        {c.icon}
+                      </div>
+                    )}
                   </div>
                   <div className="flex flex-1 flex-col p-5">
                     <h2 className="font-heading text-lg font-bold text-foreground">{c.title}</h2>
