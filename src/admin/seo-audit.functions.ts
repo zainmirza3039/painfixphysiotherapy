@@ -3,10 +3,10 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 const SITE_ORIGIN = "https://painfixphysiotherapy.com";
 const SITE_HOST = new URL(SITE_ORIGIN).hostname;
-const MAX_PAGES = 50;
-const MAX_LINK_CHECKS = 40;
+const MAX_PAGES = 25;
+const MAX_LINK_CHECKS = 20;
 const MAX_HTML_BYTES = 1_000_000;
-const REQUEST_TIMEOUT_MS = 12_000;
+const REQUEST_TIMEOUT_MS = 5_000;
 
 export interface SeoAuditFinding {
   id: string;
@@ -205,7 +205,7 @@ async function auditPage(url: string, findings: SeoAuditFinding[]) {
   const h1s = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map((m) => plainText(m[1]));
   const canonicalTag = (html.match(/<link\b[^>]*rel\s*=\s*["'][^"']*canonical[^"']*["'][^>]*>/i) ?? [])[0];
   const canonical = canonicalTag ? getAttribute(canonicalTag, "href") : null;
-  const robots = extractMeta(html, "robots") ?? extractMeta(html, "googlebot");
+  const robots = response.headers.get("x-robots-tag") ?? extractMeta(html, "robots") ?? extractMeta(html, "googlebot");
   const images = html.match(/<img\b[^>]*>/gi) ?? [];
   const missingAlt = images.filter((img) => getAttribute(img, "alt") === null).length;
 
@@ -317,7 +317,8 @@ export const runLiveSeoAudit = createServerFn({ method: "POST" })
     } else {
       const robots = await robotsResult.response.text();
       if (!/sitemap:\\s*https?:\\/\\//i.test(robots)) warnings.push("robots.txt does not declare a Sitemap URL.");
-      if (/user-agent:\s*\*[^]*?disallow:\s*\//i.test(robots)) addFinding(findings, {
+      const wildcardGroups = robots.split(/(?=^user-agent\s*:)/im).filter((group) => /^user-agent\s*:\s*\*/im.test(group));
+      if (wildcardGroups.some((group) => /^disallow\s*:\s*\/\s*$/im.test(group))) addFinding(findings, {
         severity: "critical", category: "indexing", issue: "robots.txt blocks all crawlers site-wide",
         url: SITE_ORIGIN + "/robots.txt", evidence: "A wildcard user-agent group contains Disallow: /.",
         recommendation: "Remove the site-wide block if public PainFix pages are intended to be crawlable.",
@@ -326,16 +327,21 @@ export const runLiveSeoAudit = createServerFn({ method: "POST" })
 
     const urls = await readSitemap(warnings);
     const pages = [];
-    for (const url of urls) {
-      try {
-        pages.push(await auditPage(url, findings));
-      } catch (error) {
-        addFinding(findings, {
-          severity: "high", category: "technical", issue: "Page could not be fetched", url,
-          evidence: error instanceof Error ? error.message : "Unknown fetch error.",
-          recommendation: "Check the page's live availability, redirect chain and hosting response.",
-        });
-      }
+    for (let i = 0; i < urls.length; i += 5) {
+      const batch = urls.slice(i, i + 5);
+      const results = await Promise.all(batch.map(async (url) => {
+        try {
+          return await auditPage(url, findings);
+        } catch (error) {
+          addFinding(findings, {
+            severity: "high", category: "technical", issue: "Page could not be fetched", url,
+            evidence: error instanceof Error ? error.message : "Unknown fetch error.",
+            recommendation: "Check the page's live availability, redirect chain and hosting response.",
+          });
+          return { url, html: "", links: [] as string[], status: 0, durationMs: 0 };
+        }
+      }));
+      pages.push(...results);
     }
 
     const titleOwners = new Map<string, string[]>();
@@ -367,7 +373,7 @@ export const runLiveSeoAudit = createServerFn({ method: "POST" })
       const checked = await Promise.all(batch.map(async (url) => {
         try {
           let result = await fetchSiteUrl(url, "HEAD");
-          if (result.response.status === 405 || result.response.status === 501) result = await fetchSiteUrl(url, "GET");
+          if (result.response.status === 403 || result.response.status === 405 || result.response.status === 501) result = await fetchSiteUrl(url, "GET");
           return { url, status: result.response.status, finalUrl: result.finalUrl, redirects: result.redirects };
         } catch {
           return { url, status: 0, finalUrl: url, redirects: [] as string[] };
