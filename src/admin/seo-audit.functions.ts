@@ -14,7 +14,7 @@ const REQUEST_TIMEOUT_MS = 5_000;
 export interface SeoAuditFinding {
   id: string;
   severity: "critical" | "high" | "medium" | "low";
-  category: "technical" | "on-page" | "indexing" | "content" | "links";
+  category: "technical" | "on-page" | "indexing" | "content" | "links" | "local-seo";
   issue: string;
   url: string;
   evidence: string;
@@ -290,6 +290,85 @@ async function auditPage(url: string, findings: SeoAuditFinding[]) {
   return { url, html, links: [...new Set(links)], status: response.status, durationMs };
 }
 
+function auditLocalBusinessSchema(html: string, findings: SeoAuditFinding[]): void {
+  const scripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)]
+    .filter((match) => (getAttribute("<script " + match[1] + ">", "type") ?? "").toLowerCase() === "application/ld+json");
+  const entities: Record<string, unknown>[] = [];
+
+  const visit = (value: unknown): void => {
+    if (Array.isArray(value)) {
+      value.forEach(visit);
+      return;
+    }
+    if (!value || typeof value !== "object") return;
+    const object = value as Record<string, unknown>;
+    const rawType = object["@type"];
+    const types = (Array.isArray(rawType) ? rawType : [rawType])
+      .filter((item): item is string => typeof item === "string");
+    if (types.some((type) => /^(LocalBusiness|MedicalClinic|MedicalOrganization|HealthAndBeautyBusiness)$/i.test(type))) {
+      entities.push(object);
+    }
+    if (object["@graph"]) visit(object["@graph"]);
+    if (object.mainEntity) visit(object.mainEntity);
+    if (object.publisher) visit(object.publisher);
+  };
+
+  for (const script of scripts) {
+    try { visit(JSON.parse(script[2])); } catch { /* Invalid JSON-LD is ignored here, not executed. */ }
+  }
+
+  const homepage = SITE_ORIGIN + "/";
+  if (entities.length === 0) {
+    addFinding(findings, {
+      severity: "medium",
+      category: "local-seo",
+      issue: "No LocalBusiness or medical-clinic structured data found",
+      url: homepage,
+      evidence: "No valid JSON-LD entity with LocalBusiness, MedicalClinic, MedicalOrganization or HealthAndBeautyBusiness type was detected.",
+      recommendation: "Add accurate MedicalClinic or an appropriate LocalBusiness JSON-LD entity with the clinic's verified name, address, telephone and URL.",
+    });
+    return;
+  }
+
+  const missing: string[] = [];
+  const allTypes = entities.flatMap((entity) => {
+    const raw = entity["@type"];
+    return (Array.isArray(raw) ? raw : [raw]).filter((item): item is string => typeof item === "string");
+  });
+  if (!entities.some((entity) => typeof entity.name === "string" && entity.name.trim())) missing.push("name");
+  if (!entities.some((entity) => entity.address && typeof entity.address === "object")) missing.push("PostalAddress");
+  if (!entities.some((entity) => typeof entity.telephone === "string" && entity.telephone.trim())) missing.push("telephone");
+  if (missing.length) addFinding(findings, {
+    severity: "high",
+    category: "local-seo",
+    issue: "Local business schema is missing key NAP properties",
+    url: homepage,
+    evidence: "Detected schema types: " + [...new Set(allTypes)].join(", ") + ". Missing: " + missing.join(", ") + ".",
+    recommendation: "Populate the clinic's verified business name, PostalAddress and public telephone in the structured data. Keep these consistent with the visible contact details and Google Business Profile.",
+  });
+
+  const addressObjects = entities.map((entity) => entity.address).filter((address): address is Record<string, unknown> => !!address && typeof address === "object");
+  const hasMultan = addressObjects.some((address) => String(address.addressLocality ?? "").toLowerCase().includes("multan"));
+  if (addressObjects.length && !hasMultan) addFinding(findings, {
+    severity: "medium",
+    category: "local-seo",
+    issue: "Structured address does not identify Multan",
+    url: homepage,
+    evidence: "A structured PostalAddress exists, but no addressLocality containing Multan was detected.",
+    recommendation: "Set addressLocality to Multan and verify the full postal address against the clinic's real-world NAP details.",
+  });
+
+  const visibleHtml = html.replace(/<script\\b[\\s\\S]*?<\\/script>/gi, " ").replace(/<style\\b[\\s\\S]*?<\\/style>/gi, " ");
+  if (!/\\bmultan\\b/i.test(plainText(visibleHtml))) addFinding(findings, {
+    severity: "low",
+    category: "local-seo",
+    issue: "Homepage lacks a visible Multan location signal",
+    url: homepage,
+    evidence: "The visible homepage text returned by the crawler does not contain the word Multan.",
+    recommendation: "If the clinic serves Multan, state the service location naturally in visible homepage copy and contact details.",
+  });
+}
+
 async function assertSeoAuditAdmin(context: {
   supabase: SupabaseClient<Database>;
   userId: string;
@@ -346,6 +425,9 @@ export const runLiveSeoAudit = createServerFn({ method: "POST" })
       }));
       pages.push(...results);
     }
+
+    const homepagePage = pages.find((page) => new URL(page.url).pathname === "/" || new URL(page.url).pathname === "");
+    if (homepagePage?.html) auditLocalBusinessSchema(homepagePage.html, findings);
 
     const titleOwners = new Map<string, string[]>();
     const descriptionOwners = new Map<string, string[]>();
