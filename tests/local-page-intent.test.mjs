@@ -11,6 +11,6 @@ test("retired physiotherapist local page returns 404 while homepage retains loca
   ]);
 
   assert.match(route, /notFound\(\)/);
-  assert.match(homepage, /Physiotherapist in Multan \| PainFix Physiotherapy Clinic/);
+  assert.match(homepage, /Physiotherapist in Multan \| PainFix Clinic/);
   assert.match(homepage, /rel: "canonical"/);
 });
