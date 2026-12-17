@@ -316,7 +316,7 @@ export const runLiveSeoAudit = createServerFn({ method: "POST" })
       });
     } else {
       const robots = await robotsResult.response.text();
-      if (!/sitemap:\\s*https?:\\/\\//i.test(robots)) warnings.push("robots.txt does not declare a Sitemap URL.");
+      if (!/sitemap:\s*https?:\/\//i.test(robots)) warnings.push("robots.txt does not declare a Sitemap URL.");
       const wildcardGroups = robots.split(/(?=^user-agent\s*:)/im).filter((group) => /^user-agent\s*:\s*\*/im.test(group));
       if (wildcardGroups.some((group) => /^disallow\s*:\s*\/\s*$/im.test(group))) addFinding(findings, {
         severity: "critical", category: "indexing", issue: "robots.txt blocks all crawlers site-wide",
