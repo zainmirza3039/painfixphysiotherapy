@@ -49,6 +49,7 @@ test("live audit checks local medical-business schema and Multan location signal
   const audit = source("src/admin/seo-audit.functions.ts");
   for (const signal of [
     "MedicalClinic",
+    "MedicalBusiness",
     "MedicalOrganization",
     "HealthAndBeautyBusiness",
     "No LocalBusiness or medical-clinic structured data found",
