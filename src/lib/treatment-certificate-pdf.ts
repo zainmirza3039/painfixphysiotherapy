@@ -42,15 +42,18 @@ export function treatmentVerificationUrl(token: string) {
 }
 
 function dateLabel(value: string) {
-  return new Date(value + "T00:00:00Z").toLocaleDateString("en-GB", {
+  const dateOnly = /^\\d{4}-\\d{2}-\\d{2}$/.test(value);
+  return new Date(dateOnly ? value + "T00:00:00Z" : value).toLocaleDateString("en-GB", {
     day: "numeric",
     month: "short",
     year: "numeric",
-    timeZone: "UTC",
+    timeZone: dateOnly ? "UTC" : "Asia/Karachi",
   });
 }
 function money(value: number) {
-  return "PKR " + Number(value).toLocaleString("en-PK", { maximumFractionDigits: 0 });
+  return "PKR " + Number(value).toLocaleString("en-PK", {
+    maximumFractionDigits: 2,
+  });
 }
 function wrapText(value: string, font: PDFFont, size: number, width: number) {
   const words = value
@@ -183,15 +186,18 @@ export async function createTreatmentCertificatePdf(
   page.drawRectangle({ x: LEFT, y: y - 43, width: CONTENT_WIDTH, height: 48, color: LIGHT });
   draw("TOTAL TREATMENT CHARGES", LEFT + 10, y - 13, 7, MUTED);
   draw(money(snapshot.totalCharges), LEFT + 10, y - 34, 16, NAVY);
+  // Derive the balance from the exact figures entered on the issue form.
+  // Do not trust a stale ledger balance or a previously generated preview value.
+  const outstandingAmount = Number(snapshot.totalCharges) - Number(snapshot.amountPaid);
   const paymentStatus =
-    snapshot.balance <= 0 ? "PAID" : snapshot.amountPaid > 0 ? "PARTIALLY PAID" : "OUTSTANDING";
+    outstandingAmount <= 0 ? "PAID" : snapshot.amountPaid > 0 ? "PARTIALLY PAID" : "OUTSTANDING";
   page.drawRectangle({ x: RIGHT - 105, y: y - 28, width: 95, height: 18, color: GREEN });
   const statusWidth = font.widthOfTextAtSize(paymentStatus, 7);
   draw(paymentStatus, RIGHT - 105 + (95 - statusWidth) / 2, y - 22, 7, WHITE);
   y -= 56;
   const rows: Array<[string, number]> = [
-    ["Amount paid", snapshot.amountPaid],
-    ["Outstanding balance / (credit)", snapshot.balance],
+    ["Amount received", snapshot.amountPaid],
+    ["Outstanding amount / (credit)", outstandingAmount],
   ];
   for (const [label, amount] of rows) {
     draw(label, LEFT + 8, y, 9, MUTED);
@@ -220,15 +226,25 @@ export async function createTreatmentCertificatePdf(
       "The clinical details exceed the one-page certificate layout. Shorten the entered text and retry.",
     );
   }
-  page.drawLine({
-    start: { x: LEFT, y: 116 },
-    end: { x: 245, y: 116 },
-    thickness: 0.7,
-    color: MUTED,
+  // Reproduce the saved rectangular Dr. Zain stamp as crisp vector artwork.
+  // It remains sharp in print and does not depend on a remote image request.
+  page.drawRectangle({
+    x: LEFT,
+    y: 63,
+    width: 255,
+    height: 64,
+    borderColor: NAVY,
+    borderWidth: 1.1,
   });
-  draw("Authorized signature / clinic stamp", LEFT, 103, 7, MUTED);
-  draw("Dr. Zain Ul Abideen, DPT", LEFT, 87, 9, NAVY);
-  draw("Clinical Physiotherapist", LEFT, 74, 8, MUTED);
+  draw("DR. ZAIN UL ABIDEEN", LEFT + 10, 108, 13, NAVY);
+  draw("DOCTOR OF PHYSIOTHERAPY", LEFT + 28, 93, 8, NAVY);
+  page.drawLine({
+    start: { x: LEFT + 8, y: 87 },
+    end: { x: LEFT + 247, y: 87 },
+    thickness: 0.7,
+    color: NAVY,
+  });
+  draw("Head Physiotherapist at PainFix Physiotherapy Clinic", LEFT + 9, 74, 7, NAVY);
 
   const qrData = await QRCode.toDataURL(treatmentVerificationUrl(snapshot.verificationToken), {
     errorCorrectionLevel: "M",
