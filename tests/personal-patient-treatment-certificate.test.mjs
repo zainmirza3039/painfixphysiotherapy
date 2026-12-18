@@ -91,7 +91,8 @@ test("certificate uses manually confirmed payment figures and excludes refunds f
   assert.match(component, /totalCharges: finalCharges/);
   assert.match(component, /amountPaid: finalReceived/);
   assert.match(component, /Outstanding balance \/ \(credit\)/);
-  assert.doesNotMatch(component, /Payment reversal:/);
+  const certificateUi = component.slice(component.indexOf("  return ("));
+  assert.doesNotMatch(certificateUi, /refund/i);
   assert.match(
     issueFunction,
     /select\("id,entry_type,amount,description,payment_method,reference,occurred_at"\)/,
