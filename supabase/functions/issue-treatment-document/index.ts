@@ -173,8 +173,10 @@ Deno.serve(async (req) => {
 
     const verificationToken = tokenHex();
     const issuedAt = new Date().toISOString();
-    const documentNumber =
-      "PFX-PT-" + new Date().getFullYear() + "-" + crypto.randomUUID().slice(0, 8).toUpperCase();
+    const documentSuffix = Array.from(crypto.getRandomValues(new Uint8Array(8)), (byte) =>
+      byte.toString(16).padStart(2, "0"),
+    ).join("").toUpperCase();
+    const documentNumber = "PFX-PT-" + new Date().getFullYear() + "-" + documentSuffix;
     const snapshot = {
       patientName: patient.full_name,
       diagnosis,
