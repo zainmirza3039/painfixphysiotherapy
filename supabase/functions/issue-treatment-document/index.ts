@@ -84,6 +84,8 @@ Deno.serve(async (req) => {
     const treatmentEnd = body?.treatmentEnd;
     const requestedCharges = Number(body?.totalCharges);
     const requestedPaid = Number(body?.amountPaid);
+    const requestedCharges = Number(body?.totalCharges);
+    const requestedPaid = Number(body?.amountPaid);
 
     if (
       !/^[0-9a-f-]{36}$/i.test(patientId) ||
@@ -94,7 +96,9 @@ Deno.serve(async (req) => {
       body?.consentConfirmed !== true ||
       !validDate(treatmentStart) ||
       !validDate(treatmentEnd) ||
-      treatmentStart > treatmentEnd
+      treatmentStart > treatmentEnd ||
+      !Number.isFinite(requestedCharges) || requestedCharges < 0 || requestedCharges > 1000000000 ||
+      !Number.isFinite(requestedPaid) || requestedPaid < 0 || requestedPaid > 1000000000
     ) {
       return response(
         req,
@@ -144,7 +148,7 @@ Deno.serve(async (req) => {
     }
 
     const entries = ledger ?? [];
-    const totalCharges = entries
+    const ledgerCharges = entries
       .filter((entry) => entry.entry_type === "charge")
       .reduce((sum, entry) => sum + Number(entry.amount), 0);
     const totalPayments = entries
@@ -167,8 +171,10 @@ Deno.serve(async (req) => {
         )
         .map((entry) => entry.reference!.slice("payment-reversal:".length)),
     );
-    const amountPaid = Math.max(0, totalPayments - refunds - paymentReversals);
-    const balance = entries.reduce((sum, entry) => sum + Number(entry.amount), 0);
+    const ledgerAmountPaid = Math.max(0, totalPayments - refunds - paymentReversals);
+    const totalCharges = Math.round(requestedCharges * 100) / 100;
+    const amountPaid = Math.round(requestedPaid * 100) / 100;
+    const balance = totalCharges - amountPaid;
     const latestPayment = entries.find(
       (entry) => entry.entry_type === "payment" && !reversedPaymentIds.has(entry.id),
     );
