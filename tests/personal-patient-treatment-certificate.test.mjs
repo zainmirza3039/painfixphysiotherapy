@@ -57,11 +57,18 @@ test("A4 PDF contains the agreed clinical, financial, payment and verification s
     "Payment Details",
     "Clinical advice",
     "Scan to verify",
-    "Outstanding balance",
+    "Outstanding amount",
   ]) {
     assert.ok(pdf.includes(label), "Missing PDF field: " + label);
   }
   assert.match(pdf, /reimbursement is subject/);
+  assert.match(pdf, /dateOnly \? "UTC" : "Asia\\/Karachi"/);
+  assert.match(pdf, /Number\(snapshot\.totalCharges\) - Number\(snapshot\.amountPaid\)/);
+  assert.match(pdf, /"Amount received"/);
+  assert.match(pdf, /"Outstanding amount \/ \(credit\)"/);
+  assert.match(pdf, /DR\. ZAIN UL ABIDEEN/);
+  assert.match(pdf, /DOCTOR OF PHYSIOTHERAPY/);
+  assert.match(pdf, /Head Physiotherapist at PainFix Physiotherapy Clinic/);
 });
 
 test("issuance validates clinician ownership, consent, completed sessions and ledger server-side", () => {
