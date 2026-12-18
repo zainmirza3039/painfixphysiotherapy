@@ -61,7 +61,7 @@ test("A4 PDF contains the agreed clinical, financial, payment and verification s
   ]) {
     assert.ok(pdf.includes(label), "Missing PDF field: " + label);
   }
-  assert.match(pdf, /reimbursement is subject/);
+  assert.match(pdf, /reimbursement is subject/);\n  assert.match(pdf, /dateOnly \\? "UTC" : "Asia\\/Karachi"/);\n  assert.match(pdf, /Number\\(snapshot\\.totalCharges\\) - Number\\(snapshot\\.amountPaid\\)/);\n  assert.match(pdf, /"Amount received"/);\n  assert.match(pdf, /"Outstanding amount \\/ \\(credit\\)"/);\n  assert.match(pdf, /DR\\. ZAIN UL ABIDEEN/);\n  assert.match(pdf, /DOCTOR OF PHYSIOTHERAPY/);\n  assert.match(pdf, /Head Physiotherapist at PainFix Physiotherapy Clinic/);
   assert.match(pdf, /dateOnly \? "UTC" : "Asia\\/Karachi"/);
   assert.match(pdf, /Number\(snapshot\.totalCharges\) - Number\(snapshot\.amountPaid\)/);
   assert.match(pdf, /"Amount received"/);
