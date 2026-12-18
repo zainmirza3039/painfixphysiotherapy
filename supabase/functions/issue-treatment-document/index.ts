@@ -82,6 +82,8 @@ Deno.serve(async (req) => {
     const treatmentAdvice = textField(body?.treatmentAdvice, 240);
     const treatmentStart = body?.treatmentStart;
     const treatmentEnd = body?.treatmentEnd;
+    const requestedCharges = Number(body?.totalCharges);
+    const requestedPaid = Number(body?.amountPaid);
 
     if (
       !/^[0-9a-f-]{36}$/i.test(patientId) ||
