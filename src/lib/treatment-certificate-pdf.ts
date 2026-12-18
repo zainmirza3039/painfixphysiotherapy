@@ -42,7 +42,7 @@ export function treatmentVerificationUrl(token: string) {
 }
 
 function dateLabel(value: string) {
-  const dateOnly = /^\\d{4}-\\d{2}-\\d{2}$/.test(value);
+  const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(value);
   return new Date(dateOnly ? value + "T00:00:00Z" : value).toLocaleDateString("en-GB", {
     day: "numeric",
     month: "short",
