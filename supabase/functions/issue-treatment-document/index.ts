@@ -148,9 +148,6 @@ Deno.serve(async (req) => {
     }
 
     const entries = ledger ?? [];
-    const totalPayments = entries
-      .filter((entry) => entry.entry_type === "payment")
-      .reduce((sum, entry) => sum + Math.abs(Number(entry.amount)), 0);
     const reversedPaymentIds = new Set(
       entries
         .filter(
