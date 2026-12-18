@@ -36,7 +36,9 @@ export const Route = createFileRoute("/verify-certificate")({
     const search = location.search as { reference?: string; type?: string };
     const reference = String(search.reference ?? "").trim();
     if (search.type === "treatment") {
-      if (!/^[a-f0-9]{64}$/.test(reference)) {
+      const isQrToken = /^[a-f0-9]{64}$/.test(reference);
+      const isDocumentNumber = /^PFX-PT-\d{4}-[A-F0-9]{8,32}$/i.test(reference);
+      if (!isQrToken && !isDocumentNumber) {
         return {
           reference,
           kind: "treatment" as const,
@@ -104,7 +106,7 @@ export const Route = createFileRoute("/verify-certificate")({
   component: VerifyCertificatePage,
 });
 
-function TreatmentVerification({ result }: { result: TreatmentVerificationResult }) {
+function TreatmentVerification({ result, reference }: { result: TreatmentVerificationResult; reference: string }) {
   const date = (value?: string) =>
     value
       ? new Date(value + "T00:00:00Z").toLocaleDateString("en-GB", {
@@ -114,18 +116,44 @@ function TreatmentVerification({ result }: { result: TreatmentVerificationResult
           timeZone: "UTC",
         })
       : "—";
-  if (result.status === "not_found") {
-    return (
-      <div className="rounded-xl border border-destructive/30 bg-card p-6">
+  return (
+    <div className="space-y-4">
+      <form method="get" action="/verify-certificate" className="rounded-xl border border-border bg-card p-5">
+        <input type="hidden" name="type" value="treatment" />
+        <label htmlFor="treatment-document-reference" className="mb-2 block text-sm font-medium">
+          Enter treatment certificate reference number
+        </label>
+        <div className="flex flex-col gap-2 sm:flex-row">
+          <input
+            id="treatment-document-reference"
+            name="reference"
+            type="text"
+            defaultValue={/^[a-f0-9]{64}$/.test(reference) ? "" : reference}
+            placeholder="PFX-PT-2026-XXXXXXXX"
+            autoCapitalize="characters"
+            autoComplete="off"
+            maxLength={64}
+            required
+            className="h-11 min-w-0 flex-1 rounded-md border border-input bg-background px-3 text-sm"
+          />
+          <button type="submit" className="h-11 rounded-md bg-[#032E61] px-5 text-sm font-semibold text-white hover:bg-[#032E61]/90">
+            Verify document
+          </button>
+        </div>
+        <p className="mt-2 text-xs text-muted-foreground">
+          You can enter the printed document number or scan its QR code.
+        </p>
+      </form>
+      {result.status === "not_found" ? (
+        <div className="rounded-xl border border-destructive/30 bg-card p-6">
         <h2 className="font-semibold text-destructive">Document not found</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           This reference does not match a document in the PainFix verification register.
         </p>
-      </div>
-    );
-  }
-  return (
-    <div className="rounded-xl border border-border bg-card p-6">
+        </div>
+      ) : null}
+      {result.status !== "not_found" ? (
+        <div className="rounded-xl border border-border bg-card p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-semibold">PainFix treatment verification record</h2>
         <span
@@ -167,6 +195,8 @@ function TreatmentVerification({ result }: { result: TreatmentVerificationResult
         This confirms document authenticity and status only. It does not determine insurance
         eligibility, policy coverage or reimbursement.
       </p>
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -187,7 +217,10 @@ function VerifyCertificatePage() {
       />
       <section className="px-4 py-12 sm:px-6 lg:px-8">
         {kind === "treatment" ? (
-          <TreatmentVerification result={treatmentResult as TreatmentVerificationResult} />
+          <TreatmentVerification
+            result={treatmentResult as TreatmentVerificationResult}
+            reference={reference}
+          />
         ) : (
           <CertificateVerification initialReference={reference} initialResult={certificateResult} />
         )}
