@@ -95,8 +95,12 @@ Deno.serve(async (req) => {
       !validDate(treatmentStart) ||
       !validDate(treatmentEnd) ||
       treatmentStart > treatmentEnd ||
-      !Number.isFinite(requestedCharges) || requestedCharges < 0 || requestedCharges > 1000000000 ||
-      !Number.isFinite(requestedPaid) || requestedPaid < 0 || requestedPaid > 1000000000
+      !Number.isFinite(requestedCharges) ||
+      requestedCharges < 0 ||
+      requestedCharges > 1000000000 ||
+      !Number.isFinite(requestedPaid) ||
+      requestedPaid < 0 ||
+      requestedPaid > 1000000000
     ) {
       return response(
         req,
