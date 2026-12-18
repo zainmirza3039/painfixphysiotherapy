@@ -84,8 +84,6 @@ Deno.serve(async (req) => {
     const treatmentEnd = body?.treatmentEnd;
     const requestedCharges = Number(body?.totalCharges);
     const requestedPaid = Number(body?.amountPaid);
-    const requestedCharges = Number(body?.totalCharges);
-    const requestedPaid = Number(body?.amountPaid);
 
     if (
       !/^[0-9a-f-]{36}$/i.test(patientId) ||
