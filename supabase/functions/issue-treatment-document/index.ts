@@ -82,6 +82,8 @@ Deno.serve(async (req) => {
     const treatmentAdvice = textField(body?.treatmentAdvice, 240);
     const treatmentStart = body?.treatmentStart;
     const treatmentEnd = body?.treatmentEnd;
+    const requestedCharges = Number(body?.totalCharges);
+    const requestedPaid = Number(body?.amountPaid);
 
     if (
       !/^[0-9a-f-]{36}$/i.test(patientId) ||
@@ -92,7 +94,13 @@ Deno.serve(async (req) => {
       body?.consentConfirmed !== true ||
       !validDate(treatmentStart) ||
       !validDate(treatmentEnd) ||
-      treatmentStart > treatmentEnd
+      treatmentStart > treatmentEnd ||
+      !Number.isFinite(requestedCharges) ||
+      requestedCharges < 0 ||
+      requestedCharges > 1000000000 ||
+      !Number.isFinite(requestedPaid) ||
+      requestedPaid < 0 ||
+      requestedPaid > 1000000000
     ) {
       return response(
         req,
@@ -142,21 +150,6 @@ Deno.serve(async (req) => {
     }
 
     const entries = ledger ?? [];
-    const totalCharges = entries
-      .filter((entry) => entry.entry_type === "charge")
-      .reduce((sum, entry) => sum + Number(entry.amount), 0);
-    const totalPayments = entries
-      .filter((entry) => entry.entry_type === "payment")
-      .reduce((sum, entry) => sum + Math.abs(Number(entry.amount)), 0);
-    const refunds = entries
-      .filter((entry) => entry.entry_type === "refund")
-      .reduce((sum, entry) => sum + Math.max(0, Number(entry.amount)), 0);
-    const paymentReversals = entries
-      .filter(
-        (entry) =>
-          entry.entry_type === "adjustment" && entry.description.startsWith("Payment reversal:"),
-      )
-      .reduce((sum, entry) => sum + Math.max(0, Number(entry.amount)), 0);
     const reversedPaymentIds = new Set(
       entries
         .filter(
@@ -165,8 +158,9 @@ Deno.serve(async (req) => {
         )
         .map((entry) => entry.reference!.slice("payment-reversal:".length)),
     );
-    const amountPaid = Math.max(0, totalPayments - refunds - paymentReversals);
-    const balance = entries.reduce((sum, entry) => sum + Number(entry.amount), 0);
+    const totalCharges = Math.round(requestedCharges * 100) / 100;
+    const amountPaid = Math.round(requestedPaid * 100) / 100;
+    const balance = totalCharges - amountPaid;
     const latestPayment = entries.find(
       (entry) => entry.entry_type === "payment" && !reversedPaymentIds.has(entry.id),
     );

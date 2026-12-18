@@ -87,15 +87,22 @@ test("certificate list and revocation have explicit authenticated table privileg
   assert.match(component, /documents\.refetch\(\)/);
 });
 
-test("certificate payment totals exclude immutable payment reversal adjustments", () => {
-  assert.match(component, /Payment reversal:/);
-  assert.match(component, /payments - refunds - paymentReversals/);
+test("certificate uses manually confirmed payment figures and excludes refunds from its summary", () => {
+  assert.match(component, /totalCharges: finalCharges/);
+  assert.match(component, /amountPaid: finalReceived/);
+  assert.match(component, /Outstanding balance \/ \(credit\)/);
+  const certificateUi = component.slice(component.lastIndexOf("  return ("));
+  assert.doesNotMatch(certificateUi, /refund/i);
   assert.match(
     issueFunction,
     /select\("id,entry_type,amount,description,payment_method,reference,occurred_at"\)/,
   );
-  assert.match(issueFunction, /totalPayments - refunds - paymentReversals/);
+  assert.match(issueFunction, /Number\.isFinite\(requestedCharges\)/);
+  assert.match(issueFunction, /Number\.isFinite\(requestedPaid\)/);
+  assert.match(issueFunction, /const totalCharges = Math\.round\(requestedCharges \* 100\) \/ 100/);
+  assert.match(issueFunction, /const amountPaid = Math\.round\(requestedPaid \* 100\) \/ 100/);
   assert.match(issueFunction, /reversedPaymentIds\.has\(entry\.id\)/);
+  assert.doesNotMatch(issueFunction, /totalPayments - refunds - paymentReversals/);
 });
 
 test("patient portal Urdu translation covers all patient-facing sections and RTL layout", () => {

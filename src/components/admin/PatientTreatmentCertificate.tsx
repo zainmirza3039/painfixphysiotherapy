@@ -82,6 +82,8 @@ export function PatientTreatmentCertificate({
   const [start, setStart] = useState("");
   const [end, setEnd] = useState("");
   const [consent, setConsent] = useState(false);
+  const [editableCharges, setEditableCharges] = useState("");
+  const [editableReceived, setEditableReceived] = useState("");
 
   const completed = useMemo(
     () => sessions.filter((session) => session.status === "completed"),
@@ -147,6 +149,18 @@ export function PatientTreatmentCertificate({
           "Confirm that the patient has consented to sharing this certificate with the receiving organization.",
         );
       }
+      const finalCharges = Number(editableCharges);
+      const finalReceived = Number(editableReceived);
+      if (
+        !Number.isFinite(finalCharges) ||
+        finalCharges < 0 ||
+        finalCharges > 1000000000 ||
+        !Number.isFinite(finalReceived) ||
+        finalReceived < 0 ||
+        finalReceived > 1000000000
+      ) {
+        throw new Error("Enter valid payment figures.");
+      }
       if (!start || !end || start > end) {
         throw new Error("Select a valid treatment period.");
       }
@@ -170,6 +184,8 @@ export function PatientTreatmentCertificate({
           treatmentStart: start,
           treatmentEnd: end,
           consentConfirmed: consent,
+          totalCharges: finalCharges,
+          amountPaid: finalReceived,
         },
       });
       if (error) throw error;
@@ -238,6 +254,8 @@ export function PatientTreatmentCertificate({
     setFindings("");
     setAdvice("");
     setConsent(false);
+    setEditableCharges(String(Math.max(0, charges)));
+    setEditableReceived(String(paid));
     setOpen(true);
   };
 
@@ -349,12 +367,12 @@ export function PatientTreatmentCertificate({
           if (!issue.isPending) setOpen(nextOpen);
         }}
       >
-        <DialogContent className="sm:max-w-xl">
+        <DialogContent className="h-[96dvh] max-h-[96dvh] w-[calc(100vw-1rem)] max-w-5xl overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Physiotherapy Treatment &amp; Payment Certificate</DialogTitle>
             <DialogDescription>
-              Only completed sessions within the selected period are included. Issued documents are
-              immutable snapshots.
+              Only completed sessions within the selected period are included. Edit the payment
+              figures before issuing; issued records are immutable.
             </DialogDescription>
           </DialogHeader>
 
@@ -419,7 +437,8 @@ export function PatientTreatmentCertificate({
             </div>
             <div className="rounded-lg border p-3 text-sm">
               <p className="mb-2 text-xs text-muted-foreground">
-                Financial figures reflect the patient ledger at the time of issue.
+                Edit the figures below. The issued PDF and verification record will use these exact
+                values.
               </p>
               <div className="flex justify-between">
                 <span>Completed sessions in period</span>
@@ -427,15 +446,35 @@ export function PatientTreatmentCertificate({
               </div>
               <div className="mt-2 flex justify-between">
                 <span>Total charges</span>
-                <strong>{money(charges)}</strong>
+                <Input
+                  aria-label="Editable total charges"
+                  type="number"
+                  min="0"
+                  max="1000000000"
+                  step="1"
+                  value={editableCharges}
+                  onChange={(event) => setEditableCharges(event.target.value)}
+                  className="h-9 w-40 text-right"
+                />
               </div>
               <div className="mt-2 flex justify-between">
                 <span>Amount received</span>
-                <strong>{money(paid)}</strong>
+                <Input
+                  aria-label="Editable amount received"
+                  type="number"
+                  min="0"
+                  max="1000000000"
+                  step="1"
+                  value={editableReceived}
+                  onChange={(event) => setEditableReceived(event.target.value)}
+                  className="h-9 w-40 text-right"
+                />
               </div>
               <div className="mt-2 flex justify-between">
                 <span>Outstanding balance / (credit)</span>
-                <strong>{money(balance)}</strong>
+                <strong>
+                  {money(Number(editableCharges || 0) - Number(editableReceived || 0))}
+                </strong>
               </div>
               <div className="mt-2 flex justify-between">
                 <span>Payment method</span>
