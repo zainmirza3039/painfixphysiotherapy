@@ -437,8 +437,8 @@ export function PatientTreatmentCertificate({
             </div>
             <div className="rounded-lg border p-3 text-sm">
               <p className="mb-2 text-xs text-muted-foreground">
-                Edit the figures below. The issued PDF and verification record will use these
-                exact values.
+                Edit the figures below. The issued PDF and verification record will use these exact
+                values.
               </p>
               <div className="flex justify-between">
                 <span>Completed sessions in period</span>
@@ -472,7 +472,9 @@ export function PatientTreatmentCertificate({
               </div>
               <div className="mt-2 flex justify-between">
                 <span>Outstanding balance / (credit)</span>
-                <strong>{money(Number(editableCharges || 0) - Number(editableReceived || 0))}</strong>
+                <strong>
+                  {money(Number(editableCharges || 0) - Number(editableReceived || 0))}
+                </strong>
               </div>
               <div className="mt-2 flex justify-between">
                 <span>Payment method</span>
