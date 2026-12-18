@@ -37,7 +37,7 @@ export const Route = createFileRoute("/verify-certificate")({
     const reference = String(search.reference ?? "").trim();
     if (search.type === "treatment") {
       const isQrToken = /^[a-f0-9]{64}$/.test(reference);
-      const isDocumentNumber = /^PFX-PT-\\d{4}-[A-F0-9]{8,32}$/i.test(reference);
+      const isDocumentNumber = /^PFX-PT-\d{4}-[A-F0-9]{8,32}$/i.test(reference);
       if (!isQrToken && !isDocumentNumber) {
         return {
           reference,
@@ -131,10 +131,7 @@ function TreatmentVerification({
         className="rounded-xl border border-border bg-card p-5"
       >
         <input type="hidden" name="type" value="treatment" />
-        <label
-          htmlFor="treatment-document-reference"
-          className="mb-2 block text-sm font-medium"
-        >
+        <label htmlFor="treatment-document-reference" className="mb-2 block text-sm font-medium">
           Enter treatment certificate reference number
         </label>
         <div className="flex flex-col gap-2 sm:flex-row">
@@ -204,9 +201,7 @@ function TreatmentVerification({
               ],
               [
                 "Issue date",
-                result.issued_at
-                  ? new Date(result.issued_at).toLocaleDateString("en-GB")
-                  : "—",
+                result.issued_at ? new Date(result.issued_at).toLocaleDateString("en-GB") : "—",
               ],
             ].map(([label, value]) => (
               <div key={label}>
@@ -247,10 +242,7 @@ function VerifyCertificatePage() {
             reference={reference}
           />
         ) : (
-          <CertificateVerification
-            initialReference={reference}
-            initialResult={certificateResult}
-          />
+          <CertificateVerification initialReference={reference} initialResult={certificateResult} />
         )}
       </section>
     </PageLayout>
