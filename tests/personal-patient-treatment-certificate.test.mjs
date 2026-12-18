@@ -113,3 +113,11 @@ test("patient portal Urdu translation covers all patient-facing sections and RTL
   assert.match(portal, /grid-cols-2 gap-3 md:grid-cols-3/);
   assert.match(portal, /flex-col gap-2 px-5 py-4 sm:flex-row/);
 });
+
+test("treatment certificates can be verified by printed document number as well as QR token", () => {
+  assert.match(route, /isDocumentNumber = \/\^PFX-PT-/);
+  assert.match(route, /Enter treatment certificate reference number/);
+  assert.match(verifyFunction, /lookup\.eq\("document_number", token\.toUpperCase\(\)\)/);
+  assert.match(issueFunction, /new Uint8Array\(8\)/);
+  assert.match(issueFunction, /PFX-PT-/);
+});
