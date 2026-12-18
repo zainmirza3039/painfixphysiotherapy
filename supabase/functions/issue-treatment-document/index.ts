@@ -148,21 +148,9 @@ Deno.serve(async (req) => {
     }
 
     const entries = ledger ?? [];
-    const ledgerCharges = entries
-      .filter((entry) => entry.entry_type === "charge")
-      .reduce((sum, entry) => sum + Number(entry.amount), 0);
     const totalPayments = entries
       .filter((entry) => entry.entry_type === "payment")
       .reduce((sum, entry) => sum + Math.abs(Number(entry.amount)), 0);
-    const refunds = entries
-      .filter((entry) => entry.entry_type === "refund")
-      .reduce((sum, entry) => sum + Math.max(0, Number(entry.amount)), 0);
-    const paymentReversals = entries
-      .filter(
-        (entry) =>
-          entry.entry_type === "adjustment" && entry.description.startsWith("Payment reversal:"),
-      )
-      .reduce((sum, entry) => sum + Math.max(0, Number(entry.amount)), 0);
     const reversedPaymentIds = new Set(
       entries
         .filter(
@@ -171,7 +159,6 @@ Deno.serve(async (req) => {
         )
         .map((entry) => entry.reference!.slice("payment-reversal:".length)),
     );
-    const ledgerAmountPaid = Math.max(0, totalPayments - refunds - paymentReversals);
     const totalCharges = Math.round(requestedCharges * 100) / 100;
     const amountPaid = Math.round(requestedPaid * 100) / 100;
     const balance = totalCharges - amountPaid;
