@@ -37,7 +37,7 @@ export const Route = createFileRoute("/verify-certificate")({
     const reference = String(search.reference ?? "").trim();
     if (search.type === "treatment") {
       const isQrToken = /^[a-f0-9]{64}$/.test(reference);
-      const isDocumentNumber = /^PFX-PT-\d{4}-[A-F0-9]{8,32}$/i.test(reference);
+      const isDocumentNumber = /^PFX-PT-\\d{4}-[A-F0-9]{8,32}$/i.test(reference);
       if (!isQrToken && !isDocumentNumber) {
         return {
           reference,
@@ -106,7 +106,13 @@ export const Route = createFileRoute("/verify-certificate")({
   component: VerifyCertificatePage,
 });
 
-function TreatmentVerification({ result, reference }: { result: TreatmentVerificationResult; reference: string }) {
+function TreatmentVerification({
+  result,
+  reference,
+}: {
+  result: TreatmentVerificationResult;
+  reference: string;
+}) {
   const date = (value?: string) =>
     value
       ? new Date(value + "T00:00:00Z").toLocaleDateString("en-GB", {
@@ -116,11 +122,19 @@ function TreatmentVerification({ result, reference }: { result: TreatmentVerific
           timeZone: "UTC",
         })
       : "—";
+
   return (
     <div className="space-y-4">
-      <form method="get" action="/verify-certificate" className="rounded-xl border border-border bg-card p-5">
+      <form
+        method="get"
+        action="/verify-certificate"
+        className="rounded-xl border border-border bg-card p-5"
+      >
         <input type="hidden" name="type" value="treatment" />
-        <label htmlFor="treatment-document-reference" className="mb-2 block text-sm font-medium">
+        <label
+          htmlFor="treatment-document-reference"
+          className="mb-2 block text-sm font-medium"
+        >
           Enter treatment certificate reference number
         </label>
         <div className="flex flex-col gap-2 sm:flex-row">
@@ -136,7 +150,10 @@ function TreatmentVerification({ result, reference }: { result: TreatmentVerific
             required
             className="h-11 min-w-0 flex-1 rounded-md border border-input bg-background px-3 text-sm"
           />
-          <button type="submit" className="h-11 rounded-md bg-[#032E61] px-5 text-sm font-semibold text-white hover:bg-[#032E61]/90">
+          <button
+            type="submit"
+            className="h-11 rounded-md bg-[#032E61] px-5 text-sm font-semibold text-white hover:bg-[#032E61]/90"
+          >
             Verify document
           </button>
         </div>
@@ -144,57 +161,64 @@ function TreatmentVerification({ result, reference }: { result: TreatmentVerific
           You can enter the printed document number or scan its QR code.
         </p>
       </form>
+
       {result.status === "not_found" ? (
         <div className="rounded-xl border border-destructive/30 bg-card p-6">
-        <h2 className="font-semibold text-destructive">Document not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          This reference does not match a document in the PainFix verification register.
-        </p>
+          <h2 className="font-semibold text-destructive">Document not found</h2>
+          <p className="mt-2 text-sm text-muted-foreground">
+            This reference does not match a document in the PainFix verification register.
+          </p>
         </div>
       ) : null}
+
       {result.status !== "not_found" ? (
         <div className="rounded-xl border border-border bg-card p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="font-semibold">PainFix treatment verification record</h2>
-        <span
-          className={
-            result.status === "valid"
-              ? "rounded-md bg-emerald-50 px-3 py-1 text-sm font-semibold text-emerald-800"
-              : "rounded-md bg-red-50 px-3 py-1 text-sm font-semibold text-red-800"
-          }
-        >
-          {result.status.toUpperCase()}
-        </span>
-      </div>
-      <p className="mt-3 text-sm text-muted-foreground">{result.message}</p>
-      <dl className="mt-5 grid gap-4 sm:grid-cols-2">
-        {[
-          ["Document number", result.document_number],
-          ["Issued by", result.clinic],
-          ["Patient", result.patient],
-          ["Treatment period", date(result.treatment_start) + " – " + date(result.treatment_end)],
-          ["Completed sessions", String(result.completed_sessions ?? "—")],
-          [
-            "Amount received",
-            (result.currency ?? "PKR") +
-              " " +
-              Number(result.amount_paid ?? 0).toLocaleString("en-PK"),
-          ],
-          [
-            "Issue date",
-            result.issued_at ? new Date(result.issued_at).toLocaleDateString("en-GB") : "—",
-          ],
-        ].map(([label, value]) => (
-          <div key={label}>
-            <dt className="text-xs text-muted-foreground">{label}</dt>
-            <dd className="mt-1 font-medium">{value}</dd>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-semibold">PainFix treatment verification record</h2>
+            <span
+              className={
+                result.status === "valid"
+                  ? "rounded-md bg-emerald-50 px-3 py-1 text-sm font-semibold text-emerald-800"
+                  : "rounded-md bg-red-50 px-3 py-1 text-sm font-semibold text-red-800"
+              }
+            >
+              {result.status.toUpperCase()}
+            </span>
           </div>
-        ))}
-      </dl>
-      <p className="mt-6 border-t border-border pt-4 text-xs text-muted-foreground">
-        This confirms document authenticity and status only. It does not determine insurance
-        eligibility, policy coverage or reimbursement.
-      </p>
+          <p className="mt-3 text-sm text-muted-foreground">{result.message}</p>
+          <dl className="mt-5 grid gap-4 sm:grid-cols-2">
+            {[
+              ["Document number", result.document_number],
+              ["Issued by", result.clinic],
+              ["Patient", result.patient],
+              [
+                "Treatment period",
+                date(result.treatment_start) + " – " + date(result.treatment_end),
+              ],
+              ["Completed sessions", String(result.completed_sessions ?? "—")],
+              [
+                "Amount received",
+                (result.currency ?? "PKR") +
+                  " " +
+                  Number(result.amount_paid ?? 0).toLocaleString("en-PK"),
+              ],
+              [
+                "Issue date",
+                result.issued_at
+                  ? new Date(result.issued_at).toLocaleDateString("en-GB")
+                  : "—",
+              ],
+            ].map(([label, value]) => (
+              <div key={label}>
+                <dt className="text-xs text-muted-foreground">{label}</dt>
+                <dd className="mt-1 font-medium">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-6 border-t border-border pt-4 text-xs text-muted-foreground">
+            This confirms document authenticity and status only. It does not determine insurance
+            eligibility, policy coverage or reimbursement.
+          </p>
         </div>
       ) : null}
     </div>
@@ -203,6 +227,7 @@ function TreatmentVerification({ result, reference }: { result: TreatmentVerific
 
 function VerifyCertificatePage() {
   const { reference, kind, treatmentResult, certificateResult } = Route.useLoaderData();
+
   return (
     <PageLayout>
       <PageHero
@@ -222,7 +247,10 @@ function VerifyCertificatePage() {
             reference={reference}
           />
         ) : (
-          <CertificateVerification initialReference={reference} initialResult={certificateResult} />
+          <CertificateVerification
+            initialReference={reference}
+            initialResult={certificateResult}
+          />
         )}
       </section>
     </PageLayout>
