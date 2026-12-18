@@ -51,9 +51,12 @@ function dateLabel(value: string) {
   });
 }
 function money(value: number) {
-  return "PKR " + Number(value).toLocaleString("en-PK", {
-    maximumFractionDigits: 2,
-  });
+  return (
+    "PKR " +
+    Number(value).toLocaleString("en-PK", {
+      maximumFractionDigits: 2,
+    })
+  );
 }
 function wrapText(value: string, font: PDFFont, size: number, width: number) {
   const words = value
