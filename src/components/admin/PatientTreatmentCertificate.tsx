@@ -245,6 +245,8 @@ export function PatientTreatmentCertificate({
     setFindings("");
     setAdvice("");
     setConsent(false);
+    setEditableCharges(String(Math.max(0, charges)));
+    setEditableReceived(String(paid));
     setOpen(true);
   };
 
@@ -360,8 +362,7 @@ export function PatientTreatmentCertificate({
           <DialogHeader>
             <DialogTitle>Physiotherapy Treatment &amp; Payment Certificate</DialogTitle>
             <DialogDescription>
-              Only completed sessions within the selected period are included. Issued documents are
-              immutable snapshots.
+              Only completed sessions within the selected period are included. Edit the payment figures before issuing; issued records are immutable.
             </DialogDescription>
           </DialogHeader>
 
