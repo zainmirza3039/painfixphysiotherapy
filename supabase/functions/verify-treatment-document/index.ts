@@ -47,15 +47,18 @@ Deno.serve(async (req) => {
 
   try {
     const body = await req.json();
-    const token = typeof body?.token === "string" ? body.token : "";
-    if (!/^[a-f0-9]{64}$/.test(token)) return respond(req, { status: "not_found" });
+    const token = typeof body?.token === "string" ? body.token.trim() : "";
+    const isQrToken = /^[a-f0-9]{64}$/.test(token);
+    const isDocumentNumber = /^PFX-PT-\d{4}-[A-F0-9]{8,32}$/i.test(token);
+    if (!isQrToken && !isDocumentNumber) return respond(req, { status: "not_found" });
 
-    const tokenHash = await sha256Hex(token);
-    const { data, error } = await supabase
+    let lookup = supabase
       .from("personal_patient_treatment_documents")
-      .select("document_number,status,issued_at,public_snapshot")
-      .eq("verification_token_hash", tokenHash)
-      .maybeSingle();
+      .select("document_number,status,issued_at,public_snapshot");
+    lookup = isQrToken
+      ? lookup.eq("verification_token_hash", await sha256Hex(token))
+      : lookup.eq("document_number", token.toUpperCase());
+    const { data, error } = await lookup.maybeSingle();
 
     if (error || !data) return respond(req, { status: "not_found" });
 
