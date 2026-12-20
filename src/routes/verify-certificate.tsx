@@ -195,24 +195,32 @@ function TreatmentVerification({
                 date(result.treatment_start) + " – " + date(result.treatment_end),
               ],
               ["Completed sessions", String(result.completed_sessions ?? "—")],
-              [
-                "Total treatment charges",
-                (result.currency ?? "PKR") +
-                  " " +
-                  Number(result.total_charges ?? 0).toLocaleString("en-PK"),
-              ],
+              ...(typeof result.total_charges === "number"
+                ? [
+                    [
+                      "Total treatment charges",
+                      (result.currency ?? "PKR") +
+                        " " +
+                        result.total_charges.toLocaleString("en-PK"),
+                    ],
+                  ]
+                : []),
               [
                 "Amount received",
                 (result.currency ?? "PKR") +
                   " " +
                   Number(result.amount_paid ?? 0).toLocaleString("en-PK"),
               ],
-              [
-                "Outstanding balance / (credit)",
-                (result.currency ?? "PKR") +
-                  " " +
-                  Number(result.outstanding_balance ?? 0).toLocaleString("en-PK"),
-              ],
+              ...(typeof result.outstanding_balance === "number"
+                ? [
+                    [
+                      "Outstanding balance / (credit)",
+                      (result.currency ?? "PKR") +
+                        " " +
+                        result.outstanding_balance.toLocaleString("en-PK"),
+                    ],
+                  ]
+                : []),
               [
                 "Issue date",
                 result.issued_at ? new Date(result.issued_at).toLocaleDateString("en-GB") : "—",
