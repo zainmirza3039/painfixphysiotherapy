@@ -198,7 +198,7 @@ Deno.serve(async (req) => {
           .order("session_date", { ascending: true }),
         supabase
           .from("personal_patient_ledger")
-          .select("entry_type,amount,description,payment_method,occurred_at")
+          .select("entry_type,amount,description,payment_method,occurred_at,reference")
           .eq("patient_id", patientId)
           .eq("clinician_id", clinicianId)
           .order("occurred_at", { ascending: false }),
@@ -208,7 +208,12 @@ Deno.serve(async (req) => {
       }
       const entries = ledger.data ?? [];
       const charges = entries
-        .filter((entry) => entry.entry_type === "charge")
+        .filter(
+          (entry) =>
+            entry.entry_type === "charge" ||
+            (entry.entry_type === "adjustment" &&
+              entry.description.startsWith("Correction: cancel ")),
+        )
         .reduce((sum, entry) => sum + Number(entry.amount), 0);
       const grossReceived = entries
         .filter((entry) => entry.entry_type === "payment")

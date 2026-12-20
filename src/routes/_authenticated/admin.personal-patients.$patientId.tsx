@@ -311,7 +311,11 @@ function PersonalPatientDetailPage() {
   const scheduled = visibleSessions.filter((s) => s.status === "scheduled").length;
   const totalCharges =
     data?.ledger
-      .filter((e) => e.entry_type === "charge")
+      .filter(
+        (e) =>
+          e.entry_type === "charge" ||
+          (e.entry_type === "adjustment" && e.description.startsWith("Correction: cancel ")),
+      )
       .reduce((n, e) => n + Number(e.amount), 0) ?? 0;
   const paymentReversals =
     data?.ledger
