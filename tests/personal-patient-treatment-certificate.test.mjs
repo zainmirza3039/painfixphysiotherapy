@@ -68,6 +68,7 @@ test("A4 PDF contains the agreed clinical, financial, payment and verification s
   assert.ok(pdf.includes("DR. ZAIN UL ABIDEEN"));
   assert.ok(pdf.includes("DOCTOR OF PHYSIOTHERAPY"));
   assert.ok(pdf.includes("Head Physiotherapist at PainFix Physiotherapy Clinic"));
+  assert.ok(pdf.includes("This is a digitally generated document. No manual signature is required."));
   assert.match(pdf, /reimbursement is subject/);
 });
 
@@ -140,4 +141,17 @@ test("patient total charges include explicit charge-cancellation corrections", (
   assert.match(detail, /e\.entry_type === "charge"\s*\|\|/);
   assert.match(detail, /e\.description\.startsWith\("Correction: cancel "\)/);
   assert.match(detail, /e\.entry_type === "adjustment"/);
+});
+
+test("certificate form defaults to net charges after explicit cancellations", () => {
+  assert.match(component, /entry_type === "charge"\\s*\\|\\|/);
+  assert.match(component, /description\\.startsWith\\("Correction: cancel "\\)/);
+});
+test("QR verification returns the same public financial snapshot as the PDF", () => {
+  assert.match(issueFunction, /total_charges: totalCharges/);
+  assert.match(issueFunction, /outstanding_balance: balance/);
+  assert.match(verifyFunction, /snapshot\\.total_charges/);
+  assert.match(verifyFunction, /snapshot\\.outstanding_balance/);
+  assert.match(route, /Total treatment charges/);
+  assert.match(route, /Outstanding balance \\/ \\(credit\\)/);
 });
