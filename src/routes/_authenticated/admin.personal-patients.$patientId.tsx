@@ -479,7 +479,7 @@ function PersonalPatientDetailPage() {
       <div class="row"><strong>Description</strong><span>${escapeHtml(entry.description)}</span></div>
       <div class="row"><strong>Payment method</strong><span>${escapeHtml((entry.payment_method || "Not specified").replaceAll("_", " "))}</span></div>
       <div class="amount">Received: ${escapeHtml(money(Math.abs(Number(entry.amount))))}</div>
-      <footer class="muted">This receipt confirms payment received by PainFix. Keep it for your records.</footer>
+      <footer class="muted">This receipt confirms payment received by PainFix. Keep it for your records.<p class="digital-notice">This is a digitally generated receipt. No manual signature is required.</p></footer>
       <script>window.onload=()=>window.print();</script></body></html>`);
     receiptWindow.document.close();
     receiptWindow.focus();
