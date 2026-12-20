@@ -283,6 +283,13 @@ export async function createTreatmentCertificatePdf(
       color: MUTED,
     },
   );
+  page.drawText("This is a digitally generated document. No manual signature is required.", {
+    x: LEFT,
+    y: 5,
+    size: 6.2,
+    font,
+    color: rgb(0.84, 0.9, 0.96),
+  });
 
   pdf.setTitle(snapshot.documentNumber + " | Physiotherapy Treatment & Payment Certificate");
   pdf.setAuthor("PainFix Physiotherapy Clinic");
