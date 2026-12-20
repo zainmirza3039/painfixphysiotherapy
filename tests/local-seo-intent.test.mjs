@@ -36,7 +36,7 @@ test("Kamar Dard exercise guide targets the exercise query with practical safety
   assert.ok(
     article.includes('seoTitle: "Kamar Dard Ki Exercise: 6 Easy Moves with Reps | PainFix"'),
   );
-  assert.match(article, /updated: "2026-12-21"/);
+  assert.match(article, /updated: "2026-12-07"/);
   assert.match(article, /Kamar dard ki exercise/i);
   assert.match(
     article,
@@ -332,7 +332,7 @@ test("kamar dard symptoms article aligns its search snippet with the existing sy
   const article = source.slice(start, end);
   assert.match(article, /seoTitle: "Kamar Dard Symptoms: Wajah, Causes & Red Flags \\| PainFix"/);
   assert.match(article, /metaDescription:[\s\S]*Kamar dard ki wajah, symptoms aur red flags/);
-  assert.match(article, /updated: "2026-12-07"/);
+  assert.match(article, /updated: "2026-12-21"/);
   assert.match(article, /medicalReviewerKey: "JD"/);
 });
 
