@@ -135,3 +135,9 @@ test("treatment certificates can be verified by printed document number as well 
   assert.match(issueFunction, /new Uint8Array\(8\)/);
   assert.match(issueFunction, /PFX-PT-/);
 });
+
+test("patient total charges include explicit charge-cancellation corrections", () => {
+  assert.match(detail, /e\.entry_type === "charge"\s*\|\|/);
+  assert.match(detail, /e\.description\.startsWith\("Correction: cancel "\)/);
+  assert.match(detail, /e\.entry_type === "adjustment"/);
+});
