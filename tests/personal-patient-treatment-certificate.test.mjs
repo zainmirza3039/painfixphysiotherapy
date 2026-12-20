@@ -75,7 +75,10 @@ test("A4 PDF contains the agreed clinical, financial, payment and verification s
     ),
   );
   assert.ok(pdf.indexOf("y: 35") < pdf.indexOf("color: WHITE", pdf.indexOf("y: 35")));
-  assert.ok(pdf.indexOf("y: 25") < pdf.indexOf("This is a digitally generated document. No manual signature is required."));
+  const digitalNotice = pdf.indexOf(
+    "This is a digitally generated document. No manual signature is required.",
+  );
+  assert.ok(digitalNotice < pdf.indexOf("y: 25", digitalNotice));
   assert.match(pdf, /reimbursement is subject/);
 });
 
