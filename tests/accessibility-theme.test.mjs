@@ -144,7 +144,7 @@ test("light-mode brand palette remains stable", () => {
   assert.deepEqual(light, {
     background: "#fafaf7",
     foreground: "#16324a",
-    surface: "#f0f4f1",
+    surface: "#eaf2f8",
     card: "#ffffff",
     "card-foreground": "#16324a",
     popover: "#ffffff",
@@ -156,7 +156,7 @@ test("light-mode brand palette remains stable", () => {
     "secondary-foreground": "#ffffff",
     "secondary-glow": "#00a859",
     "brand-green": "#00a859",
-    muted: "#eef2ef",
+    muted: "#f4f7f5",
     "muted-foreground": "#526477",
     accent: "#e7f2eb",
     "accent-foreground": "#032e61",
