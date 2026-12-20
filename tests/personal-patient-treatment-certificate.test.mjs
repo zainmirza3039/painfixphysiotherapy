@@ -68,7 +68,19 @@ test("A4 PDF contains the agreed clinical, financial, payment and verification s
   assert.ok(pdf.includes("DR. ZAIN UL ABIDEEN"));
   assert.ok(pdf.includes("DOCTOR OF PHYSIOTHERAPY"));
   assert.ok(pdf.includes("Head Physiotherapist at PainFix Physiotherapy Clinic"));
-  assert.ok(pdf.includes("This is a digitally generated document. No manual signature is required."));
+  assert.ok(
+    pdf.includes("This is a digitally generated document. No manual signature is required."),
+  );
+  assert.ok(
+    pdf.includes(
+      "Issued for clinical record purposes only; not intended as a legal instrument or for court proceedings.",
+    ),
+  );
+  assert.ok(pdf.indexOf("y: 35") < pdf.indexOf("color: WHITE", pdf.indexOf("y: 35")));
+  const digitalNotice = pdf.indexOf(
+    "This is a digitally generated document. No manual signature is required.",
+  );
+  assert.ok(digitalNotice < pdf.indexOf("y: 25", digitalNotice));
   assert.match(pdf, /reimbursement is subject/);
 });
 
