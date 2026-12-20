@@ -260,6 +260,16 @@ export async function createTreatmentCertificatePdf(
 
   page.drawRectangle({ x: 0, y: 0, width: PAGE_WIDTH, height: 45, color: NAVY });
   page.drawText(
+    "This document records clinic entries; reimbursement is subject to the receiving organization's policy.",
+    {
+      x: LEFT,
+      y: 52,
+      size: 6.5,
+      font,
+      color: MUTED,
+    },
+  );
+  page.drawText(
     "Issued for clinical record purposes only; not intended as a legal instrument or for court proceedings.",
     {
       x: LEFT,
