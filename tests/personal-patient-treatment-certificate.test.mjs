@@ -74,8 +74,8 @@ test("A4 PDF contains the agreed clinical, financial, payment and verification s
       "Issued for clinical record purposes only; not intended as a legal instrument or for court proceedings.",
     ),
   );
-  assert.match(pdf, /y: 35,[\\s\\S]*?color: WHITE/);
-  assert.match(pdf, /y: 25,[\\s\\S]*?No manual signature is required/);
+  assert.match(pdf, /y: 35,[\s\S]*?color: WHITE/);
+  assert.match(pdf, /y: 25,[\s\S]*?No manual signature is required/);
   assert.match(pdf, /reimbursement is subject/);
 });
 
