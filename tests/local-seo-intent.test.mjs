@@ -36,7 +36,7 @@ test("Kamar Dard exercise guide targets the exercise query with practical safety
   assert.ok(
     article.includes('seoTitle: "Kamar Dard Ki Exercise: 6 Easy Moves with Reps | PainFix"'),
   );
-  assert.match(article, /updated: "2026-12-07"/);
+  assert.match(article, /updated: "2026-12-21"/);
   assert.match(article, /Kamar dard ki exercise/i);
   assert.match(
     article,
