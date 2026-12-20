@@ -106,8 +106,13 @@ export function PatientTreatmentCertificate({
     },
   });
 
+  // Match the patient ledger's net-charge calculation, including explicit charge cancellations.
   const charges = ledger
-    .filter((entry) => entry.entry_type === "charge")
+    .filter(
+      (entry) =>
+        entry.entry_type === "charge" ||
+        (entry.entry_type === "adjustment" && entry.description.startsWith("Correction: cancel ")),
+    )
     .reduce((total, entry) => total + Number(entry.amount), 0);
   const payments = ledger
     .filter((entry) => entry.entry_type === "payment")
