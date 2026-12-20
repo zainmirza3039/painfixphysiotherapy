@@ -139,7 +139,10 @@ test("Back-pain symptoms article surfaces the causes query without changing its 
   const item = post("kamar-dard-kab-serious-hota-hai");
   assert.equal(item.updated, "2026-12-21");
   assert.equal(item.sections[0].heading, "Kamar dard ki common wajah kya ho sakti hain?");
-  assert.match(item.sections[0].paragraphs.join(" ").toLowerCase(), /muscle|joint|disc-related pain|nerve irritation/);
+  assert.match(
+    item.sections[0].paragraphs.join(" ").toLowerCase(),
+    /muscle|joint|disc-related pain|nerve irritation/,
+  );
   assert.match(item.faqs[0].q, /kamar dard ki wajah/i);
   assert.match(item.faqs[0].a, /sirf symptoms se exact cause confirm nahi hota/i);
   assert.match(item.faqs[1].q, /emergency warning signs/i);
