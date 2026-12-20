@@ -259,33 +259,33 @@ export async function createTreatmentCertificatePdf(
   draw("Scan to verify", 474, 59, 7, MUTED);
 
   page.drawRectangle({ x: 0, y: 0, width: PAGE_WIDTH, height: 45, color: NAVY });
+  page.drawText(
+    "Issued for clinical record purposes only; not intended as a legal instrument or for court proceedings.",
+    {
+      x: LEFT,
+      y: 35,
+      size: 6.2,
+      font,
+      color: WHITE,
+    },
+  );
+  page.drawText("This is a digitally generated document. No manual signature is required.", {
+    x: LEFT,
+    y: 25,
+    size: 6.2,
+    font,
+    color: rgb(0.84, 0.9, 0.96),
+  });
   page.drawText("Usman Raja Market, Near Khair Ul Maarif School, Shalimar Colony, Multan", {
     x: LEFT,
-    y: 28,
-    size: 7,
+    y: 14,
+    size: 6.5,
     font,
     color: WHITE,
   });
   page.drawText("0314-3039582  ·  painfixphysiotherapy.com", {
     x: LEFT,
-    y: 15,
-    size: 7,
-    font,
-    color: rgb(0.84, 0.9, 0.96),
-  });
-  page.drawText(
-    "This document records clinic entries; reimbursement is subject to the receiving organization's policy.",
-    {
-      x: LEFT,
-      y: 52,
-      size: 6.5,
-      font,
-      color: MUTED,
-    },
-  );
-  page.drawText("This is a digitally generated document. No manual signature is required.", {
-    x: LEFT,
-    y: 5,
+    y: 4,
     size: 6.2,
     font,
     color: rgb(0.84, 0.9, 0.96),
