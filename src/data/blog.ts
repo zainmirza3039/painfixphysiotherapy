@@ -3142,11 +3142,12 @@ export const blogPosts: BlogPost[] = [
     quickAnswer:
       "Most back pain is not a medical emergency, but certain symptoms change the next step. New bladder or bowel dysfunction, inability to pass urine with saddle-area numbness, or rapidly progressive leg weakness requires emergency assessment. Significant trauma, fever or systemic illness, a history of cancer, unexplained weight loss or severe persistent night pain needs prompt medical review. Symptoms alone cannot confirm a diagnosis.",
     date: "2026-11-03",
-    updated: "2026-12-07",
+    updated: "2026-12-21",
     authorKey: "ZA",
     medicalReviewerKey: "JD",
     sections: [
       {
+        heading: "Kamar dard ki common wajah kya ho sakti hain?",
         paragraphs: [
           "Kamar dard symptoms mein lower-back ache, stiffness, movement ke sath pain, buttock ya leg mein pain, tingling ya numbness shamil ho sakte hain. Har patient mein pattern mukhtalif hota hai; symptoms akelay slipped disc ya kisi specific structure ki diagnosis confirm nahi karte. Achanak lifting, unfamiliar activity, prolonged sitting, sleep disruption, stress, joint or disc-related pain, and nerve irritation possible contributors hain.",
           "Is guide ka maqsad self-diagnosis nahi. Note karein ke pain kab shuru hua, kahan hai, leg tak jata hai ya nahi, kis activity se badhta hai, aur numbness ya weakness hai ya nahi. Is information se clinician ko next step decide karne mein madad milti hai.",
@@ -3183,12 +3184,12 @@ export const blogPosts: BlogPost[] = [
     ],
     faqs: [
       {
-        q: "What are the emergency warning signs of lower back pain?",
-        a: "New bladder or bowel dysfunction, inability to pass urine with saddle-area numbness, or rapidly progressive leg weakness requires emergency medical assessment.",
-      },
-      {
         q: "Kamar dard ki wajah kya ho sakti hai?",
         a: "Kamar dard ki wajah muscle ya connective-tissue strain, joint ya disc-related pain, nerve irritation, unfamiliar activity, ya activity aur load mein tabdeeli ho sakti hai. Sirf symptoms se exact cause confirm nahi hota; persistent, recurrent ya leg symptoms ke saath pain mein clinical assessment karwayein.",
+      },
+      {
+        q: "What are the emergency warning signs of lower back pain?",
+        a: "New bladder or bowel dysfunction, inability to pass urine with saddle-area numbness, or rapidly progressive leg weakness requires emergency medical assessment.",
       },
       {
         q: "Does every episode of back pain mean a slipped disc?",
