@@ -748,28 +748,29 @@ export const services: Service[] = [
     icon: Activity,
     tagline: "A carefully screened adjunct for selected musculoskeletal pain presentations",
     metaTitle: "Acupuncture in Multan | PainFix Physiotherapy Clinic",
-    metaDescription: "Acupuncture in Multan at PainFix. Suitability-led sessions may be considered as an adjunct for selected musculoskeletal pain, alongside active rehabilitation.",
+    metaDescription:
+      "Acupuncture in Multan at PainFix. Suitability-led sessions may be considered as an adjunct for selected musculoskeletal pain, alongside active rehabilitation.",
     overview: [
       "Acupuncture involves the insertion of fine, sterile, single-use needles at selected points. Some people may experience short-term symptom relief for certain pain conditions, but research findings vary by condition and the size and duration of benefit are not guaranteed.",
-      "At PainFix, acupuncture is presented as an optional adjunct rather than a stand-alone cure or replacement for medical care, physiotherapy assessment or active rehabilitation. Suitability, risks and alternatives are discussed before any session."
+      "At PainFix, acupuncture is presented as an optional adjunct rather than a stand-alone cure or replacement for medical care, physiotherapy assessment or active rehabilitation. Suitability, risks and alternatives are discussed before any session.",
     ],
     conditionsLabel: "Selected presentations that may be considered",
     conditionsTreated: [
       "Some persistent or recurrent musculoskeletal pain presentations",
       "Selected cases of neck or low-back pain",
       "Selected cases of knee osteoarthritis-related pain",
-      "Some tension-type headache presentations after appropriate assessment"
+      "Some tension-type headache presentations after appropriate assessment",
     ],
     benefits: [
       "May provide short-term pain relief for some people and conditions",
       "Can be considered alongside exercise, education and other rehabilitation",
       "Uses fine, sterile, single-use needles",
       "Treatment is optional and based on individual screening",
-      "Response is reviewed rather than assumed or guaranteed"
+      "Response is reviewed rather than assumed or guaranteed",
     ],
     evidence: [
       "Evidence for acupuncture differs by condition. Some clinical guidelines support considering it for selected chronic pain presentations, while effects, certainty and recommendations vary. It should not be described as a cure or as proven to correct structural damage.",
-      "Acupuncture does not replace diagnosis, indicated medical treatment or progressive rehabilitation. We review meaningful outcomes such as pain interference, activity tolerance and function, and discontinue it if there is no worthwhile benefit."
+      "Acupuncture does not replace diagnosis, indicated medical treatment or progressive rehabilitation. We review meaningful outcomes such as pain interference, activity tolerance and function, and discontinue it if there is no worthwhile benefit.",
     ],
     contraindications: [
       "Local skin infection, open wound or significant skin irritation at the proposed needle site",
@@ -777,50 +778,58 @@ export const services: Service[] = [
       "Pregnancy requires practitioner-specific training and careful point selection; disclose pregnancy before any session",
       "History of fainting with needles, severe needle anxiety or inability to remain still",
       "Significant immune suppression, poor wound healing or other complex medical conditions require additional screening",
-      "Do not use acupuncture to delay urgent assessment for new neurological deficit, chest pain, fever or other red-flag symptoms"
+      "Do not use acupuncture to delay urgent assessment for new neurological deficit, chest pain, fever or other red-flag symptoms",
     ],
     process: [
       {
         title: "Clinical Screening",
-        description: "We review the pain presentation, medical history, medications, skin condition, bleeding risk and treatment goals."
+        description:
+          "We review the pain presentation, medical history, medications, skin condition, bleeding risk and treatment goals.",
       },
       {
         title: "Informed Consent",
-        description: "We explain expected uncertainty, possible benefits, common side effects, material risks and alternatives before proceeding."
+        description:
+          "We explain expected uncertainty, possible benefits, common side effects, material risks and alternatives before proceeding.",
       },
       {
         title: "Treatment",
-        description: "If appropriate, fine sterile single-use needles are applied using clean technique by a suitably trained practitioner."
+        description:
+          "If appropriate, fine sterile single-use needles are applied using clean technique by a suitably trained practitioner.",
       },
       {
         title: "Review",
-        description: "We reassess symptom response and functional goals, and continue only when there is a meaningful patient-valued benefit."
-      }
+        description:
+          "We reassess symptom response and functional goals, and continue only when there is a meaningful patient-valued benefit.",
+      },
     ],
-    equipment: ["Sterile single-use acupuncture needles", "Sharps disposal container", "Hand-hygiene and skin-preparation supplies"],
+    equipment: [
+      "Sterile single-use acupuncture needles",
+      "Sharps disposal container",
+      "Hand-hygiene and skin-preparation supplies",
+    ],
     faqs: [
       {
         q: "Does acupuncture cure back or neck pain?",
-        a: "No. Acupuncture is not a cure. It may provide short-term symptom relief for some people, but results vary. Assessment, activity and appropriate rehabilitation remain important."
+        a: "No. Acupuncture is not a cure. It may provide short-term symptom relief for some people, but results vary. Assessment, activity and appropriate rehabilitation remain important.",
       },
       {
         q: "Is acupuncture painful?",
-        a: "People may feel a brief prick, pressure, tingling or dull ache. Mild bruising, temporary soreness or light-headedness can occur. Tell the practitioner immediately if you feel unwell."
+        a: "People may feel a brief prick, pressure, tingling or dull ache. Mild bruising, temporary soreness or light-headedness can occur. Tell the practitioner immediately if you feel unwell.",
       },
       {
         q: "Is acupuncture safe for everyone?",
-        a: "No. Suitability depends on medical history, medication, bleeding risk, skin condition and other factors. Screening is required before treatment."
+        a: "No. Suitability depends on medical history, medication, bleeding risk, skin condition and other factors. Screening is required before treatment.",
       },
       {
         q: "Can acupuncture replace physiotherapy exercises?",
-        a: "No. It may be considered as an adjunct, but it does not replace progressive exercise, education, functional rehabilitation or indicated medical care."
+        a: "No. It may be considered as an adjunct, but it does not replace progressive exercise, education, functional rehabilitation or indicated medical care.",
       },
       {
         q: "How many acupuncture sessions will I need?",
-        a: "There is no universal number. Any trial should have agreed goals and a review point. Treatment should stop if there is no worthwhile improvement."
-      }
+        a: "There is no universal number. Any trial should have agreed goals and a review point. Treatment should stop if there is no worthwhile improvement.",
+      },
     ],
-    related: ["pain-management", "manual-therapy", "exercise-therapy"]
+    related: ["pain-management", "manual-therapy", "exercise-therapy"],
   },
 ];
 

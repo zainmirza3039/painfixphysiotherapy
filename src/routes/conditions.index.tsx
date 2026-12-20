@@ -65,7 +65,10 @@ function ConditionsIndex() {
                         className={`h-full w-full ${conditionImageFitClass[c.slug] ?? "object-cover"} motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.02]`}
                       />
                     ) : (
-                      <div className="flex h-full w-full items-center justify-center bg-surface text-5xl" aria-hidden="true">
+                      <div
+                        className="flex h-full w-full items-center justify-center bg-surface text-5xl"
+                        aria-hidden="true"
+                      >
                         {c.icon}
                       </div>
                     )}

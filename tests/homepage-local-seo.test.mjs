@@ -115,7 +115,10 @@ test("neurological rehabilitation conditions and acupuncture are published in th
     "peripheral-neuropathy-rehabilitation",
     "post-polio-syndrome-rehabilitation",
   ]) {
-    assert.ok(conditions.includes('slug: "' + slug + '"'), "Missing neurological condition: " + slug);
+    assert.ok(
+      conditions.includes('slug: "' + slug + '"'),
+      "Missing neurological condition: " + slug,
+    );
   }
   assert.ok(services.includes('slug: "acupuncture"'));
   assert.ok(services.includes("Evidence for acupuncture differs by condition"));

@@ -166,7 +166,12 @@ export const conditions: Condition[] = [
         a: "Major trauma, progressive neurological deficit, new gait disturbance, fever with severe neck stiffness or new bladder/bowel dysfunction warrants urgent medical assessment.",
       },
     ],
-    relatedServices: ["manual-therapy", "posture-ergonomic-assessment", "pain-management", "acupuncture"],
+    relatedServices: [
+      "manual-therapy",
+      "posture-ergonomic-assessment",
+      "pain-management",
+      "acupuncture",
+    ],
   },
   {
     slug: "sciatica",
@@ -1122,102 +1127,257 @@ export const conditions: Condition[] = [
   {
     slug: "guillain-barre-syndrome",
     title: "Guillain–Barré Syndrome (GBS) Rehabilitation",
-    summary: "Individualised rehabilitation after GBS, focusing on safe mobility, strength, fatigue and daily function.",
+    summary:
+      "Individualised rehabilitation after GBS, focusing on safe mobility, strength, fatigue and daily function.",
     icon: "🧠",
     metaTitle: "GBS Rehabilitation in Multan | Guillain–Barré Physiotherapy — PainFix",
-    metaDescription: "GBS rehabilitation in Multan at PainFix. Physiotherapy for weakness, mobility, balance and fatigue after medical stabilisation.",
+    metaDescription:
+      "GBS rehabilitation in Multan at PainFix. Physiotherapy for weakness, mobility, balance and fatigue after medical stabilisation.",
     intro: [
       "Guillain–Barré syndrome (GBS) is an acute immune-mediated disorder of the peripheral nerves. It can cause rapidly progressive weakness, altered sensation, pain and, in some cases, breathing, swallowing, heart-rate or blood-pressure complications. Suspected GBS is a medical emergency and requires hospital assessment; physiotherapy does not replace acute medical care.",
-      "After medical stabilisation, rehabilitation is individualised to the person's neurological status, respiratory and cardiovascular tolerance, fatigue, pain, mobility and functional goals. Recovery can be prolonged and variable, so loading and progression must be carefully monitored."
+      "After medical stabilisation, rehabilitation is individualised to the person's neurological status, respiratory and cardiovascular tolerance, fatigue, pain, mobility and functional goals. Recovery can be prolonged and variable, so loading and progression must be carefully monitored.",
     ],
-    symptoms: ["Progressive limb weakness, often starting in the legs", "Tingling or altered sensation", "Difficulty walking, standing or climbing stairs", "Reduced balance and coordination", "Fatigue and reduced activity tolerance", "Pain; sometimes facial, swallowing or respiratory involvement"],
-    causes: ["An abnormal immune response affecting peripheral nerves", "Sometimes follows a respiratory or gastrointestinal infection", "The exact trigger is not identified in every case"],
-    riskFactors: ["Recent infection", "Recent hospital admission or critical illness", "Residual weakness, fatigue or sensory changes after the acute episode"],
-    whenToSee: ["Suspected new GBS, rapidly worsening weakness, difficulty breathing or swallowing, fainting, or major changes in heart rate or blood pressure require emergency hospital assessment.", "Do not begin outpatient exercise during an unstable or rapidly progressing phase.", "After discharge, arrange rehabilitation in coordination with the treating neurologist and medical team.", "Seek reassessment if weakness, breathing symptoms, swallowing difficulty or autonomic symptoms worsen."],
-    howWeTreat: ["Review medical stability, precautions, fatigue, pain, sensation, strength and functional status before each progression.", "Positioning, bed mobility, transfers and assisted mobility according to current ability.", "Submaximal, carefully dosed strengthening only when appropriate; avoid exercising to exhaustion or repeatedly overworking severely weak muscles.", "Gait, balance and stair training with suitable support and fall-risk management.", "Respiratory and endurance activity only within the treating team's guidance and the patient's clinical tolerance.", "Energy conservation, pacing, home-safety advice and measurable functional reassessment."],
-    recovery: "GBS recovery varies from person to person and may continue for months or longer. Some people have residual weakness, sensory symptoms, pain or fatigue. Rehabilitation is paced to avoid excessive fatigue and is coordinated with medical follow-up; no fixed recovery time or complete recovery can be promised.",
-    urgentWarning: "New or progressive weakness, shortness of breath, weak cough, difficulty swallowing, fainting or marked heart-rate/blood-pressure changes require emergency medical assessment. GBS is not an outpatient-first condition during its acute phase.",
+    symptoms: [
+      "Progressive limb weakness, often starting in the legs",
+      "Tingling or altered sensation",
+      "Difficulty walking, standing or climbing stairs",
+      "Reduced balance and coordination",
+      "Fatigue and reduced activity tolerance",
+      "Pain; sometimes facial, swallowing or respiratory involvement",
+    ],
+    causes: [
+      "An abnormal immune response affecting peripheral nerves",
+      "Sometimes follows a respiratory or gastrointestinal infection",
+      "The exact trigger is not identified in every case",
+    ],
+    riskFactors: [
+      "Recent infection",
+      "Recent hospital admission or critical illness",
+      "Residual weakness, fatigue or sensory changes after the acute episode",
+    ],
+    whenToSee: [
+      "Suspected new GBS, rapidly worsening weakness, difficulty breathing or swallowing, fainting, or major changes in heart rate or blood pressure require emergency hospital assessment.",
+      "Do not begin outpatient exercise during an unstable or rapidly progressing phase.",
+      "After discharge, arrange rehabilitation in coordination with the treating neurologist and medical team.",
+      "Seek reassessment if weakness, breathing symptoms, swallowing difficulty or autonomic symptoms worsen.",
+    ],
+    howWeTreat: [
+      "Review medical stability, precautions, fatigue, pain, sensation, strength and functional status before each progression.",
+      "Positioning, bed mobility, transfers and assisted mobility according to current ability.",
+      "Submaximal, carefully dosed strengthening only when appropriate; avoid exercising to exhaustion or repeatedly overworking severely weak muscles.",
+      "Gait, balance and stair training with suitable support and fall-risk management.",
+      "Respiratory and endurance activity only within the treating team's guidance and the patient's clinical tolerance.",
+      "Energy conservation, pacing, home-safety advice and measurable functional reassessment.",
+    ],
+    recovery:
+      "GBS recovery varies from person to person and may continue for months or longer. Some people have residual weakness, sensory symptoms, pain or fatigue. Rehabilitation is paced to avoid excessive fatigue and is coordinated with medical follow-up; no fixed recovery time or complete recovery can be promised.",
+    urgentWarning:
+      "New or progressive weakness, shortness of breath, weak cough, difficulty swallowing, fainting or marked heart-rate/blood-pressure changes require emergency medical assessment. GBS is not an outpatient-first condition during its acute phase.",
     faqs: [
-      { q: "Is GBS a condition that can be treated at home with physiotherapy?", a: "No during the acute or progressing phase. Suspected GBS requires urgent hospital assessment and medical management. Physiotherapy rehabilitation is planned after medical stabilisation and discharge clearance." },
-      { q: "Can exercise make GBS weakness worse?", a: "Excessive or fatiguing exercise can be counterproductive in some stages. Rehabilitation intensity is individualised, monitored and progressed without pushing the person to exhaustion." },
-      { q: "How long does GBS rehabilitation take?", a: "Recovery is highly variable and can take months or longer. Progress is tracked through strength, walking, transfers, endurance and daily activities rather than a guaranteed timeline." }
+      {
+        q: "Is GBS a condition that can be treated at home with physiotherapy?",
+        a: "No during the acute or progressing phase. Suspected GBS requires urgent hospital assessment and medical management. Physiotherapy rehabilitation is planned after medical stabilisation and discharge clearance.",
+      },
+      {
+        q: "Can exercise make GBS weakness worse?",
+        a: "Excessive or fatiguing exercise can be counterproductive in some stages. Rehabilitation intensity is individualised, monitored and progressed without pushing the person to exhaustion.",
+      },
+      {
+        q: "How long does GBS rehabilitation take?",
+        a: "Recovery is highly variable and can take months or longer. Progress is tracked through strength, walking, transfers, endurance and daily activities rather than a guaranteed timeline.",
+      },
     ],
-    relatedServices: ["stroke-rehabilitation", "exercise-therapy", "home-physiotherapy"]
+    relatedServices: ["stroke-rehabilitation", "exercise-therapy", "home-physiotherapy"],
   },
   {
     slug: "spinal-cord-injury-rehabilitation",
     title: "Spinal Cord Injury Rehabilitation",
-    summary: "Rehabilitation for mobility, transfers, strength, wheelchair skills and independence after spinal cord injury.",
+    summary:
+      "Rehabilitation for mobility, transfers, strength, wheelchair skills and independence after spinal cord injury.",
     icon: "🧠",
     metaTitle: "Spinal Cord Injury Rehabilitation in Multan | PainFix",
-    metaDescription: "Physiotherapy after spinal cord injury in Multan, with individualised mobility, transfer, strengthening, balance and wheelchair-skills rehabilitation.",
+    metaDescription:
+      "Physiotherapy after spinal cord injury in Multan, with individualised mobility, transfer, strengthening, balance and wheelchair-skills rehabilitation.",
     intro: [
       "Spinal cord injury (SCI) can affect movement, sensation, trunk control, breathing, bladder and bowel function, skin integrity and autonomic regulation. The pattern depends on the level and completeness of injury and associated complications.",
-      "Rehabilitation follows medical and spinal stability clearance. Goals are set around safe mobility, transfers, wheelchair or walking function, pressure management, participation and independence."
+      "Rehabilitation follows medical and spinal stability clearance. Goals are set around safe mobility, transfers, wheelchair or walking function, pressure management, participation and independence.",
     ],
-    symptoms: ["Weakness or paralysis below the level of injury", "Altered or absent sensation", "Reduced trunk control and balance", "Difficulty with transfers, standing or walking", "Spasticity, pain or muscle spasms", "Changes in bladder, bowel or autonomic function"],
-    causes: ["Traumatic injury such as road-traffic incidents or falls", "Non-traumatic spinal cord disorders or compression", "Spinal surgery or other medical complications in selected cases"],
-    riskFactors: ["High-energy trauma", "Spinal disorders or lesions", "Associated fractures or neurological injury"],
-    whenToSee: ["New spinal trauma, new weakness or numbness, loss of bladder/bowel control, or severe spinal pain requires emergency assessment.", "Rehabilitation must wait until spinal stability, surgical precautions and medical restrictions are clarified.", "Seek prompt medical review for new pressure wounds, fever, unexplained autonomic symptoms or sudden functional decline."],
-    howWeTreat: ["Review neurological level, precautions, skin, sensation, tone, respiratory status and functional goals.", "Bed mobility, positioning, pressure-relief education and transfer practice.", "Trunk control, upper-limb conditioning and strengthening within neurological and orthopaedic precautions.", "Wheelchair mobility, seating and supported standing or gait training when appropriate.", "Spasticity-aware positioning, range-of-motion and task-specific practice.", "Caregiver training, home access planning and coordinated referral for bladder, bowel, skin or autonomic concerns."],
-    recovery: "Outcome depends on injury level, completeness, associated trauma, medical complications and rehabilitation access. Rehabilitation can improve function and independence even when neurological recovery is limited. Goals are individualised and reviewed regularly.",
-    urgentWarning: "After trauma, new or worsening weakness, numbness, severe spinal pain, breathing difficulty or bladder/bowel changes require emergency medical assessment. Sudden severe headache, flushing or sweating with high blood pressure in a person at risk of autonomic dysreflexia needs urgent medical action.",
+    symptoms: [
+      "Weakness or paralysis below the level of injury",
+      "Altered or absent sensation",
+      "Reduced trunk control and balance",
+      "Difficulty with transfers, standing or walking",
+      "Spasticity, pain or muscle spasms",
+      "Changes in bladder, bowel or autonomic function",
+    ],
+    causes: [
+      "Traumatic injury such as road-traffic incidents or falls",
+      "Non-traumatic spinal cord disorders or compression",
+      "Spinal surgery or other medical complications in selected cases",
+    ],
+    riskFactors: [
+      "High-energy trauma",
+      "Spinal disorders or lesions",
+      "Associated fractures or neurological injury",
+    ],
+    whenToSee: [
+      "New spinal trauma, new weakness or numbness, loss of bladder/bowel control, or severe spinal pain requires emergency assessment.",
+      "Rehabilitation must wait until spinal stability, surgical precautions and medical restrictions are clarified.",
+      "Seek prompt medical review for new pressure wounds, fever, unexplained autonomic symptoms or sudden functional decline.",
+    ],
+    howWeTreat: [
+      "Review neurological level, precautions, skin, sensation, tone, respiratory status and functional goals.",
+      "Bed mobility, positioning, pressure-relief education and transfer practice.",
+      "Trunk control, upper-limb conditioning and strengthening within neurological and orthopaedic precautions.",
+      "Wheelchair mobility, seating and supported standing or gait training when appropriate.",
+      "Spasticity-aware positioning, range-of-motion and task-specific practice.",
+      "Caregiver training, home access planning and coordinated referral for bladder, bowel, skin or autonomic concerns.",
+    ],
+    recovery:
+      "Outcome depends on injury level, completeness, associated trauma, medical complications and rehabilitation access. Rehabilitation can improve function and independence even when neurological recovery is limited. Goals are individualised and reviewed regularly.",
+    urgentWarning:
+      "After trauma, new or worsening weakness, numbness, severe spinal pain, breathing difficulty or bladder/bowel changes require emergency medical assessment. Sudden severe headache, flushing or sweating with high blood pressure in a person at risk of autonomic dysreflexia needs urgent medical action.",
     faqs: [
-      { q: "Can physiotherapy help after a spinal cord injury?", a: "Yes, after medical and spinal stability clearance. Rehabilitation may address transfers, wheelchair skills, strength, balance, supported standing, gait where appropriate and daily independence." },
-      { q: "Will everyone with spinal cord injury walk again?", a: "No. Walking recovery depends on injury level, completeness and other clinical factors. Rehabilitation goals should also prioritise transfers, wheelchair mobility, self-care and participation." },
-      { q: "Is home physiotherapy suitable after SCI?", a: "It may be suitable once the person is medically stable and the home environment, equipment, caregiver support and transfer safety have been assessed." }
+      {
+        q: "Can physiotherapy help after a spinal cord injury?",
+        a: "Yes, after medical and spinal stability clearance. Rehabilitation may address transfers, wheelchair skills, strength, balance, supported standing, gait where appropriate and daily independence.",
+      },
+      {
+        q: "Will everyone with spinal cord injury walk again?",
+        a: "No. Walking recovery depends on injury level, completeness and other clinical factors. Rehabilitation goals should also prioritise transfers, wheelchair mobility, self-care and participation.",
+      },
+      {
+        q: "Is home physiotherapy suitable after SCI?",
+        a: "It may be suitable once the person is medically stable and the home environment, equipment, caregiver support and transfer safety have been assessed.",
+      },
     ],
-    relatedServices: ["stroke-rehabilitation", "exercise-therapy", "home-physiotherapy"]
+    relatedServices: ["stroke-rehabilitation", "exercise-therapy", "home-physiotherapy"],
   },
   {
     slug: "parkinsons-disease-rehabilitation",
     title: "Parkinson’s Disease Rehabilitation",
-    summary: "Movement, balance, gait and daily-task training for people living with Parkinson’s disease.",
+    summary:
+      "Movement, balance, gait and daily-task training for people living with Parkinson’s disease.",
     icon: "🧠",
     metaTitle: "Parkinson’s Disease Physiotherapy in Multan | PainFix",
-    metaDescription: "Parkinson’s disease rehabilitation in Multan. Individualised physiotherapy for gait, balance, mobility, posture, strength and daily function.",
+    metaDescription:
+      "Parkinson’s disease rehabilitation in Multan. Individualised physiotherapy for gait, balance, mobility, posture, strength and daily function.",
     intro: [
       "Parkinson’s disease is a progressive neurological condition that can affect movement, balance and non-motor function. Common movement features include bradykinesia, rigidity, tremor and postural instability, although presentation varies.",
-      "Physiotherapy does not cure Parkinson’s disease, but structured exercise and task-specific practice can help maintain mobility, balance, physical capacity and participation. Treatment is coordinated with the person's neurologist and medication schedule."
+      "Physiotherapy does not cure Parkinson’s disease, but structured exercise and task-specific practice can help maintain mobility, balance, physical capacity and participation. Treatment is coordinated with the person's neurologist and medication schedule.",
     ],
-    symptoms: ["Slowness of movement", "Muscle rigidity or tremor", "Short steps, shuffling or freezing episodes", "Reduced arm swing and turning difficulty", "Impaired balance or falls", "Difficulty with transfers, bed mobility or dual-task activities"],
-    causes: ["Progressive changes in brain circuits involved in movement", "A combination of biological and environmental factors; the cause is not fully understood in many cases"],
-    riskFactors: ["Increasing age", "Family history in some cases", "Other individual factors assessed by the medical team"],
-    whenToSee: ["Arrange medical assessment for new tremor, slowness, stiffness or unexplained gait change.", "Seek prompt review after repeated falls, sudden functional decline, fainting or new neurological symptoms.", "Emergency assessment is required for sudden stroke-like symptoms, serious injury or acute confusion."],
-    howWeTreat: ["Assess gait, turning, freezing triggers, balance, transfers, posture, strength and falls risk.", "Use external cueing strategies such as visual floor targets, rhythm or verbal cues when helpful.", "Practise large-amplitude movement, sit-to-stand, turning, bed mobility and task-specific activities.", "Progressive resistance, aerobic and balance exercise matched to ability and medical status.", "Develop freezing, fall-prevention and home-safety strategies with caregiver involvement.", "Schedule demanding sessions around the person's best medication response when feasible and agreed with their medical team."],
-    recovery: "Parkinson’s disease is progressive, so rehabilitation focuses on maintaining function, adapting strategies and supporting participation over time. Exercise tolerance, falls, walking speed, transfers and patient-selected goals are reviewed periodically.",
-    urgentWarning: "Sudden facial droop, arm weakness, speech difficulty, new severe imbalance or acute confusion is not typical Parkinson’s progression and requires emergency assessment.",
+    symptoms: [
+      "Slowness of movement",
+      "Muscle rigidity or tremor",
+      "Short steps, shuffling or freezing episodes",
+      "Reduced arm swing and turning difficulty",
+      "Impaired balance or falls",
+      "Difficulty with transfers, bed mobility or dual-task activities",
+    ],
+    causes: [
+      "Progressive changes in brain circuits involved in movement",
+      "A combination of biological and environmental factors; the cause is not fully understood in many cases",
+    ],
+    riskFactors: [
+      "Increasing age",
+      "Family history in some cases",
+      "Other individual factors assessed by the medical team",
+    ],
+    whenToSee: [
+      "Arrange medical assessment for new tremor, slowness, stiffness or unexplained gait change.",
+      "Seek prompt review after repeated falls, sudden functional decline, fainting or new neurological symptoms.",
+      "Emergency assessment is required for sudden stroke-like symptoms, serious injury or acute confusion.",
+    ],
+    howWeTreat: [
+      "Assess gait, turning, freezing triggers, balance, transfers, posture, strength and falls risk.",
+      "Use external cueing strategies such as visual floor targets, rhythm or verbal cues when helpful.",
+      "Practise large-amplitude movement, sit-to-stand, turning, bed mobility and task-specific activities.",
+      "Progressive resistance, aerobic and balance exercise matched to ability and medical status.",
+      "Develop freezing, fall-prevention and home-safety strategies with caregiver involvement.",
+      "Schedule demanding sessions around the person's best medication response when feasible and agreed with their medical team.",
+    ],
+    recovery:
+      "Parkinson’s disease is progressive, so rehabilitation focuses on maintaining function, adapting strategies and supporting participation over time. Exercise tolerance, falls, walking speed, transfers and patient-selected goals are reviewed periodically.",
+    urgentWarning:
+      "Sudden facial droop, arm weakness, speech difficulty, new severe imbalance or acute confusion is not typical Parkinson’s progression and requires emergency assessment.",
     faqs: [
-      { q: "Can physiotherapy cure Parkinson’s disease?", a: "No. Physiotherapy cannot cure Parkinson’s disease, but appropriately dosed exercise, cueing and task practice can support mobility, balance and daily function." },
-      { q: "Can physiotherapy help with freezing of gait?", a: "Cueing strategies and task-specific gait practice may help some people manage freezing. Triggers and the safest strategy should be assessed individually." },
-      { q: "Should exercise be done during medication 'off' periods?", a: "Exercise timing should be planned around symptom fluctuations and safety. Discuss medication-related changes with the neurologist; do not alter medication to fit a therapy session." }
+      {
+        q: "Can physiotherapy cure Parkinson’s disease?",
+        a: "No. Physiotherapy cannot cure Parkinson’s disease, but appropriately dosed exercise, cueing and task practice can support mobility, balance and daily function.",
+      },
+      {
+        q: "Can physiotherapy help with freezing of gait?",
+        a: "Cueing strategies and task-specific gait practice may help some people manage freezing. Triggers and the safest strategy should be assessed individually.",
+      },
+      {
+        q: "Should exercise be done during medication 'off' periods?",
+        a: "Exercise timing should be planned around symptom fluctuations and safety. Discuss medication-related changes with the neurologist; do not alter medication to fit a therapy session.",
+      },
     ],
-    relatedServices: ["stroke-rehabilitation", "exercise-therapy", "home-physiotherapy"]
+    relatedServices: ["stroke-rehabilitation", "exercise-therapy", "home-physiotherapy"],
   },
   {
     slug: "multiple-sclerosis-rehabilitation",
     title: "Multiple Sclerosis (MS) Rehabilitation",
-    summary: "Support for mobility, balance, fatigue management and function in multiple sclerosis.",
+    summary:
+      "Support for mobility, balance, fatigue management and function in multiple sclerosis.",
     icon: "🧠",
     metaTitle: "Multiple Sclerosis Physiotherapy in Multan | PainFix",
-    metaDescription: "Multiple sclerosis (MS) rehabilitation in Multan with individualised mobility, balance, strength, fatigue and functional exercise planning.",
+    metaDescription:
+      "Multiple sclerosis (MS) rehabilitation in Multan with individualised mobility, balance, strength, fatigue and functional exercise planning.",
     intro: [
       "Multiple sclerosis is an immune-mediated disease of the central nervous system. Symptoms vary according to lesion location and may include weakness, sensory change, spasticity, visual symptoms, fatigue, balance difficulty and bladder dysfunction.",
-      "Physiotherapy is tailored to the person's current symptoms, disease course, heat sensitivity, fatigue and medical plan. It supports function and participation but does not treat the underlying disease or replace disease-modifying medical care."
+      "Physiotherapy is tailored to the person's current symptoms, disease course, heat sensitivity, fatigue and medical plan. It supports function and participation but does not treat the underlying disease or replace disease-modifying medical care.",
     ],
-    symptoms: ["Limb weakness or heaviness", "Altered sensation, tingling or numbness", "Spasticity or muscle stiffness", "Balance, coordination or walking difficulty", "Fatigue and reduced endurance", "Visual, cognitive or bladder symptoms in some people"],
-    causes: ["Immune-mediated damage affecting myelin and other central nervous system structures", "The exact cause is not fully established; genetic and environmental factors may contribute"],
-    riskFactors: ["Family or personal susceptibility factors", "Certain environmental exposures identified in MS research", "Individual disease activity and associated health factors"],
-    whenToSee: ["New neurological symptoms, visual loss, marked weakness or a suspected relapse require prompt contact with the treating neurology team.", "Seek emergency care for sudden stroke-like symptoms, severe new weakness, inability to walk safely or acute breathing/swallowing problems.", "Do not assume new symptoms are an MS relapse; infection, heat and other conditions can cause symptom worsening."],
-    howWeTreat: ["Assess strength, tone, sensation, balance, gait, fatigue, heat sensitivity and daily activity.", "Use energy conservation, pacing and rest planning to reduce avoidable fatigue.", "Progressive strengthening and aerobic exercise within individual tolerance.", "Balance, coordination, gait and transfer practice with appropriate support.", "Range-of-motion, positioning and spasticity-aware movement strategies.", "Review symptoms and coordinate changes with the treating neurologist; adjust exercise during relapse or illness."],
-    recovery: "MS has a variable course, and rehabilitation goals change with symptoms and disease activity. The focus is to maintain function, manage fatigue, reduce falls risk and support meaningful daily activities without overexertion.",
-    urgentWarning: "Sudden neurological deficits, acute visual loss, severe new weakness, inability to walk safely or new breathing/swallowing difficulty need urgent medical assessment. Fever or infection can worsen symptoms and should be medically reviewed.",
+    symptoms: [
+      "Limb weakness or heaviness",
+      "Altered sensation, tingling or numbness",
+      "Spasticity or muscle stiffness",
+      "Balance, coordination or walking difficulty",
+      "Fatigue and reduced endurance",
+      "Visual, cognitive or bladder symptoms in some people",
+    ],
+    causes: [
+      "Immune-mediated damage affecting myelin and other central nervous system structures",
+      "The exact cause is not fully established; genetic and environmental factors may contribute",
+    ],
+    riskFactors: [
+      "Family or personal susceptibility factors",
+      "Certain environmental exposures identified in MS research",
+      "Individual disease activity and associated health factors",
+    ],
+    whenToSee: [
+      "New neurological symptoms, visual loss, marked weakness or a suspected relapse require prompt contact with the treating neurology team.",
+      "Seek emergency care for sudden stroke-like symptoms, severe new weakness, inability to walk safely or acute breathing/swallowing problems.",
+      "Do not assume new symptoms are an MS relapse; infection, heat and other conditions can cause symptom worsening.",
+    ],
+    howWeTreat: [
+      "Assess strength, tone, sensation, balance, gait, fatigue, heat sensitivity and daily activity.",
+      "Use energy conservation, pacing and rest planning to reduce avoidable fatigue.",
+      "Progressive strengthening and aerobic exercise within individual tolerance.",
+      "Balance, coordination, gait and transfer practice with appropriate support.",
+      "Range-of-motion, positioning and spasticity-aware movement strategies.",
+      "Review symptoms and coordinate changes with the treating neurologist; adjust exercise during relapse or illness.",
+    ],
+    recovery:
+      "MS has a variable course, and rehabilitation goals change with symptoms and disease activity. The focus is to maintain function, manage fatigue, reduce falls risk and support meaningful daily activities without overexertion.",
+    urgentWarning:
+      "Sudden neurological deficits, acute visual loss, severe new weakness, inability to walk safely or new breathing/swallowing difficulty need urgent medical assessment. Fever or infection can worsen symptoms and should be medically reviewed.",
     faqs: [
-      { q: "Can exercise worsen multiple sclerosis?", a: "Appropriately prescribed exercise is generally useful for many people with MS. Intensity, temperature, fatigue and symptom response should be monitored; avoid overheating and excessive exertion." },
-      { q: "Can physiotherapy cure MS?", a: "No. Physiotherapy does not cure MS or replace neurological treatment. It can support mobility, strength, balance, fatigue management and daily function." },
-      { q: "Should I exercise during an MS relapse?", a: "A suspected relapse needs medical review. Exercise should be modified or paused according to symptoms and the neurologist's advice, especially with new weakness, vision or balance problems." }
+      {
+        q: "Can exercise worsen multiple sclerosis?",
+        a: "Appropriately prescribed exercise is generally useful for many people with MS. Intensity, temperature, fatigue and symptom response should be monitored; avoid overheating and excessive exertion.",
+      },
+      {
+        q: "Can physiotherapy cure MS?",
+        a: "No. Physiotherapy does not cure MS or replace neurological treatment. It can support mobility, strength, balance, fatigue management and daily function.",
+      },
+      {
+        q: "Should I exercise during an MS relapse?",
+        a: "A suspected relapse needs medical review. Exercise should be modified or paused according to symptoms and the neurologist's advice, especially with new weakness, vision or balance problems.",
+      },
     ],
-    relatedServices: ["stroke-rehabilitation", "exercise-therapy", "home-physiotherapy"]
+    relatedServices: ["stroke-rehabilitation", "exercise-therapy", "home-physiotherapy"],
   },
   {
     slug: "cerebral-palsy-rehabilitation",
@@ -1225,74 +1385,194 @@ export const conditions: Condition[] = [
     summary: "Child- and family-centred support for movement, posture, mobility and participation.",
     icon: "🧠",
     metaTitle: "Cerebral Palsy Physiotherapy in Multan | PainFix",
-    metaDescription: "Cerebral palsy rehabilitation in Multan with individualised mobility, strength, positioning, balance and participation goals for children and families.",
+    metaDescription:
+      "Cerebral palsy rehabilitation in Multan with individualised mobility, strength, positioning, balance and participation goals for children and families.",
     intro: [
       "Cerebral palsy describes a group of permanent disorders of movement and posture caused by a non-progressive disturbance in the developing brain. The functional presentation can change as a child grows, and may include altered tone, weakness, contracture risk, pain and difficulties with mobility or self-care.",
-      "Rehabilitation is child- and family-centred. Goals are based on the child's age, motor abilities, communication, associated conditions, equipment needs and participation at home, school and in the community."
+      "Rehabilitation is child- and family-centred. Goals are based on the child's age, motor abilities, communication, associated conditions, equipment needs and participation at home, school and in the community.",
     ],
-    symptoms: ["Delayed motor milestones", "Increased or reduced muscle tone", "Difficulty with balance, coordination or walking", "Involuntary movement or abnormal postures", "Joint stiffness or contracture risk", "Difficulty with transfers, play or self-care tasks"],
-    causes: ["A disturbance or injury to the developing brain before, during or shortly after birth", "Possible prenatal, perinatal or early postnatal contributors", "The cause is not identified in every child"],
-    riskFactors: ["Prematurity or low birth weight", "Certain prenatal or neonatal complications", "Brain injury, infection or stroke in early life"],
-    whenToSee: ["Seek paediatric assessment for delayed milestones, persistent asymmetry, unusual tone or loss of previously acquired skills.", "Loss of skills is not expected in cerebral palsy and requires medical reassessment.", "Urgent assessment is needed for seizures, breathing/swallowing difficulty, acute pain or sudden functional decline."],
-    howWeTreat: ["Assess gross motor function, tone, range, strength, posture, transfers, gait and participation goals.", "Practise meaningful, task-specific activities such as rolling, sitting, standing, transfers and walking where appropriate.", "Caregiver coaching for safe handling, positioning, home practice and activity integration.", "Strength, balance and mobility work adapted to the child's abilities and fatigue.", "Review orthoses, mobility aids and seating needs with the relevant clinical team.", "Coordinate with paediatrics, orthopaedics, occupational therapy and speech/swallowing services when indicated."],
-    recovery: "Cerebral palsy is lifelong, but function, participation and independence can develop with growth and appropriate support. Rehabilitation goals are reviewed as the child grows and family priorities change; no single programme suits every child.",
-    urgentWarning: "Sudden loss of previously acquired skills, new seizures, breathing or swallowing difficulty, severe pain or acute weakness requires prompt medical assessment.",
+    symptoms: [
+      "Delayed motor milestones",
+      "Increased or reduced muscle tone",
+      "Difficulty with balance, coordination or walking",
+      "Involuntary movement or abnormal postures",
+      "Joint stiffness or contracture risk",
+      "Difficulty with transfers, play or self-care tasks",
+    ],
+    causes: [
+      "A disturbance or injury to the developing brain before, during or shortly after birth",
+      "Possible prenatal, perinatal or early postnatal contributors",
+      "The cause is not identified in every child",
+    ],
+    riskFactors: [
+      "Prematurity or low birth weight",
+      "Certain prenatal or neonatal complications",
+      "Brain injury, infection or stroke in early life",
+    ],
+    whenToSee: [
+      "Seek paediatric assessment for delayed milestones, persistent asymmetry, unusual tone or loss of previously acquired skills.",
+      "Loss of skills is not expected in cerebral palsy and requires medical reassessment.",
+      "Urgent assessment is needed for seizures, breathing/swallowing difficulty, acute pain or sudden functional decline.",
+    ],
+    howWeTreat: [
+      "Assess gross motor function, tone, range, strength, posture, transfers, gait and participation goals.",
+      "Practise meaningful, task-specific activities such as rolling, sitting, standing, transfers and walking where appropriate.",
+      "Caregiver coaching for safe handling, positioning, home practice and activity integration.",
+      "Strength, balance and mobility work adapted to the child's abilities and fatigue.",
+      "Review orthoses, mobility aids and seating needs with the relevant clinical team.",
+      "Coordinate with paediatrics, orthopaedics, occupational therapy and speech/swallowing services when indicated.",
+    ],
+    recovery:
+      "Cerebral palsy is lifelong, but function, participation and independence can develop with growth and appropriate support. Rehabilitation goals are reviewed as the child grows and family priorities change; no single programme suits every child.",
+    urgentWarning:
+      "Sudden loss of previously acquired skills, new seizures, breathing or swallowing difficulty, severe pain or acute weakness requires prompt medical assessment.",
     faqs: [
-      { q: "Can physiotherapy cure cerebral palsy?", a: "No. Cerebral palsy is a lifelong condition. Physiotherapy can support movement skills, strength, positioning, mobility and participation." },
-      { q: "At what age should rehabilitation start?", a: "Early assessment is valuable when developmental concerns are identified. A paediatric clinician should guide timing and goals based on the child's needs." },
-      { q: "Will every child with cerebral palsy walk independently?", a: "No. Mobility outcomes vary widely. Goals may include independent walking, supported mobility, transfers, wheelchair skills, comfort or participation in play and school." }
+      {
+        q: "Can physiotherapy cure cerebral palsy?",
+        a: "No. Cerebral palsy is a lifelong condition. Physiotherapy can support movement skills, strength, positioning, mobility and participation.",
+      },
+      {
+        q: "At what age should rehabilitation start?",
+        a: "Early assessment is valuable when developmental concerns are identified. A paediatric clinician should guide timing and goals based on the child's needs.",
+      },
+      {
+        q: "Will every child with cerebral palsy walk independently?",
+        a: "No. Mobility outcomes vary widely. Goals may include independent walking, supported mobility, transfers, wheelchair skills, comfort or participation in play and school.",
+      },
     ],
-    relatedServices: ["exercise-therapy", "stroke-rehabilitation", "home-physiotherapy"]
+    relatedServices: ["exercise-therapy", "stroke-rehabilitation", "home-physiotherapy"],
   },
   {
     slug: "traumatic-brain-injury-rehabilitation",
     title: "Traumatic Brain Injury (TBI) Rehabilitation",
-    summary: "Rehabilitation for movement, balance, coordination and daily function after brain injury.",
+    summary:
+      "Rehabilitation for movement, balance, coordination and daily function after brain injury.",
     icon: "🧠",
     metaTitle: "Traumatic Brain Injury Rehabilitation in Multan | PainFix",
-    metaDescription: "Physiotherapy after traumatic brain injury in Multan, supporting mobility, balance, coordination, strength and safe return to daily activities.",
+    metaDescription:
+      "Physiotherapy after traumatic brain injury in Multan, supporting mobility, balance, coordination, strength and safe return to daily activities.",
     intro: [
       "Traumatic brain injury can affect movement, balance, coordination, cognition, behaviour, sensation and endurance. Presentation ranges from mild concussion symptoms to severe injury with prolonged disability.",
-      "Rehabilitation begins only when medically appropriate and follows the treating team's precautions. Physiotherapy focuses on safe movement, functional practice and participation, while cognitive, visual, vestibular and behavioural symptoms may require multidisciplinary care."
+      "Rehabilitation begins only when medically appropriate and follows the treating team's precautions. Physiotherapy focuses on safe movement, functional practice and participation, while cognitive, visual, vestibular and behavioural symptoms may require multidisciplinary care.",
     ],
-    symptoms: ["Weakness or reduced coordination", "Balance and walking difficulty", "Dizziness or movement sensitivity", "Reduced endurance or fatigue", "Changes in attention, memory or processing", "Headache or sensitivity to light and noise"],
-    causes: ["Road-traffic collision", "Falls or impact to the head", "Sports or occupational injury", "Other blunt or penetrating head trauma"],
-    riskFactors: ["High-energy trauma", "Previous brain injury", "Associated fractures or other neurological injury"],
-    whenToSee: ["A recent head injury with worsening headache, repeated vomiting, seizure, confusion, unusual drowsiness, weakness or loss of consciousness requires emergency assessment.", "Do not start exercise-based rehabilitation before acute injury has been medically assessed.", "Seek reassessment for worsening dizziness, new neurological signs, repeated falls or deterioration in daily function."],
-    howWeTreat: ["Review medical clearance, injury severity, precautions, cognition, vision, vestibular symptoms and falls risk.", "Progressive bed mobility, transfers, balance and gait training as appropriate.", "Coordination, strength and endurance exercises with symptom monitoring.", "Graded return to everyday activity, school, work or sport under appropriate guidance.", "Caregiver education, environmental safety and referral for cognitive, visual, vestibular or communication needs.", "Monitor headache, dizziness, fatigue and exertion response; avoid symptom-provoking progression."],
-    recovery: "Recovery after TBI varies with injury severity, associated injuries, age, premorbid health and access to rehabilitation. Some symptoms resolve, while others require longer-term support. Progress is measured through safety, mobility, cognition-related function and participation.",
-    urgentWarning: "After head injury, worsening headache, repeated vomiting, seizure, confusion, unusual drowsiness, new weakness, speech or vision changes require emergency medical assessment.",
+    symptoms: [
+      "Weakness or reduced coordination",
+      "Balance and walking difficulty",
+      "Dizziness or movement sensitivity",
+      "Reduced endurance or fatigue",
+      "Changes in attention, memory or processing",
+      "Headache or sensitivity to light and noise",
+    ],
+    causes: [
+      "Road-traffic collision",
+      "Falls or impact to the head",
+      "Sports or occupational injury",
+      "Other blunt or penetrating head trauma",
+    ],
+    riskFactors: [
+      "High-energy trauma",
+      "Previous brain injury",
+      "Associated fractures or other neurological injury",
+    ],
+    whenToSee: [
+      "A recent head injury with worsening headache, repeated vomiting, seizure, confusion, unusual drowsiness, weakness or loss of consciousness requires emergency assessment.",
+      "Do not start exercise-based rehabilitation before acute injury has been medically assessed.",
+      "Seek reassessment for worsening dizziness, new neurological signs, repeated falls or deterioration in daily function.",
+    ],
+    howWeTreat: [
+      "Review medical clearance, injury severity, precautions, cognition, vision, vestibular symptoms and falls risk.",
+      "Progressive bed mobility, transfers, balance and gait training as appropriate.",
+      "Coordination, strength and endurance exercises with symptom monitoring.",
+      "Graded return to everyday activity, school, work or sport under appropriate guidance.",
+      "Caregiver education, environmental safety and referral for cognitive, visual, vestibular or communication needs.",
+      "Monitor headache, dizziness, fatigue and exertion response; avoid symptom-provoking progression.",
+    ],
+    recovery:
+      "Recovery after TBI varies with injury severity, associated injuries, age, premorbid health and access to rehabilitation. Some symptoms resolve, while others require longer-term support. Progress is measured through safety, mobility, cognition-related function and participation.",
+    urgentWarning:
+      "After head injury, worsening headache, repeated vomiting, seizure, confusion, unusual drowsiness, new weakness, speech or vision changes require emergency medical assessment.",
     faqs: [
-      { q: "Can physiotherapy help after a brain injury?", a: "Yes, when medically cleared. Physiotherapy can address mobility, balance, coordination, strength and safe activity progression as part of multidisciplinary rehabilitation." },
-      { q: "Can I return to sports quickly after concussion?", a: "Return to sport should follow a medically guided, graduated protocol. Do not return while symptomatic or skip stages." },
-      { q: "Does every TBI patient need the same rehabilitation?", a: "No. Treatment depends on injury severity, symptoms, cognition, balance, mobility and individual goals." }
+      {
+        q: "Can physiotherapy help after a brain injury?",
+        a: "Yes, when medically cleared. Physiotherapy can address mobility, balance, coordination, strength and safe activity progression as part of multidisciplinary rehabilitation.",
+      },
+      {
+        q: "Can I return to sports quickly after concussion?",
+        a: "Return to sport should follow a medically guided, graduated protocol. Do not return while symptomatic or skip stages.",
+      },
+      {
+        q: "Does every TBI patient need the same rehabilitation?",
+        a: "No. Treatment depends on injury severity, symptoms, cognition, balance, mobility and individual goals.",
+      },
     ],
-    relatedServices: ["stroke-rehabilitation", "exercise-therapy", "home-physiotherapy"]
+    relatedServices: ["stroke-rehabilitation", "exercise-therapy", "home-physiotherapy"],
   },
   {
     slug: "peripheral-neuropathy-rehabilitation",
     title: "Peripheral Neuropathy Rehabilitation",
-    summary: "Support for weakness, altered sensation, balance and walking difficulties related to peripheral nerve disorders.",
+    summary:
+      "Support for weakness, altered sensation, balance and walking difficulties related to peripheral nerve disorders.",
     icon: "⚡",
     metaTitle: "Peripheral Neuropathy Physiotherapy in Multan | PainFix",
-    metaDescription: "Peripheral neuropathy rehabilitation in Multan. Physiotherapy for balance, gait, strength and function alongside medical assessment of nerve symptoms.",
+    metaDescription:
+      "Peripheral neuropathy rehabilitation in Multan. Physiotherapy for balance, gait, strength and function alongside medical assessment of nerve symptoms.",
     intro: [
       "Peripheral neuropathy refers to disorders affecting nerves outside the brain and spinal cord. Depending on the nerves involved, symptoms may include numbness, burning pain, tingling, weakness, reduced protective sensation and balance difficulty.",
-      "Physiotherapy can address functional consequences, but the underlying cause needs medical assessment. Diabetes, nutritional deficiency, medication effects, alcohol exposure, immune conditions and other disorders may require specific medical management."
+      "Physiotherapy can address functional consequences, but the underlying cause needs medical assessment. Diabetes, nutritional deficiency, medication effects, alcohol exposure, immune conditions and other disorders may require specific medical management.",
     ],
-    symptoms: ["Burning, tingling or numbness in the hands or feet", "Reduced protective sensation", "Distal muscle weakness or foot drop", "Poor balance, especially in low light", "Pain or sensitivity to touch", "Difficulty walking or handling small objects"],
-    causes: ["Diabetes and metabolic disorders", "Vitamin deficiencies or other nutritional problems", "Medication or toxin exposure", "Immune-mediated, hereditary or inflammatory neuropathies", "Other systemic or compressive nerve disorders"],
-    riskFactors: ["Diabetes or impaired glucose regulation", "Nutritional deficiency", "Certain medications or toxin exposure", "Family history of inherited neuropathy"],
-    whenToSee: ["New, rapidly progressive or asymmetric weakness, new foot drop or widespread numbness needs prompt medical assessment.", "Seek urgent care for sudden weakness, breathing or swallowing difficulty, or rapidly ascending symptoms.", "Foot wounds, burns or infection in an area of reduced sensation require prompt medical review."],
-    howWeTreat: ["Screen strength, sensation, proprioception, reflex-related functional changes, gait, balance and skin/foot safety.", "Balance and gait training with appropriate support and fall-prevention strategies.", "Strengthening of muscles with preserved capacity, avoiding excessive fatigue or unsafe loading.", "Functional practice for transfers, stairs and daily tasks.", "Education on daily foot inspection, footwear, skin protection and referral for wounds or infection.", "Coordinate with the medical team to address the underlying cause and monitor neurological change."],
-    recovery: "Prognosis depends on the cause, severity, duration and whether the underlying condition can be treated. Physiotherapy may improve safety and function but cannot restore damaged nerves in every case. Monitor walking, falls, strength, sensation-related safety and skin integrity.",
-    urgentWarning: "Rapidly ascending weakness, breathing or swallowing difficulty, sudden foot drop or rapidly progressive neurological symptoms require urgent medical assessment. A new foot wound or infection with reduced sensation also needs prompt review.",
+    symptoms: [
+      "Burning, tingling or numbness in the hands or feet",
+      "Reduced protective sensation",
+      "Distal muscle weakness or foot drop",
+      "Poor balance, especially in low light",
+      "Pain or sensitivity to touch",
+      "Difficulty walking or handling small objects",
+    ],
+    causes: [
+      "Diabetes and metabolic disorders",
+      "Vitamin deficiencies or other nutritional problems",
+      "Medication or toxin exposure",
+      "Immune-mediated, hereditary or inflammatory neuropathies",
+      "Other systemic or compressive nerve disorders",
+    ],
+    riskFactors: [
+      "Diabetes or impaired glucose regulation",
+      "Nutritional deficiency",
+      "Certain medications or toxin exposure",
+      "Family history of inherited neuropathy",
+    ],
+    whenToSee: [
+      "New, rapidly progressive or asymmetric weakness, new foot drop or widespread numbness needs prompt medical assessment.",
+      "Seek urgent care for sudden weakness, breathing or swallowing difficulty, or rapidly ascending symptoms.",
+      "Foot wounds, burns or infection in an area of reduced sensation require prompt medical review.",
+    ],
+    howWeTreat: [
+      "Screen strength, sensation, proprioception, reflex-related functional changes, gait, balance and skin/foot safety.",
+      "Balance and gait training with appropriate support and fall-prevention strategies.",
+      "Strengthening of muscles with preserved capacity, avoiding excessive fatigue or unsafe loading.",
+      "Functional practice for transfers, stairs and daily tasks.",
+      "Education on daily foot inspection, footwear, skin protection and referral for wounds or infection.",
+      "Coordinate with the medical team to address the underlying cause and monitor neurological change.",
+    ],
+    recovery:
+      "Prognosis depends on the cause, severity, duration and whether the underlying condition can be treated. Physiotherapy may improve safety and function but cannot restore damaged nerves in every case. Monitor walking, falls, strength, sensation-related safety and skin integrity.",
+    urgentWarning:
+      "Rapidly ascending weakness, breathing or swallowing difficulty, sudden foot drop or rapidly progressive neurological symptoms require urgent medical assessment. A new foot wound or infection with reduced sensation also needs prompt review.",
     faqs: [
-      { q: "Can physiotherapy cure peripheral neuropathy?", a: "Physiotherapy does not cure every cause of neuropathy. It can help address weakness, balance, gait and daily function while the underlying cause is assessed and managed medically." },
-      { q: "Can neuropathy cause falls?", a: "Yes. Reduced sensation, proprioception, distal weakness and altered balance can increase falls risk. A balance and gait assessment can guide safety strategies." },
-      { q: "Is foot drop from neuropathy treatable?", a: "Management depends on the cause and severity. Physiotherapy may address strength and gait safety, and an ankle-foot orthosis or medical investigation may be appropriate." }
+      {
+        q: "Can physiotherapy cure peripheral neuropathy?",
+        a: "Physiotherapy does not cure every cause of neuropathy. It can help address weakness, balance, gait and daily function while the underlying cause is assessed and managed medically.",
+      },
+      {
+        q: "Can neuropathy cause falls?",
+        a: "Yes. Reduced sensation, proprioception, distal weakness and altered balance can increase falls risk. A balance and gait assessment can guide safety strategies.",
+      },
+      {
+        q: "Is foot drop from neuropathy treatable?",
+        a: "Management depends on the cause and severity. Physiotherapy may address strength and gait safety, and an ankle-foot orthosis or medical investigation may be appropriate.",
+      },
     ],
-    relatedServices: ["stroke-rehabilitation", "exercise-therapy", "home-physiotherapy"]
+    relatedServices: ["stroke-rehabilitation", "exercise-therapy", "home-physiotherapy"],
   },
   {
     slug: "post-polio-syndrome-rehabilitation",
@@ -1300,24 +1580,61 @@ export const conditions: Condition[] = [
     summary: "Pacing, mobility and function support for people with residual weakness after polio.",
     icon: "🧠",
     metaTitle: "Post-Polio Rehabilitation in Multan | PainFix",
-    metaDescription: "Post-polio physiotherapy in Multan, with individualised mobility, strength, fatigue management and energy-conservation planning.",
+    metaDescription:
+      "Post-polio physiotherapy in Multan, with individualised mobility, strength, fatigue management and energy-conservation planning.",
     intro: [
       "People who have had poliomyelitis may live with residual weakness, muscle imbalance, joint problems or mobility limitations. Some develop new weakness, fatigue, pain or reduced endurance years later; this may be associated with post-polio syndrome, which requires medical assessment.",
-      "Rehabilitation should avoid overuse and excessive fatigue. The programme focuses on energy conservation, safe mobility, appropriate activity and maintaining participation."
+      "Rehabilitation should avoid overuse and excessive fatigue. The programme focuses on energy conservation, safe mobility, appropriate activity and maintaining participation.",
     ],
-    symptoms: ["Long-standing limb weakness or muscle wasting", "New or increased fatigue", "Muscle or joint pain", "Reduced walking or activity tolerance", "Difficulty with stairs, transfers or daily tasks", "New weakness after a period of stability"],
-    causes: ["Previous poliovirus infection affecting motor neurons", "Possible later post-polio syndrome in some survivors, after other causes of new symptoms are excluded"],
-    riskFactors: ["History of paralytic polio", "Residual weakness and biomechanical overload", "Other age-related or medical conditions affecting mobility"],
-    whenToSee: ["New weakness, swallowing difficulty, breathing symptoms or rapidly declining function needs prompt medical assessment.", "Post-polio syndrome is a diagnosis of exclusion; new symptoms should not automatically be attributed to old polio.", "Seek review for falls, new pain, pressure problems or loss of mobility."],
-    howWeTreat: ["Review medical history, current weakness, pain, fatigue, respiratory symptoms and functional capacity.", "Use energy conservation, pacing and activity modification to reduce overuse.", "Submaximal strengthening only for muscles with adequate strength and without provoking prolonged fatigue or pain.", "Gait, transfer, balance and mobility-aid assessment to improve safety and reduce energy cost.", "Range-of-motion and positioning to manage secondary stiffness and discomfort.", "Coordinate orthotic, respiratory or medical referrals when indicated."],
-    recovery: "Post-polio rehabilitation aims to preserve function, reduce avoidable overload and improve efficiency rather than push maximal strengthening. Outcomes depend on residual motor capacity, associated conditions and pacing.",
-    urgentWarning: "New breathing or swallowing difficulty, rapidly progressive weakness or acute loss of function requires urgent medical assessment.",
+    symptoms: [
+      "Long-standing limb weakness or muscle wasting",
+      "New or increased fatigue",
+      "Muscle or joint pain",
+      "Reduced walking or activity tolerance",
+      "Difficulty with stairs, transfers or daily tasks",
+      "New weakness after a period of stability",
+    ],
+    causes: [
+      "Previous poliovirus infection affecting motor neurons",
+      "Possible later post-polio syndrome in some survivors, after other causes of new symptoms are excluded",
+    ],
+    riskFactors: [
+      "History of paralytic polio",
+      "Residual weakness and biomechanical overload",
+      "Other age-related or medical conditions affecting mobility",
+    ],
+    whenToSee: [
+      "New weakness, swallowing difficulty, breathing symptoms or rapidly declining function needs prompt medical assessment.",
+      "Post-polio syndrome is a diagnosis of exclusion; new symptoms should not automatically be attributed to old polio.",
+      "Seek review for falls, new pain, pressure problems or loss of mobility.",
+    ],
+    howWeTreat: [
+      "Review medical history, current weakness, pain, fatigue, respiratory symptoms and functional capacity.",
+      "Use energy conservation, pacing and activity modification to reduce overuse.",
+      "Submaximal strengthening only for muscles with adequate strength and without provoking prolonged fatigue or pain.",
+      "Gait, transfer, balance and mobility-aid assessment to improve safety and reduce energy cost.",
+      "Range-of-motion and positioning to manage secondary stiffness and discomfort.",
+      "Coordinate orthotic, respiratory or medical referrals when indicated.",
+    ],
+    recovery:
+      "Post-polio rehabilitation aims to preserve function, reduce avoidable overload and improve efficiency rather than push maximal strengthening. Outcomes depend on residual motor capacity, associated conditions and pacing.",
+    urgentWarning:
+      "New breathing or swallowing difficulty, rapidly progressive weakness or acute loss of function requires urgent medical assessment.",
     faqs: [
-      { q: "Should people with post-polio weakness do heavy strengthening?", a: "Not routinely. Exercise must be carefully dosed; overwork weakness, prolonged fatigue or pain are warning signs to reduce load and reassess." },
-      { q: "Can physiotherapy help post-polio syndrome?", a: "It may help with pacing, mobility, energy conservation, orthotic needs and selected low-fatigue exercise. Medical assessment is needed to confirm the cause of new symptoms." },
-      { q: "Is new weakness always post-polio syndrome?", a: "No. Other neurological, musculoskeletal, endocrine, nutritional and medical causes should be assessed before attributing new weakness to post-polio syndrome." }
+      {
+        q: "Should people with post-polio weakness do heavy strengthening?",
+        a: "Not routinely. Exercise must be carefully dosed; overwork weakness, prolonged fatigue or pain are warning signs to reduce load and reassess.",
+      },
+      {
+        q: "Can physiotherapy help post-polio syndrome?",
+        a: "It may help with pacing, mobility, energy conservation, orthotic needs and selected low-fatigue exercise. Medical assessment is needed to confirm the cause of new symptoms.",
+      },
+      {
+        q: "Is new weakness always post-polio syndrome?",
+        a: "No. Other neurological, musculoskeletal, endocrine, nutritional and medical causes should be assessed before attributing new weakness to post-polio syndrome.",
+      },
     ],
-    relatedServices: ["exercise-therapy", "home-physiotherapy", "post-surgical-rehabilitation"]
+    relatedServices: ["exercise-therapy", "home-physiotherapy", "post-surgical-rehabilitation"],
   },
 ];
 
