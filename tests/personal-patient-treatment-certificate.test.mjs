@@ -144,14 +144,14 @@ test("patient total charges include explicit charge-cancellation corrections", (
 });
 
 test("certificate form defaults to net charges after explicit cancellations", () => {
-  assert.match(component, /entry_type === "charge"\\s*\\|\\|/);
-  assert.match(component, /description\\.startsWith\\("Correction: cancel "\\)/);
+  assert.ok(component.includes('entry_type === "charge" ||'));
+  assert.ok(component.includes('description.startsWith("Correction: cancel ")'));
 });
 test("QR verification returns the same public financial snapshot as the PDF", () => {
-  assert.match(issueFunction, /total_charges: totalCharges/);
-  assert.match(issueFunction, /outstanding_balance: balance/);
-  assert.match(verifyFunction, /snapshot\\.total_charges/);
-  assert.match(verifyFunction, /snapshot\\.outstanding_balance/);
-  assert.match(route, /Total treatment charges/);
-  assert.match(route, /Outstanding balance \\/ \\(credit\\)/);
+  assert.ok(issueFunction.includes("total_charges: totalCharges"));
+  assert.ok(issueFunction.includes("outstanding_balance: balance"));
+  assert.ok(verifyFunction.includes("snapshot.total_charges"));
+  assert.ok(verifyFunction.includes("snapshot.outstanding_balance"));
+  assert.ok(route.includes("Total treatment charges"));
+  assert.ok(route.includes("Outstanding balance / (credit)"));
 });
