@@ -68,7 +68,9 @@ test("A4 PDF contains the agreed clinical, financial, payment and verification s
   assert.ok(pdf.includes("DR. ZAIN UL ABIDEEN"));
   assert.ok(pdf.includes("DOCTOR OF PHYSIOTHERAPY"));
   assert.ok(pdf.includes("Head Physiotherapist at PainFix Physiotherapy Clinic"));
-  assert.ok(pdf.includes("This is a digitally generated document. No manual signature is required."));
+  assert.ok(
+    pdf.includes("This is a digitally generated document. No manual signature is required."),
+  );
   assert.ok(
     pdf.includes(
       "Issued for clinical record purposes only; not intended as a legal instrument or for court proceedings.",
