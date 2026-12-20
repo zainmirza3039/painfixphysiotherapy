@@ -20,7 +20,9 @@ type TreatmentVerificationResult = {
   treatment_start?: string;
   treatment_end?: string;
   completed_sessions?: number;
+  total_charges?: number;
   amount_paid?: number;
+  outstanding_balance?: number;
   currency?: string;
   message?: string;
 };
@@ -194,10 +196,22 @@ function TreatmentVerification({
               ],
               ["Completed sessions", String(result.completed_sessions ?? "—")],
               [
+                "Total treatment charges",
+                (result.currency ?? "PKR") +
+                  " " +
+                  Number(result.total_charges ?? 0).toLocaleString("en-PK"),
+              ],
+              [
                 "Amount received",
                 (result.currency ?? "PKR") +
                   " " +
                   Number(result.amount_paid ?? 0).toLocaleString("en-PK"),
+              ],
+              [
+                "Outstanding balance / (credit)",
+                (result.currency ?? "PKR") +
+                  " " +
+                  Number(result.outstanding_balance ?? 0).toLocaleString("en-PK"),
               ],
               [
                 "Issue date",
