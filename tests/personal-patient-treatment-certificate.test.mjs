@@ -155,3 +155,10 @@ test("QR verification returns the same public financial snapshot as the PDF", ()
   assert.ok(route.includes("Total treatment charges"));
   assert.ok(route.includes("Outstanding balance / (credit)"));
 });
+
+test("legacy QR snapshots omit unavailable financial fields instead of showing false zeroes", () => {
+  assert.match(route, /typeof result\.total_charges === "number"/);
+  assert.match(route, /typeof result\.outstanding_balance === "number"/);
+  assert.doesNotMatch(route, /Number\(result\.total_charges \?\? 0\)/);
+  assert.doesNotMatch(route, /Number\(result\.outstanding_balance \?\? 0\)/);
+});
