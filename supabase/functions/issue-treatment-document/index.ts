@@ -199,7 +199,9 @@ Deno.serve(async (req) => {
       treatment_start: treatmentStart,
       treatment_end: treatmentEnd,
       completed_sessions: sessions.length,
+      total_charges: totalCharges,
       amount_paid: amountPaid,
+      outstanding_balance: balance,
     };
 
     const { error: insertError } = await admin.from("personal_patient_treatment_documents").insert({

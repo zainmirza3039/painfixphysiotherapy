@@ -82,7 +82,10 @@ Deno.serve(async (req) => {
       treatment_end: typeof snapshot.treatment_end === "string" ? snapshot.treatment_end : null,
       completed_sessions:
         typeof snapshot.completed_sessions === "number" ? snapshot.completed_sessions : null,
+      total_charges: typeof snapshot.total_charges === "number" ? snapshot.total_charges : null,
       amount_paid: typeof snapshot.amount_paid === "number" ? snapshot.amount_paid : null,
+      outstanding_balance:
+        typeof snapshot.outstanding_balance === "number" ? snapshot.outstanding_balance : null,
       currency: "PKR",
       message,
     });
