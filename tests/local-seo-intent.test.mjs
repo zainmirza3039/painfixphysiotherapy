@@ -32,7 +32,7 @@ test("Kamar Dard exercise guide targets the exercise query with practical safety
   const end = source.indexOf("\n  },", start);
   const article = source.slice(start, end);
 
-  assert.ok(article.includes('title: "Kamar Exercise: 6 Exercises for Kamar Dard"'));
+  assert.ok(article.includes('title: "Kamar Dard Ki 6 Exercises: Reps, Form & Safety"'));
   assert.ok(
     article.includes('seoTitle: "Kamar Dard Ki Exercise: 6 Easy Moves with Reps | PainFix"'),
   );
@@ -40,7 +40,7 @@ test("Kamar Dard exercise guide targets the exercise query with practical safety
   assert.match(article, /Kamar dard ki exercise/i);
   assert.match(
     article,
-    /Kamar dard ki exercise: 6 movements with reps, including pelvic tilts, cat-cow, bridge, bird-dog and dead bug/i,
+    /Kamar dard ki exercise: 6 movements with reps, including pelvic tilts, cat-cow, single knee-to-chest, glute bridges, bird-dog and dead bug/i,
   );
   assert.match(article, /1–2 comfortable movements/);
   assert.match(article, /leg symptoms ka aur neeche spread hona/);
@@ -52,7 +52,7 @@ test("Kamar Dard exercise guide targets the exercise query with practical safety
   const safetyArticle = source.slice(safetyStart, safetyEnd);
   assert.ok(
     article.includes(
-      'metaDescription:\n      "Kamar dard ki exercise: 6 movements with reps, including pelvic tilts, cat-cow, bridge, bird-dog and dead bug. Learn safe form and technique.",',
+      'metaDescription:\n      "Kamar dard ki exercise: 6 practical movements for lower back pain, with clear positions, repetitions and safety tips. Learn how to start and progress safely.",',
     ),
   );
   assert.doesNotMatch(safetyArticle, /tags: \[[\s\S]*?kamar dard ki exercise/);
