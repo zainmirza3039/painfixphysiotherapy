@@ -12,7 +12,6 @@ test("homepage meta description is concise and accurately identifies the clinic 
   assert.match(match[1], /physiotherapist in Multan/);
   assert.match(match[1], /sciatica/);
   assert.match(match[1], /Shalimar Colony/);
-  assert.match(match[1], /Shalimar Colony/);
   assert.match(match[1], /sports injuries and stroke rehabilitation/);
   assert.match(match[1], /Book today/);
 });
