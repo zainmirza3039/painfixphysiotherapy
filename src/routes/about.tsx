@@ -106,9 +106,7 @@ function AboutPage() {
               <h3 className="mt-2 font-heading text-2xl font-bold text-foreground">
                 Dr. Jalal Ud Din PT
               </h3>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Doctor of Physical Therapy (DPT)
-              </p>
+              <p className="mt-1 text-sm text-muted-foreground">Doctor of Physical Therapy (DPT)</p>
               <p className="mt-5 text-sm leading-7 text-muted-foreground">
                 Helps lead clinical care at PainFix, with a practice focused on exercise therapy,
                 neurological and orthopaedic rehabilitation, and individualized treatment planning
