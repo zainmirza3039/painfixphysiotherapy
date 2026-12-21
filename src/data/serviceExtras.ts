@@ -61,6 +61,18 @@ export const whoCanBenefit: Record<string, string[]> = {
     "Those with rounded shoulders or forward-head posture",
     "Anyone setting up a healthier home or office workspace",
   ],
+  "dry-needling": [
+    "People with selected myofascial or muscular pain presentations",
+    "Patients screened for needling precautions",
+    "People who understand the expected benefits, limitations and risks",
+    "Patients using it as an adjunct to movement and rehabilitation",
+  ],
+  acupuncture: [
+    "People who wish to discuss acupuncture as an adjunct for selected pain presentations",
+    "Patients who have completed a suitability and safety assessment",
+    "People who understand that response and evidence vary by condition",
+    "Patients continuing appropriate medical care and active rehabilitation",
+  ],
   "hijama-cupping-therapy": [
     "People with general muscle tension, tightness or heaviness",
     "Those seeking a complementary therapy alongside physiotherapy",
@@ -75,6 +87,8 @@ export const whoCanBenefit: Record<string, string[]> = {
  */
 const relatedConditionsOverride: Record<string, string[]> = {
   "hijama-cupping-therapy": ["back-pain", "neck-pain", "osteoarthritis"],
+  "dry-needling": ["back-pain", "neck-pain", "cervical-radiculopathy", "sports-injuries"],
+  acupuncture: ["back-pain", "neck-pain", "osteoarthritis"],
 };
 
 /**
