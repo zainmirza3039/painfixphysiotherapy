@@ -92,7 +92,7 @@ export const conditions: Condition[] = [
         a: "New bladder or bowel control changes, inability to pass urine with saddle numbness, or rapidly progressive leg weakness require emergency medical assessment.",
       },
     ],
-    relatedServices: ["manual-therapy", "exercise-therapy", "pain-management"],
+    relatedServices: ["manual-therapy", "exercise-therapy", "pain-management", "dry-needling", "acupuncture"],
   },
   {
     slug: "neck-pain",
@@ -166,7 +166,7 @@ export const conditions: Condition[] = [
         a: "Major trauma, progressive neurological deficit, new gait disturbance, fever with severe neck stiffness or new bladder/bowel dysfunction warrants urgent medical assessment.",
       },
     ],
-    relatedServices: ["manual-therapy", "posture-ergonomic-assessment", "pain-management"],
+    relatedServices: ["manual-therapy", "posture-ergonomic-assessment", "pain-management", "dry-needling", "acupuncture"],
   },
   {
     slug: "sciatica",
@@ -451,7 +451,7 @@ export const conditions: Condition[] = [
         a: "Not automatically. Walking and other tolerable activities can be part of management. Adjust duration, pace or terrain to match symptoms and build capacity gradually.",
       },
     ],
-    relatedServices: ["exercise-therapy", "pain-management", "manual-therapy"],
+    relatedServices: ["exercise-therapy", "pain-management", "manual-therapy", "acupuncture"],
   },
   {
     slug: "plantar-fasciitis",
@@ -588,7 +588,7 @@ export const conditions: Condition[] = [
         a: "Yes — prevention and conditioning are part of every plan.",
       },
     ],
-    relatedServices: ["sports-rehabilitation", "exercise-therapy", "manual-therapy"],
+    relatedServices: ["sports-rehabilitation", "exercise-therapy", "manual-therapy", "dry-needling"],
   },
   {
     slug: "stroke-rehabilitation",
@@ -710,7 +710,7 @@ export const conditions: Condition[] = [
         a: "A cervical nerve root contributes sensation and motor function to parts of the arm and hand. Irritation can therefore cause radiating pain, tingling, numbness or weakness. A clinical examination helps distinguish this from shoulder or peripheral-nerve conditions.",
       },
     ],
-    relatedServices: ["manual-therapy", "posture-ergonomic-assessment", "pain-management"],
+    relatedServices: ["manual-therapy", "posture-ergonomic-assessment", "pain-management", "dry-needling"],
   },
   {
     slug: "balance-disorders",
