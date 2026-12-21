@@ -78,13 +78,13 @@ function AboutPage() {
 
           <div className="mt-9 grid gap-5 md:grid-cols-2">
             <article className="border border-border bg-card p-6 sm:p-8">
-              <p className="text-sm font-semibold text-primary">Founder &amp; Head Physiotherapist</p>
+              <p className="text-sm font-semibold text-primary">
+                Founder &amp; Head Physiotherapist
+              </p>
               <h3 className="mt-2 font-heading text-2xl font-bold text-foreground">
                 Dr. Zain Ul Abideen PT
               </h3>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Doctor of Physical Therapy (DPT)
-              </p>
+              <p className="mt-1 text-sm text-muted-foreground">Doctor of Physical Therapy (DPT)</p>
               <p className="mt-5 text-sm leading-7 text-muted-foreground">
                 Leads PainFix with a focus on clinical assessment, individualized rehabilitation
                 planning and functional goals. His areas of practice include musculoskeletal,
@@ -172,8 +172,8 @@ function AboutPage() {
                 Treat and reassess
               </h3>
               <p className="mt-3 text-sm leading-7 text-muted-foreground">
-                When appropriate, care combines hands-on treatment, progressive exercise,
-                movement retraining and education. We review your response and adapt the plan.
+                When appropriate, care combines hands-on treatment, progressive exercise, movement
+                retraining and education. We review your response and adapt the plan.
               </p>
             </article>
           </div>
