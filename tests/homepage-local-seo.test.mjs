@@ -18,10 +18,11 @@ test("homepage metadata identifies PainFix, its Shalimar Colony location and tre
   const home = source("routes/index.tsx");
   assert.ok(
     home.includes(
-      "Need a physiotherapist in Multan? PainFix provides care for back pain, sciatica, neck and knee pain, sports injuries and stroke rehabilitation. Book today.",
+      "Find a physiotherapist in Multan at PainFix in Shalimar Colony. Care for back and neck pain, sciatica, sports injuries and stroke rehabilitation. Book today.",
     ),
   );
   assert.ok(home.includes("sciatica"));
+  assert.ok(home.includes("Shalimar Colony"));
   assert.ok(home.includes("sports injuries and stroke rehabilitation."));
   assert.ok(home.includes("Book today."));
 });
