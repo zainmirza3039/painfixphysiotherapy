@@ -492,3 +492,12 @@ Do not change ownership of these proven informational queries without new eviden
 - No new landing page was created. No keyword was inserted repetitively. The FAQ is included in the existing visible FAQ and FAQ JSON-LD source because both use `homeFaqs`.
 - Regression test: `tests/homepage-physiotherapist-intent.test.mjs` checks the local FAQ wording, address, and hours.
 - Release gate: CI, lint, typecheck, production build, and preview QA must pass before merge/deployment.
+
+
+## 9. Acupuncture and dry-needling service ownership — 22 December 2026
+
+PainFix has confirmed that both acupuncture and dry needling are actively offered services. Their dedicated service-intent destinations are:
+- Acupuncture in Multan → `/services/acupuncture`
+- Dry needling in Multan → `/services/dry-needling`
+
+These are modality/service pages, not new generic city landing pages. Keep condition pages as the owners of diagnosis-specific intent and link contextually to the relevant modality pages where clinically appropriate. Do not claim either modality cures a condition or guarantees an outcome. Page copy must explain evidence limitations, informed consent, screening and risks. Existing URLs, canonical ownership and opening hours remain unchanged.

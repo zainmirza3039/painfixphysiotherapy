@@ -131,6 +131,18 @@ export const SERVICES_MENU = [
     desc: "Expert care at your doorstep",
   },
   {
+    label: "Dry Needling",
+    to: "/services/$slug",
+    slug: "dry-needling",
+    desc: "Targeted needling as an adjunct to rehabilitation",
+  },
+  {
+    label: "Acupuncture",
+    to: "/services/$slug",
+    slug: "acupuncture",
+    desc: "Optional adjunct for selected pain presentations",
+  },
+  {
     label: "Hijama Therapy",
     to: "/services/$slug",
     slug: "hijama-cupping-therapy",
