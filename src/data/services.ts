@@ -751,7 +751,7 @@ export const services: Service[] = [
     icon: Syringe,
     tagline: "Targeted dry needling as an adjunct to an individualised rehabilitation plan",
     metaTitle: "Dry Needling in Multan | PainFix Physiotherapy Clinic",
-    metaDescription: "Dry needling in Multan at PainFix Physiotherapy Clinic. Assessment-led treatment for selected musculoskeletal pain presentations, combined with active rehabilitation.",
+    metaDescription: "Dry needling in Multan at PainFix. Assessment-led care for selected muscle pain, with informed consent and active rehabilitation.",
     overview: [
       "Dry needling uses a fine, sterile, single-use needle in selected muscle or myofascial tissues. It may be considered for some people with musculoskeletal pain after a clinical assessment.",
       "It is an optional adjunct, not a stand-alone cure and not the same as acupuncture. The clinician explains expected benefits, uncertainty, alternatives and material risks before treatment. When appropriate, it is combined with movement, exercise and self-management.",
