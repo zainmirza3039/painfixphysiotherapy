@@ -15,7 +15,11 @@ test("acupuncture and dry needling have dedicated, clinically qualified service 
 
   for (const slug of ["dry-needling", "acupuncture"]) {
     assert.ok(services.includes('slug: "' + slug + '"'));
-    assert.ok(services.includes((slug === "dry-needling" ? "Dry Needling" : "Acupuncture") + " in Multan | PainFix"));
+    assert.ok(
+      services.includes(
+        (slug === "dry-needling" ? "Dry Needling" : "Acupuncture") + " in Multan | PainFix",
+      ),
+    );
     assert.ok(extras.includes('"' + slug + '"') || extras.includes(slug + ":"));
     assert.ok(navigation.includes('slug: "' + slug + '"'));
   }
