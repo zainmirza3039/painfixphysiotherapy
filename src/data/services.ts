@@ -800,10 +800,7 @@ export const services: Service[] = [
           "We review your response and connect treatment with suitable movement and exercise.",
       },
     ],
-    equipment: [
-      "Sterile single-use filiform needles",
-      "Clinical sharps disposal container",
-    ],
+    equipment: ["Sterile single-use filiform needles", "Clinical sharps disposal container"],
     faqs: [
       {
         q: "Is dry needling the same as acupuncture?",
@@ -829,7 +826,8 @@ export const services: Service[] = [
     title: "Acupuncture",
     shortTitle: "Acupuncture",
     icon: Sparkles,
-    tagline: "Individualised acupuncture offered as an optional adjunct for selected pain presentations",
+    tagline:
+      "Individualised acupuncture offered as an optional adjunct for selected pain presentations",
     metaTitle: "Acupuncture in Multan | PainFix Physiotherapy Clinic",
     metaDescription:
       "Acupuncture in Multan at PainFix Physiotherapy Clinic. Learn about assessment, suitability, safety and its role as an adjunct to personalised pain management.",
@@ -877,10 +875,7 @@ export const services: Service[] = [
           "Your response and functional progress are reviewed before deciding whether to continue.",
       },
     ],
-    equipment: [
-      "Sterile single-use acupuncture needles",
-      "Clinical sharps disposal container",
-    ],
+    equipment: ["Sterile single-use acupuncture needles", "Clinical sharps disposal container"],
     faqs: [
       {
         q: "What is acupuncture used for?",
