@@ -297,7 +297,7 @@ test("homepage local-commercial metadata is clear while existing ownership and c
   assert.ok(homepage.includes('const TITLE = "Best Physiotherapist in Multan | PainFix Clinic"'));
   assert.ok(
     homepage.includes(
-      "Need a physiotherapist in Multan? PainFix provides care for back pain, sciatica, neck and knee pain, sports injuries and stroke rehabilitation. Book today.",
+      "Find a physiotherapist in Multan at PainFix in Shalimar Colony. Care for back and neck pain, sciatica, sports injuries and stroke rehabilitation. Book today.",
     ),
   );
   assert.match(hero, /home-hero__title-line">Physiotherapist in[\s\S]*home-hero__accent">Multan/);
