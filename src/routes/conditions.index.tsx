@@ -15,7 +15,7 @@ import { pageMeta, canonical, breadcrumbLd } from "@/lib/seo";
 
 const TITLE = "Conditions We Treat in Multan | PainFix Physiotherapy Clinic";
 const DESCRIPTION =
-  "From back pain and sciatica to sports injuries and stroke rehabilitation — explore the conditions we treat with evidence-based physiotherapy in Multan.";
+  "Explore physiotherapy conditions in Multan, including back pain, sports injuries, stroke, GBS and neurological rehabilitation at PainFix.";
 
 export const Route = createFileRoute("/conditions/")({
   head: () => ({
@@ -37,7 +37,7 @@ function ConditionsIndex() {
       <PageHero
         eyebrow="Conditions We Treat"
         title="Expert Care for a Wide Range of Conditions"
-        subtitle="Learn about the conditions we treat and how our physiotherapists can help you recover and move freely again."
+        subtitle="Explore musculoskeletal, orthopaedic and neurological rehabilitation conditions, including stroke, GBS, spinal cord injury and Parkinson’s disease. Care is planned after assessment and medical clearance where required."
         crumbs={[
           { label: "Home", path: "/" },
           { label: "Conditions", path: "/conditions" },
@@ -54,15 +54,24 @@ function ConditionsIndex() {
                   className="group flex h-full flex-col overflow-hidden rounded-lg border border-border border-t-2 border-t-brand-green bg-card transition-colors hover:border-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 >
                   <div className="aspect-[4/3] overflow-hidden bg-surface">
-                    <img
-                      src={conditionImages[c.slug]}
-                      alt={conditionImageAlt[c.slug] ?? conditionImageAltFallback(c.title)}
-                      loading="lazy"
-                      decoding="async"
-                      width={700}
-                      height={525}
-                      className={`h-full w-full ${conditionImageFitClass[c.slug] ?? "object-cover"} motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.02]`}
-                    />
+                    {conditionImages[c.slug] ? (
+                      <img
+                        src={conditionImages[c.slug]}
+                        alt={conditionImageAlt[c.slug] ?? conditionImageAltFallback(c.title)}
+                        loading="lazy"
+                        decoding="async"
+                        width={700}
+                        height={525}
+                        className={`h-full w-full ${conditionImageFitClass[c.slug] ?? "object-cover"} motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.02]`}
+                      />
+                    ) : (
+                      <div
+                        className="flex h-full w-full items-center justify-center bg-surface text-5xl"
+                        aria-hidden="true"
+                      >
+                        {c.icon}
+                      </div>
+                    )}
                   </div>
                   <div className="flex flex-1 flex-col p-5">
                     <h2 className="font-heading text-lg font-bold text-foreground">{c.title}</h2>

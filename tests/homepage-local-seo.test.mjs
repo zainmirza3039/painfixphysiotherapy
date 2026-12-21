@@ -99,3 +99,32 @@ test("dedicated condition pages retain canonical metadata and are included throu
     );
   }
 });
+
+test("neurological rehabilitation conditions and acupuncture are published in the service and condition catalogues", () => {
+  const conditions = source("data/conditions.ts");
+  const services = source("data/services.ts");
+  const conditionIndex = source("routes/conditions.index.tsx");
+  const sitemap = source("routes/sitemap[.]xml.ts");
+  for (const slug of [
+    "guillain-barre-syndrome",
+    "spinal-cord-injury-rehabilitation",
+    "parkinsons-disease-rehabilitation",
+    "multiple-sclerosis-rehabilitation",
+    "cerebral-palsy-rehabilitation",
+    "traumatic-brain-injury-rehabilitation",
+    "peripheral-neuropathy-rehabilitation",
+    "post-polio-syndrome-rehabilitation",
+  ]) {
+    assert.ok(
+      conditions.includes('slug: "' + slug + '"'),
+      "Missing neurological condition: " + slug,
+    );
+  }
+  assert.ok(services.includes('slug: "acupuncture"'));
+  assert.ok(services.includes("Evidence for acupuncture differs by condition"));
+  assert.ok(services.includes("Sterile single-use acupuncture needles"));
+  assert.ok(conditions.includes('"acupuncture"'));
+  assert.ok(conditionIndex.includes("GBS and neurological rehabilitation"));
+  assert.ok(sitemap.includes("...services.map((s)"));
+  assert.ok(sitemap.includes("...conditions.map((c)"));
+});
