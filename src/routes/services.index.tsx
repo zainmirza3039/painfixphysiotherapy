@@ -12,7 +12,7 @@ import { serviceImages } from "@/data/serviceImages";
 
 const TITLE = "Physiotherapy Services in Multan | PainFix Clinic";
 const DESCRIPTION =
-  "Explore our full range of physiotherapy services in Multan — manual therapy, exercise therapy, electrotherapy, dry needling, acupuncture, sports rehab and home physiotherapy.";
+  "Physiotherapy services in Multan: manual therapy, exercise therapy, electrotherapy, dry needling, acupuncture, sports rehabilitation and home visits at PainFix.";
 
 export const Route = createFileRoute("/services/")({
   head: () => ({
