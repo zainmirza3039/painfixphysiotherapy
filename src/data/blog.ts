@@ -1975,10 +1975,10 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "best-exercises-for-lower-back-pain",
-    title: "Kamar Exercise: 6 Exercises for Kamar Dard",
+    title: "Kamar Dard Ki 6 Exercises: Reps, Form & Safety",
     seoTitle: "Kamar Dard Ki Exercise: 6 Easy Moves with Reps | PainFix",
     metaDescription:
-      "Kamar dard ki exercise: 6 movements with reps, including pelvic tilts, cat-cow, bridge, bird-dog and dead bug. Learn safe form and technique.",
+      "Kamar dard ki exercise: 6 practical movements for lower back pain, with clear positions, repetitions and safety tips. Learn how to start and progress safely.",
     category: "exercise-therapy",
     tags: [
       "kamar dard ki exercise",
@@ -1991,9 +1991,9 @@ export const blogPosts: BlogPost[] = [
       "Multan",
     ],
     excerpt:
-      "Six practical lower-back mobility and strengthening exercises, with starting positions, repetitions and guidance on choosing movements that suit your symptoms.",
+      "Learn six practical exercises for kamar dard, including starting positions, repetitions, correct technique and guidance on choosing movements that suit your symptoms.",
     quickAnswer:
-      "For uncomplicated lower-back pain, a suitable starting point may be short comfortable walks, gentle mobility and gradual trunk or hip strengthening. Options such as pelvic tilts, cat-cow, bridges, bird-dog or dead bug are not a universal prescription: choose according to symptoms, function and clinical assessment. Stop and seek advice if pain spreads further down the leg or new numbness or weakness develops.",
+      "Kamar dard ki exercise: 6 movements with reps, including pelvic tilts, cat-cow, single knee-to-chest, glute bridges, bird-dog and dead bug. Start with one or two comfortable movements rather than attempting all six at once. Choose exercises according to your symptoms, movement tolerance and functional needs. Gradually increase repetitions when symptoms remain settled. Stop and seek clinical advice if pain spreads further down the leg or new numbness or weakness develops.",
     date: "2026-05-02",
     updated: "2026-12-07",
     authorKey: "ZA",
