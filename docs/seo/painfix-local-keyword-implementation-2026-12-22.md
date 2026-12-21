@@ -18,8 +18,8 @@
 |---|---|---|---|
 | 1 | physiotherapist in Multan; best physiotherapist in Multan; physiotherapy clinic in Multan; physiotherapy Multan | `/` | Homepage owns broad local commercial discovery. Keep current title, H1, canonical and hero. |
 | 2 | Shalimar Colony physiotherapy clinic; PainFix Physiotherapy Clinic | `/` and `/contact` | Use verified clinic location and contact details naturally. No separate Shalimar Colony page. |
-| 3 | kamar dard; kamar dard ka ilaj | `/conditions/back-pain` | Treatment intent belongs to the back-pain condition page. |
-| 4 | kamar dard ki exercise; kamar dard exercise | `/blog/best-exercises-for-lower-back-pain` | Protect established exercise article. No title, H1, slug, canonical or broad content rewrite during observation. |
+| 3 | Explicit local treatment intent: back pain treatment in Multan | `/conditions/back-pain` | The condition page owns assessment and treatment searches with clear local/commercial intent. |
+| 4 | kamar dard; kamar dard ka ilaj; kamar dard ki exercise; kamar dard exercise | `/blog/best-exercises-for-lower-back-pain` | These Roman Urdu queries currently surface on the established exercise article in GSC. Preserve its URL and current query ownership during observation; do not force generic queries onto the condition page. |
 | 5 | kamar dard symptoms; kamar dard ki wajah | `/blog/kamar-dard-kab-serious-hota-hai` | Symptoms, causes and red-flag education. Keep distinct from treatment and exercise intent. |
 | 6 | gardan dard; neck pain treatment | `/conditions/neck-pain` | Treatment and assessment intent. |
 | 7 | gardan ke dard ki exercise | `/blog/best-exercises-for-neck-pain` | Exercise and self-management intent. |
