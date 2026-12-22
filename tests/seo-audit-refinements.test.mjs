@@ -32,3 +32,31 @@ test("team page aligns its main heading with its local search title and adds sub
   assert.match(source, /relevant medical background, movement/);
   assert.match(source, /further\s+medical assessment or referral may be recommended/);
 });
+
+test("booking page explains the assessment and appointment request process", async () => {
+  const source = await readFile(new URL("src/routes/book-appointment.tsx", repo), "utf8");
+  assert.match(source, /What to expect from your PainFix appointment/);
+  assert.match(source, /sending a request/);
+  assert.match(source, /Before your assessment/);
+  assert.match(source, /Usman Raja Market/);
+});
+
+test("certificate verification remains noindex but includes breadcrumb structured data", async () => {
+  const source = await readFile(new URL("src/routes/verify-certificate.tsx", repo), "utf8");
+  assert.match(source, /X-Robots-Tag.*noindex/);
+  assert.match(source, /name: "robots", content: "noindex, nofollow, noarchive"/);
+  assert.match(source, /breadcrumbLd\(/);
+});
+
+test("blog index links to the fitness resources hub and priority programmes", async () => {
+  const source = await readFile(new URL("src/routes/blog.index.tsx", repo), "utf8");
+  for (const slug of [
+    "/fitness-resources",
+    "30-day-mobility",
+    "4-week-weight-management",
+    "cool-down-guide",
+    "back-pain-recovery",
+  ]) {
+    assert.ok(source.includes(slug), `Missing contextual link to ${slug}`);
+  }
+});
