@@ -69,7 +69,10 @@ function OurTeamPage() {
       />
       <section aria-labelledby="team-care-approach" className="bg-background py-8 sm:py-10">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <h2 id="team-care-approach" className="font-heading text-xl font-semibold text-foreground">
+          <h2
+            id="team-care-approach"
+            className="font-heading text-xl font-semibold text-foreground"
+          >
             How our physiotherapy team approaches care
           </h2>
           <p className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">
