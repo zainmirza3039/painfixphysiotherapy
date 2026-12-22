@@ -6,8 +6,14 @@ const repo = new URL("../", import.meta.url);
 
 test("homepage hero description remains unchanged", async () => {
   const source = await readFile(new URL("src/components/site/Hero.tsx", repo), "utf8");
-  assert.match(source, /Physiotherapy for back and neck pain, sciatica, sports injuries and stroke/);
-  assert.match(source, /rehabilitation at our Shalimar Colony clinic in Multan\. Care starts with an individual\s+assessment\./);
+  assert.match(
+    source,
+    /Physiotherapy for back and neck pain, sciatica, sports injuries and stroke/,
+  );
+  assert.match(
+    source,
+    /rehabilitation at our Shalimar Colony clinic in Multan\. Care starts with an individual\s+assessment\./,
+  );
 });
 
 test("shared route metadata supplies branded Open Graph and Twitter images by default", async () => {
