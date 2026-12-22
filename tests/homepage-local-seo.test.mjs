@@ -27,6 +27,15 @@ test("homepage metadata identifies PainFix, its Shalimar Colony location and tre
   assert.ok(home.includes("Book today."));
 });
 
+test("homepage hero communicates local clinic relevance and representative treatment scope", () => {
+  const hero = normalize(source("components/site/Hero.tsx"));
+  assert.ok(
+    hero.includes(
+      "Physiotherapy for back and neck pain, sciatica, sports injuries and stroke rehabilitation at our Shalimar Colony clinic in Multan. Care starts with an individual assessment.",
+    ),
+  );
+});
+
 test("homepage hero keeps the primary local heading, booking actions and clinic context", () => {
   const hero = normalize(source("components/site/Hero.tsx"));
   assert.ok(hero.includes('className="home-hero__heading"'));
@@ -38,6 +47,8 @@ test("homepage hero keeps the primary local heading, booking actions and clinic 
   assert.ok(hero.includes('data-cta-location="homepage_hero_home_visit"'));
   assert.ok(hero.includes("Our team will confirm availability"));
   assert.ok(hero.includes("Shalimar Colony, Multan"));
+  assert.ok(hero.includes("Mon–Sat, 11:00 AM–4:00 PM"));
+  assert.ok(hero.includes("Sunday by appointment"));
   assert.ok(hero.includes("home-hero__description"));
 });
 
