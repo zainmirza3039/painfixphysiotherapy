@@ -113,6 +113,42 @@ function BookAppointmentPage() {
         ]}
         showActions={false}
       />
+      <section aria-labelledby="appointment-preparation" className="pb-8">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="border-y border-border py-6">
+            <h2 id="appointment-preparation" className="font-heading text-xl font-bold text-foreground">
+              What to expect from your PainFix appointment
+            </h2>
+            <p className="mt-3 text-sm leading-7 text-muted-foreground">
+              Choose a clinic visit, home physiotherapy request or online consultation. The team will
+              review the details you submit and contact you to confirm availability; sending a request
+              does not itself reserve an appointment. At the first visit, your physiotherapist will
+              discuss your symptoms and relevant medical history, assess movement and function, and
+              explain the findings and suitable treatment options before agreeing on a plan.
+            </p>
+            <div className="mt-4 grid gap-5 text-sm leading-6 sm:grid-cols-2">
+              <div>
+                <h3 className="font-semibold text-foreground">Before your assessment</h3>
+                <p className="mt-1 text-muted-foreground">
+                  Bring recent investigation reports, a current medication list and any relevant
+                  referral or discharge notes. Wear clothing that allows the area being assessed to
+                  move comfortably. Tell the physiotherapist about important medical conditions,
+                  recent surgery and any new or worsening symptoms.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-foreground">Clinic location and hours</h3>
+                <p className="mt-1 text-muted-foreground">
+                  PainFix Physiotherapy Clinic is at Usman Raja Market, near Khair Ul Maarif School,
+                  Shalimar Colony, Multan. Clinic appointments are available Monday through Saturday,
+                  11:00 AM–4:00 PM. Sunday appointments are by arrangement. Home visits and online
+                  consultations are requested separately using the options below.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
       <section id="booking-selector" className="scroll-mt-24 pb-8 sm:pb-10">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           {selectedClinician && (
