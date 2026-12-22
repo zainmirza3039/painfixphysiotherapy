@@ -58,15 +58,35 @@ function OurTeamPage() {
     <PageLayout>
       <PageHero
         eyebrow="The clinicians"
-        title="Meet the people behind your care."
+        title="Our Physiotherapy Team in Multan"
         image={serviceImages["manual-therapy"]}
         imageAlt="Physiotherapist working with a patient during a clinical assessment and treatment session"
-        subtitle="Get to know the PainFix clinicians and view each physiotherapist’s profile, experience and areas of practice."
+        subtitle="Meet the PainFix clinicians and review each physiotherapist’s profile, qualifications and areas of practice."
         crumbs={[
           { label: "Home", path: "/" },
           { label: "Our Team", path: "/our-team" },
         ]}
       />
+      <section aria-labelledby="team-care-approach" className="bg-background py-8 sm:py-10">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <h2 id="team-care-approach" className="font-heading text-xl font-semibold text-foreground">
+            How our physiotherapy team approaches care
+          </h2>
+          <p className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">
+            PainFix Physiotherapy Clinic’s team provides assessment-led physiotherapy and
+            rehabilitation in Multan. Individual clinician profiles list published qualifications,
+            clinical interests and available appointment modes, so patients can review relevant
+            information before requesting care.
+          </p>
+          <p className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">
+            An initial assessment considers symptom history, relevant medical background, movement
+            and functional limitations, and the patient’s goals. The physiotherapist explains the
+            findings and suitable treatment options, then reviews the plan as the patient responds.
+            When a concern falls outside a clinician’s scope or needs medical investigation, further
+            medical assessment or referral may be recommended.
+          </p>
+        </div>
+      </section>
       <MeetDoctors initialProfiles={profiles} />
       <PageCTA title="Talk with the PainFix team." />
     </PageLayout>
