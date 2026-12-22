@@ -34,9 +34,11 @@ export function Hero() {
             <span className="home-hero__accent">Multan</span>
           </h1>
           <p className="home-hero__description">
-            Physiotherapy for back and neck pain, sciatica, sports injuries and stroke
-            rehabilitation at our Shalimar Colony clinic in Multan. Care starts with an individual
-            assessment.
+            PainFix Physiotherapy Clinic provides assessment-led care for back and neck pain,
+            sciatica, sports injuries and stroke rehabilitation in Shalimar Colony, Multan.
+            Appointments are available at the clinic, through home visits and by video
+            consultation; our team confirms clinician availability and the appropriate appointment
+            option before booking.
           </p>
 
           <div className="home-hero__actions">
