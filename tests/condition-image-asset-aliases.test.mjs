@@ -18,9 +18,7 @@ test("condition gallery uses the canonical filenames for duplicate symptom image
 
   for (const [legacyName, canonicalName, variableName] of aliases) {
     assert.ok(
-      gallery.includes(
-        `import ${variableName} from "@/assets/conditions/${canonicalName}";`,
-      ),
+      gallery.includes(`import ${variableName} from "@/assets/conditions/${canonicalName}";`),
       `Expected ${variableName} to use canonical asset ${canonicalName}`,
     );
     assert.ok(
