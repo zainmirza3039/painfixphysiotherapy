@@ -9,6 +9,8 @@ import {
   Activity,
   PersonStanding,
   CircleDot,
+  Syringe,
+  Sparkles,
   type LucideIcon,
 } from "lucide-react";
 
@@ -740,6 +742,159 @@ export const services: Service[] = [
       },
     ],
     related: ["pain-management", "manual-therapy", "exercise-therapy"],
+  },
+
+  {
+    slug: "dry-needling",
+    title: "Dry Needling",
+    shortTitle: "Dry Needling",
+    icon: Syringe,
+    tagline: "Targeted dry needling as an adjunct to an individualised rehabilitation plan",
+    metaTitle: "Dry Needling in Multan | PainFix Physiotherapy Clinic",
+    metaDescription:
+      "Dry needling in Multan at PainFix. Assessment-led care for selected muscle pain, with informed consent and active rehabilitation.",
+    overview: [
+      "Dry needling uses a fine, sterile, single-use needle in selected muscle or myofascial tissues. It may be considered for some people with musculoskeletal pain after a clinical assessment.",
+      "It is an optional adjunct, not a stand-alone cure and not the same as acupuncture. The clinician explains expected benefits, uncertainty, alternatives and material risks before treatment. When appropriate, it is combined with movement, exercise and self-management.",
+    ],
+    conditionsLabel: "Presentations Where It May Be Considered",
+    conditionsTreated: [
+      "Selected cases of myofascial pain",
+      "Local muscle tenderness associated with neck or back pain",
+      "Some shoulder and upper-limb musculoskeletal pain presentations",
+      "Selected sports-related muscle pain",
+    ],
+    benefits: [
+      "May provide short-term symptom relief for some people",
+      "Can support participation in movement and exercise",
+      "Treatment is selected according to assessment and patient preference",
+      "Sterile, single-use needles",
+    ],
+    evidence: [
+      "Research suggests dry needling may offer short-term pain improvement for some musculoskeletal presentations, but effects vary and evidence differs by condition. It is not a guaranteed release of a muscle knot or a cure for the underlying condition.",
+      "At PainFix, dry needling is considered only when clinically appropriate and acceptable to the patient. Progress is judged by meaningful changes in pain, movement and function.",
+    ],
+    contraindications: [
+      "Tell the clinician about anticoagulants, bleeding disorders, immune suppression, pregnancy, significant needle anxiety, allergies, recent surgery and relevant medical conditions.",
+      "Needling is avoided through infected, damaged or compromised skin and in areas where the clinician judges the risk unacceptable.",
+      "Needling around the chest, upper back and other anatomically sensitive regions carries specific risks, including pneumothorax. Only appropriately trained clinicians should treat these regions using strict anatomical precautions.",
+      "Temporary soreness or bruising can occur. Seek prompt medical assessment for unexpected shortness of breath, chest pain, fainting or other severe symptoms after needling.",
+    ],
+    process: [
+      {
+        title: "Clinical Assessment",
+        description:
+          "We review symptoms, medical history, goals and whether dry needling is appropriate.",
+      },
+      {
+        title: "Informed Choice",
+        description: "The clinician explains likely benefits, limitations, risks and alternatives.",
+      },
+      {
+        title: "Targeted Treatment",
+        description: "If indicated, a trained clinician uses sterile, single-use needles.",
+      },
+      {
+        title: "Reassessment",
+        description:
+          "We review your response and connect treatment with suitable movement and exercise.",
+      },
+    ],
+    equipment: ["Sterile single-use filiform needles", "Clinical sharps disposal container"],
+    faqs: [
+      {
+        q: "Is dry needling the same as acupuncture?",
+        a: "No. Dry needling and acupuncture have different clinical frameworks and approaches, even though both use fine needles.",
+      },
+      {
+        q: "Does dry needling hurt?",
+        a: "Sensation varies. You may feel a brief prick, ache or muscle twitch. Temporary soreness or a small bruise can occur.",
+      },
+      {
+        q: "Can dry needling cure back or neck pain?",
+        a: "No single technique cures every cause of pain. Dry needling may help some people with short-term symptoms, but assessment and progressive rehabilitation remain important.",
+      },
+      {
+        q: "Is dry needling suitable for everyone?",
+        a: "No. Suitability depends on your health history, medication, treatment area, symptoms and preferences. The clinician screens for precautions and discusses alternatives.",
+      },
+    ],
+    related: ["manual-therapy", "exercise-therapy", "pain-management", "electrotherapy"],
+  },
+  {
+    slug: "acupuncture",
+    title: "Acupuncture",
+    shortTitle: "Acupuncture",
+    icon: Sparkles,
+    tagline:
+      "Individualised acupuncture offered as an optional adjunct for selected pain presentations",
+    metaTitle: "Acupuncture in Multan | PainFix Physiotherapy Clinic",
+    metaDescription:
+      "Acupuncture in Multan at PainFix Physiotherapy Clinic. Learn about assessment, suitability, safety and its role as an adjunct to personalised pain management.",
+    overview: [
+      "Acupuncture involves inserting fine, sterile, single-use needles at selected points. Some patients consider it as an adjunct for symptom management, depending on their presentation, preferences and clinical assessment.",
+      "Evidence and expected effects vary by condition. Acupuncture is not a substitute for medical diagnosis or indicated treatment. At PainFix, suitability, possible benefits, limitations and risks are discussed before treatment.",
+    ],
+    conditionsLabel: "Presentations That May Be Discussed",
+    conditionsTreated: [
+      "Selected musculoskeletal pain presentations",
+      "Some people with persistent neck or back pain",
+      "Selected cases where a patient prefers to discuss acupuncture as an adjunct",
+    ],
+    benefits: [
+      "An optional, individualised adjunct for selected patients",
+      "May help some people manage symptoms in the short term",
+      "Treatment choice is discussed through informed consent",
+      "Can be considered alongside active rehabilitation",
+    ],
+    evidence: [
+      "Evidence for acupuncture varies across conditions and outcomes. Some guidelines support consideration for selected pain conditions, while other presentations have uncertain or limited evidence. Response is individual and benefit should not be assumed.",
+      "Acupuncture at PainFix is not presented as a cure, detoxification method or replacement for necessary medical care. The plan is reviewed if it does not support the patient's agreed goals.",
+    ],
+    contraindications: [
+      "Tell the clinician if you take anticoagulants, have a bleeding disorder, are pregnant, have immune suppression, a history of fainting with needles or a significant medical condition.",
+      "Needles are not inserted through infected, damaged or compromised skin. Treatment location and technique are adapted to the clinical assessment.",
+      "Only sterile, single-use needles are used. Minor bleeding, bruising, temporary soreness or light-headedness can occur; serious complications are uncommon but possible.",
+    ],
+    process: [
+      {
+        title: "Assessment",
+        description: "We review your symptoms, health history, current treatment and goals.",
+      },
+      {
+        title: "Suitability & Consent",
+        description: "The clinician discusses evidence, uncertainty, risks and alternatives.",
+      },
+      {
+        title: "Acupuncture Session",
+        description: "If appropriate and agreed, sterile single-use needles are applied.",
+      },
+      {
+        title: "Review",
+        description:
+          "Your response and functional progress are reviewed before deciding whether to continue.",
+      },
+    ],
+    equipment: ["Sterile single-use acupuncture needles", "Clinical sharps disposal container"],
+    faqs: [
+      {
+        q: "What is acupuncture used for?",
+        a: "Some people consider acupuncture as an adjunct for selected pain conditions. Whether it is reasonable depends on the diagnosis, evidence, preferences and medical history.",
+      },
+      {
+        q: "Is acupuncture painful?",
+        a: "Many people feel little discomfort, but a brief prick, ache, mild bleeding or bruising can occur. Light-headedness is also possible.",
+      },
+      {
+        q: "Is acupuncture a replacement for physiotherapy or medical treatment?",
+        a: "No. It should not replace assessment, prescribed medical care or active rehabilitation when those are indicated.",
+      },
+      {
+        q: "Are the needles reused?",
+        a: "No. Sterile, single-use needles are used and disposed of in an approved sharps container.",
+      },
+    ],
+    related: ["pain-management", "manual-therapy", "exercise-therapy", "dry-needling"],
   },
 ];
 

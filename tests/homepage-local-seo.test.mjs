@@ -18,12 +18,22 @@ test("homepage metadata identifies PainFix, its Shalimar Colony location and tre
   const home = source("routes/index.tsx");
   assert.ok(
     home.includes(
-      "Need a physiotherapist in Multan? PainFix provides care for back pain, sciatica, neck and knee pain, sports injuries and stroke rehabilitation. Book today.",
+      "Find a physiotherapist in Multan at PainFix in Shalimar Colony. Care for back and neck pain, sciatica, sports injuries and stroke rehabilitation. Book today.",
     ),
   );
   assert.ok(home.includes("sciatica"));
+  assert.ok(home.includes("Shalimar Colony"));
   assert.ok(home.includes("sports injuries and stroke rehabilitation."));
   assert.ok(home.includes("Book today."));
+});
+
+test("homepage hero communicates local clinic relevance and representative treatment scope", () => {
+  const hero = normalize(source("components/site/Hero.tsx"));
+  assert.ok(
+    hero.includes(
+      "Physiotherapy for back and neck pain, sciatica, sports injuries and stroke rehabilitation at our Shalimar Colony clinic in Multan. Care starts with an individual assessment.",
+    ),
+  );
 });
 
 test("homepage hero keeps the primary local heading, booking actions and clinic context", () => {
@@ -37,6 +47,8 @@ test("homepage hero keeps the primary local heading, booking actions and clinic 
   assert.ok(hero.includes('data-cta-location="homepage_hero_home_visit"'));
   assert.ok(hero.includes("Our team will confirm availability"));
   assert.ok(hero.includes("Shalimar Colony, Multan"));
+  assert.ok(hero.includes("Mon–Sat, 11:00 AM–4:00 PM"));
+  assert.ok(hero.includes("Sunday by appointment"));
   assert.ok(hero.includes("home-hero__description"));
 });
 

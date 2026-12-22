@@ -68,6 +68,19 @@ test("A4 PDF contains the agreed clinical, financial, payment and verification s
   assert.ok(pdf.includes("DR. ZAIN UL ABIDEEN"));
   assert.ok(pdf.includes("DOCTOR OF PHYSIOTHERAPY"));
   assert.ok(pdf.includes("Head Physiotherapist at PainFix Physiotherapy Clinic"));
+  assert.ok(
+    pdf.includes("This is a digitally generated document. No manual signature is required."),
+  );
+  assert.ok(
+    pdf.includes(
+      "Issued for clinical record purposes only; not intended as a legal instrument or for court proceedings.",
+    ),
+  );
+  assert.ok(pdf.indexOf("y: 35") < pdf.indexOf("color: WHITE", pdf.indexOf("y: 35")));
+  const digitalNotice = pdf.indexOf(
+    "This is a digitally generated document. No manual signature is required.",
+  );
+  assert.ok(digitalNotice < pdf.indexOf("y: 25", digitalNotice));
   assert.match(pdf, /reimbursement is subject/);
 });
 
@@ -134,4 +147,30 @@ test("treatment certificates can be verified by printed document number as well 
   assert.match(verifyFunction, /lookup\.eq\("document_number", token\.toUpperCase\(\)\)/);
   assert.match(issueFunction, /new Uint8Array\(8\)/);
   assert.match(issueFunction, /PFX-PT-/);
+});
+
+test("patient total charges include explicit charge-cancellation corrections", () => {
+  assert.match(detail, /e\.entry_type === "charge"\s*\|\|/);
+  assert.match(detail, /e\.description\.startsWith\("Correction: cancel "\)/);
+  assert.match(detail, /e\.entry_type === "adjustment"/);
+});
+
+test("certificate form defaults to net charges after explicit cancellations", () => {
+  assert.ok(component.includes('entry_type === "charge" ||'));
+  assert.ok(component.includes('description.startsWith("Correction: cancel ")'));
+});
+test("QR verification returns the same public financial snapshot as the PDF", () => {
+  assert.ok(issueFunction.includes("total_charges: totalCharges"));
+  assert.ok(issueFunction.includes("outstanding_balance: balance"));
+  assert.ok(verifyFunction.includes("snapshot.total_charges"));
+  assert.ok(verifyFunction.includes("snapshot.outstanding_balance"));
+  assert.ok(route.includes("Total treatment charges"));
+  assert.ok(route.includes("Outstanding balance / (credit)"));
+});
+
+test("legacy QR snapshots omit unavailable financial fields instead of showing false zeroes", () => {
+  assert.match(route, /typeof result\.total_charges === "number"/);
+  assert.match(route, /typeof result\.outstanding_balance === "number"/);
+  assert.doesNotMatch(route, /Number\(result\.total_charges \?\? 0\)/);
+  assert.doesNotMatch(route, /Number\(result\.outstanding_balance \?\? 0\)/);
 });

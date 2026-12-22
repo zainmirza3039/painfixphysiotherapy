@@ -12,7 +12,7 @@ import { serviceImages } from "@/data/serviceImages";
 
 const TITLE = "Physiotherapy Services in Multan | PainFix Clinic";
 const DESCRIPTION =
-  "Explore our full range of physiotherapy services in Multan — manual therapy, exercise therapy, electrotherapy, sports rehab, home physiotherapy and more.";
+  "Physiotherapy services in Multan: manual therapy, exercise therapy, electrotherapy, dry needling, acupuncture, sports rehabilitation and home visits at PainFix.";
 
 export const Route = createFileRoute("/services/")({
   head: () => ({
@@ -49,15 +49,21 @@ function ServicesIndex() {
               <Reveal key={service.slug} anim="up" delay={(i % 3) * 70}>
                 <article className="group relative flex h-full flex-col rounded-lg border border-border border-t-2 border-t-brand-green bg-card p-6 transition-colors hover:border-secondary/60 hover:bg-accent/20 focus-within:ring-2 focus-within:ring-primary/50">
                   <div className="mb-4 aspect-[4/3] overflow-hidden rounded-md bg-surface">
-                    <img
-                      src={serviceImages[service.slug]}
-                      alt={`${service.title} treatment at PainFix Physiotherapy Clinic in Multan`}
-                      width={700}
-                      height={525}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
+                    {serviceImages[service.slug] ? (
+                      <img
+                        src={serviceImages[service.slug]}
+                        alt={`${service.title} treatment at PainFix Physiotherapy Clinic in Multan`}
+                        width={700}
+                        height={525}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    ) : (
+                      <div className="grid h-full place-items-center text-sm font-medium text-muted-foreground">
+                        {service.title}
+                      </div>
+                    )}
                   </div>
                   <span className="grid h-14 w-14 place-items-center rounded-2xl bg-secondary/12 text-secondary">
                     <service.icon className="h-7 w-7" />

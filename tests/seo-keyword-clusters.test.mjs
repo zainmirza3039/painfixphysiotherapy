@@ -13,7 +13,13 @@ test("GSC-led back-pain clusters use distinct query intent and accurate snippets
   const symptomsEnd = blog.indexOf('slug: "safe-kamar-dard-exercises"', symptomsStart);
   const symptoms = blog.slice(symptomsStart, symptomsEnd);
 
-  assert.match(exercise, /seoTitle: "Kamar Dard Ki Exercise: 6 Easy Moves with Reps \| PainFix"/);
+  assert.match(exercise, /title: "Kamar Dard Ki 6 Exercises: Reps, Form & Safety"/);
+  assert.match(exercise, /seoTitle: "Kamar Dard Ki Exercise: 6 Easy Moves with Reps \\| PainFix"/);
+  assert.match(
+    exercise,
+    /metaDescription:\s+"Kamar dard ki exercise: 6 practical movements for lower back pain/,
+  );
+  assert.match(exercise, /excerpt:\s+"Learn six practical exercises for kamar dard/);
   assert.match(exercise, /Kamar dard ki exercise: 6 movements with reps/);
   assert.match(symptoms, /seoTitle: "Kamar Dard Symptoms: Wajah, Causes & Red Flags \| PainFix"/);
   assert.match(symptoms, /Kamar dard ki wajah, symptoms aur red flags/);

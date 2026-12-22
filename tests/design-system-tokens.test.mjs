@@ -9,8 +9,12 @@ test("PainFix design tokens preserve the approved brand anchors", async () => {
   assert.match(styles, /--brand-navy:\s*#032e61/i);
   assert.match(styles, /--brand-green:\s*#00a859/i);
   assert.match(styles, /--brand-green-action:\s*#007a43/i);
+  assert.match(styles, /--brand-teal:\s*#16a6a1/i);
+  assert.match(styles, /--brand-teal-action:\s*#0f766e/i);
+  assert.match(styles, /--brand-teal-soft:\s*#e5f4f2/i);
   assert.match(styles, /--color-brand-navy:\s*var\(--brand-navy\)/);
   assert.match(styles, /--color-brand-green:\s*var\(--brand-green\)/);
+  assert.match(styles, /--color-brand-teal:\s*var\(--brand-teal\)/);
 });
 
 test("light and dark themes expose semantic surface, text, and control tokens", async () => {
@@ -29,6 +33,9 @@ test("light and dark themes expose semantic surface, text, and control tokens", 
   }
   assert.match(styles, /\.dark\s*\{[\s\S]*?--surface-page:\s*#0b1622/i);
   assert.match(styles, /\.dark\s*\{[\s\S]*?--text-primary:\s*#f5f8f7/i);
+  assert.match(styles, /\.dark\s*\{[\s\S]*?--brand-teal:\s*#55c9c1/i);
+  assert.match(styles, /--surface-subtle:\s*#eaf2f8/i);
+  assert.match(styles, /--surface-muted:\s*#f4f7f5/i);
 });
 
 test("shared layout, typography, radius, and motion tokens are available", async () => {
