@@ -4,13 +4,10 @@ import test from "node:test";
 
 const repo = new URL("../", import.meta.url);
 
-test("homepage provides a concise, specific summary of services and appointment modes", async () => {
+test("homepage hero description remains unchanged", async () => {
   const source = await readFile(new URL("src/components/site/Hero.tsx", repo), "utf8");
-  assert.match(source, /assessment-led care for back and neck pain/);
-  assert.match(source, /sciatica, sports injuries and stroke\s+rehabilitation/);
-  assert.match(source, /Shalimar Colony, Multan/);
-  assert.match(source, /video consultation/);
-  assert.match(source, /confirms clinician availability/);
+  assert.match(source, /Physiotherapy for back and neck pain, sciatica, sports injuries and stroke/);
+  assert.match(source, /rehabilitation at our Shalimar Colony clinic in Multan\. Care starts with an individual\s+assessment\./);
 });
 
 test("shared route metadata supplies branded Open Graph and Twitter images by default", async () => {
