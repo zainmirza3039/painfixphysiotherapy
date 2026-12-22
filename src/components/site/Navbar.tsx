@@ -366,41 +366,25 @@ export function Navbar({ onlineClinician }: { onlineClinician?: TeamMember }) {
       <header
         className={`fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background shadow-[0_2px_12px_rgba(22,50,74,0.05)] transition-all duration-300 will-change-transform ${hidden && !open ? "-translate-y-full" : "translate-y-0"}`}
       >
-        {/* Compact clinic location strip with a lightweight Google Maps preview. */}
-        <div className={`border-b border-border/45 bg-surface/45 ${scrolled ? "h-9" : "h-10"}`}>
+        {/* Compact clinic location strip with a clear directions action. */}
+        <div className={`border-b border-primary/80 bg-[#032E61] text-white shadow-sm ${scrolled ? "h-10" : "h-11"}`}>
           <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+            <div className="flex min-w-0 items-center gap-2">
+              <MapPin className="h-4 w-4 shrink-0 text-[#00A859]" aria-hidden="true" />
+              <span className="truncate text-[11px] font-semibold text-white sm:text-xs">
+                <span className="hidden sm:inline">{CLINIC_ADDRESS}</span>
+                <span className="sm:hidden">Shalimar Colony, Multan</span>
+              </span>
+            </div>
             <a
               href={MAP_DIRECTIONS_URL}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Get directions to PainFix Physiotherapy Clinic: ${CLINIC_ADDRESS}`}
-              className="flex min-w-0 items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className="inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-md border border-[#00A859] bg-[#00A859] px-3 py-1.5 text-xs font-bold text-white shadow-sm transition-colors hover:border-[#008f4c] hover:bg-[#008f4c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#032E61] sm:px-3.5 sm:text-sm"
             >
-              <span className="hidden h-8 w-[104px] shrink-0 overflow-hidden rounded-full bg-card/80 sm:block">
-                <iframe
-                  src={MAP_EMBED_URL}
-                  title="Mini map showing PainFix Physiotherapy Clinic in Shalimar Colony, Multan"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  tabIndex={-1}
-                  aria-hidden="true"
-                  className="pointer-events-none h-full w-full border-0"
-                />
-              </span>
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-secondary/10 text-secondary">
-                <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-              </span>
-              <span className="flex min-w-0 flex-col leading-tight">
-                <span className="text-[11px] font-semibold text-foreground sm:text-xs">
-                  Visit PainFix · Multan
-                </span>
-                <span className="hidden truncate text-[10px] text-muted-foreground sm:block sm:max-w-[420px] lg:max-w-none">
-                  {CLINIC_ADDRESS}
-                </span>
-                <span className="truncate text-[10px] text-muted-foreground sm:hidden">
-                  Shalimar Colony, Multan
-                </span>
-              </span>
+              <span>Get Directions</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </div>
         </div>
