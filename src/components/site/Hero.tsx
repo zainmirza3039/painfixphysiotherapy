@@ -34,8 +34,9 @@ export function Hero() {
             <span className="home-hero__accent">Multan</span>
           </h1>
           <p className="home-hero__description">
-            Assessment-led physiotherapy for pain, injury and movement difficulties, with clinic
-            appointments and home visits in Multan.
+            Physiotherapy for back and neck pain, sciatica, sports injuries and stroke
+            rehabilitation at our Shalimar Colony clinic in Multan. Care starts with an individual
+            assessment.
           </p>
 
           <div className="home-hero__actions">
