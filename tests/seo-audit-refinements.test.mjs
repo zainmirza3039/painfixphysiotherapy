@@ -24,5 +24,5 @@ test("team page aligns its main heading with its local search title and adds sub
   assert.match(source, /title="Our Physiotherapy Team in Multan"/);
   assert.match(source, /How our physiotherapy team approaches care/);
   assert.match(source, /relevant medical background, movement/);
-  assert.match(source, /further medical assessment or referral may be recommended/);
+  assert.match(source, /further\s+medical assessment or referral may be recommended/);
 });
