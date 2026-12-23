@@ -60,3 +60,11 @@ test("blog index links to the fitness resources hub and priority programmes", as
     assert.ok(source.includes(slug), `Missing contextual link to ${slug}`);
   }
 });
+
+test("Dr Zain profile meta description stays within the 160-character limit", async () => {
+  const source = await readFile(new URL("src/lib/doctor-seo.ts", repo), "utf8");
+  const description =
+    "Dr Zain Ul Abideen PT is a physiotherapist in Multan and Founder & Head Physiotherapist at PainFix. Explore his clinical focus and request an appointment.";
+  assert.ok(description.length <= 160);
+  assert.ok(source.includes(description));
+});
