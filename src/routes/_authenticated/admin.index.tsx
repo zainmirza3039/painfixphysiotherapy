@@ -1,5 +1,5 @@
 import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
   Activity,
@@ -92,13 +92,18 @@ function DashboardPage() {
     return date >= periodStart && date <= new Date();
   });
   const now = new Date();
-  const visibleAppointments = appointments.filter((item) => {
-    if (appointmentView === "Today") return isToday(item.appointment_at);
-    if (appointmentView === "Completed") return item.status === "completed";
-    return Boolean(item.appointment_at) &&
-      new Date(item.appointment_at as string) >= new Date(now.getFullYear(), now.getMonth(), now.getDate()) &&
-      !["completed", "cancelled", "no-show"].includes(item.status ?? "");
-  }).slice(0, 7);
+  const visibleAppointments = appointments
+    .filter((item) => {
+      if (appointmentView === "Today") return isToday(item.appointment_at);
+      if (appointmentView === "Completed") return item.status === "completed";
+      return (
+        Boolean(item.appointment_at) &&
+        new Date(item.appointment_at as string) >=
+          new Date(now.getFullYear(), now.getMonth(), now.getDate()) &&
+        !["completed", "cancelled", "no-show"].includes(item.status ?? "")
+      );
+    })
+    .slice(0, 7);
   const newVisits = (data?.visits ?? []).filter((item) => (item.status ?? "new") === "new");
   const newMessages = (data?.messages ?? []).filter((item) => (item.status ?? "new") === "new");
   const dateLabel = new Intl.DateTimeFormat("en-PK", {
@@ -114,15 +119,17 @@ function DashboardPage() {
         )
       : "Time not set";
 
-  const appointmentCounts = useMemo(() => ({
+  const appointmentCounts = {
     Today: todayAppointments.length,
-    Upcoming: appointments.filter((item) =>
-      Boolean(item.appointment_at) &&
-      new Date(item.appointment_at as string) >= new Date(now.getFullYear(), now.getMonth(), now.getDate()) &&
-      !["completed", "cancelled", "no-show"].includes(item.status ?? ""),
+    Upcoming: appointments.filter(
+      (item) =>
+        Boolean(item.appointment_at) &&
+        new Date(item.appointment_at as string) >=
+          new Date(now.getFullYear(), now.getMonth(), now.getDate()) &&
+        !["completed", "cancelled", "no-show"].includes(item.status ?? ""),
     ).length,
     Completed: appointments.filter((item) => item.status === "completed").length,
-  }), [appointments, todayAppointments, now]);
+  };
 
   return (
     <div className="admin-dashboard space-y-6">
@@ -154,7 +161,10 @@ function DashboardPage() {
               <h2>Today at a glance</h2>
             </div>
           </div>
-          <div className="inline-flex rounded-xl border border-border bg-card p-1 shadow-sm" aria-label="Appointment reporting period">
+          <div
+            className="inline-flex rounded-xl border border-border bg-card p-1 shadow-sm"
+            aria-label="Appointment reporting period"
+          >
             {(["Week", "Month", "Year"] as const).map((item) => (
               <button
                 key={item}
@@ -231,7 +241,9 @@ function DashboardPage() {
                   className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${appointmentView === item ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"}`}
                 >
                   {item}
-                  <span className={`rounded-md px-1.5 py-0.5 text-[10px] tabular-nums ${appointmentView === item ? "bg-white/15 text-current" : "bg-muted text-muted-foreground"}`}>
+                  <span
+                    className={`rounded-md px-1.5 py-0.5 text-[10px] tabular-nums ${appointmentView === item ? "bg-white/15 text-current" : "bg-muted text-muted-foreground"}`}
+                  >
                     {appointmentCounts[item]}
                   </span>
                 </button>
@@ -304,11 +316,36 @@ function DashboardPage() {
               </div>
             </div>
             <div className="admin-action-grid">
-              <QuickAction to="/admin/personal-patients" icon={<UserRoundPlus />} title="Personal patient ledger" detail="Your private caseload" />
-              <QuickAction to="/admin/patients" icon={<Users />} title="Clinic patients" detail="Clinic-wide records" />
-              <QuickAction to="/admin/appointments" icon={<CalendarClock />} title="Appointments" detail="Manage the schedule" />
-              <QuickAction to="/admin/home-visits" icon={<Home />} title="Home visits" detail="Review visit requests" />
-              <QuickAction to="/admin/messages" icon={<MessageSquare />} title="Enquiries" detail="Review messages" />
+              <QuickAction
+                to="/admin/personal-patients"
+                icon={<UserRoundPlus />}
+                title="Personal patient ledger"
+                detail="Your private caseload"
+              />
+              <QuickAction
+                to="/admin/patients"
+                icon={<Users />}
+                title="Clinic patients"
+                detail="Clinic-wide records"
+              />
+              <QuickAction
+                to="/admin/appointments"
+                icon={<CalendarClock />}
+                title="Appointments"
+                detail="Manage the schedule"
+              />
+              <QuickAction
+                to="/admin/home-visits"
+                icon={<Home />}
+                title="Home visits"
+                detail="Review visit requests"
+              />
+              <QuickAction
+                to="/admin/messages"
+                icon={<MessageSquare />}
+                title="Enquiries"
+                detail="Review messages"
+              />
             </div>
           </section>
         </div>
@@ -347,7 +384,9 @@ function DashboardPage() {
               </Link>
             </div>
             <div className="admin-panel__footer">
-              <span><Activity className="h-4 w-4" /> Inbox overview</span>
+              <span>
+                <Activity className="h-4 w-4" /> Inbox overview
+              </span>
               <Link to="/admin/home-visits">Review requests</Link>
             </div>
           </section>
@@ -389,7 +428,10 @@ function QuickAction({
   detail: string;
 }) {
   return (
-    <Link to={to} className="admin-action-link rounded-xl transition-all hover:-translate-y-0.5 hover:shadow-sm">
+    <Link
+      to={to}
+      className="admin-action-link rounded-xl transition-all hover:-translate-y-0.5 hover:shadow-sm"
+    >
       <span className="admin-action-link__icon rounded-lg">{icon}</span>
       <span className="min-w-0">
         <strong>{title}</strong>
