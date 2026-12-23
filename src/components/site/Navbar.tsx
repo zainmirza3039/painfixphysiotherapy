@@ -397,8 +397,7 @@ export function Navbar({ onlineClinician }: { onlineClinician?: TeamMember }) {
               className="inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-md px-2 text-[11px] font-semibold text-primary transition-colors hover:bg-accent hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:text-xs"
             >
               <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="hidden xs:inline">Get directions</span>
-              <span className="xs:hidden">Directions</span>
+              <span>Get directions</span>
             </a>
           </div>
         </div>
