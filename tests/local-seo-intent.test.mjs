@@ -446,7 +446,7 @@ test("Dr Zain profile snippet prioritises his entity and clinic identity", async
   assert.ok(source.includes('"Dr Zain Ul Abideen PT, Physiotherapist in Multan | PainFix"'));
   assert.ok(
     source.includes(
-      '"Dr Zain Ul Abideen PT is an AHPC-licensed DPT physiotherapist in Multan and Founder & Head Physiotherapist at PainFix. Explore his clinical focus and request an appointment."',
+      '"Meet Dr Zain Ul Abideen PT, physiotherapist in Multan and Founder of PainFix Physiotherapy Clinic. Explore his clinical expertise and book a visit."',
     ),
   );
 });

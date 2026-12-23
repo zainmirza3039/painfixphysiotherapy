@@ -24,7 +24,7 @@ export function doctorProfileHead(doc: TeamMember) {
   const metaDescription = onlineOnly
     ? `Online physiotherapy consultation enquiries with ${doc.fullName}. Ask about availability and suitability.`
     : isZainProfile
-      ? "Dr Zain Ul Abideen PT is an AHPC-licensed DPT physiotherapist in Multan and Founder & Head Physiotherapist at PainFix. Explore his clinical focus and request an appointment."
+      ? "Meet Dr Zain Ul Abideen PT, physiotherapist in Multan and Founder of PainFix Physiotherapy Clinic. Explore his clinical expertise and book a visit."
       : isJalalProfile
         ? "Dr. Jalal Ud Din PT is a DPT-qualified Clinical Physiotherapist at PainFix in Multan, focusing on neurological and orthopaedic rehabilitation."
         : doc.profile.metaDescription;
