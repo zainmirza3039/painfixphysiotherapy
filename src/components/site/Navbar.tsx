@@ -23,6 +23,7 @@ import {
   ArrowRight,
   Activity,
   MapPin,
+  Navigation,
   type LucideIcon,
 } from "lucide-react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
@@ -33,7 +34,6 @@ import {
   CALENDLY_URL,
   CLINIC_ADDRESS,
   MAP_DIRECTIONS_URL,
-  MAP_EMBED_URL,
 } from "./constants";
 import type { TeamMember } from "@/data/team";
 import { clinicianWhatsAppUrl, isOnlineClinician } from "@/lib/clinician-service";
@@ -366,7 +366,7 @@ export function Navbar({ onlineClinician }: { onlineClinician?: TeamMember }) {
       <header
         className={`fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background shadow-[0_2px_12px_rgba(22,50,74,0.05)] transition-all duration-300 will-change-transform ${hidden && !open ? "-translate-y-full" : "translate-y-0"}`}
       >
-        {/* Compact clinic location strip with a lightweight Google Maps preview. */}
+        {/* Compact clinic location strip; directions remain a direct, lightweight link. */}
         <div className={`border-b border-border/45 bg-surface/45 ${scrolled ? "h-9" : "h-10"}`}>
           <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
             <a
@@ -376,17 +376,6 @@ export function Navbar({ onlineClinician }: { onlineClinician?: TeamMember }) {
               aria-label={`Get directions to PainFix Physiotherapy Clinic: ${CLINIC_ADDRESS}`}
               className="flex min-w-0 items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
-              <span className="hidden h-8 w-[104px] shrink-0 overflow-hidden rounded-full bg-card/80 sm:block">
-                <iframe
-                  src={MAP_EMBED_URL}
-                  title="Mini map showing PainFix Physiotherapy Clinic in Shalimar Colony, Multan"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  tabIndex={-1}
-                  aria-hidden="true"
-                  className="pointer-events-none h-full w-full border-0"
-                />
-              </span>
               <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-secondary/10 text-secondary">
                 <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
@@ -399,6 +388,10 @@ export function Navbar({ onlineClinician }: { onlineClinician?: TeamMember }) {
                 </span>
                 <span className="truncate text-[10px] text-muted-foreground sm:hidden">
                   Shalimar Colony, Multan
+                </span>
+                <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-primary sm:text-[11px]">
+                  <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
+                  Get directions
                 </span>
               </span>
             </a>

@@ -160,3 +160,14 @@ test("homepage fees, FAQ and final clinic CTA use the Phase 6 conversion system 
   assert.match(facts, /amount: 2500/);
   assert.match(facts, /amount: 1000/);
 });
+
+test("public header keeps clinic directions accessible without loading a map iframe", async () => {
+  const navbar = await readFile(new URL("src/components/site/Navbar.tsx", repo), "utf8");
+  assert.match(navbar, /CLINIC_ADDRESS/);
+  assert.match(navbar, /MAP_DIRECTIONS_URL/);
+  assert.match(navbar, /Get directions/);
+  assert.match(navbar, /<Navigation className="h-3\.5 w-3\.5"/);
+  assert.doesNotMatch(navbar, /MAP_EMBED_URL/);
+  assert.doesNotMatch(navbar, /Mini map showing PainFix/);
+  assert.doesNotMatch(navbar, /<iframe/);
+});
