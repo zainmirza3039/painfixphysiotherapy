@@ -390,7 +390,7 @@ export function Navbar({ onlineClinician }: { onlineClinician?: TeamMember }) {
                   Shalimar Colony, Multan
                 </span>
                 <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-primary sm:text-[11px]">
-                  <Navigation className="h-3 w-3" aria-hidden="true" />
+                  <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
                   Get directions
                 </span>
               </span>
