@@ -165,8 +165,10 @@ test("service and condition hubs route broad local discovery links to the homepa
 test("homepage owns broad local discovery while booking remains separate", async () => {
   const homepage = await read("src/routes/index.tsx");
   const config = JSON.parse(await read("vercel.json"));
-  assert.ok(homepage.includes('const TITLE = "Best Physiotherapist in Multan | PainFix Clinic"'));
+  assert.ok(homepage.includes('const TITLE = "Best Physiotherapist in Multan | PainFix Physiotherapy Clinic"'));
   assert.ok(!config.redirects.some((rule) => rule.source === "/physiotherapist-in-multan"));
+  assert.match(homepage, /<Services \/>/);
+  assert.match(homepage, /DPT-led assessment and rehabilitation for back, neck and knee pain/);
   const booking = await read("src/routes/book-appointment.tsx");
   assert.ok(booking.length > 0);
 });
