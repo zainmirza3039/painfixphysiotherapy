@@ -7,11 +7,11 @@ import { serviceImages } from "@/data/serviceImages";
 export function InternshipCard({ program }: { program: Program }) {
   const open = isApplicationOpen(program);
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-border bg-card shadow-soft">
-      <div className="aspect-[16/8] overflow-hidden bg-surface">
+    <article className="internship-program-card flex h-full flex-col overflow-hidden border border-border bg-card shadow-none">
+      <div className="internship-program-card__media aspect-[16/9] overflow-hidden bg-surface">
         <img
           src={serviceImages["exercise-therapy"]}
-          alt="Physiotherapist demonstrating a therapeutic exercise during supervised clinical learning"
+          alt="Illustrative photograph of a physiotherapist guiding a patient through therapeutic exercise"
           width={800}
           height={400}
           loading="lazy"

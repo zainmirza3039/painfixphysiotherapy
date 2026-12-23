@@ -2044,9 +2044,31 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
 }
 .public-page-hero__image {
   overflow: hidden;
-  border: 1px solid rgb(255 255 255 / 20%);
-  border-radius: .5rem;
+  border: 0;
+  border-radius: 0;
+  background: #101b25;
   box-shadow: none;
+}
+.public-page-hero__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.internship-program-card {
+  border-radius: .35rem;
+}
+.internship-program-card__media img {
+  display: block;
+  object-position: center 38%;
+  transition: transform .3s ease;
+}
+.internship-program-card:hover .internship-program-card__media img {
+  transform: scale(1.025);
+}
+@media (prefers-reduced-motion: reduce) {
+  .internship-program-card__media img {
+    transition: none;
+  }
 }
 .public-page-hero__actions { justify-content: flex-start; }
 .public-page-hero__actions a:first-child { background: var(--public-green); color: #061c12; }

@@ -366,16 +366,10 @@ export function Navbar({ onlineClinician }: { onlineClinician?: TeamMember }) {
       <header
         className={`fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background shadow-[0_2px_12px_rgba(22,50,74,0.05)] transition-all duration-300 will-change-transform ${hidden && !open ? "-translate-y-full" : "translate-y-0"}`}
       >
-        {/* Compact clinic location strip; directions remain a direct, lightweight link. */}
+        {/* Compact clinic location strip with directions aligned to the right. */}
         <div className={`border-b border-border/45 bg-surface/45 ${scrolled ? "h-9" : "h-10"}`}>
           <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-            <a
-              href={MAP_DIRECTIONS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Get directions to PainFix Physiotherapy Clinic: ${CLINIC_ADDRESS}`}
-              className="flex min-w-0 items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-            >
+            <div className="flex min-w-0 items-center gap-2.5">
               <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-secondary/10 text-secondary">
                 <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
@@ -389,11 +383,17 @@ export function Navbar({ onlineClinician }: { onlineClinician?: TeamMember }) {
                 <span className="truncate text-[10px] text-muted-foreground sm:hidden">
                   Shalimar Colony, Multan
                 </span>
-                <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-primary sm:text-[11px]">
-                  <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
-                  Get directions
-                </span>
               </span>
+            </div>
+            <a
+              href={MAP_DIRECTIONS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Get directions to PainFix Physiotherapy Clinic: ${CLINIC_ADDRESS}`}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-primary/20 px-2.5 py-1.5 text-[10px] font-semibold text-primary transition-colors hover:border-primary/40 hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:px-3 sm:text-[11px]"
+            >
+              <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
+              Get directions
             </a>
           </div>
         </div>
