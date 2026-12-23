@@ -204,6 +204,40 @@ function BlogIndex() {
               </p>
             </section>
           )}
+          {!query && (
+            <section
+              className="mx-auto mt-8 max-w-5xl border-y border-border py-6"
+              aria-labelledby="guided-fitness-programmes"
+            >
+              <h2
+                id="guided-fitness-programmes"
+                className="font-heading text-xl font-bold text-foreground"
+              >
+                Guided fitness and recovery programmes
+              </h2>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                Alongside our clinical articles, explore structured physiotherapist-designed
+                programmes for mobility, back-pain recovery, and sustainable activity.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold">
+                <Link to="/fitness-resources" className="text-primary underline underline-offset-4">
+                  Free fitness and exercise resources
+                </Link>
+                <Link to="/fitness/$slug" params={{ slug: "30-day-mobility" }} className="text-primary underline underline-offset-4">
+                  30-day mobility programme
+                </Link>
+                <Link to="/fitness/$slug" params={{ slug: "4-week-weight-management" }} className="text-primary underline underline-offset-4">
+                  4-week weight management programme
+                </Link>
+                <Link to="/fitness/$slug" params={{ slug: "cool-down-guide" }} className="text-primary underline underline-offset-4">
+                  Cool-down and recovery guide
+                </Link>
+                <Link to="/fitness/$slug" params={{ slug: "back-pain-recovery" }} className="text-primary underline underline-offset-4">
+                  Back-pain recovery programme
+                </Link>
+              </div>
+            </section>
+          )}
           {/* Featured (hidden while searching) */}
           {!query && featured.length > 0 && (
             <div className="mt-14">

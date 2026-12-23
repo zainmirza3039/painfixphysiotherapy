@@ -11,6 +11,7 @@ export interface MetaInput {
 /** Build a consistent meta array for a route head(). */
 export function pageMeta({ title, description, path, type = "website", image }: MetaInput) {
   const url = `${SITE_URL}${path}`;
+  const socialImage = image ?? `${SITE_URL}/painfix-logo.png`;
   const meta = [
     { title },
     { name: "description", content: description },
@@ -18,13 +19,13 @@ export function pageMeta({ title, description, path, type = "website", image }: 
     { property: "og:description", content: description },
     { property: "og:type", content: type },
     { property: "og:url", content: url },
+    { property: "og:image", content: socialImage },
+    { property: "og:image:alt", content: "PainFix Physiotherapy Clinic" },
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
+    { name: "twitter:image", content: socialImage },
   ];
-  if (image) {
-    meta.push({ property: "og:image", content: image }, { name: "twitter:image", content: image });
-  }
   return meta;
 }
 

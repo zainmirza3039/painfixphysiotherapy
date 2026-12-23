@@ -21,9 +21,12 @@ Disallow: /admin
 Disallow: /auth
 Disallow: /reset-password
 
-# OpenAI model-training crawler: disallow.
+# OpenAI: allow GPTBot to crawl public pages; keep private routes excluded.
 User-agent: GPTBot
-Disallow: /
+Allow: /
+Disallow: /admin
+Disallow: /auth
+Disallow: /reset-password
 
 # Anthropic: allow Claude search and user-requested fetches.
 User-agent: Claude-SearchBot
@@ -38,9 +41,12 @@ Disallow: /admin
 Disallow: /auth
 Disallow: /reset-password
 
-# Anthropic model-training crawler: disallow.
+# Anthropic: allow ClaudeBot to crawl public pages; keep private routes excluded.
 User-agent: ClaudeBot
-Disallow: /
+Allow: /
+Disallow: /admin
+Disallow: /auth
+Disallow: /reset-password
 
 # Perplexity: allow search indexing and user-requested fetches.
 User-agent: PerplexityBot

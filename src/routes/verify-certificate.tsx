@@ -4,7 +4,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { CertificateVerification } from "@/components/internships/CertificateVerification";
 import { verifyCertificate } from "@/lib/internships.functions";
 import { supabase } from "@/integrations/supabase/client";
-import { canonical, pageMeta } from "@/lib/seo";
+import { breadcrumbLd, canonical, pageMeta } from "@/lib/seo";
 import { z } from "zod";
 
 const searchSchema = z.object({
@@ -104,6 +104,13 @@ export const Route = createFileRoute("/verify-certificate")({
       { name: "robots", content: "noindex, nofollow, noarchive" },
     ],
     links: canonical("/verify-certificate"),
+    scripts: [
+      breadcrumbLd([
+        { label: "Home", path: "/" },
+        { label: "Certificates", path: "/certificates" },
+        { label: "Verify a certificate", path: "/verify-certificate" },
+      ]),
+    ],
   }),
   component: VerifyCertificatePage,
 });
