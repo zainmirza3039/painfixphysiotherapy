@@ -18,10 +18,15 @@ const accents: Record<NonNullable<StatCardProps["accent"]>, string> = {
 
 export function StatCard({ label, value, icon, hint, accent = "primary" }: StatCardProps) {
   return (
-    <article className={cn("admin-stat-card", accents[accent])}>
+    <article
+      className={cn(
+        "admin-stat-card rounded-2xl border border-border bg-card p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:p-5",
+        accents[accent],
+      )}
+    >
       <div className="admin-stat-card__top">
         <span className="admin-stat-card__label">{label}</span>
-        <span className="admin-stat-card__icon">{icon}</span>
+        <span className="admin-stat-card__icon rounded-xl">{icon}</span>
       </div>
       <p className="admin-stat-card__value tabular-nums">{value}</p>
       {hint && <p className="admin-stat-card__hint">{hint}</p>}
