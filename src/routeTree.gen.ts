@@ -484,8 +484,6 @@ export interface FileRoutesByFullPath {
   '/health-calculators': typeof HealthCalculatorsRoute
   '/home-visit': typeof HomeVisitRoute
   '/hijama-cupping-therapy-multan': typeof HijamaCuppingTherapyMultanRoute
-  '/hijama-cupping-therapy-multan': typeof HijamaCuppingTherapyMultanRoute
-  '/hijama-cupping-therapy-multan': typeof HijamaCuppingTherapyMultanRoute
   '/membership': typeof MembershipRoute
   '/our-team': typeof OurTeamRoute
   '/physiotherapist-in-multan': typeof PhysiotherapistInMultanRoute
@@ -559,6 +557,7 @@ export interface FileRoutesByTo {
   '/gallery': typeof GalleryRoute
   '/health-calculators': typeof HealthCalculatorsRoute
   '/home-visit': typeof HomeVisitRoute
+  '/hijama-cupping-therapy-multan': typeof HijamaCuppingTherapyMultanRoute
   '/membership': typeof MembershipRoute
   '/our-team': typeof OurTeamRoute
   '/physiotherapist-in-multan': typeof PhysiotherapistInMultanRoute
@@ -631,6 +630,7 @@ export interface FileRoutesById {
   '/gallery': typeof GalleryRoute
   '/health-calculators': typeof HealthCalculatorsRoute
   '/home-visit': typeof HomeVisitRoute
+  '/hijama-cupping-therapy-multan': typeof HijamaCuppingTherapyMultanRoute
   '/membership': typeof MembershipRoute
   '/our-team': typeof OurTeamRoute
   '/physiotherapist-in-multan': typeof PhysiotherapistInMultanRoute
