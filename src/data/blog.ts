@@ -2854,68 +2854,136 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "what-is-hijama-cupping-therapy",
-    title: "What Is Hijama (Cupping Therapy)? A Simple, Honest Guide",
-    seoTitle: "What Is Hijama? Benefits & Safety | PainFix",
+    title: "Hijama Cupping Therapy: Meaning, Uses & Safety",
+    seoTitle: "Hijama Cupping Therapy: Uses & Safety | PainFix Multan",
     metaDescription:
-      "Hijama (cupping therapy): what a session involves, possible uses and when to avoid it. A clear guide from PainFix, Multan.",
+      "What is Hijama? Learn how dry and wet cupping differ, what a session involves, possible uses, risks and precautions from PainFix, Multan.",
     category: "hijama",
-    tags: ["hijama", "cupping therapy", "wet cupping", "dry cupping", "muscle tension"],
+    tags: [
+      "hijama",
+      "hijama cupping therapy",
+      "cupping therapy",
+      "wet cupping",
+      "dry cupping",
+      "hijama benefits",
+      "hijama safety",
+    ],
     excerpt:
-      "Hijama, or cupping therapy, uses suction cups on the skin to encourage blood flow and relaxation. Here is an honest look at what it is, how it works and who it suits.",
+      "A clear guide to Hijama (cupping therapy): how dry and wet cupping work, what the evidence says, what to expect and when to avoid treatment.",
     quickAnswer:
-      "Hijama (cupping therapy) is a traditional treatment where suction cups are placed on the skin to increase local blood flow and ease muscle tension. It comes in dry and wet forms. At PainFix it is offered as a complementary therapy using single-use, sterile equipment, alongside — not instead of — physiotherapy.",
+      "Hijama is a traditional form of cupping therapy. Dry cupping uses suction on intact skin, while wet cupping (often called Hijama) adds small superficial skin incisions and removes a small amount of blood. Some people report short-term relief of muscle or joint symptoms, but research quality and results vary. It is not a proven treatment for systemic disease and wet cupping carries risks, so suitability and infection-control precautions matter.",
     date: "2026-06-20",
-    updated: "2026-06-20",
+    updated: "2026-12-24",
     authorKey: "ZA",
     sections: [
       {
-        heading: "What is Hijama?",
+        heading: "What is Hijama (cupping therapy)?",
         paragraphs: [
-          "Hijama, widely known as cupping therapy, is a traditional treatment in which special cups are placed on the skin to create suction. This gentle vacuum lifts the skin and underlying tissue, which is thought to increase local blood flow and help muscles relax.",
-          "There are two main types. Dry cupping uses suction alone. Wet cupping (traditional Hijama) involves very small, superficial scratches on the skin before the cup is reapplied to draw out a small amount of blood.",
+          "Hijama is a traditional treatment within the wider practice of cupping therapy. A cup is placed against the skin and suction draws the skin and superficial tissue into it. The exact biological effects are not fully understood, and explanations such as removing toxins or cleansing the blood are not established medical mechanisms.",
+          "Cupping is commonly divided into two forms. Dry cupping uses suction on intact skin. Wet cupping, often called Hijama, involves small superficial skin incisions after suction and removes a limited amount of blood. Because wet cupping breaks the skin, it has additional infection, bleeding and wound-care risks.",
         ],
       },
       {
-        heading: "How a session works at PainFix",
+        heading: "What are the possible uses and benefits?",
         paragraphs: [
-          "We begin with a short assessment of your health history to make sure Hijama is safe and suitable for you. The treatment area is then cleaned, and we use single-use, sterile equipment for every client.",
-          "Cups are applied for a controlled length of time. You may feel a tugging or tightness rather than pain. Afterwards we clean the area and give you simple aftercare advice for the next few days.",
+          "People commonly seek cupping for muscle tightness, neck or back discomfort and general relaxation. Some studies report short-term improvements in certain pain outcomes, but the evidence is limited by differences in study quality, methods and conditions studied. A possible short-term effect should not be presented as proof that cupping treats the underlying cause of pain or produces lasting recovery.",
+          "There is not reliable evidence that Hijama detoxifies the body, removes harmful substances from the blood, or cures conditions such as diabetes, hypertension, infertility or neurological disease. It should not replace prescribed treatment, medical assessment or an appropriate physiotherapy programme.",
+          "At PainFix, Hijama is presented as an optional complementary service, not a substitute for diagnosis or active rehabilitation. For persistent or recurring pain, the underlying problem and functional goals should be assessed independently of whether cupping is chosen.",
+        ],
+      },
+      {
+        heading: "Dry cupping vs wet cupping",
+        paragraphs: [
+          "The main difference is whether the skin remains intact. Dry cupping applies suction only. Wet cupping adds superficial skin cuts and blood removal, so it requires stricter precautions for sterile technique, sharps disposal, bleeding control and wound aftercare. Neither method is appropriate for every person, and neither guarantees symptom improvement.",
         ],
         list: [
-          "Assessment and suitability check",
-          "Skin cleaned and sterile equipment prepared",
-          "Cups applied (dry or wet cupping)",
-          "Aftercare and guidance",
+          "Dry cupping: suction is applied to intact skin; temporary circular marks or soreness can occur.",
+          "Wet cupping (Hijama): suction is combined with superficial skin incisions and limited blood removal; infection, bleeding, fainting and scarring are additional concerns.",
         ],
       },
       {
-        heading: "What might Hijama help with?",
+        heading: "What happens during a Hijama session?",
         paragraphs: [
-          "Many people ask for Hijama for general muscle tension, tightness in the back, shoulders or neck, and a feeling of relaxation. Some studies suggest it may offer short-term relief for certain musculoskeletal complaints, though the overall evidence is still limited.",
-          "We are transparent about this: at PainFix we offer Hijama as a complementary therapy. For lasting improvements in pain and movement, we combine it with a proper physiotherapy assessment and treatment plan. " +
-            BOOK_CTA,
+          "A responsible appointment should begin with a review of medical history, medicines, skin condition and the reason for seeking treatment. The provider should explain the proposed method, expected effects, uncertainties, possible complications and alternatives, then obtain informed consent. You should be free to decline or stop the procedure.",
+          "If wet cupping is offered, ask how sterile single-use equipment is used, how skin preparation is performed, how sharps and blood-contaminated materials are disposed of, and how bleeding and aftercare are managed. A clean-looking room alone does not establish adequate infection control.",
+          "At PainFix, the published service information describes a suitability check, skin preparation, single-use sterile equipment and aftercare guidance. These safeguards reduce some avoidable risks but do not make wet cupping risk-free. Review the clinic's Hijama service details before requesting an appointment.",
+        ],
+        list: [
+          "Discuss your health history, medicines and treatment goals.",
+          "Confirm whether the proposed treatment is dry or wet cupping.",
+          "Review expected benefits, uncertainties, risks and alternatives.",
+          "Proceed only after questions are answered and informed consent is given.",
+          "Follow the provider's wound-care advice and seek help if complications develop.",
+        ],
+      },
+      {
+        heading: "Who should avoid Hijama or seek medical advice first?",
+        paragraphs: [
+          "Wet cupping should not be treated as a routine wellness procedure for everyone. A qualified healthcare professional should review individual risk before treatment, particularly when a person has a bleeding tendency, low haemoglobin, fragile or infected skin, impaired wound healing, significant chronic illness or takes medicines that affect clotting. Do not stop prescribed medicines to make yourself eligible for cupping.",
+        ],
+        list: [
+          "People taking anticoagulants or antiplatelet medicines, or with a bleeding disorder.",
+          "People with known or suspected anaemia, low haemoglobin or a history of significant blood loss.",
+          "People with an active skin infection, open wound or inflammation at the proposed site.",
+          "People with impaired sensation, fragile skin or delayed wound healing.",
+          "People who are pregnant, medically unwell or have poorly controlled chronic conditions should obtain individual medical advice first.",
+        ],
+      },
+      {
+        heading: "Possible side effects and warning signs",
+        paragraphs: [
+          "Temporary circular marks, bruising, tenderness and mild soreness can occur after dry or wet cupping. Wet cupping also carries risks of prolonged bleeding, fainting, wound infection, scarring and blood loss; repeated blood removal may contribute to iron deficiency or anaemia. Burns can occur with some heat-based methods.",
+          "Seek medical assessment for persistent bleeding, spreading redness, increasing warmth or swelling, pus, fever, worsening pain, fainting that does not quickly resolve, or other unexpected symptoms. Do not apply another session over skin that has not healed.",
+        ],
+      },
+      {
+        heading: "Is Hijama a replacement for physiotherapy?",
+        paragraphs: [
+          "No. Cupping does not replace a condition-specific assessment, exercise-based rehabilitation, education or medical treatment when indicated. For musculoskeletal pain, an appropriate plan may include graded strengthening, mobility and functional training, activity modification and selected manual techniques. Cupping, if chosen after discussing its limited evidence and risks, should remain an adjunct rather than the main rehabilitation strategy.",
+          "If pain keeps returning, limits sleep or work, or is associated with weakness, numbness or other concerning symptoms, seek an appropriate clinical assessment instead of relying on repeated cupping sessions.",
         ],
       },
     ],
     faqs: [
       {
+        q: "What is Hijama in English?",
+        a: "Hijama is commonly translated as wet cupping therapy. Cupping is the broader term; dry cupping uses suction on intact skin, while wet cupping adds superficial skin incisions and removes a small amount of blood.",
+      },
+      {
         q: "Is Hijama the same as cupping therapy?",
-        a: "Yes. Hijama is the traditional term; cupping therapy is the general name. Wet cupping (with tiny scratches) is what many people mean by Hijama.",
+        a: "Hijama is a traditional term commonly used for wet cupping. Cupping therapy is the broader practice and includes both dry and wet methods.",
       },
       {
-        q: "Does it leave marks?",
-        a: "Cupping can leave temporary circular marks that usually fade within a few days to a couple of weeks.",
+        q: "What are the benefits of Hijama?",
+        a: "Some people report short-term relief of certain musculoskeletal symptoms or relaxation, but research quality is limited and results vary. Hijama is not proven to detoxify the body or cure systemic diseases.",
       },
       {
-        q: "How often can I have Hijama?",
-        a: "This depends on your health and goals. We advise on timing during your assessment and never rush repeat sessions.",
+        q: "Is wet cupping safe?",
+        a: "Wet cupping breaks the skin and removes blood, so it can cause infection, prolonged bleeding, fainting, scarring or anaemia. Sterile single-use equipment and proper screening reduce some risks but cannot eliminate them.",
+      },
+      {
+        q: "Does Hijama hurt or leave marks?",
+        a: "Suction may feel tight or uncomfortable. Temporary circular marks, bruising or soreness can occur and may take days or longer to fade. Wet cupping can also cause wound discomfort.",
+      },
+      {
+        q: "Who should not have Hijama?",
+        a: "People with bleeding disorders, those taking blood-thinning medicines, people with anaemia or active skin problems, and people with impaired wound healing should avoid treatment or obtain individual medical advice first. Never stop prescribed medication without the prescriber's advice.",
+      },
+      {
+        q: "Can Hijama treat back pain?",
+        a: "Cupping may provide short-term symptom relief for some people, but evidence is limited and it does not identify or correct every cause of back pain. Persistent or recurring symptoms need an appropriate assessment and an active management plan.",
+      },
+      {
+        q: "How often should I have Hijama?",
+        a: "There is no evidence-based universal schedule. Repeated wet cupping can increase the risk of blood loss, skin injury and infection. Frequency should not be decided by a fixed package or routine; discuss individual risks with a qualified healthcare professional.",
       },
     ],
     keyTakeaways: [
-      "Hijama (cupping therapy) uses suction to increase local blood flow and ease tension.",
-      "Dry cupping uses suction only; wet cupping involves tiny superficial scratches.",
-      "PainFix uses single-use, sterile equipment and assesses suitability first.",
-      "It is a complementary therapy — best combined with physiotherapy, not a replacement.",
+      "Hijama commonly refers to wet cupping; dry cupping uses suction without breaking the skin.",
+      "Evidence for symptom relief is limited and varies by condition; detoxification and disease-cure claims are not established.",
+      "Wet cupping adds risks of infection, bleeding, fainting, scarring and blood-loss anaemia.",
+      "Review medical conditions and medicines before treatment; never stop prescribed medication independently.",
+      "Cupping is not a replacement for medical care or active physiotherapy rehabilitation.",
     ],
     relatedServices: ["hijama-cupping-therapy", "manual-therapy", "pain-management"],
     relatedConditions: ["back-pain", "neck-pain"],

@@ -22,7 +22,7 @@ test("remaining audited article titles stay within 60 characters", () => {
   for (const title of [
     "Improve Athletic Performance | Sports Physio — PainFix",
     "Physiotherapy for Older Adults | PainFix",
-    "What Is Hijama? Benefits & Safety | PainFix",
+    "Hijama Cupping Therapy: Uses & Safety | PainFix Multan",
   ]) {
     assert.ok(blog.includes('seoTitle: "' + title + '"'), "Missing concise title: " + title);
     assert.ok(title.length <= 60, "Title exceeds 60 characters: " + title);
