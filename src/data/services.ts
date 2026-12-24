@@ -661,9 +661,9 @@ export const services: Service[] = [
     shortTitle: "Hijama",
     icon: CircleDot,
     tagline: "Traditional wet and dry cupping delivered safely under professional supervision.",
-    metaTitle: "Hijama (Cupping Therapy) in Multan | PainFix Physiotherapy",
+    metaTitle: "Hijama & Cupping Therapy | PainFix Physiotherapy",
     metaDescription:
-      "Hijama (cupping therapy) at PainFix, Multan, with single-use equipment, trained practitioners and personalised aftercare.",
+      "Explore PainFix's Hijama and cupping service, wet and dry methods, suitability screening, hygiene precautions and aftercare.",
     overview: [
       "Hijama, also known as cupping therapy, is a traditional treatment in which suction cups are applied to the skin to encourage blood flow and relaxation of the underlying tissue. At PainFix Physiotherapy Clinic we offer Hijama as a complementary therapy alongside our evidence-based physiotherapy services.",
       "Every session is performed by trained practitioners using single-use, sterile equipment in a clean, private treatment room. We assess your suitability first, explain each step, and combine cupping with physiotherapy guidance where appropriate so you get safe, well-rounded care.",
