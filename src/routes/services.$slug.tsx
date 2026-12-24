@@ -160,6 +160,28 @@ function ServiceDetail() {
           </div>
         </section>
       )}
+      {service.slug === "hijama-cupping-therapy" && (
+        <section className="pb-12">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="border-l-4 border-secondary bg-surface p-6 sm:p-8">
+              <h2 className="font-heading text-xl font-bold text-foreground">
+                Looking for Hijama in Multan?
+              </h2>
+              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+                Check the local appointment page for PainFix's Multan location, current availability,
+                practitioner-training confirmation, hygiene questions and booking information.
+              </p>
+              <Link
+                to="/hijama-cupping-therapy-multan"
+                className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline underline-offset-4"
+              >
+                Hijama in Multan: location and appointments <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Who Can Benefit */}
       {benefitAudience.length > 0 && (
         <section className="bg-surface py-14 sm:py-20">
