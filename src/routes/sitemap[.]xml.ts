@@ -88,6 +88,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/about", changefreq: "yearly", priority: "0.7" },
           { path: "/our-team", changefreq: "monthly", priority: "0.8" },
           { path: "/services", changefreq: "monthly", priority: "0.9" },
+          { path: "/hijama-cupping-therapy-multan", changefreq: "monthly", priority: "0.8" },
           { path: "/conditions", changefreq: "monthly", priority: "0.9" },
           { path: "/home-visit", changefreq: "monthly", priority: "0.8" },
           { path: "/gallery", changefreq: "monthly", priority: "0.6" },

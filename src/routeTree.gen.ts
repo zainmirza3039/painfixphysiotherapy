@@ -28,6 +28,7 @@ import { Route as FitnessResourcesRouteImport } from './routes/fitness-resources
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as HealthCalculatorsRouteImport } from './routes/health-calculators'
 import { Route as HomeVisitRouteImport } from './routes/home-visit'
+import { Route as HijamaCuppingTherapyMultanRouteImport } from './routes/hijama-cupping-therapy-multan'
 import { Route as MembershipRouteImport } from './routes/membership'
 import { Route as OurTeamRouteImport } from './routes/our-team'
 import { Route as PhysiotherapistInMultanRouteImport } from './routes/physiotherapist-in-multan'
@@ -174,6 +175,11 @@ const HealthCalculatorsRoute = HealthCalculatorsRouteImport.update({
 const HomeVisitRoute = HomeVisitRouteImport.update({
   id: '/home-visit',
   path: '/home-visit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HijamaCuppingTherapyMultanRoute = HijamaCuppingTherapyMultanRouteImport.update({
+  id: '/hijama-cupping-therapy-multan',
+  path: '/hijama-cupping-therapy-multan',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MembershipRoute = MembershipRouteImport.update({
@@ -477,6 +483,7 @@ export interface FileRoutesByFullPath {
   '/gallery': typeof GalleryRoute
   '/health-calculators': typeof HealthCalculatorsRoute
   '/home-visit': typeof HomeVisitRoute
+  '/hijama-cupping-therapy-multan': typeof HijamaCuppingTherapyMultanRoute
   '/membership': typeof MembershipRoute
   '/our-team': typeof OurTeamRoute
   '/physiotherapist-in-multan': typeof PhysiotherapistInMultanRoute
@@ -550,6 +557,7 @@ export interface FileRoutesByTo {
   '/gallery': typeof GalleryRoute
   '/health-calculators': typeof HealthCalculatorsRoute
   '/home-visit': typeof HomeVisitRoute
+  '/hijama-cupping-therapy-multan': typeof HijamaCuppingTherapyMultanRoute
   '/membership': typeof MembershipRoute
   '/our-team': typeof OurTeamRoute
   '/physiotherapist-in-multan': typeof PhysiotherapistInMultanRoute
@@ -622,6 +630,7 @@ export interface FileRoutesById {
   '/gallery': typeof GalleryRoute
   '/health-calculators': typeof HealthCalculatorsRoute
   '/home-visit': typeof HomeVisitRoute
+  '/hijama-cupping-therapy-multan': typeof HijamaCuppingTherapyMultanRoute
   '/membership': typeof MembershipRoute
   '/our-team': typeof OurTeamRoute
   '/physiotherapist-in-multan': typeof PhysiotherapistInMultanRoute
@@ -914,6 +923,7 @@ export interface RootRouteChildren {
   GalleryRoute: typeof GalleryRoute
   HealthCalculatorsRoute: typeof HealthCalculatorsRoute
   HomeVisitRoute: typeof HomeVisitRoute
+  HijamaCuppingTherapyMultanRoute: typeof HijamaCuppingTherapyMultanRoute
   MembershipRoute: typeof MembershipRoute
   OurTeamRoute: typeof OurTeamRoute
   PhysiotherapistInMultanRoute: typeof PhysiotherapistInMultanRoute
@@ -1076,6 +1086,13 @@ declare module '@tanstack/react-router' {
       path: '/home-visit'
       fullPath: '/home-visit'
       preLoaderRoute: typeof HomeVisitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hijama-cupping-therapy-multan': {
+      id: '/hijama-cupping-therapy-multan'
+      path: '/hijama-cupping-therapy-multan'
+      fullPath: '/hijama-cupping-therapy-multan'
+      preLoaderRoute: typeof HijamaCuppingTherapyMultanRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/membership': {
@@ -1550,6 +1567,7 @@ const rootRouteChildren: RootRouteChildren = {
   GalleryRoute: GalleryRoute,
   HealthCalculatorsRoute: HealthCalculatorsRoute,
   HomeVisitRoute: HomeVisitRoute,
+  HijamaCuppingTherapyMultanRoute: HijamaCuppingTherapyMultanRoute,
   MembershipRoute: MembershipRoute,
   OurTeamRoute: OurTeamRoute,
   PhysiotherapistInMultanRoute: PhysiotherapistInMultanRoute,
