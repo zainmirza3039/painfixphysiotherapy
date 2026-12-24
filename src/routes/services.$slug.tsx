@@ -168,8 +168,9 @@ function ServiceDetail() {
                 Looking for Hijama in Multan?
               </h2>
               <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-                Check the local appointment page for PainFix's Multan location, current availability,
-                practitioner-training confirmation, hygiene questions and booking information.
+                Check the local appointment page for PainFix's Multan location, current
+                availability, practitioner-training confirmation, hygiene questions and booking
+                information.
               </p>
               <a
                 href="/hijama-cupping-therapy-multan"
