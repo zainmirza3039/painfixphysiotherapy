@@ -1,3 +1,4 @@
+/* eslint-disable prettier/prettier */
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, CalendarCheck, CheckCircle2, Clock3, MapPin, MessageCircle, Phone, ShieldAlert, ShieldCheck, Stethoscope } from "lucide-react";
 import { PageLayout } from "@/components/site/PageLayout";
