@@ -287,6 +287,68 @@ function BlogArticle() {
             {post.slug === "best-exercises-for-lower-back-pain" && (
               <section
                 className="mt-6 rounded-xl border border-border bg-surface p-5 sm:p-6"
+                aria-labelledby="lower-back-exercise-summary"
+              >
+                <h2
+                  id="lower-back-exercise-summary"
+                  className="font-heading text-lg font-bold text-foreground"
+                >
+                  Kamar dard ki 6 exercises: starting repetitions
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  Yeh general starting ranges hain, har patient ke liye fixed prescription nahi.
+                  Exercise tabhi choose karein jab movement aap ke symptoms aur clinical situation
+                  ke liye suitable ho.
+                </p>
+                <div className="mt-4 overflow-x-auto">
+                  <table className="w-full min-w-[620px] border-collapse text-left text-sm">
+                    <thead className="bg-muted/60 text-foreground">
+                      <tr>
+                        <th scope="col" className="border border-border px-3 py-2.5 font-semibold">Exercise</th>
+                        <th scope="col" className="border border-border px-3 py-2.5 font-semibold">Starting dose</th>
+                        <th scope="col" className="border border-border px-3 py-2.5 font-semibold">Technique focus</th>
+                      </tr>
+                    </thead>
+                    <tbody className="text-muted-foreground">
+                      <tr>
+                        <th scope="row" className="border border-border px-3 py-2.5 font-semibold text-foreground">Pelvic tilts</th>
+                        <td className="border border-border px-3 py-2.5">8–12 repetitions</td>
+                        <td className="border border-border px-3 py-2.5">Gentle lumbar movement; avoid forceful flattening.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row" className="border border-border px-3 py-2.5 font-semibold text-foreground">Cat-cow</th>
+                        <td className="border border-border px-3 py-2.5">6–10 repetitions</td>
+                        <td className="border border-border px-3 py-2.5">Move slowly through a comfortable range.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row" className="border border-border px-3 py-2.5 font-semibold text-foreground">Single knee-to-chest</th>
+                        <td className="border border-border px-3 py-2.5">3–5 per side; hold 5–10 seconds</td>
+                        <td className="border border-border px-3 py-2.5">Skip if back or leg symptoms increase.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row" className="border border-border px-3 py-2.5 font-semibold text-foreground">Glute bridge</th>
+                        <td className="border border-border px-3 py-2.5">8–12 repetitions</td>
+                        <td className="border border-border px-3 py-2.5">Lift with hip extension; avoid lumbar over-arching.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row" className="border border-border px-3 py-2.5 font-semibold text-foreground">Bird-dog</th>
+                        <td className="border border-border px-3 py-2.5">5–8 per side; hold 2–3 seconds</td>
+                        <td className="border border-border px-3 py-2.5">Keep pelvis level and trunk steady.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row" className="border border-border px-3 py-2.5 font-semibold text-foreground">Dead bug</th>
+                        <td className="border border-border px-3 py-2.5">5–8 per side</td>
+                        <td className="border border-border px-3 py-2.5">Shorten the range if trunk or pelvic control is lost.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            )}
+
+            {post.slug === "best-exercises-for-lower-back-pain" && (
+              <section
+                className="mt-6 rounded-xl border border-border bg-surface p-5 sm:p-6"
                 aria-labelledby="lower-back-starter-plan"
               >
                 <h2
