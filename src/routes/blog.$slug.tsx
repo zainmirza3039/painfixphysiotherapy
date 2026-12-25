@@ -209,12 +209,20 @@ function BlogArticle() {
             targetSlug: "best-exercises-for-lower-back-pain",
             anchorText: "kamar exercise",
           },
+          {
+            targetSlug: "kamar-dard-vs-sciatica-slipped-disc-nishaniyan",
+            anchorText: "kamar dard aur sciatica ka farq",
+          },
         ];
       case "kamar-dard-vs-sciatica-slipped-disc-nishaniyan":
         return [
           {
             targetSlug: "best-exercises-for-lower-back-pain",
             anchorText: "kamar dard ki exercise",
+          },
+          {
+            targetSlug: "kamar-dard-kab-serious-hota-hai",
+            anchorText: "kamar dard symptoms aur red flags",
           },
         ];
       case "best-exercises-for-neck-pain":
