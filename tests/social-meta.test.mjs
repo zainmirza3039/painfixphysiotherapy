@@ -17,12 +17,12 @@ test("root metadata provides a complete branded social-image fallback", async ()
   ]) {
     assert.ok(root.includes(tag), "Root route is missing " + tag);
   }
-  assert.ok(root.includes('`${SITE_URL}/painfix-logo.png`'));
+  assert.ok(root.includes("`${SITE_URL}/painfix-logo.png`"));
 });
 
 test("shared page metadata always emits absolute, synchronized OG and X images", async () => {
   const seo = await read("src/lib/seo.ts");
-  assert.ok(seo.includes('const DEFAULT_SOCIAL_IMAGE = `${SITE_URL}/painfix-logo.png`'));
+  assert.ok(seo.includes("const DEFAULT_SOCIAL_IMAGE = `${SITE_URL}/painfix-logo.png`"));
   assert.match(seo, /function absoluteSocialImageUrl\(image\?: string\): string/);
   for (const tag of [
     '"og:image"',
@@ -46,7 +46,11 @@ test("blog articles use their category or uploaded featured image for social car
 
 test("condition pages use condition-specific social images", async () => {
   const conditions = await read("src/routes/conditions.$slug.tsx");
-  assert.ok(conditions.includes('import { conditionImages, conditionImageAlt, conditionImageAltFallback } from "@/data/conditionImages"'));
+  assert.ok(
+    conditions.includes(
+      'import { conditionImages, conditionImageAlt, conditionImageAltFallback } from "@/data/conditionImages"',
+    ),
+  );
   assert.match(conditions, /image: socialImage/);
   assert.match(conditions, /imageAlt: conditionImageAlt\[loaderData\.slug\]/);
 });
