@@ -86,7 +86,20 @@ export function doctorProfileHead(doc: TeamMember) {
                     : doc.phoneDisplay || PHONE_TEL.replace("tel:", ""),
                 }
               : {}),
+            description: metaDescription,
             knowsAbout: doc.profile.expertise,
+            ...(onlineOnly
+              ? {
+                  makesOffer: {
+                    "@type": "Offer",
+                    itemOffered: {
+                      "@type": "Service",
+                      name: "Online video physiotherapy consultation",
+                      serviceType: "Online physiotherapy",
+                    },
+                  },
+                }
+              : {}),
             ...(!onlineOnly
               ? {
                   worksFor: {
