@@ -132,6 +132,6 @@ test("Dr Zain profile and authored articles share stable Person and BlogPosting 
   assert.match(profileSchema, /subjectOf: \[/);
   assert.ok(profileSchema.includes("kamar-dard-kab-serious-hota-hai#article"));
   assert.ok(profileSchema.includes("best-exercises-for-lower-back-pain#article"));
-  assert.ok(profileSchema.includes("author: { \"@id\": `\\${url}#person` }"));
-  assert.ok(articleSchema.includes("\"@id\": `\\${SITE_URL}\\${path}#article`"));
+  assert.ok(profileSchema.includes('author: { "@id": `${url}#person` }'));
+  assert.ok(articleSchema.includes('"@id": `${SITE_URL}${path}#article`'));
 });
