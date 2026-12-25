@@ -10,7 +10,9 @@ test("Dr Zain profile metadata uses the requested PT public name while retaining
   assert.match(source, /Dr Zain Ul Abideen PT, Physiotherapist in Multan \| PainFix/);
   assert.match(
     source,
-    //Dr Zain Ul Abideen PT is Founder & Head Physiotherapist at PainFix in Multan\\. View his DPT profile, clinical focus, rehabilitation approach and patient education guides\\.//,
+    source.includes(
+      "Dr Zain Ul Abideen PT is Founder & Head Physiotherapist at PainFix in Multan. View his DPT profile, clinical focus, rehabilitation approach and patient education guides.",
+    ),
   );
   assert.doesNotMatch(source, /Dr\. Zain Ul Abideen, DPT \| PainFix Multan/);
   assert.doesNotMatch(source, /trusted physiotherapist|leading physiotherapist/);
