@@ -12,6 +12,7 @@ import {
 import { getCondition, type Condition } from "@/data/conditions";
 import { serviceMap } from "@/data/services";
 import { conditionImageGallery } from "@/data/conditionImageGallery";
+import { conditionImages, conditionImageAlt, conditionImageAltFallback } from "@/data/conditionImages";
 import { PageLayout } from "@/components/site/PageLayout";
 import { PageHero } from "@/components/site/PageHero";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
@@ -33,11 +34,14 @@ export const Route = createFileRoute("/conditions/$slug")({
       };
     }
     const path = `/conditions/${params.slug}`;
+    const socialImage = conditionImages[loaderData.slug];
     return {
       meta: pageMeta({
         title: loaderData.metaTitle,
         description: loaderData.metaDescription,
         path,
+        image: socialImage,
+        imageAlt: conditionImageAlt[loaderData.slug] ?? conditionImageAltFallback(loaderData.title),
       }),
       links: canonical(path),
       scripts: [
