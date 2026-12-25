@@ -1993,7 +1993,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Learn six practical exercises for kamar dard, including starting positions, repetitions, correct technique and guidance on choosing movements that suit your symptoms.",
     quickAnswer:
-      "Kamar dard ki exercise: 6 movements with reps, including pelvic tilts (8–12), cat-cow (6–10), single knee-to-chest (3–5 per side), glute bridges (8–12), bird-dog (5–8 per side) and dead bug (5–8 per side). These are examples, not a fixed prescription. Start with one or two comfortable movements, then progress according to symptoms, function and next-day response. Stop and seek assessment if pain spreads further down the leg or new numbness or weakness develops.",
+      "Kamar dard ki exercise: 6 movements with reps, including pelvic tilts, cat-cow, single knee-to-chest, glute bridges, bird-dog and dead bug. Starting doses: pelvic tilts 8–12, cat-cow 6–10, single knee-to-chest 3–5 per side, bridges 8–12, bird-dog 5–8 per side and dead bug 5–8 per side. These are examples, not a fixed prescription. Start with one or two comfortable movements and progress according to symptoms and next-day response. Stop if leg pain spreads or new numbness or weakness develops.",
     date: "2026-05-02",
     updated: "2026-12-26",
     authorKey: "ZA",
