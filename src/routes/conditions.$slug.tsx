@@ -12,7 +12,11 @@ import {
 import { getCondition, type Condition } from "@/data/conditions";
 import { serviceMap } from "@/data/services";
 import { conditionImageGallery } from "@/data/conditionImageGallery";
-import { conditionImages, conditionImageAlt, conditionImageAltFallback } from "@/data/conditionImages";
+import {
+  conditionImages,
+  conditionImageAlt,
+  conditionImageAltFallback,
+} from "@/data/conditionImages";
 import { PageLayout } from "@/components/site/PageLayout";
 import { PageHero } from "@/components/site/PageHero";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
