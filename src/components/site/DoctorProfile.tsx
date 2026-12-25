@@ -333,6 +333,53 @@ export function DoctorProfile({ doc }: { doc: TeamMember }) {
         </section>
       )}
 
+      {!onlineOnly && doc.slug === "dr-zain-ul-abideen-pt-multan" && (
+        <section className="py-12 sm:py-16" aria-labelledby="zain-patient-education">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+            <Reveal anim="up">
+              <h2
+                id="zain-patient-education"
+                className="font-heading text-2xl font-extrabold text-foreground"
+              >
+                Patient education by Dr Zain Ul Abideen PT
+              </h2>
+              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+                Read the back-pain guides authored by Dr Zain, with clinical review identified
+                separately where applicable.
+              </p>
+              <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+                <li className="border-l-2 border-secondary bg-card p-5">
+                  <Link
+                    to="/blog/$slug"
+                    params={{ slug: "kamar-dard-kab-serious-hota-hai" }}
+                    className="font-semibold text-primary underline underline-offset-4"
+                  >
+                    Kamar Dard Symptoms: Wajah, Causes and Red Flags
+                  </Link>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    Understand common symptom patterns, urgent warning signs and when medical
+                    assessment is needed.
+                  </p>
+                </li>
+                <li className="border-l-2 border-secondary bg-card p-5">
+                  <Link
+                    to="/blog/$slug"
+                    params={{ slug: "best-exercises-for-lower-back-pain" }}
+                    className="font-semibold text-primary underline underline-offset-4"
+                  >
+                    Kamar Dard Ki 6 Exercises: Reps, Form and Safety
+                  </Link>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    Review six movements, starting repetitions, exercise selection and safe
+                    progression.
+                  </p>
+                </li>
+              </ul>
+            </Reveal>
+          </div>
+        </section>
+      )}
+
       {/* Treatment approach */}
       <section className="bg-surface py-14 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
