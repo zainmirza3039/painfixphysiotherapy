@@ -22,7 +22,7 @@ test("root metadata provides a complete branded social-image fallback", async ()
 
 test("shared page metadata always emits absolute, synchronized OG and X images", async () => {
   const seo = await read("src/lib/seo.ts");
-  assert.match(seo, /const DEFAULT_SOCIAL_IMAGE = `${SITE_URL}\/painfix-logo\.png`/);
+  assert.ok(seo.includes('const DEFAULT_SOCIAL_IMAGE = `${SITE_URL}/painfix-logo.png`'));
   assert.match(seo, /function absoluteSocialImageUrl\(image\?: string\): string/);
   for (const tag of [
     '"og:image"',
