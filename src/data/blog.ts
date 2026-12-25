@@ -3208,7 +3208,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Har kamar dard slipped disc nahi hota. Yeh English aur Roman Urdu guide symptoms ko samajhne, red flags pehchanne aur sahi next step choose karne mein madad karti hai.",
     quickAnswer:
-      "Common kamar dard symptoms include a local lower-back ache or stiffness, pain with bending or lifting, and sometimes buttock or leg pain. Tingling, numbness or weakness may indicate nerve involvement but cannot identify its cause by themselves. New bladder or bowel dysfunction, inability to pass urine with saddle-area numbness, or rapidly progressive leg weakness requires emergency assessment. Fever, significant trauma, cancer history or unexplained weight loss needs prompt medical review.",
+      "Kamar dard (low back pain) may feel like an ache or stiffness in the lower back, with pain during bending or lifting and sometimes buttock or leg pain. Tingling, numbness or weakness may indicate nerve involvement but cannot identify its cause by themselves. New bladder or bowel dysfunction, inability to pass urine with saddle-area numbness, or rapidly progressive leg weakness requires emergency assessment. Fever, significant trauma, cancer history or unexplained weight loss needs prompt medical review.",
     date: "2026-11-03",
     updated: "2026-12-26",
     authorKey: "ZA",
