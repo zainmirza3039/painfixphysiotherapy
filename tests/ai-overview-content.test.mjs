@@ -55,7 +55,10 @@ test("priority back-pain articles display relevant authoritative clinical source
   }
   assert.match(sourceMap, /nice\.org\.uk\/guidance\/ng59/);
   assert.match(sourceMap, /who\.int\/publications\/i\/item\/9789240081789/);
-  assert.match(sourceMap, /orthopt\.org\/content\/s\/interventions-for-the-management-of-acute-and-chronic-low-back-pain-revision-2021/);
+  assert.match(
+    sourceMap,
+    /orthopt\.org\/content\/s\/interventions-for-the-management-of-acute-and-chronic-low-back-pain-revision-2021/,
+  );
   assert.match(sourceMap, /nhs\.uk\/conditions\/sciatica/);
   assert.match(sourceMap, /nhs\.uk\/conditions\/slipped-disc/);
   assert.match(route, /Clinical evidence and further reading/);
