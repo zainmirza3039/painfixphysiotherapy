@@ -314,41 +314,102 @@ function BlogArticle() {
                   <table className="w-full min-w-[620px] border-collapse text-left text-sm">
                     <thead className="bg-muted/60 text-foreground">
                       <tr>
-                        <th scope="col" className="border border-border px-3 py-2.5 font-semibold">Exercise</th>
-                        <th scope="col" className="border border-border px-3 py-2.5 font-semibold">Starting dose</th>
-                        <th scope="col" className="border border-border px-3 py-2.5 font-semibold">Technique focus</th>
+                        <th
+                          scope="col"
+                          className="border border-border px-3 py-2.5 font-semibold"
+                        >
+                          Exercise
+                        </th>
+                        <th
+                          scope="col"
+                          className="border border-border px-3 py-2.5 font-semibold"
+                        >
+                          Starting dose
+                        </th>
+                        <th
+                          scope="col"
+                          className="border border-border px-3 py-2.5 font-semibold"
+                        >
+                          Technique focus
+                        </th>
                       </tr>
                     </thead>
                     <tbody className="text-muted-foreground">
                       <tr>
-                        <th scope="row" className="border border-border px-3 py-2.5 font-semibold text-foreground">Pelvic tilts</th>
+                        <th
+                          scope="row"
+                          className="border border-border px-3 py-2.5 font-semibold text-foreground"
+                        >
+                          Pelvic tilts
+                        </th>
                         <td className="border border-border px-3 py-2.5">8–12 repetitions</td>
-                        <td className="border border-border px-3 py-2.5">Gentle lumbar movement; avoid forceful flattening.</td>
+                        <td className="border border-border px-3 py-2.5">
+                          Gentle lumbar movement; avoid forceful flattening.
+                        </td>
                       </tr>
                       <tr>
-                        <th scope="row" className="border border-border px-3 py-2.5 font-semibold text-foreground">Cat-cow</th>
+                        <th
+                          scope="row"
+                          className="border border-border px-3 py-2.5 font-semibold text-foreground"
+                        >
+                          Cat-cow
+                        </th>
                         <td className="border border-border px-3 py-2.5">6–10 repetitions</td>
-                        <td className="border border-border px-3 py-2.5">Move slowly through a comfortable range.</td>
+                        <td className="border border-border px-3 py-2.5">
+                          Move slowly through a comfortable range.
+                        </td>
                       </tr>
                       <tr>
-                        <th scope="row" className="border border-border px-3 py-2.5 font-semibold text-foreground">Single knee-to-chest</th>
-                        <td className="border border-border px-3 py-2.5">3–5 per side; hold 5–10 seconds</td>
-                        <td className="border border-border px-3 py-2.5">Skip if back or leg symptoms increase.</td>
+                        <th
+                          scope="row"
+                          className="border border-border px-3 py-2.5 font-semibold text-foreground"
+                        >
+                          Single knee-to-chest
+                        </th>
+                        <td className="border border-border px-3 py-2.5">
+                          3–5 per side; hold 5–10 seconds
+                        </td>
+                        <td className="border border-border px-3 py-2.5">
+                          Skip if back or leg symptoms increase.
+                        </td>
                       </tr>
                       <tr>
-                        <th scope="row" className="border border-border px-3 py-2.5 font-semibold text-foreground">Glute bridge</th>
+                        <th
+                          scope="row"
+                          className="border border-border px-3 py-2.5 font-semibold text-foreground"
+                        >
+                          Glute bridge
+                        </th>
                         <td className="border border-border px-3 py-2.5">8–12 repetitions</td>
-                        <td className="border border-border px-3 py-2.5">Lift with hip extension; avoid lumbar over-arching.</td>
+                        <td className="border border-border px-3 py-2.5">
+                          Lift with hip extension; avoid lumbar over-arching.
+                        </td>
                       </tr>
                       <tr>
-                        <th scope="row" className="border border-border px-3 py-2.5 font-semibold text-foreground">Bird-dog</th>
-                        <td className="border border-border px-3 py-2.5">5–8 per side; hold 2–3 seconds</td>
-                        <td className="border border-border px-3 py-2.5">Keep pelvis level and trunk steady.</td>
+                        <th
+                          scope="row"
+                          className="border border-border px-3 py-2.5 font-semibold text-foreground"
+                        >
+                          Bird-dog
+                        </th>
+                        <td className="border border-border px-3 py-2.5">
+                          5–8 per side; hold 2–3 seconds
+                        </td>
+                        <td className="border border-border px-3 py-2.5">
+                          Keep pelvis level and trunk steady.
+                        </td>
                       </tr>
                       <tr>
-                        <th scope="row" className="border border-border px-3 py-2.5 font-semibold text-foreground">Dead bug</th>
+                        <th
+                          scope="row"
+                          className="border border-border px-3 py-2.5 font-semibold text-foreground"
+                        >
+                          Dead bug
+                        </th>
                         <td className="border border-border px-3 py-2.5">5–8 per side</td>
-                        <td className="border border-border px-3 py-2.5">Shorten the range if trunk or pelvic control is lost.</td>
+                        <td className="border border-border px-3 py-2.5">
+                          Shorten the range if trunk or pelvic control is lost.
+                        </td>
                       </tr>
                     </tbody>
                   </table>
@@ -368,15 +429,21 @@ function BlogArticle() {
                   A simple starting plan (example, not a prescription)
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  For uncomplicated back pain, when no warning signs are present and the movements
-                  are comfortable, choose one mobility exercise and one strengthening exercise
-                  from the guide. Start with one set at the listed repetitions rather than doing
-                  all six movements.
+                  For uncomplicated back pain, when no warning signs are present and the movements are
+                  comfortable, choose one mobility exercise and one strengthening exercise from the
+                  guide. Start with one set at the listed repetitions rather than doing all six
+                  movements.
                 </p>
                 <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
                   <li>Try a comfortable 5–10 minute walk if walking does not worsen symptoms.</li>
-                  <li>Use gentle mobility more often if helpful; begin strengthening on 2–3 non-consecutive days per week.</li>
-                  <li>Change only one dose variable at a time and review how you feel during the activity and the following day.</li>
+                  <li>
+                    Use gentle mobility more often if helpful; begin strengthening on
+                    2–3 non-consecutive days per week.
+                  </li>
+                  <li>
+                    Change only one dose variable at a time and review how you feel
+                    during the activity and the following day.
+                  </li>
                 </ul>
                 <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
                   Do not use this example if you have emergency warning signs, new or progressive
@@ -402,31 +469,89 @@ function BlogArticle() {
                   <table className="w-full min-w-[620px] border-collapse text-left text-sm">
                     <thead className="bg-muted/60 text-foreground">
                       <tr>
-                        <th scope="col" className="border border-border px-3 py-2.5 font-semibold">Pattern</th>
-                        <th scope="col" className="border border-border px-3 py-2.5 font-semibold">Possible description</th>
-                        <th scope="col" className="border border-border px-3 py-2.5 font-semibold">What it does not prove</th>
+                        <th
+                          scope="col"
+                          className="border border-border px-3 py-2.5 font-semibold"
+                        >
+                          Pattern
+                        </th>
+                        <th
+                          scope="col"
+                          className="border border-border px-3 py-2.5 font-semibold"
+                        >
+                          Possible description
+                        </th>
+                        <th
+                          scope="col"
+                          className="border border-border px-3 py-2.5 font-semibold"
+                        >
+                          What it does not prove
+                        </th>
                       </tr>
                     </thead>
                     <tbody className="text-muted-foreground">
                       <tr>
-                        <th scope="row" className="border border-border px-3 py-2.5 font-semibold text-foreground">Local low-back pain</th>
-                        <td className="border border-border px-3 py-2.5">Ache, stiffness or pain around the lower back, often affected by movement or loading.</td>
-                        <td className="border border-border px-3 py-2.5">It does not identify one specific muscle, joint or disc as the cause.</td>
+                        <th
+                          scope="row"
+                          className="border border-border px-3 py-2.5 font-semibold text-foreground"
+                        >
+                          Local low-back pain
+                        </th>
+                        <td className="border border-border px-3 py-2.5">
+                          Ache, stiffness or pain around the lower back, often affected by
+                          movement or loading.
+                        </td>
+                        <td className="border border-border px-3 py-2.5">
+                          It does not identify one specific muscle, joint or disc as the
+                          cause.
+                        </td>
                       </tr>
                       <tr>
-                        <th scope="row" className="border border-border px-3 py-2.5 font-semibold text-foreground">Referred buttock or leg pain</th>
-                        <td className="border border-border px-3 py-2.5">Pain may be felt in the buttock or thigh as well as the back.</td>
-                        <td className="border border-border px-3 py-2.5">Pain location alone does not confirm nerve-root compression or sciatica.</td>
+                        <th
+                          scope="row"
+                          className="border border-border px-3 py-2.5 font-semibold text-foreground"
+                        >
+                          Referred buttock or leg pain
+                        </th>
+                        <td className="border border-border px-3 py-2.5">
+                          Pain may be felt in the buttock or thigh as well as the back.
+                        </td>
+                        <td className="border border-border px-3 py-2.5">
+                          Pain location alone does not confirm nerve-root compression or
+                          sciatica.
+                        </td>
                       </tr>
                       <tr>
-                        <th scope="row" className="border border-border px-3 py-2.5 font-semibold text-foreground">Possible nerve-related symptoms</th>
-                        <td className="border border-border px-3 py-2.5">Pain travelling down the leg, tingling, numbness or weakness may need neurological assessment.</td>
-                        <td className="border border-border px-3 py-2.5">A symptom list alone cannot confirm the exact nerve level or structural cause.</td>
+                        <th
+                          scope="row"
+                          className="border border-border px-3 py-2.5 font-semibold text-foreground"
+                        >
+                          Possible nerve-related symptoms
+                        </th>
+                        <td className="border border-border px-3 py-2.5">
+                          Pain travelling down the leg, tingling, numbness or weakness may
+                          need neurological assessment.
+                        </td>
+                        <td className="border border-border px-3 py-2.5">
+                          A symptom list alone cannot confirm the exact nerve level or
+                          structural cause.
+                        </td>
                       </tr>
                       <tr>
-                        <th scope="row" className="border border-border px-3 py-2.5 font-semibold text-foreground">Emergency warning signs</th>
-                        <td className="border border-border px-3 py-2.5">New bladder or bowel dysfunction, inability to pass urine, saddle-area numbness or rapidly progressive weakness.</td>
-                        <td className="border border-border px-3 py-2.5">Do not self-triage these symptoms online; seek emergency medical assessment.</td>
+                        <th
+                          scope="row"
+                          className="border border-border px-3 py-2.5 font-semibold text-foreground"
+                        >
+                          Emergency warning signs
+                        </th>
+                        <td className="border border-border px-3 py-2.5">
+                          New bladder or bowel dysfunction, inability to pass urine,
+                          saddle-area numbness or rapidly progressive weakness.
+                        </td>
+                        <td className="border border-border px-3 py-2.5">
+                          Do not self-triage these symptoms online; seek emergency medical
+                          assessment.
+                        </td>
                       </tr>
                     </tbody>
                   </table>
@@ -453,30 +578,89 @@ function BlogArticle() {
                   <table className="w-full min-w-[700px] border-collapse text-left text-sm">
                     <thead className="bg-muted/60 text-foreground">
                       <tr>
-                        <th scope="col" className="border border-border px-3 py-2.5 font-semibold">Term</th>
-                        <th scope="col" className="border border-border px-3 py-2.5 font-semibold">What it describes</th>
-                        <th scope="col" className="border border-border px-3 py-2.5 font-semibold">Common pattern</th>
-                        <th scope="col" className="border border-border px-3 py-2.5 font-semibold">Important limitation</th>
+                        <th
+                          scope="col"
+                          className="border border-border px-3 py-2.5 font-semibold"
+                        >
+                          Term
+                        </th>
+                        <th
+                          scope="col"
+                          className="border border-border px-3 py-2.5 font-semibold"
+                        >
+                          What it describes
+                        </th>
+                        <th
+                          scope="col"
+                          className="border border-border px-3 py-2.5 font-semibold"
+                        >
+                          Common pattern
+                        </th>
+                        <th
+                          scope="col"
+                          className="border border-border px-3 py-2.5 font-semibold"
+                        >
+                          Important limitation
+                        </th>
                       </tr>
                     </thead>
                     <tbody className="text-muted-foreground">
                       <tr>
-                        <th scope="row" className="border border-border px-3 py-2.5 font-semibold text-foreground">Low back pain (kamar dard)</th>
-                        <td className="border border-border px-3 py-2.5">A symptom of pain around the lumbar region.</td>
-                        <td className="border border-border px-3 py-2.5">May stay in the lower back or be felt in the buttock or thigh.</td>
-                        <td className="border border-border px-3 py-2.5">It does not name one specific tissue or diagnosis.</td>
+                        <th
+                          scope="row"
+                          className="border border-border px-3 py-2.5 font-semibold text-foreground"
+                        >
+                          Low back pain (kamar dard)
+                        </th>
+                        <td className="border border-border px-3 py-2.5">
+                          A symptom of pain around the lumbar region.
+                        </td>
+                        <td className="border border-border px-3 py-2.5">
+                          May stay in the lower back or be felt in the buttock or thigh.
+                        </td>
+                        <td className="border border-border px-3 py-2.5">
+                          It does not name one specific tissue or diagnosis.
+                        </td>
                       </tr>
                       <tr>
-                        <th scope="row" className="border border-border px-3 py-2.5 font-semibold text-foreground">Sciatica</th>
-                        <td className="border border-border px-3 py-2.5">A nerve-related pain pattern involving the sciatic nerve or related nerve roots.</td>
-                        <td className="border border-border px-3 py-2.5">Pain commonly travels from the buttock down one leg; tingling, numbness or weakness may occur.</td>
-                        <td className="border border-border px-3 py-2.5">Not every leg pain is sciatica, and sciatica does not always mean a slipped disc.</td>
+                        <th
+                          scope="row"
+                          className="border border-border px-3 py-2.5 font-semibold text-foreground"
+                        >
+                          Sciatica
+                        </th>
+                        <td className="border border-border px-3 py-2.5">
+                          A nerve-related pain pattern involving the sciatic nerve or
+                          related nerve roots.
+                        </td>
+                        <td className="border border-border px-3 py-2.5">
+                          Pain commonly travels from the buttock down one leg; tingling,
+                          numbness or weakness may occur.
+                        </td>
+                        <td className="border border-border px-3 py-2.5">
+                          Not every leg pain is sciatica, and sciatica does not always
+                          mean a slipped disc.
+                        </td>
                       </tr>
                       <tr>
-                        <th scope="row" className="border border-border px-3 py-2.5 font-semibold text-foreground">Slipped disc (disc herniation)</th>
-                        <td className="border border-border px-3 py-2.5">A structural change in a spinal disc, sometimes called a bulge or herniation.</td>
-                        <td className="border border-border px-3 py-2.5">May cause no symptoms; when clinically relevant it can contribute to back or nerve-related leg symptoms.</td>
-                        <td className="border border-border px-3 py-2.5">An MRI phrase alone does not prove the disc change is causing the person's symptoms.</td>
+                        <th
+                          scope="row"
+                          className="border border-border px-3 py-2.5 font-semibold text-foreground"
+                        >
+                          Slipped disc (disc herniation)
+                        </th>
+                        <td className="border border-border px-3 py-2.5">
+                          A structural change in a spinal disc, sometimes called a bulge
+                          or herniation.
+                        </td>
+                        <td className="border border-border px-3 py-2.5">
+                          May cause no symptoms; when clinically relevant it can
+                          contribute to back or nerve-related leg symptoms.
+                        </td>
+                        <td className="border border-border px-3 py-2.5">
+                          An MRI phrase alone does not prove the disc change is causing
+                          the person's symptoms.
+                        </td>
                       </tr>
                     </tbody>
                   </table>
