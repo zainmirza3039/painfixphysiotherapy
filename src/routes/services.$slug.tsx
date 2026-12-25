@@ -44,7 +44,13 @@ export const Route = createFileRoute("/services/$slug")({
     }
     const path = `/services/${params.slug}`;
     return {
-      meta: pageMeta({ title: service.metaTitle, description: service.metaDescription, path }),
+      meta: pageMeta({
+        title: service.metaTitle,
+        description: service.metaDescription,
+        path,
+        image: serviceImages[service.slug],
+        imageAlt: serviceImageAlt[service.slug] ?? serviceImageAltFallback(service.title),
+      }),
       links: canonical(path),
       scripts: [
         breadcrumbLd([

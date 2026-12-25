@@ -67,12 +67,15 @@ export const Route = createFileRoute("/blog/$slug")({
     const reviewerKey = post.medicalReviewerKey;
     const reviewer =
       reviewerKey && reviewerKey !== post.authorKey ? getTeamMember(reviewerKey) : undefined;
+    const socialVisual = getBlogVisual(post.category, post.heroImage, post.slug);
     return {
       meta: pageMeta({
         title: post.seoTitle,
         description: post.metaDescription,
         path,
         type: "article",
+        image: socialVisual.src,
+        imageAlt: socialVisual.alt,
       }),
       links: canonical(path),
       scripts: [
