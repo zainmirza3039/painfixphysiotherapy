@@ -88,6 +88,26 @@ export function doctorProfileHead(doc: TeamMember) {
               : {}),
             description: metaDescription,
             knowsAbout: doc.profile.expertise,
+            ...(isZainProfile
+              ? {
+                  subjectOf: [
+                    {
+                      "@type": "BlogPosting",
+                      "@id": `${SITE_URL}/blog/kamar-dard-kab-serious-hota-hai#article`,
+                      headline: "Kamar Dard Symptoms: Kab Serious Hota Hai?",
+                      url: `${SITE_URL}/blog/kamar-dard-kab-serious-hota-hai`,
+                      author: { "@id": `${url}#person` },
+                    },
+                    {
+                      "@type": "BlogPosting",
+                      "@id": `${SITE_URL}/blog/best-exercises-for-lower-back-pain#article`,
+                      headline: "Kamar Dard Ki 6 Exercises: Reps, Form & Safety",
+                      url: `${SITE_URL}/blog/best-exercises-for-lower-back-pain`,
+                      author: { "@id": `${url}#person` },
+                    },
+                  ],
+                }
+              : {}),
             ...(onlineOnly
               ? {
                   makesOffer: {
