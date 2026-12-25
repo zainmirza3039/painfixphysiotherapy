@@ -6,26 +6,48 @@ export interface MetaInput {
   path: string;
   type?: "website" | "article";
   image?: string;
+  imageAlt?: string;
 }
 
-/** Build a consistent meta array for a route head(). */
-export function pageMeta({ title, description, path, type = "website", image }: MetaInput) {
+const DEFAULT_SOCIAL_IMAGE = `${SITE_URL}/painfix-logo.png`;
+const DEFAULT_SOCIAL_IMAGE_ALT = "PainFix Physiotherapy Clinic in Multan";
+
+/** Resolve imported asset paths and CMS image URLs to absolute social-card URLs. */
+function absoluteSocialImageUrl(image?: string): string {
+  if (!image) return DEFAULT_SOCIAL_IMAGE;
+  if (/^https?:\/\//i.test(image)) return image;
+  return `${SITE_URL}${image.startsWith("/") ? "" : "/"}${image}`;
+}
+
+/** Build a consistent, complete social metadata array for a route head(). */
+export function pageMeta({
+  title,
+  description,
+  path,
+  type = "website",
+  image,
+  imageAlt,
+}: MetaInput) {
   const url = `${SITE_URL}${path}`;
-  const meta = [
+  const socialImage = absoluteSocialImageUrl(image);
+  const socialImageAlt = imageAlt || DEFAULT_SOCIAL_IMAGE_ALT;
+  return [
     { title },
     { name: "description", content: description },
     { property: "og:title", content: title },
     { property: "og:description", content: description },
     { property: "og:type", content: type },
     { property: "og:url", content: url },
+    { property: "og:image", content: socialImage },
+    { property: "og:image:secure_url", content: socialImage },
+    { property: "og:image:alt", content: socialImageAlt },
+    { property: "og:site_name", content: "PainFix Physiotherapy Clinic" },
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
+    { name: "twitter:image", content: socialImage },
+    { name: "twitter:image:alt", content: socialImageAlt },
   ];
-  if (image) {
-    meta.push({ property: "og:image", content: image }, { name: "twitter:image", content: image });
-  }
-  return meta;
 }
 
 /** Canonical link for a leaf route. */
