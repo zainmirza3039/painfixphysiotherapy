@@ -102,3 +102,36 @@ test("the four priority pages expose a deliberate review date in their source re
     assert.match(record, /updated: "2026-12-26"/, `Stale review date for ${slug}`);
   }
 });
+
+
+test("exercise guide exposes all six movements and their starting doses in one accessible summary", async () => {
+  const route = await read("src/routes/blog.$slug.tsx");
+  const data = await read("src/data/blog.ts");
+
+  assert.match(route, /Kamar dard ki 6 exercises: starting repetitions/);
+  for (const phrase of [
+    "Pelvic tilts",
+    "Cat-cow",
+    "Single knee-to-chest",
+    "Glute bridge",
+    "Bird-dog",
+    "Dead bug",
+    "8–12 repetitions",
+    "6–10 repetitions",
+    "5–8 per side",
+  ]) {
+    assert.ok(route.includes(phrase), "Missing exercise summary detail: " + phrase);
+  }
+  assert.match(data, /These are examples, not a fixed prescription/);
+});
+
+test("Dr Zain profile and authored articles share stable Person and BlogPosting entity identifiers", async () => {
+  const profileSchema = await read("src/lib/doctor-seo.ts");
+  const articleSchema = await read("src/routes/blog.$slug.tsx");
+
+  assert.match(profileSchema, /subjectOf: \[/);
+  assert.ok(profileSchema.includes("kamar-dard-kab-serious-hota-hai#article"));
+  assert.ok(profileSchema.includes("best-exercises-for-lower-back-pain#article"));
+  assert.ok(profileSchema.includes("author: { \"@id\": `\\${url}#person` }"));
+  assert.ok(articleSchema.includes("\"@id\": `\\${SITE_URL}\\${path}#article`"));
+});
