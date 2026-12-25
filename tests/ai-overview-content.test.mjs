@@ -24,7 +24,7 @@ test("lower-back exercise guide gives a safe example start and progression rules
   assert.match(route, /A simple starting plan \(example, not a prescription\)/);
   assert.match(route, /one mobility exercise and one strengthening exercise/);
   assert.match(route, /5–10 minute walk/);
-  assert.match(route, /2–3 non-consecutive days per week/);
+  assert.match(route, /2–3\s+non-consecutive days per week/);
   assert.match(route, /following day/);
   assert.match(data, /Start with one or two comfortable movements/);
 });
