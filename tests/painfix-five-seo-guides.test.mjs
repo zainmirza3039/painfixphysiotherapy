@@ -21,7 +21,10 @@ test("five PainFix Multan guides are present with complete SEO metadata", () => 
     assert.ok(post.sections.length >= 6);
     assert.ok(post.faqs.length >= 3);
     assert.equal(post.date, "2026-11-28");
-    assert.equal(post.updated, "2026-11-28");
+    assert.equal(
+      post.updated,
+      slug === "physiotherapy-services-explained-multan" ? "2026-12-26" : "2026-11-28",
+    );
     assert.equal(post.authorKey, "ZA");
   }
 });
