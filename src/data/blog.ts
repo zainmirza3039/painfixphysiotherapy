@@ -1995,7 +1995,7 @@ export const blogPosts: BlogPost[] = [
     quickAnswer:
       "Kamar dard ki exercise: 6 movements with reps, including pelvic tilts, cat-cow, single knee-to-chest, glute bridges, bird-dog and dead bug. Start with one or two comfortable movements rather than attempting all six at once. Choose exercises according to your symptoms, movement tolerance and functional needs. Gradually increase repetitions when symptoms remain settled. Stop and seek clinical advice if pain spreads further down the leg or new numbness or weakness develops.",
     date: "2026-05-02",
-    updated: "2026-12-07",
+    updated: "2026-12-26",
     authorKey: "ZA",
     sections: [
       {
@@ -3208,9 +3208,9 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Har kamar dard slipped disc nahi hota. Yeh English aur Roman Urdu guide symptoms ko samajhne, red flags pehchanne aur sahi next step choose karne mein madad karti hai.",
     quickAnswer:
-      "Most back pain is not a medical emergency, but certain symptoms change the next step. New bladder or bowel dysfunction, inability to pass urine with saddle-area numbness, or rapidly progressive leg weakness requires emergency assessment. Significant trauma, fever or systemic illness, a history of cancer, unexplained weight loss or severe persistent night pain needs prompt medical review. Symptoms alone cannot confirm a diagnosis.",
+      "Kamar dard (low back pain) may feel like an ache or stiffness in the lower back and can sometimes refer into the buttock or leg. Most back pain is not an emergency, but new bladder or bowel dysfunction, inability to pass urine, saddle-area numbness or rapidly progressive leg weakness needs emergency assessment. Significant trauma, fever or systemic illness, a history of cancer, unexplained weight loss or severe persistent night pain needs prompt medical review. Symptoms alone cannot confirm a diagnosis.",
     date: "2026-11-03",
-    updated: "2026-12-21",
+    updated: "2026-12-26",
     authorKey: "ZA",
     medicalReviewerKey: "JD",
     sections: [
@@ -3382,15 +3382,15 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Kamar dard, sciatica aur slipped disc ek hi cheez nahi. Location, leg symptoms, numbness aur weakness ko samajhne ke liye yeh simple comparison guide parhein.",
     quickAnswer:
-      "Low back pain may stay around the lower back, while sciatica describes nerve-related pain that travels from the back or buttock into the leg. A slipped disc is a possible structural cause, not a symptom label, and may cause no symptoms. A clinical assessment is needed to interpret the pattern safely.",
+      "Kamar dard is commonly called low back pain in English. Low back pain describes pain around the lower back; sciatica describes nerve-related pain that travels from the back or buttock into the leg. A slipped disc, also called disc herniation, is a structural finding that may or may not cause symptoms. These terms are related but are not interchangeable, and a clinical assessment is needed to interpret the pattern.",
     date: "2026-11-03",
-    updated: "2026-11-03",
+    updated: "2026-12-26",
     authorKey: "JD",
     medicalReviewerKey: "JD",
     sections: [
       {
         paragraphs: [
-          "Kamar dard, sciatica aur slipped disc ko log aksar interchangeably use karte hain, lekin in terms ka matlab different hai. Low back pain ek symptom/experience hai. Sciatica nerve-related leg pain ka pattern hai. Slipped disc ek possible spinal finding ya cause ho sakta hai, lekin har disc change pain nahi deta.",
+          "Kamar dard ko English mein aam tor par low back pain kehte hain. Kamar dard, sciatica aur slipped disc ko log aksar interchangeably use karte hain, lekin in terms ka matlab different hai. Low back pain ek symptom/experience hai. Sciatica nerve-related leg pain ka pattern hai. Slipped disc ek possible spinal finding ya cause ho sakta hai, lekin har disc change pain nahi deta.",
           "Is comparison ko diagnosis tool na banayein. Symptoms overlap kar sakti hain, aur examination ke baghair exact cause confirm nahi hota. Is guide ka purpose yeh samajhna hai ke kab routine assessment aur kab urgent medical help zaroori hai.",
         ],
       },
@@ -3424,6 +3424,10 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     faqs: [
+      {
+        q: "Kamar dard ko English mein kya kehte hain?",
+        a: "Kamar dard ko aam tor par low back pain kehte hain. Sciatica alag term hai: yeh nerve-related pain ka pattern describe karti hai jo lower back ya buttock se tang ki taraf travel kar sakta hai.",
+      },
       {
         q: "Kya har kamar se tang mein jane wala dard sciatica hota hai?",
         a: "Nahi. Leg pain ki different causes ho sakti hain. Nerve-related pattern possible hai, lekin symptoms aur examination ko mila kar interpretation hoti hai.",
