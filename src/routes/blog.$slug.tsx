@@ -92,6 +92,7 @@ export const Route = createFileRoute("/blog/$slug")({
           children: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "BlogPosting",
+            "@id": `${SITE_URL}${path}#article`,
             headline: post.title,
             description: post.metaDescription,
             datePublished: post.date,
