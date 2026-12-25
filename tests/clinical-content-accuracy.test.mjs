@@ -137,7 +137,7 @@ test("Cervical radiculopathy guidance avoids universal traction and recovery pro
 
 test("Back-pain symptoms article surfaces the causes query without changing its intent", () => {
   const item = post("kamar-dard-kab-serious-hota-hai");
-  assert.equal(item.updated, "2026-12-21");
+  assert.equal(item.updated, "2026-12-26");
   assert.equal(item.sections[0].heading, "Kamar dard ki common wajah kya ho sakti hain?");
   assert.match(
     item.sections[0].paragraphs.join(" ").toLowerCase(),

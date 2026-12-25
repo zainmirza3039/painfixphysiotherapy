@@ -8,9 +8,10 @@ test("Dr Zain profile metadata uses the requested PT public name while retaining
   const source = await readFile(new URL("src/lib/doctor-seo.ts", repo), "utf8");
   assert.match(source, /isZainProfile = doc\.slug === "dr-zain-ul-abideen-pt-multan"/);
   assert.match(source, /Dr Zain Ul Abideen PT, Physiotherapist in Multan \| PainFix/);
-  assert.match(
-    source,
-    /Meet Dr Zain Ul Abideen PT, physiotherapist in Multan and Founder of PainFix Physiotherapy Clinic\. Explore his clinical expertise and book a visit\./,
+  assert.ok(
+    source.includes(
+      "Dr Zain Ul Abideen PT is Founder & Head Physiotherapist at PainFix in Multan. View his DPT profile, clinical focus, rehabilitation approach and patient education guides.",
+    ),
   );
   assert.doesNotMatch(source, /Dr\. Zain Ul Abideen, DPT \| PainFix Multan/);
   assert.doesNotMatch(source, /trusted physiotherapist|leading physiotherapist/);
@@ -31,6 +32,8 @@ test("public physiotherapist structured data uses Person rather than Physician",
   assert.match(source, /"@type": "Person"/);
   assert.doesNotMatch(source, /"@type": onlineOnly \? "Person" : "Physician"/);
   assert.doesNotMatch(source, /medicalSpecialty: "Physiotherapy"/);
+  assert.match(source, /makesOffer/);
+  assert.match(source, /Online video physiotherapy consultation/);
 });
 
 test("clinician Person schema includes the same description used in page metadata", async () => {
