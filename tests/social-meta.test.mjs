@@ -46,10 +46,9 @@ test("blog articles use their category or uploaded featured image for social car
 
 test("condition pages use condition-specific social images", async () => {
   const conditions = await read("src/routes/conditions.$slug.tsx");
-  assert.ok(
-    conditions.includes(
-      'import { conditionImages, conditionImageAlt, conditionImageAltFallback } from "@/data/conditionImages"',
-    ),
+  assert.match(
+    conditions,
+    /import\s*{\s*conditionImages,\s*conditionImageAlt,\s*conditionImageAltFallback,?\s*}\s*from\s*["']@\/data\/conditionImages["']/,
   );
   assert.match(conditions, /image: socialImage/);
   assert.match(conditions, /imageAlt: conditionImageAlt\[loaderData\.slug\]/);
