@@ -201,6 +201,7 @@ function BlogArticle() {
   const conditions = post.relatedConditions.map((c) => conditionMap[c]).filter(Boolean);
   const shareUrl = `${SITE_URL}/blog/${post.slug}`;
   const visual = getBlogVisual(post.category, post.heroImage, post.slug);
+  const clinicalSources = getClinicalSourcesForArticle(post.slug);
   const searchIntentLinks = (() => {
     switch (post.slug) {
       case "kamar-dard-kab-serious-hota-hai":
