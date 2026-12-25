@@ -1993,7 +1993,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Learn six practical exercises for kamar dard, including starting positions, repetitions, correct technique and guidance on choosing movements that suit your symptoms.",
     quickAnswer:
-      "Kamar dard ki exercise: 6 movements with reps, including pelvic tilts, cat-cow, single knee-to-chest, glute bridges, bird-dog and dead bug. Start with one or two comfortable movements rather than attempting all six at once. Choose exercises according to your symptoms, movement tolerance and functional needs. Gradually increase repetitions when symptoms remain settled. Stop and seek clinical advice if pain spreads further down the leg or new numbness or weakness develops.",
+      "Kamar dard ki exercise can include pelvic tilts (8–12 reps), cat-cow (6–10), single knee-to-chest (3–5 per side), glute bridges (8–12), bird-dog (5–8 per side) and dead bug (5–8 per side). These are examples, not a fixed prescription. Start with one or two comfortable movements, then progress according to symptoms, function and next-day response. Stop and seek assessment if pain spreads further down the leg or new numbness or weakness develops.",
     date: "2026-05-02",
     updated: "2026-12-26",
     authorKey: "ZA",
@@ -3208,7 +3208,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Har kamar dard slipped disc nahi hota. Yeh English aur Roman Urdu guide symptoms ko samajhne, red flags pehchanne aur sahi next step choose karne mein madad karti hai.",
     quickAnswer:
-      "Kamar dard (low back pain) may feel like an ache or stiffness in the lower back and can sometimes refer into the buttock or leg. Most back pain is not an emergency, but new bladder or bowel dysfunction, inability to pass urine, saddle-area numbness or rapidly progressive leg weakness needs emergency assessment. Significant trauma, fever or systemic illness, a history of cancer, unexplained weight loss or severe persistent night pain needs prompt medical review. Symptoms alone cannot confirm a diagnosis.",
+      "Common kamar dard symptoms include a local lower-back ache or stiffness, pain with bending or lifting, and sometimes buttock or leg pain. Tingling, numbness or weakness may indicate nerve involvement but cannot identify its cause by themselves. New bladder or bowel dysfunction, inability to pass urine with saddle-area numbness, or rapidly progressive leg weakness requires emergency assessment. Fever, significant trauma, cancer history or unexplained weight loss needs prompt medical review.",
     date: "2026-11-03",
     updated: "2026-12-26",
     authorKey: "ZA",
@@ -3424,6 +3424,10 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     faqs: [
+      {
+        q: "Kamar dard, sciatica aur slipped disc mein basic farq kya hai?",
+        a: "Kamar dard lower-back pain ka symptom hai; sciatica buttock se tang tak jane wala nerve-related pain pattern hai; slipped disc disc ki structural finding hai jo kabhi symptoms ke baghair bhi ho sakti hai. Yeh terms ek doosre ka substitute nahi hain.",
+      },
       {
         q: "Kamar dard ko English mein kya kehte hain?",
         a: "Kamar dard ko aam tor par low back pain kehte hain. Sciatica alag term hai: yeh nerve-related pain ka pattern describe karti hai jo lower back ya buttock se tang ki taraf travel kar sakta hai.",
