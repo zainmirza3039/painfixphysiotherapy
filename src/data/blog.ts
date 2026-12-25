@@ -3845,30 +3845,69 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "physiotherapy-services-explained-multan",
-    title: "PainFix Physiotherapy Services Explained: Which Treatment May Be Right for You?",
-    seoTitle: "Physiotherapy Services in Multan | PainFix Clinic",
+    title: "What Is Physiotherapy? Types, Benefits & Safety | PainFix",
+    seoTitle: "What Is Physiotherapy? Types, Benefits & Safety | PainFix",
     metaDescription:
-      "Explore PainFix physiotherapy services in Multan, including manual therapy, exercise rehabilitation, pain management, sports and home physiotherapy.",
+      "Learn what physiotherapy does, its main branches, treatment methods, possible side effects and how to choose qualified physiotherapy care in Multan.",
     category: "patient-education",
     tags: [
-      "physiotherapy services",
+      "physiotherapy",
+      "what does physiotherapy do",
+      "physiotherapy treatment",
+      "types of physiotherapy",
+      "physiotherapy side effects",
+      "physical therapy",
       "manual therapy",
       "exercise therapy",
       "home physiotherapy",
       "Multan clinic",
     ],
     excerpt:
-      "A practical overview of common physiotherapy services and how a clinical assessment helps decide which options fit your condition and goals.",
+      "Understand what physiotherapy does, how physical therapy compares, the three broad clinical branches, possible side effects and the services available at PainFix in Multan.",
     quickAnswer:
-      "The right physiotherapy service depends on the diagnosis, symptoms, examination findings and functional goals. PainFix offers assessment-led care that may involve manual therapy, exercise therapy, pain management, sports rehabilitation, post-surgical rehabilitation, stroke rehabilitation and home physiotherapy. These are not interchangeable packages: a physiotherapist selects and combines appropriate interventions after assessing the individual.",
+      "Physiotherapy is a healthcare profession that assesses and treats movement, pain and functional limitations. It can help people improve mobility, strength, balance, endurance and performance after injury, illness, surgery or neurological conditions. Treatment is individualised and may include education, exercise, functional practice and selected hands-on techniques. Physiotherapy and physical therapy generally refer to the same profession; the terminology varies by country.",
     date: "2026-11-28",
-    updated: "2026-11-28",
+    updated: "2026-12-26",
     authorKey: "ZA",
     sections: [
       {
         paragraphs: [
           "Physiotherapy includes more than one technique or machine. A patient with a stiff shoulder, a runner with an ankle injury and an older adult recovering after a stroke have different needs. The first step is to understand the condition and the person's goals; the service label alone does not determine the treatment.",
           "This guide explains the main service areas available through PainFix Physiotherapy Clinic in Multan and what each may involve. The actual plan is individualised and may combine more than one approach.",
+        ],
+      },
+      {
+        heading: "What exactly does physiotherapy do?",
+        paragraphs: [
+          "Physiotherapy is a healthcare profession focused on human movement and function. A physiotherapist assesses how pain, injury, illness, surgery or a neurological condition affects movement and everyday activities, then develops a plan to improve the abilities that matter to the person. Depending on the assessment, goals may include reducing pain, restoring joint movement, rebuilding strength and endurance, improving balance and coordination, increasing walking capacity, or returning to work and sport.",
+          "Physiotherapy is not simply massage, heat, electrical machines or a set of exercises. Care may combine explanation and self-management advice, progressive exercise, task-specific practice, selected manual therapy and other interventions when clinically appropriate. The plan should be linked to measurable functional goals and reviewed as the person responds.",
+        ],
+      },
+      {
+        heading: "Is physiotherapy the same as physical therapy?",
+        paragraphs: [
+          "In most countries, physiotherapy and physical therapy describe the same healthcare profession and broadly similar scope of practice. 'Physiotherapy' is more commonly used in countries such as the United Kingdom, Australia and Pakistan, while 'physical therapy' is commonly used in the United States. Exact professional titles, education pathways and regulatory requirements vary by country, so local rules matter when checking a clinician's credentials.",
+        ],
+      },
+      {
+        heading: "What are the three main types of physiotherapy?",
+        paragraphs: [
+          "There is no single worldwide rule that physiotherapy has exactly three types. A useful broad clinical grouping is musculoskeletal, neurological and cardiorespiratory physiotherapy. These are major practice areas, not an exhaustive list; paediatric, women's health, sports, geriatric and other specialist services also exist and may overlap.",
+          "Musculoskeletal physiotherapy addresses problems involving muscles, joints, tendons, ligaments and the spine, such as back pain, neck pain, arthritis and sports injuries. Neurological physiotherapy supports movement and function affected by conditions such as stroke, Parkinson's disease, multiple sclerosis and brain or spinal cord injury. Cardiorespiratory physiotherapy supports breathing, airway clearance, exercise tolerance and recovery in selected respiratory and cardiovascular conditions.",
+        ],
+      },
+      {
+        heading: "Does physiotherapy have side effects?",
+        paragraphs: [
+          "Physiotherapy is generally low risk when it is based on an appropriate assessment and adapted to the person's health and capacity, but no treatment is completely risk-free. Temporary muscle soreness, fatigue or a short-lived increase in familiar symptoms can occur after exercise or hands-on treatment, particularly when activity is new or the dose is progressed. Some modalities can cause skin irritation or discomfort, and their risks depend on the technique, equipment and the person's medical history.",
+          "Tell the physiotherapist about new symptoms, pregnancy, recent surgery, implanted electronic devices, altered sensation, skin problems, bleeding risk and relevant medical conditions before treatment. Stop and seek prompt clinical advice if treatment causes severe or unexpected pain, new or worsening weakness or numbness, fainting, a burn or a significant skin reaction. Chest pain, severe breathlessness, collapse, or rapidly progressing neurological symptoms need urgent medical assessment rather than another routine physiotherapy session.",
+          "A clinician should explain the purpose of each intervention, expected responses, material risks and alternatives. A treatment should be modified or stopped when the response is not acceptable or when new findings suggest that medical review is needed.",
+        ],
+      },
+      {
+        heading: "Are physiotherapists called doctors?",
+        paragraphs: [
+          "Not every physiotherapist is a medical doctor, and the title depends on the person's actual qualification and the rules that apply in their country. A Doctor of Physical Therapy (DPT) is a professional physiotherapy qualification; it does not mean the holder is an MBBS physician or a specialist medical doctor. Patients should check the clinician's exact degree, professional registration where required, scope of practice and relevant experience rather than relying on the word 'Dr' alone.",
         ],
       },
       {
@@ -3924,6 +3963,26 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     faqs: [
+      {
+        q: "What exactly does physiotherapy do?",
+        a: "Physiotherapy assesses and treats movement, pain and functional limitations. Depending on the person's needs, it may use education, exercise, functional training and selected hands-on techniques to improve mobility, strength, balance, endurance and everyday activity.",
+      },
+      {
+        q: "Is physiotherapy the same as physical therapy?",
+        a: "Generally, yes. The terms usually describe the same healthcare profession; 'physiotherapy' is more common in some countries and 'physical therapy' in others. Local education and registration rules can differ.",
+      },
+      {
+        q: "What are the three types of physiotherapy?",
+        a: "Three broad clinical branches are musculoskeletal, neurological and cardiorespiratory physiotherapy. This is a useful grouping, not a complete list; paediatric, sports, women's health and geriatric physiotherapy are also recognised practice areas.",
+      },
+      {
+        q: "Does physiotherapy have side effects?",
+        a: "Temporary soreness, fatigue or a short-lived increase in familiar symptoms can occur after exercise or manual therapy. Other risks depend on the technique and the person's health. Severe unexpected pain, new weakness or numbness, fainting or a significant skin reaction should prompt the clinician to stop and reassess; emergency symptoms need urgent medical care.",
+      },
+      {
+        q: "Are physiotherapists called doctors?",
+        a: "Not automatically. A physiotherapist's title depends on their qualification and local professional rules. A DPT is a Doctor of Physical Therapy qualification, but it is not an MBBS medical degree. Check the clinician's exact qualification and registration where applicable.",
+      },
       {
         q: "Which physiotherapy treatment is best for back pain?",
         a: "There is no single best treatment for everyone. Assessment may lead to education, graded exercise, functional training and selected manual therapy according to symptoms and examination findings.",
