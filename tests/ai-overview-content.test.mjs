@@ -103,7 +103,6 @@ test("the four priority pages expose a deliberate review date in their source re
   }
 });
 
-
 test("exercise guide exposes all six movements and their starting doses in one accessible summary", async () => {
   const route = await read("src/routes/blog.$slug.tsx");
   const data = await read("src/data/blog.ts");
