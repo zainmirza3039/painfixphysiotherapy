@@ -80,7 +80,7 @@ test("physiotherapy services guide answers core definition, terminology, types, 
   assert.match(record, /Does physiotherapy have side effects\?/);
   assert.match(record, /Are physiotherapists called doctors\?/);
   assert.match(record, /musculoskeletal, neurological and cardiorespiratory physiotherapy/);
-  assert.match(record, /not an MBBS physician/);
+  assert.match(record, /does not mean the holder is an MBBS physician/);
   assert.match(record, /temporary muscle soreness, fatigue/);
   assert.match(record, /updated: "2026-12-26"/);
   assert.match(record, /Which physiotherapy treatment is best for back pain\?/);
