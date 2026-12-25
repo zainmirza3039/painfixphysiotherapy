@@ -24,6 +24,7 @@ import { conditionMap } from "@/data/conditions";
 import { getPublishedBlogPostBySlug } from "@/lib/blog.functions";
 import { dbPostToBlogPost } from "@/lib/dbBlog";
 import { getBlogVisual } from "@/data/blogImages";
+import { getClinicalSourcesForArticle } from "@/data/clinical-sources";
 import { PageLayout } from "@/components/site/PageLayout";
 import { PageHero } from "@/components/site/PageHero";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
@@ -68,6 +69,7 @@ export const Route = createFileRoute("/blog/$slug")({
     const reviewer =
       reviewerKey && reviewerKey !== post.authorKey ? getTeamMember(reviewerKey) : undefined;
     const socialVisual = getBlogVisual(post.category, post.heroImage, post.slug);
+    const clinicalSources = getClinicalSourcesForArticle(post.slug);
     return {
       meta: pageMeta({
         title: post.seoTitle,
@@ -106,18 +108,37 @@ export const Route = createFileRoute("/blog/$slug")({
                     return staticAuthor
                       ? {
                           "@type": "Person",
-                          name: staticAuthor.name,
+                          "@id": `${SITE_URL}/${staticAuthor.slug}#person`,
+                          name: staticAuthor.fullName,
+                          url: `${SITE_URL}/${staticAuthor.slug}`,
                           jobTitle: staticAuthor.role,
                           description: staticAuthor.credentials,
                         }
                       : { "@type": "Organization", name: "PainFix Physiotherapy Clinic" };
                   })(),
             reviewedBy: reviewer
-              ? { "@type": "Person", name: reviewer.name, jobTitle: reviewer.role }
+              ? {
+                  "@type": "Person",
+                  "@id": `${SITE_URL}/${reviewer.slug}#person`,
+                  name: reviewer.fullName,
+                  url: `${SITE_URL}/${reviewer.slug}`,
+                  jobTitle: reviewer.role,
+                }
               : undefined,
+            ...(clinicalSources.length
+              ? {
+                  citation: clinicalSources.map((source) => ({
+                    "@type": "CreativeWork",
+                    name: source.title,
+                    url: source.url,
+                  })),
+                }
+              : {}),
             publisher: {
               "@type": "MedicalClinic",
+              "@id": `${SITE_URL}/#clinic`,
               name: "PainFix Physiotherapy Clinic",
+              url: SITE_URL,
               address: {
                 "@type": "PostalAddress",
                 addressLocality: "Multan",
@@ -262,6 +283,138 @@ function BlogArticle() {
               </p>
               <p className="mt-2 text-base leading-relaxed text-foreground">{post.quickAnswer}</p>
             </div>
+
+            {post.slug === "best-exercises-for-lower-back-pain" && (
+              <section
+                className="mt-6 rounded-xl border border-border bg-surface p-5 sm:p-6"
+                aria-labelledby="lower-back-starter-plan"
+              >
+                <h2
+                  id="lower-back-starter-plan"
+                  className="font-heading text-lg font-bold text-foreground"
+                >
+                  A simple starting plan (example, not a prescription)
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  For uncomplicated back pain, when no warning signs are present and the movements
+                  are comfortable, choose one mobility exercise and one strengthening exercise
+                  from the guide. Start with one set at the listed repetitions rather than doing
+                  all six movements.
+                </p>
+                <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
+                  <li>Try a comfortable 5–10 minute walk if walking does not worsen symptoms.</li>
+                  <li>Use gentle mobility more often if helpful; begin strengthening on 2–3 non-consecutive days per week.</li>
+                  <li>Change only one dose variable at a time and review how you feel during the activity and the following day.</li>
+                </ul>
+                <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                  Do not use this example if you have emergency warning signs, new or progressive
+                  weakness, a recent significant injury or surgery, or a clinician has advised
+                  otherwise. Stop and seek assessment if leg symptoms spread or neurological
+                  symptoms increase.
+                </p>
+              </section>
+            )}
+
+            {post.slug === "kamar-dard-kab-serious-hota-hai" && (
+              <section
+                className="mt-6 rounded-xl border border-border bg-surface p-5 sm:p-6"
+                aria-labelledby="back-pain-symptom-patterns"
+              >
+                <h2
+                  id="back-pain-symptom-patterns"
+                  className="font-heading text-lg font-bold text-foreground"
+                >
+                  Kamar dard symptoms: what the pattern can tell you
+                </h2>
+                <div className="mt-4 overflow-x-auto">
+                  <table className="w-full min-w-[620px] border-collapse text-left text-sm">
+                    <thead className="bg-muted/60 text-foreground">
+                      <tr>
+                        <th scope="col" className="border border-border px-3 py-2.5 font-semibold">Pattern</th>
+                        <th scope="col" className="border border-border px-3 py-2.5 font-semibold">Possible description</th>
+                        <th scope="col" className="border border-border px-3 py-2.5 font-semibold">What it does not prove</th>
+                      </tr>
+                    </thead>
+                    <tbody className="text-muted-foreground">
+                      <tr>
+                        <th scope="row" className="border border-border px-3 py-2.5 font-semibold text-foreground">Local low-back pain</th>
+                        <td className="border border-border px-3 py-2.5">Ache, stiffness or pain around the lower back, often affected by movement or loading.</td>
+                        <td className="border border-border px-3 py-2.5">It does not identify one specific muscle, joint or disc as the cause.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row" className="border border-border px-3 py-2.5 font-semibold text-foreground">Referred buttock or leg pain</th>
+                        <td className="border border-border px-3 py-2.5">Pain may be felt in the buttock or thigh as well as the back.</td>
+                        <td className="border border-border px-3 py-2.5">Pain location alone does not confirm nerve-root compression or sciatica.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row" className="border border-border px-3 py-2.5 font-semibold text-foreground">Possible nerve-related symptoms</th>
+                        <td className="border border-border px-3 py-2.5">Pain travelling down the leg, tingling, numbness or weakness may need neurological assessment.</td>
+                        <td className="border border-border px-3 py-2.5">A symptom list alone cannot confirm the exact nerve level or structural cause.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row" className="border border-border px-3 py-2.5 font-semibold text-foreground">Emergency warning signs</th>
+                        <td className="border border-border px-3 py-2.5">New bladder or bowel dysfunction, inability to pass urine, saddle-area numbness or rapidly progressive weakness.</td>
+                        <td className="border border-border px-3 py-2.5">Do not self-triage these symptoms online; seek emergency medical assessment.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                  These patterns help describe symptoms; they are not a remote diagnostic test.
+                  Clinical history and examination determine the next step.
+                </p>
+              </section>
+            )}
+
+            {post.slug === "kamar-dard-vs-sciatica-slipped-disc-nishaniyan" && (
+              <section
+                className="mt-6 rounded-xl border border-border bg-surface p-5 sm:p-6"
+                aria-labelledby="back-pain-sciatica-disc-comparison"
+              >
+                <h2
+                  id="back-pain-sciatica-disc-comparison"
+                  className="font-heading text-lg font-bold text-foreground"
+                >
+                  Kamar dard vs sciatica vs slipped disc: comparison
+                </h2>
+                <div className="mt-4 overflow-x-auto">
+                  <table className="w-full min-w-[700px] border-collapse text-left text-sm">
+                    <thead className="bg-muted/60 text-foreground">
+                      <tr>
+                        <th scope="col" className="border border-border px-3 py-2.5 font-semibold">Term</th>
+                        <th scope="col" className="border border-border px-3 py-2.5 font-semibold">What it describes</th>
+                        <th scope="col" className="border border-border px-3 py-2.5 font-semibold">Common pattern</th>
+                        <th scope="col" className="border border-border px-3 py-2.5 font-semibold">Important limitation</th>
+                      </tr>
+                    </thead>
+                    <tbody className="text-muted-foreground">
+                      <tr>
+                        <th scope="row" className="border border-border px-3 py-2.5 font-semibold text-foreground">Low back pain (kamar dard)</th>
+                        <td className="border border-border px-3 py-2.5">A symptom of pain around the lumbar region.</td>
+                        <td className="border border-border px-3 py-2.5">May stay in the lower back or be felt in the buttock or thigh.</td>
+                        <td className="border border-border px-3 py-2.5">It does not name one specific tissue or diagnosis.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row" className="border border-border px-3 py-2.5 font-semibold text-foreground">Sciatica</th>
+                        <td className="border border-border px-3 py-2.5">A nerve-related pain pattern involving the sciatic nerve or related nerve roots.</td>
+                        <td className="border border-border px-3 py-2.5">Pain commonly travels from the buttock down one leg; tingling, numbness or weakness may occur.</td>
+                        <td className="border border-border px-3 py-2.5">Not every leg pain is sciatica, and sciatica does not always mean a slipped disc.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row" className="border border-border px-3 py-2.5 font-semibold text-foreground">Slipped disc (disc herniation)</th>
+                        <td className="border border-border px-3 py-2.5">A structural change in a spinal disc, sometimes called a bulge or herniation.</td>
+                        <td className="border border-border px-3 py-2.5">May cause no symptoms; when clinically relevant it can contribute to back or nerve-related leg symptoms.</td>
+                        <td className="border border-border px-3 py-2.5">An MRI phrase alone does not prove the disc change is causing the person's symptoms.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                  The terms describe different things: a symptom, a symptom pattern and a possible
+                  structural finding. Use clinical history and examination to interpret them.
+                </p>
+              </section>
+            )}
 
             {post.slug === "best-physiotherapist-in-multan" && (
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
@@ -680,6 +833,41 @@ function BlogArticle() {
                   <FaqAccordion faqs={post.faqs} />
                 </div>
               </div>
+            )}
+
+            {clinicalSources.length > 0 && (
+              <section
+                className="mt-10 rounded-xl border border-border bg-surface p-6"
+                aria-labelledby="clinical-evidence-sources"
+              >
+                <h2
+                  id="clinical-evidence-sources"
+                  className="font-heading text-xl font-bold text-foreground"
+                >
+                  Clinical evidence and further reading
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  These clinical guidelines and public-health resources support the general
+                  information in this guide. They do not replace an individual assessment.
+                </p>
+                <ul className="mt-4 space-y-3">
+                  {clinicalSources.map((source) => (
+                    <li key={source.url} className="border-l-2 border-secondary pl-4">
+                      <a
+                        href={source.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-primary underline underline-offset-4"
+                      >
+                        {source.title}
+                      </a>
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                        {source.relevance}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </section>
             )}
 
             {/* Contextual next steps for the high-visibility lower-back exercise article */}
