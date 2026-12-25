@@ -421,9 +421,9 @@ function BlogArticle() {
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   For uncomplicated back pain, when no warning signs are present and the movements
-                  are comfortable, choose one mobility exercise and one strengthening exercise
-                  from the guide. Start with one set at the listed repetitions rather than doing all
-                  six movements.
+                  are comfortable, choose one mobility exercise and one strengthening exercise from
+                  the guide. Start with one set at the listed repetitions rather than doing all six
+                  movements.
                 </p>
                 <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
                   <li>Try a comfortable 5–10 minute walk if walking does not worsen symptoms.</li>
