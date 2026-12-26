@@ -73,7 +73,7 @@ test("treatment catalogue component retains treatment-specific imagery for its d
   assert.match(source, /fetchPriority="low"/);
   assert.match(source, /sizes="\(min-width: 1280px\) 33vw/);
 });
-test("homepage condition cards use the editorial static-grid visual system", async () => {
+test("homepage treatment and condition cards retain the editorial static-grid visual system", async () => {
   const [route, conditions, styles] = await Promise.all([
     readFile(new URL("src/routes/index.tsx", repo), "utf8"),
     readFile(new URL("src/components/site/Conditions.tsx", repo), "utf8"),
