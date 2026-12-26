@@ -4,6 +4,7 @@ import { faqLd } from "@/lib/seo";
 import { listPublicClinicians } from "@/lib/public-clinicians";
 import { Navbar } from "@/components/site/Navbar";
 import { Hero } from "@/components/site/Hero";
+import { Services } from "@/components/site/Services";
 import { CityServices } from "@/components/site/CityServices";
 import { MeetDoctors } from "@/components/site/MeetDoctors";
 import { Conditions } from "@/components/site/Conditions";
@@ -20,7 +21,7 @@ import painfixSign1800 from "@/assets/painfix-sign-1800.webp";
 
 const TITLE = "Best Physiotherapist in Multan | PainFix Clinic";
 const DESCRIPTION =
-  "Find a physiotherapist in Multan at PainFix in Shalimar Colony. Care for back and neck pain, sciatica, sports injuries and stroke rehabilitation. Book today.";
+  "Best physiotherapy options in Multan? Find a physiotherapist in Multan at PainFix, Shalimar Colony. Back pain, sciatica and stroke rehab. Book today.";
 
 export const Route = createFileRoute("/")({
   loader: () => listPublicClinicians(),
@@ -63,6 +64,7 @@ function Index() {
       <Navbar />
       <main>
         <Hero />
+        <Services />
         <Conditions />
         <MeetDoctors initialProfiles={profiles} />
         <CityServices />

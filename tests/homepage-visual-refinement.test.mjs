@@ -73,13 +73,14 @@ test("treatment catalogue component retains treatment-specific imagery for its d
   assert.match(source, /fetchPriority="low"/);
   assert.match(source, /sizes="\(min-width: 1280px\) 33vw/);
 });
-test("homepage condition cards use the editorial static-grid visual system", async () => {
+test("homepage treatment and condition cards retain the editorial static-grid visual system", async () => {
   const [route, conditions, styles] = await Promise.all([
     readFile(new URL("src/routes/index.tsx", repo), "utf8"),
     readFile(new URL("src/components/site/Conditions.tsx", repo), "utf8"),
     readFile(new URL("src/styles.css", repo), "utf8"),
   ]);
-  assert.doesNotMatch(route, /import \{ Services \}|<Services\s*\/>/);
+  assert.match(route, /import \{ Services \}/);
+  assert.match(route, /<Hero \/>[\s\S]*<Services \/>[\s\S]*<Conditions \/>/);
   assert.match(conditions, /home-discovery-section/);
   assert.match(conditions, /home-discovery__card/);
   assert.match(conditions, /home-discovery__media/);

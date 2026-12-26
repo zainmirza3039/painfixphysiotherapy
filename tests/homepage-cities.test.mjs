@@ -5,10 +5,10 @@ import test from "node:test";
 const repo = new URL("../", import.meta.url);
 const read = (path) => readFile(new URL(path, repo), "utf8");
 
-test("homepage places the conditions grid directly after the hero and omits treatment cards", async () => {
+test("homepage places the existing treatment-services section between the hero and conditions", async () => {
   const source = await read("src/routes/index.tsx");
-  assert.match(source, /<Hero\s*\/>\s*<Conditions\s*\/>/);
-  assert.doesNotMatch(source, /import \{ Services \}|<Services\s*\/>/);
+  assert.match(source, /<Hero\s*\/>\s*<Services\s*\/>\s*<Conditions\s*\/>/);
+  assert.match(source, /import \{ Services \}/);
 });
 
 test("homepage displays the published clinician directory before the city clinic section", async () => {
