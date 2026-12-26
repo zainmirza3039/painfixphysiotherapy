@@ -7,8 +7,8 @@ const read = (path) => readFile(new URL(path, repo), "utf8");
 
 test("homepage places the existing treatment-services section between the hero and conditions", async () => {
   const source = await read("src/routes/index.tsx");
-  assert.match(source, /<Hero\\s*\\/>\\s*<Services\\s*\\/>\\s*<Conditions\\s*\\/>/);
-  assert.match(source, /import \\{ Services \\}/);
+  assert.match(source, /<Hero\s*\/>\s*<Services\s*\/>\s*<Conditions\s*\/>/);
+  assert.match(source, /import \{ Services \}/);
 });
 
 test("homepage displays the published clinician directory before the city clinic section", async () => {
