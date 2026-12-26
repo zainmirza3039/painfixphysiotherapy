@@ -20,6 +20,10 @@ export const homeFaqs = [
     a: "Check the physiotherapist's published qualification, relevant clinical experience and area of practice. Ask whether the first visit includes a proper history and movement assessment, and whether treatment goals and options will be explained before care begins. PainFix publishes its DPT clinicians' profiles and areas of practice; contact the clinic to discuss which clinician's scope best matches your needs and confirm appointment availability.",
   },
   {
+    q: "What are the best physiotherapy options in Multan for my condition?",
+    a: "The best option depends on your symptoms, examination findings, medical history and goals. PainFix provides clinic-based assessment, home physiotherapy and video consultation, with treatment options that may include manual therapy, exercise therapy and condition-specific rehabilitation. Ask the team which clinician and appointment type are appropriate; availability is confirmed before booking.",
+  },
+  {
     q: "How much does a physiotherapy session cost at PainFix?",
     a: "The in-clinic appointment fee is PKR 2,000. A home visit is PKR 2,500, including one treatment session and travel, and a video consultation is PKR 1,000. Fees are based on appointment type, not a separate hourly tariff. Initial assessments typically take 45–60 minutes; follow-up sessions usually last 30–45 minutes depending on clinical needs. The team confirms availability before an appointment is accepted.",
   },
