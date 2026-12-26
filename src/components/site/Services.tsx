@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Activity, ArrowUpRight, Brain, Dumbbell, Hand, HeartPulse, Home, Zap } from "lucide-react";
+import { Activity, ArrowUpRight, Brain, Dumbbell, Hand, Home, Zap } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { serviceMap } from "@/data/services";
 
@@ -135,9 +135,11 @@ export function Services() {
               Physiotherapy Treatments in Multan
             </h2>
             <p className="mt-4 max-w-3xl text-sm leading-6 text-muted-foreground sm:text-base">
-              PainFix mein manual therapy, exercise therapy, electrotherapy, sports injury rehab,
-              home physiotherapy aur falij rehabilitation ke options. Treatment ka intikhab
-              assessment, medical history aur aap ke functional goals ke mutabiq hota hai.
+              If you are comparing the best physiotherapy options in Multan, start with the problem
+              you need help with and the clinician’s relevant scope of practice. PainFix offers
+              manual therapy, exercise therapy, electrotherapy, sports injury rehabilitation, home
+              physiotherapy and stroke rehabilitation. The appropriate approach depends on an
+              individual assessment, medical history and functional goals.
             </p>
           </div>
           <Link
