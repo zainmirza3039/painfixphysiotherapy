@@ -93,6 +93,7 @@ const GA4_SCRIPT = `(function () {
     if (contactMethod) {
       window.gtag("event", "contact_click", {
         contact_method: contactMethod,
+        cta_location: link.dataset.ctaLocation || "unspecified",
         page_path: window.location.pathname,
         transport_type: "beacon"
       });
