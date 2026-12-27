@@ -411,6 +411,10 @@ test("high-visibility back-pain articles show contextual WhatsApp CTAs without b
   const route = await read("src/routes/blog.$slug.tsx");
   assert.match(route, /data-cta="article-whatsapp"/);
   assert.match(route, /data-cta-location="quick-answer"/);
+  assert.match(route, /data-cta-location="article-bottom"/);
+  assert.match(route, /href=\{articleWhatsAppUrl\}/);
+  assert.match(route, /Assalamu alaikum PainFix/);
+  assert.match(route, /Main ne aapki kamar dard ki exercise guide dekhi hai/);
   assert.match(route, /Not sure which exercise is suitable for you\?/);
   assert.match(route, /Symptoms keep returning or affecting daily activities\?/);
   assert.match(route, /WHATSAPP_CONSULT_URL/);
