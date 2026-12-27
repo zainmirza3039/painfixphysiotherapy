@@ -202,6 +202,12 @@ function BlogArticle() {
   const shareUrl = `${SITE_URL}/blog/${post.slug}`;
   const visual = getBlogVisual(post.category, post.heroImage, post.slug);
   const clinicalSources = getClinicalSourcesForArticle(post.slug);
+  const articleWhatsAppUrl =
+    post.slug === "best-exercises-for-lower-back-pain"
+      ? `${WHATSAPP_URL}?text=${encodeURIComponent(
+          "Assalamu alaikum PainFix. Main ne aapki kamar dard ki exercise guide dekhi hai. Mujhe lower back pain ke liye guidance chahiye. Dard kab se hai: __. Kya dard sirf kamar mein hai ya tang mein bhi jata hai: __. Kya mujhe physiotherapy assessment book karwana chahiye?",
+        )}`
+      : WHATSAPP_CONSULT_URL;
   const searchIntentLinks = (() => {
     switch (post.slug) {
       case "kamar-dard-kab-serious-hota-hai":
@@ -692,7 +698,7 @@ function BlogArticle() {
                         : "If there are no emergency warning signs but pain is persistent, recurring or limiting walking, sleep or work, contact PainFix to ask about a routine physiotherapy assessment."}
                     </p>
                     <a
-                      href={WHATSAPP_CONSULT_URL}
+                      href={articleWhatsAppUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       data-cta="article-whatsapp"
@@ -1204,9 +1210,11 @@ function BlogArticle() {
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <a
-                  href={WHATSAPP_CONSULT_URL}
+                  href={articleWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-cta="article-whatsapp"
+                  data-cta-location="article-bottom"
                   className="ripple inline-flex items-center gap-2 rounded-2xl bg-background px-5 py-3 text-sm font-semibold text-primary shadow-card"
                 >
                   <MessageCircle className="h-4 w-4" /> WhatsApp Consultation
