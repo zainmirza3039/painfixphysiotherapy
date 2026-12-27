@@ -42,6 +42,12 @@ export function WhyChooseUs() {
               practical goals and review progress rather than relying on a one-size-fits-all
               routine.
             </p>
+            <p className="mt-4 max-w-lg text-sm leading-7 text-white/75">
+              Comparing the best physiotherapy options in Multan? Look for an individual
+              assessment, a clear explanation of suitable treatment choices and regular progress
+              reviews. Explore physiotherapy options in Multan at PainFix and see how our
+              assessment-led approach works before requesting an appointment.
+            </p>
           </div>
           <ol className="home-principles">
             {principles.map(({ number, icon: Icon, title, description }, index) => (
