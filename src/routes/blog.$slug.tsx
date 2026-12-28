@@ -95,8 +95,7 @@ export const Route = createFileRoute("/blog/$slug")({
       })
       .filter(({ score }) => score > 0)
       .sort(
-        (a, b) =>
-          b.score - a.score || +new Date(b.candidate.date) - +new Date(a.candidate.date),
+        (a, b) => b.score - a.score || +new Date(b.candidate.date) - +new Date(a.candidate.date),
       )
       .slice(0, 3)
       .map(({ candidate }) => candidate);
@@ -339,9 +338,13 @@ function BlogArticle() {
       <section className="border-b border-border bg-background pt-28 pb-7 sm:pt-32 sm:pb-9">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="mb-5 text-sm text-muted-foreground">
-            <Link to="/" className="hover:text-primary">Home</Link>
+            <Link to="/" className="hover:text-primary">
+              Home
+            </Link>
             <span className="mx-2">›</span>
-            <Link to="/blog" className="hover:text-primary">Blog</Link>
+            <Link to="/blog" className="hover:text-primary">
+              Blog
+            </Link>
             <span className="mx-2">›</span>
             <span className="text-foreground">{cat?.name ?? post.categoryName ?? "Article"}</span>
           </nav>
@@ -361,8 +364,11 @@ function BlogArticle() {
               </span>
               <span className="inline-flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-secondary" />
-                Updated {new Date(post.updated).toLocaleDateString("en-GB", {
-                  day: "numeric", month: "short", year: "numeric",
+                Updated{" "}
+                {new Date(post.updated).toLocaleDateString("en-GB", {
+                  day: "numeric",
+                  month: "short",
+                  year: "numeric",
                 })}
               </span>
             </div>
@@ -1369,7 +1375,10 @@ function BlogArticle() {
                         <span className="min-w-0 flex-1 text-sm font-semibold leading-snug text-foreground group-hover:text-primary">
                           {item.title}
                         </span>
-                        <ArrowRight className="h-4 w-4 shrink-0 text-primary transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                        <ArrowRight
+                          className="h-4 w-4 shrink-0 text-primary transition-transform group-hover:translate-x-1"
+                          aria-hidden="true"
+                        />
                       </Link>
                     );
                   })}
@@ -1387,7 +1396,8 @@ function BlogArticle() {
                     Need a physiotherapy assessment?
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-foreground/80">
-                    Speak with the PainFix team about your symptoms and suitable next steps in Multan.
+                    Speak with the PainFix team about your symptoms and suitable next
+                    steps in Multan.
                   </p>
                 </div>
               </div>
@@ -1482,7 +1492,6 @@ function BlogArticle() {
                 </ul>
               </div>
             )}
-
           </aside>
         </div>
 
