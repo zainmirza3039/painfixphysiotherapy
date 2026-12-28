@@ -285,10 +285,10 @@ export function Footer({ hideClinicDetails = false }: { hideClinicDetails?: bool
                   Areas We Serve in Multan
                 </h3>
                 <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/80">
-                  PainFix is based in Shalimar Colony. Home-visit requests may be considered
-                  nearby Multan areas including Bosan Road, Gulgasht Colony, Model Town, DHA Multan,
-                  Royal Orchard, MDA Chowk, Nagana Chowk and Wapda Town. Share your address so our
-                  team can confirm travel coverage and clinician availability before booking.
+                  PainFix is based in Shalimar Colony. Home-visit requests may be considered nearby
+                  Multan areas including Bosan Road, Gulgasht Colony, Model Town, DHA Multan, Royal
+                  Orchard, MDA Chowk, Nagana Chowk and Wapda Town. Share your address so our team
+                  can confirm travel coverage and clinician availability before booking.
                 </p>
               </section>
             )}
