@@ -125,7 +125,10 @@ function ServiceDetail() {
   const relatedConditionSlugs = relatedConditionsForService(service.slug);
   const staticRelatedPosts = relatedArticlesForService(service.slug);
   const relatedPosts = [...staticRelatedPosts, ...cmsRelatedPosts]
-    .filter((post, index, posts) => posts.findIndex((candidate) => candidate.slug === post.slug) === index)
+    .filter(
+      (post, index, posts) =>
+        posts.findIndex((candidate) => candidate.slug === post.slug) === index,
+    )
     .slice(0, 3);
 
   return (
