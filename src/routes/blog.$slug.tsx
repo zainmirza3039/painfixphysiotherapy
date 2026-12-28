@@ -18,7 +18,14 @@ import {
   Stethoscope,
   TrendingUp,
 } from "lucide-react";
-import { getPost, readingMinutes, relatedPosts as getStaticRelatedPosts, blogPosts, blogCategoryMap, type BlogPost } from "@/data/blog";
+import {
+  getPost,
+  readingMinutes,
+  relatedPosts as getStaticRelatedPosts,
+  blogPosts,
+  blogCategoryMap,
+  type BlogPost,
+} from "@/data/blog";
 import { getTeamMember } from "@/data/team";
 import { serviceMap } from "@/data/services";
 import { conditionMap } from "@/data/conditions";
@@ -67,23 +74,32 @@ export const Route = createFileRoute("/blog/$slug")({
     }
     if (!post) throw notFound();
 
-    const candidates = mergeBlogPosts(blogPosts, dbPosts).filter((candidate) => candidate.slug !== post!.slug);
+    const candidates = mergeBlogPosts(blogPosts, dbPosts).filter(
+      (candidate) => candidate.slug !== post!.slug,
+    );
     const related = candidates
       .map((candidate) => {
         const sharedTags = candidate.tags.filter((tag) =>
           post!.tags.some((postTag) => postTag.toLowerCase() === tag.toLowerCase()),
         ).length;
+        const sharesCondition = candidate.relatedConditions.some((condition) =>
+          post!.relatedConditions.includes(condition),
+        );
+        const sharesService = candidate.relatedServices.some((service) =>
+          post!.relatedServices.includes(service),
+        );
         const score =
           (candidate.category === post!.category ? 4 : 0) +
           sharedTags * 2 +
-          (candidate.relatedConditions.some((condition) => post!.relatedConditions.includes(condition))
-            ? 2
-            : 0) +
-          (candidate.relatedServices.some((service) => post!.relatedServices.includes(service)) ? 2 : 0);
+          (sharesCondition ? 2 : 0) +
+          (sharesService ? 2 : 0);
         return { candidate, score };
       })
       .filter(({ score }) => score > 0)
-      .sort((a, b) => b.score - a.score || +new Date(b.candidate.date) - +new Date(a.candidate.date))
+      .sort(
+        (a, b) =>
+          b.score - a.score || +new Date(b.candidate.date) - +new Date(a.candidate.date),
+      )
       .slice(0, 3)
       .map(({ candidate }) => candidate);
 
