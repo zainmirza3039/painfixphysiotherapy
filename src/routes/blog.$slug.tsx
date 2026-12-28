@@ -1396,7 +1396,8 @@ function BlogArticle() {
                     Need a physiotherapy assessment?
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-foreground/80">
-                    Speak with the PainFix team about your symptoms and suitable next steps in Multan.
+                    Speak with the PainFix team about your symptoms and
+                    suitable next steps in Multan.
                   </p>
                 </div>
               </div>
