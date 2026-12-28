@@ -231,7 +231,7 @@ function BlogNotFound() {
 
 function renderInlineLinks(value: string): ReactNode[] {
   const parts: ReactNode[] = [];
-  const pattern = /\\[([^\\]]+)\\]\\(([^)\\s]+)\\)/g;
+  const pattern = /\[([^\]]+)\]\(([^)\s]+)\)/g;
   let lastIndex = 0;
   let match: RegExpExecArray | null;
   let key = 0;
