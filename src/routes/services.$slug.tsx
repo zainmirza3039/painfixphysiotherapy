@@ -26,14 +26,35 @@ import { Reveal } from "@/components/site/Reveal";
 import { pageMeta, canonical, breadcrumbLd, faqLd } from "@/lib/seo";
 import { SITE_URL } from "@/components/site/constants";
 import { SERVICE_FEES } from "@/data/serviceFees";
+import type { BlogPost } from "@/data/blog";
+import { listPublishedBlogPosts } from "@/lib/blog.functions";
+import { dbPostToBlogPost } from "@/lib/dbBlog";
 
 export const Route = createFileRoute("/services/$slug")({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
     const service = getService(params.slug);
     if (!service) throw notFound();
-    // Return only the serializable slug — the service object contains a
-    // non-serializable lucide `icon` component that breaks SSR dehydration.
-    return { slug: service.slug };
+    // Return only serializable data — the service object contains a lucide icon component.
+    let cmsPosts: BlogPost[] = [];
+    try {
+      cmsPosts = (await listPublishedBlogPosts()).map(dbPostToBlogPost);
+    } catch {
+      // Static related articles remain available if the CMS is temporarily unavailable.
+    }
+    const serviceCategories: Record<string, string[]> = {
+      "sports-rehabilitation": ["sports-injuries"],
+      "post-surgical-rehabilitation": ["knee-pain", "recovery-tips"],
+      "exercise-therapy": ["knee-pain", "sports-injuries", "patient-education"],
+      "pain-management": ["patient-education", "neck-pain", "back-pain"],
+      "manual-therapy": ["neck-pain", "back-pain", "knee-pain"],
+      "home-physiotherapy": ["recovery-tips", "stroke-rehabilitation", "womens-health"],
+      "stroke-rehabilitation": ["stroke-rehabilitation"],
+    };
+    const categories = serviceCategories[service.slug] ?? [];
+    const cmsRelatedPosts = cmsPosts
+      .filter((post) => categories.includes(post.category) || post.tags.includes(service.slug))
+      .slice(0, 3);
+    return { slug: service.slug, cmsRelatedPosts };
   },
   head: ({ params, loaderData }) => {
     const service = loaderData ? getService(loaderData.slug) : undefined;
@@ -95,14 +116,17 @@ function ServiceNotFound() {
 }
 
 function ServiceDetail() {
-  const { slug } = Route.useLoaderData();
+  const { slug, cmsRelatedPosts } = Route.useLoaderData();
   const service = getService(slug) as Service;
   const Icon = service.icon;
   const image = serviceImages[service.slug];
   const imageAlt = serviceImageAlt[service.slug] ?? serviceImageAltFallback(service.title);
   const benefitAudience = whoCanBenefit[service.slug] ?? [];
   const relatedConditionSlugs = relatedConditionsForService(service.slug);
-  const relatedPosts = relatedArticlesForService(service.slug);
+  const staticRelatedPosts = relatedArticlesForService(service.slug);
+  const relatedPosts = [...staticRelatedPosts, ...cmsRelatedPosts]
+    .filter((post, index, posts) => posts.findIndex((candidate) => candidate.slug === post.slug) === index)
+    .slice(0, 3);
 
   return (
     <PageLayout>
