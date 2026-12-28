@@ -48,5 +48,9 @@ test("titles flagged by the 30 November crawl are concise", async () => {
 
 test("the homepage title targets the primary local commercial query", async () => {
   const homepage = await read("src/routes/index.tsx");
-  assert.ok(homepage.includes('const TITLE = "Best Physiotherapist in Multan | PainFix Clinic"'));
+  assert.ok(
+    homepage.includes(
+      'const TITLE = "Best Physiotherapist in Multan | PainFix Physiotherapy Clinic"',
+    ),
+  );
 });
