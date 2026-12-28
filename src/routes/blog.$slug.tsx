@@ -1,4 +1,5 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
+import type { ReactNode } from "react";
 import {
   Clock,
   CheckCircle2,
@@ -17,11 +18,12 @@ import {
   Stethoscope,
   TrendingUp,
 } from "lucide-react";
-import { getPost, readingMinutes, relatedPosts, blogCategoryMap, type BlogPost } from "@/data/blog";
+import { getPost, readingMinutes, relatedPosts as getStaticRelatedPosts, blogPosts, blogCategoryMap, type BlogPost } from "@/data/blog";
 import { getTeamMember } from "@/data/team";
 import { serviceMap } from "@/data/services";
 import { conditionMap } from "@/data/conditions";
-import { getPublishedBlogPostBySlug } from "@/lib/blog.functions";
+import { getPublishedBlogPostBySlug, listPublishedBlogPosts } from "@/lib/blog.functions";
+import { mergeBlogPosts } from "@/lib/dbBlog";
 import { dbPostToBlogPost } from "@/lib/dbBlog";
 import { getBlogVisual } from "@/data/blogImages";
 import { getClinicalSourcesForArticle } from "@/data/clinical-sources";
@@ -45,16 +47,50 @@ import {
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ params }) => {
-    const staticPost = getPost(params.slug);
-    if (staticPost) return staticPost;
-    // Fall back to a published CMS post before giving up.
+    let post = getPost(params.slug);
+    let dbPosts: BlogPost[] = [];
     try {
-      const row = await getPublishedBlogPostBySlug({ data: { slug: params.slug } });
-      if (row) return dbPostToBlogPost(row);
+      const rows = await listPublishedBlogPosts();
+      dbPosts = rows.map(dbPostToBlogPost);
+      const matchingCmsPost = dbPosts.find((candidate) => candidate.slug === params.slug);
+      if (matchingCmsPost) post = matchingCmsPost;
     } catch {
-      // ignore and 404 below
+      // Keep static article access available if the CMS is temporarily unavailable.
     }
-    throw notFound();
+    if (!post) {
+      try {
+        const row = await getPublishedBlogPostBySlug({ data: { slug: params.slug } });
+        if (row) post = dbPostToBlogPost(row);
+      } catch {
+        // ignore and 404 below
+      }
+    }
+    if (!post) throw notFound();
+
+    const candidates = mergeBlogPosts(blogPosts, dbPosts).filter((candidate) => candidate.slug !== post!.slug);
+    const related = candidates
+      .map((candidate) => {
+        const sharedTags = candidate.tags.filter((tag) =>
+          post!.tags.some((postTag) => postTag.toLowerCase() === tag.toLowerCase()),
+        ).length;
+        const score =
+          (candidate.category === post!.category ? 4 : 0) +
+          sharedTags * 2 +
+          (candidate.relatedConditions.some((condition) => post!.relatedConditions.includes(condition))
+            ? 2
+            : 0) +
+          (candidate.relatedServices.some((service) => post!.relatedServices.includes(service)) ? 2 : 0);
+        return { candidate, score };
+      })
+      .filter(({ score }) => score > 0)
+      .sort((a, b) => b.score - a.score || +new Date(b.candidate.date) - +new Date(a.candidate.date))
+      .slice(0, 3)
+      .map(({ candidate }) => candidate);
+
+    return {
+      post,
+      relatedPosts: related.length ? related : getStaticRelatedPosts(post, 3),
+    };
   },
 
   head: ({ params, loaderData }) => {
@@ -63,7 +99,7 @@ export const Route = createFileRoute("/blog/$slug")({
         meta: [{ title: "Article Not Found — PainFix" }, { name: "robots", content: "noindex" }],
       };
     }
-    const post = loaderData;
+    const post = loaderData.post;
     const path = `/blog/${params.slug}`;
     const reviewerKey = post.medicalReviewerKey;
     const reviewer =
@@ -193,10 +229,41 @@ function BlogNotFound() {
   );
 }
 
+function renderInlineLinks(value: string): ReactNode[] {
+  const parts: ReactNode[] = [];
+  const pattern = /\\[([^\\]]+)\\]\\(([^)\\s]+)\\)/g;
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  let key = 0;
+
+  while ((match = pattern.exec(value)) !== null) {
+    const [, label, href] = match;
+    const isInternal = href.startsWith("/") && !href.startsWith("//");
+    const isExternal = href.startsWith("https://");
+    if (!isInternal && !isExternal) continue;
+
+    if (match.index > lastIndex) parts.push(value.slice(lastIndex, match.index));
+    parts.push(
+      <a
+        key={`inline-link-${key++}`}
+        href={href}
+        target={isExternal ? "_blank" : undefined}
+        rel={isExternal ? "noopener noreferrer" : undefined}
+        className="font-semibold text-primary underline underline-offset-4"
+      >
+        {label}
+      </a>,
+    );
+    lastIndex = pattern.lastIndex;
+  }
+
+  if (lastIndex < value.length) parts.push(value.slice(lastIndex));
+  return parts.length ? parts : [value];
+}
+
 function BlogArticle() {
-  const post: BlogPost = Route.useLoaderData();
+  const { post, relatedPosts: related } = Route.useLoaderData();
   const cat = blogCategoryMap[post.category];
-  const related = relatedPosts(post, 3);
   const services = post.relatedServices.map((s) => serviceMap[s]).filter(Boolean);
   const conditions = post.relatedConditions.map((c) => conditionMap[c]).filter(Boolean);
   const shareUrl = `${SITE_URL}/blog/${post.slug}`;
@@ -755,7 +822,7 @@ function BlogArticle() {
                     <div className={s.heading ? "mt-3 space-y-4" : "space-y-4"}>
                       {s.paragraphs.map((p, j) => (
                         <p key={j} className="text-base leading-relaxed text-muted-foreground">
-                          {p}
+                          {renderInlineLinks(p)}
                         </p>
                       ))}
                     </div>
