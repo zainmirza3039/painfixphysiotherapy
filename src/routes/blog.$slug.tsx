@@ -35,10 +35,8 @@ import { dbPostToBlogPost } from "@/lib/dbBlog";
 import { getBlogVisual } from "@/data/blogImages";
 import { getClinicalSourcesForArticle } from "@/data/clinical-sources";
 import { PageLayout } from "@/components/site/PageLayout";
-import { PageHero } from "@/components/site/PageHero";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { AuthorCard } from "@/components/site/AuthorCard";
-import { Newsletter } from "@/components/site/Newsletter";
 import { BlogCard } from "@/components/site/BlogCard";
 import { LowerBackExerciseGallery } from "@/components/site/LowerBackExerciseGallery";
 import { Reveal } from "@/components/site/Reveal";
@@ -338,43 +336,58 @@ function BlogArticle() {
 
   return (
     <PageLayout>
-      <PageHero
-        eyebrow={cat?.name ?? post.categoryName ?? "Article"}
-        title={post.title}
-        image={visual.src}
-        imageAlt={visual.alt}
-        imageFit={visual.fit ?? "cover"}
-        crumbs={[
-          { label: "Home", path: "/" },
-          { label: "Blog", path: "/blog" },
-          { label: post.title, path: `/blog/${post.slug}` },
-        ]}
-        showActions={false}
-        variant="article"
-      />
-
-      <div className="clinical-article-shell mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-[1fr_340px]">
-          <article className="clinical-article-content min-w-0">
-            {/* Meta row */}
-            <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-              <span className="inline-flex items-center gap-1">
-                <Clock className="h-4 w-4" /> {readingMinutes(post)} min read
+      <section className="border-b border-border bg-background pt-28 pb-7 sm:pt-32 sm:pb-9">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <nav aria-label="Breadcrumb" className="mb-5 text-sm text-muted-foreground">
+            <Link to="/" className="hover:text-primary">Home</Link>
+            <span className="mx-2">›</span>
+            <Link to="/blog" className="hover:text-primary">Blog</Link>
+            <span className="mx-2">›</span>
+            <span className="text-foreground">{cat?.name ?? post.categoryName ?? "Article"}</span>
+          </nav>
+          <div className="max-w-4xl">
+            <span className="inline-flex items-center rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-secondary">
+              {cat?.name ?? post.categoryName ?? "Article"}
+            </span>
+            <h1 className="mt-4 max-w-[22ch] font-heading text-3xl font-extrabold leading-[1.12] tracking-tight text-primary sm:text-4xl lg:text-[3.25rem]">
+              {post.title}
+            </h1>
+            <p className="mt-4 max-w-3xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
+              {post.metaDescription}
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
+              <span className="inline-flex items-center gap-2">
+                <Clock className="h-4 w-4 text-primary" /> {readingMinutes(post)} min read
               </span>
-              <span aria-hidden>•</span>
-              <span>
-                Updated{" "}
-                {new Date(post.updated).toLocaleDateString("en-GB", {
-                  day: "numeric",
-                  month: "short",
-                  year: "numeric",
+              <span className="inline-flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 text-secondary" />
+                Updated {new Date(post.updated).toLocaleDateString("en-GB", {
+                  day: "numeric", month: "short", year: "numeric",
                 })}
               </span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="clinical-article-shell mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-10 lg:px-8">
+        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_320px] xl:gap-10">
+          <article className="clinical-article-content min-w-0">
+            <figure className="mb-7 overflow-hidden rounded-xl border border-border bg-surface">
+              <img
+                src={visual.src}
+                alt={visual.alt}
+                width={1440}
+                height={810}
+                loading="eager"
+                decoding="async"
+                className={`h-auto max-h-[480px] w-full ${visual.fit === "contain" ? "object-contain" : "object-cover"}`}
+              />
+            </figure>
 
             {/* Quick Answer (AEO) */}
             <div
-              className="clinical-quick-answer mt-6 rounded-xl border-l-4 border-secondary bg-surface p-6 shadow-soft"
+              className="clinical-quick-answer mt-6 rounded-xl border border-secondary/40 border-l-4 border-l-secondary bg-accent/60 p-5 shadow-none sm:p-6"
               aria-label="Short answer"
             >
               <p className="text-xs font-bold uppercase tracking-wider text-secondary">
@@ -1283,7 +1296,7 @@ function BlogArticle() {
             )}
 
             {/* Conversion CTA */}
-            <div className="mt-12 overflow-hidden rounded-xl bg-primary p-8 text-center shadow-card">
+            <div className="mt-12 overflow-hidden rounded-xl bg-primary p-7 text-center shadow-none sm:p-8">
               <h2 className="font-heading text-2xl font-extrabold text-primary-foreground">
                 Have a question about this?
               </h2>
@@ -1320,7 +1333,7 @@ function BlogArticle() {
             </div>
 
             {/* Medical disclaimer */}
-            <p className="mt-8 rounded-2xl border border-border bg-surface p-4 text-xs leading-relaxed text-muted-foreground">
+            <p className="mt-8 rounded-lg border border-border bg-surface p-4 text-xs leading-relaxed text-muted-foreground">
               <strong className="text-foreground">Medical disclaimer:</strong> This article is for
               general education and is not a substitute for personalized medical advice, diagnosis
               or treatment. Always consult a qualified physiotherapist or healthcare professional
@@ -1329,7 +1342,73 @@ function BlogArticle() {
           </article>
 
           {/* Sidebar */}
-          <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
+          <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
+            {related.length > 0 && (
+              <section className="overflow-hidden rounded-xl border border-border bg-card">
+                <h2 className="flex items-center gap-2 bg-primary px-5 py-4 font-heading text-base font-bold text-primary-foreground">
+                  <BookOpen className="h-5 w-5" aria-hidden="true" />
+                  Related Articles
+                </h2>
+                <div className="divide-y divide-border px-4">
+                  {related.map((item) => {
+                    const itemVisual = getBlogVisual(item.category, item.heroImage, item.slug);
+                    return (
+                      <Link
+                        key={item.slug}
+                        to="/blog/$slug"
+                        params={{ slug: item.slug }}
+                        className="group flex items-center gap-3 py-3.5"
+                      >
+                        <img
+                          src={itemVisual.src}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          className="h-[4.5rem] w-[5.25rem] shrink-0 rounded-lg bg-surface object-cover"
+                        />
+                        <span className="min-w-0 flex-1 text-sm font-semibold leading-snug text-foreground group-hover:text-primary">
+                          {item.title}
+                        </span>
+                        <ArrowRight className="h-4 w-4 shrink-0 text-primary transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                      </Link>
+                    );
+                  })}
+                </div>
+              </section>
+            )}
+
+            <section className="overflow-hidden rounded-xl border border-secondary/30 bg-accent p-5">
+              <div className="flex items-start gap-3">
+                <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-secondary text-secondary-foreground">
+                  <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <h2 className="font-heading text-lg font-bold leading-tight text-primary">
+                    Need a physiotherapy assessment?
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-foreground/80">
+                    Speak with the PainFix team about your symptoms and suitable next steps in Multan.
+                  </p>
+                </div>
+              </div>
+              <Link
+                to="/book-appointment"
+                data-cta="article-booking"
+                data-cta-location="sidebar"
+                className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-secondary px-4 py-3 text-sm font-bold text-secondary-foreground transition-colors hover:bg-secondary/90"
+              >
+                Book Appointment <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <a
+                href={articleWhatsAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-primary/20 bg-background px-4 py-2.5 text-sm font-semibold text-primary"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" /> WhatsApp PainFix
+              </a>
+            </section>
+
             <AuthorCard
               authorKey={post.authorKey}
               authorName={post.authorName}
@@ -1404,7 +1483,6 @@ function BlogArticle() {
               </div>
             )}
 
-            <Newsletter />
           </aside>
         </div>
 
