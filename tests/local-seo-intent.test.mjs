@@ -12,7 +12,7 @@ test("physiotherapist choice article targets informational intent, not the local
   const end = source.indexOf("\n  },", start);
   const article = source.slice(start, end);
 
-  assert.ok(article.includes('title: "How to Choose the Right Physiotherapist in Multan"'));
+  assert.ok(article.includes('title: "How to Choose the Right /Best Physiotherapy Options in Multan/"'));
   assert.ok(article.includes('seoTitle: "How to Choose a Physiotherapist in Multan | PainFix"'));
   assert.match(article, /updated: "2026-11-11"/);
   assert.match(article, /choose a physiotherapist in Multan/i);
@@ -305,10 +305,10 @@ test("homepage local-commercial metadata is clear while existing ownership and c
   );
   assert.ok(
     homepage.includes(
-      "Best physiotherapy options in Multan at PainFix, Shalimar Colony. Care for back pain, sciatica, sports injuries and stroke rehabilitation. Book today.",
+      "Searching for the best physiotherapy options in Multan? PainFix offers tailored treatment for back pain, sports injuries, and more. Book your appointment today!",
     ),
   );
-  assert.match(hero, /home-hero__title-line">Physiotherapist in[\s\S]*home-hero__accent">Multan/);
+  assert.match(hero, //home-hero__title-line">Best Physiotherapy Options[\s\S]*home-hero__accent">in Multan//);
   assert.match(hero, /Shalimar Colony, Multan/);
   assert.match(hero, /Request a clinic appointment/);
   assert.match(hero, /Request a home visit/);
