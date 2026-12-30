@@ -63,10 +63,10 @@ test("service and condition metadata stay within concise title and description l
     ["services", services],
     ["conditions", conditions],
   ]) {
-    const titles = [...source.matchAll(/metaTitle:\\s*"([^"]+)"/g)].map(
+    const titles = [...source.matchAll(/metaTitle:\s*"([^"]+)"/g)].map(
       (match) => match[1],
     );
-    const descriptions = [...source.matchAll(/metaDescription:\\s*"([^"]+)"/g)].map(
+    const descriptions = [...source.matchAll(/metaDescription:\s*"([^"]+)"/g)].map(
       (match) => match[1],
     );
     assert.ok(titles.length > 0, name + " should define SEO titles");
