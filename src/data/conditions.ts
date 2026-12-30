@@ -612,9 +612,9 @@ export const conditions: Condition[] = [
     title: "Stroke Rehabilitation",
     summary: "Regain movement, strength and independence after a stroke.",
     icon: "🧠",
-    metaTitle: "Stroke Rehabilitation in Multan | Physiotherapy — PainFix",
+    metaTitle: "Stroke Recovery Guide | PainFix Multan",
     metaDescription:
-      "Stroke and falij rehabilitation in Multan. Task-specific physiotherapy for mobility, balance, transfers and daily activities after medical clearance at PainFix.",
+      "Understand movement, balance and daily-function changes after stroke, rehabilitation goals and when to seek a physiotherapy assessment at PainFix in Multan.",
     intro: [
       "After a stroke, physiotherapy may help address weakness, reduced balance, walking difficulty, arm and hand limitations and challenges with daily activities. Rehabilitation starts when the person is medically stable and the treating stroke team considers activity safe.",
       "The programme is individualised and may include repeated, task-specific practice of transfers, standing, walking, reaching and daily activities, alongside strength, balance and mobility work. Goals and intensity are adjusted to fatigue, cognition, medical status and functional ability.",
@@ -808,9 +808,9 @@ export const conditions: Condition[] = [
     title: "Post Surgical Rehabilitation",
     summary: "Restore strength, movement and function safely after surgery.",
     icon: "🩹",
-    metaTitle: "Post-Surgical Rehab in Multan | PainFix Physio",
+    metaTitle: "Recovery After Surgery: Rehab Guide | PainFix",
     metaDescription:
-      "Post-surgical rehabilitation in Multan. Recover strength, movement and function after surgery with safe, guided physiotherapy at PainFix.",
+      "Learn about rehabilitation stages, movement precautions and returning to daily activities after surgery. Follow your surgeon’s guidance and seek individual advice at PainFix.",
     intro: [
       "Rehabilitation after surgery restores strength, movement and function while protecting the healing tissue. A structured programme helps you recover fully and avoid complications.",
       "We progress your recovery in stages, aligned with your surgeon's protocol and your individual progress.",
