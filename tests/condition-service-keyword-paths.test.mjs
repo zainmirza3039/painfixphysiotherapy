@@ -49,7 +49,7 @@ test("sciatica page avoids claiming manual therapy physically reduces nerve comp
   assert.ok(!conditions.includes("Manual therapy to reduce nerve compression"));
   assert.ok(
     conditions.includes(
-      "Manual therapy, if indicated, as an adjunct rather than a stand-alone treatment",
+      "Manual therapy only when clinically indicated, as an adjunct to active rehabilitation rather than a stand-alone treatment",
     ),
   );
   assert.ok(
@@ -63,8 +63,8 @@ test("existing condition keyword ownership and canonical route remain unchanged"
   const conditions = source("data/conditions.ts");
   const route = source("routes/conditions.$slug.tsx");
   for (const [slug, title] of [
-    ["back-pain", "Back Pain Treatment in Multan | Physiotherapy — PainFix"],
-    ["sciatica", "Sciatica Treatment in Multan | Physiotherapy — PainFix"],
+    ["back-pain", "Back Pain & Kamar Dard Treatment in Multan | PainFix"],
+    ["sciatica", "Sciatica & Nerve Pain Treatment in Multan | PainFix"],
     ["frozen-shoulder", "Frozen Shoulder in Multan | PainFix Physiotherapy"],
     ["knee-pain", "Knee Pain Treatment in Multan | Physiotherapy — PainFix"],
     ["slipped-disc", "Slipped Disc Treatment in Multan | Physiotherapy — PainFix"],
