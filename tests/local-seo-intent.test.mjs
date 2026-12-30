@@ -310,7 +310,7 @@ test("homepage local-commercial metadata is clear while existing ownership and c
   );
   assert.match(
     hero,
-/home-hero__title-line">Best Physiotherapy Options[\s\S]*home-hero__accent">{" in Multan"}/),
+    /home-hero__title-line">Best Physiotherapy Options[\s\S]*home-hero__accent">{" in Multan"}/),
   );
   assert.match(hero, /Shalimar Colony, Multan/);
   assert.match(hero, /Request a clinic appointment/);
