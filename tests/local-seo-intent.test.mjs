@@ -308,7 +308,7 @@ test("homepage local-commercial metadata is clear while existing ownership and c
       "Searching for the best physiotherapy options in Multan? PainFix offers tailored treatment for back pain, sports injuries, and more. Book your appointment today!",
     ),
   );
-  assert.match(hero, /home-hero__title-line">Best Physiotherapy Options[\s\S]*home-hero__accent">in Multan/);
+  assert.match(hero, /home-hero__title-line">Best Physiotherapy Options[\s\S]*home-hero__accent">{" in Multan"}/);
   assert.match(hero, /Shalimar Colony, Multan/);
   assert.match(hero, /Request a clinic appointment/);
   assert.match(hero, /Request a home visit/);
