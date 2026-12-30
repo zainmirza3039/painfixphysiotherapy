@@ -13,7 +13,7 @@ test("homepage keeps the primary Multan physiotherapist keyword and canonical UR
   );
   assert.ok(home.includes('rel: "canonical", href:') && home.includes("SITE_URL"));
   assert.ok(hero.includes("Best Physiotherapy Options"));
-  assert.ok(hero.includes('home-hero__accent">in Multan'));
+  assert.ok(hero.includes('home-hero__accent">{" in Multan"}'));
 });
 
 test("homepage metadata identifies PainFix, its Shalimar Colony location and treatment scope", () => {
@@ -42,7 +42,7 @@ test("homepage hero keeps the primary local heading, booking actions and clinic 
   const hero = normalize(source("components/site/Hero.tsx"));
   assert.ok(hero.includes('className="home-hero__heading"'));
   assert.ok(hero.includes('<span className="home-hero__title-line">Best Physiotherapy Options</span>'));
-  assert.ok(hero.includes('<span className="home-hero__accent">in Multan</span>'));
+  assert.ok(hero.includes('<span className="home-hero__accent">{" in Multan"}</span>'));
   assert.ok(hero.includes("Request a clinic appointment"));
   assert.ok(hero.includes('data-cta-location="homepage_hero_clinic"'));
   assert.ok(hero.includes("Request a home visit"));
