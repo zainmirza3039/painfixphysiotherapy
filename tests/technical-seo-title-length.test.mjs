@@ -33,7 +33,7 @@ test("titles flagged by the 30 November crawl are concise", async () => {
     [conditions, "Frozen Shoulder in Multan | PainFix Physiotherapy"],
     [conditions, "Plantar Fasciitis in Multan | PainFix Physiotherapy"],
     [conditions, "Vertigo & Balance Physiotherapy in Multan | PainFix"],
-    [conditions, "Post-Surgical Rehab in Multan | PainFix Physio"],
+    [conditions, "Recovery After Surgery: Rehab Guide | PainFix"],
     [services, "Pain Management in Multan | PainFix Physiotherapy"],
     [services, "Post-Surgical Rehab in Multan | PainFix Physio"],
     [services, "Posture Assessment in Multan | PainFix Physio"],
@@ -53,4 +53,18 @@ test("the homepage title targets the primary local commercial query", async () =
       'const TITLE = "Best Physiotherapist in Multan | PainFix Physiotherapy Clinic"',
     ),
   );
+});
+
+
+test("service and condition metadata stay within concise title and description limits", async () => {
+  const services = await read("src/data/services.ts");
+  const conditions = await read("src/data/conditions.ts");
+  for (const [name, source] of [["services", services], ["conditions", conditions]]) {
+    const titles = [...source.matchAll(/metaTitle:\s*"([^"]+)"/g)].map((match) => match[1]);
+    const descriptions = [...source.matchAll(/metaDescription:\s*"([^"]+)"/g)].map((match) => match[1]);
+    assert.ok(titles.length > 0, name + " should define SEO titles");
+    assert.ok(descriptions.length > 0, name + " should define meta descriptions");
+    for (const title of titles) assert.ok(title.length <= 60, name + " title exceeds 60 characters: " + title);
+    for (const description of descriptions) assert.ok(description.length <= 160, name + " description exceeds 160 characters: " + description);
+  }
 });
