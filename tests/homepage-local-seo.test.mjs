@@ -18,6 +18,7 @@ test("homepage keeps the primary Multan physiotherapist keyword and canonical UR
 
 test("homepage metadata identifies PainFix, its Shalimar Colony location and treatment scope", () => {
   const home = source("routes/index.tsx");
+  const hero = source("components/site/Hero.tsx");
   assert.ok(
     home.includes(
       "Searching for the best physiotherapy options in Multan? PainFix offers tailored treatment for back pain, sports injuries, and more. Book your appointment today!",
