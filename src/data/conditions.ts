@@ -614,7 +614,7 @@ export const conditions: Condition[] = [
     icon: "🧠",
     metaTitle: "Stroke Recovery Guide | PainFix Multan",
     metaDescription:
-      "Understand movement, balance and daily-function changes after stroke (falij), rehabilitation goals and when to seek physiotherapy assessment at PainFix in Multan.",
+      "Understand movement, balance and daily-function changes after stroke (falij), rehab goals and when to seek physiotherapy assessment at PainFix in Multan.",
     intro: [
       "After a stroke, physiotherapy may help address weakness, reduced balance, walking difficulty, arm and hand limitations and challenges with daily activities. Rehabilitation starts when the person is medically stable and the treating stroke team considers activity safe.",
       "The programme is individualised and may include repeated, task-specific practice of transfers, standing, walking, reaching and daily activities, alongside strength, balance and mobility work. Goals and intensity are adjusted to fatigue, cognition, medical status and functional ability.",
