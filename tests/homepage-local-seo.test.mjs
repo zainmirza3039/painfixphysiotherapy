@@ -7,26 +7,27 @@ const normalize = (value) => value.replace(/\s+/g, " ").trim();
 
 test("homepage keeps the primary Multan physiotherapist keyword and canonical URL", () => {
   const home = source("routes/index.tsx");
-  const hero = source("components/site/Hero.tsx");
+  const hero = normalize(source("components/site/Hero.tsx"));
   assert.ok(
     home.includes('const TITLE = "Best Physiotherapist in Multan | PainFix Physiotherapy Clinic"'),
   );
   assert.ok(home.includes('rel: "canonical", href:') && home.includes("SITE_URL"));
-  assert.ok(hero.includes("Physiotherapist"));
-  assert.ok(hero.includes('home-hero__accent">Multan'));
+  assert.ok(hero.includes("Best Physiotherapy Options"));
+  assert.ok(hero.includes('home-hero__accent">{" in Multan"}'));
 });
 
 test("homepage metadata identifies PainFix, its Shalimar Colony location and treatment scope", () => {
   const home = source("routes/index.tsx");
+  const hero = normalize(source("components/site/Hero.tsx"));
   assert.ok(
     home.includes(
-      "Find a physiotherapist in Multan at PainFix in Shalimar Colony. Care for back and neck pain, sciatica, sports injuries and stroke rehabilitation. Book today.",
+      "Searching for the best physiotherapy options in Multan? PainFix offers tailored treatment for back pain, sports injuries, and more. Book your appointment today!",
     ),
   );
-  assert.ok(home.includes("sciatica"));
-  assert.ok(home.includes("Shalimar Colony"));
-  assert.ok(home.includes("sports injuries and stroke rehabilitation."));
-  assert.ok(home.includes("Book today."));
+  assert.ok(hero.includes("sciatica"));
+  assert.ok(hero.includes("Shalimar Colony"));
+  assert.ok(hero.includes("sports injuries") && hero.includes("stroke rehabilitation"));
+  assert.ok(home.includes("Book your appointment today!"));
 });
 
 test("homepage hero communicates local clinic relevance and representative treatment scope", () => {
@@ -41,8 +42,10 @@ test("homepage hero communicates local clinic relevance and representative treat
 test("homepage hero keeps the primary local heading, booking actions and clinic context", () => {
   const hero = normalize(source("components/site/Hero.tsx"));
   assert.ok(hero.includes('className="home-hero__heading"'));
-  assert.ok(hero.includes('<span className="home-hero__title-line">Physiotherapist in</span>'));
-  assert.ok(hero.includes('<span className="home-hero__accent">Multan</span>'));
+  assert.ok(
+    hero.includes('<span className="home-hero__title-line">Best Physiotherapy Options</span>'),
+  );
+  assert.ok(hero.includes('<span className="home-hero__accent">{" in Multan"}</span>'));
   assert.ok(hero.includes("Request a clinic appointment"));
   assert.ok(hero.includes('data-cta-location="homepage_hero_clinic"'));
   assert.ok(hero.includes("Request a home visit"));

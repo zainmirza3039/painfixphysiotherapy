@@ -14,8 +14,10 @@ test("homepage owns the primary physiotherapist in Multan search intent", async 
     /const TITLE = "Best Physiotherapist in Multan [|] PainFix Physiotherapy Clinic"/,
   );
   assert.ok(hero.includes("home-hero__heading"));
-  assert.ok(hero.includes('<span className="home-hero__title-line">Physiotherapist in</span>'));
-  assert.ok(hero.includes('<span className="home-hero__accent">Multan</span>'));
+  assert.ok(
+    hero.includes('<span className="home-hero__title-line">Best Physiotherapy Options</span>'),
+  );
+  assert.ok(hero.includes('<span className="home-hero__accent">{" in Multan"}</span>'));
   assert.ok(hero.includes("Request a clinic appointment"));
   assert.ok(hero.includes("Request a home visit"));
   assert.ok(hero.includes("Shalimar Colony, Multan"));
@@ -43,7 +45,7 @@ test("homepage search snippet describes the real clinic location and care scope"
   assert.ok(description, "homepage description should be declared once");
   assert.equal(
     description[1],
-    "Find a physiotherapist in Multan at PainFix in Shalimar Colony. Care for back and neck pain, sciatica, sports injuries and stroke rehabilitation. Book today.",
+    "Searching for the best physiotherapy options in Multan? PainFix offers tailored treatment for back pain, sports injuries, and more. Book your appointment today!",
   );
   assert.ok(description[1].length <= 160, "homepage description should remain concise");
   assert.match(route, /\{ property: "og:description", content: DESCRIPTION \}/);
