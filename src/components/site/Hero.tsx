@@ -30,8 +30,8 @@ export function Hero() {
             <span>Multan</span>
           </p>
           <h1 id="home-heading" className="home-hero__heading">
-            <span className="home-hero__title-line">Physiotherapist in</span>
-            <span className="home-hero__accent">Multan</span>
+            <span className="home-hero__title-line">Best Physiotherapy Options</span>
+            <span className="home-hero__accent">in Multan</span>
           </h1>
           <p className="home-hero__description">
             Physiotherapy for back and neck pain, sciatica, sports injuries and stroke
