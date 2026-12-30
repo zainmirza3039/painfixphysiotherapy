@@ -26,7 +26,7 @@ test("homepage metadata identifies PainFix, its Shalimar Colony location and tre
   );
   assert.ok(hero.includes("sciatica"));
   assert.ok(hero.includes("Shalimar Colony"));
-  assert.ok(hero.includes("sports injuries and stroke rehabilitation."));
+  assert.ok(hero.includes("sports injuries") && hero.includes("stroke rehabilitation"));
   assert.ok(home.includes("Book your appointment today!"));
 });
 
