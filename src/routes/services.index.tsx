@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { services } from "@/data/services";
+import { clinicServiceLinks } from "@/data/clinicServiceLinks";
 import { wellnessCards } from "@/data/wellnessCards";
 import { WHATSAPP_CONSULT_URL } from "@/components/site/constants";
 import { PageLayout } from "@/components/site/PageLayout";
@@ -162,6 +163,58 @@ function ServicesIndex() {
             </Link>{" "}
             page.
           </p>
+        </div>
+      </section>
+      <section className="border-t border-border py-14 sm:py-18">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.12em] text-secondary">
+              Services and conditions
+            </p>
+            <h2 className="mt-2 font-heading text-2xl font-extrabold text-foreground sm:text-3xl">
+              Find the right physiotherapy service
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              Explore the treatment and condition pages that correspond to PainFix's listed
+              services. Each link opens the most relevant existing page.
+            </p>
+          </div>
+          <ul className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+            {clinicServiceLinks.map((item) => (
+              <li key={item.label} className="border-b border-border pb-4">
+                {item.kind === "service" ? (
+                  <Link
+                    to="/services/$slug"
+                    params={{ slug: item.slug }}
+                    className="inline-flex items-center gap-2 font-semibold text-foreground underline decoration-primary/40 underline-offset-4 hover:text-primary"
+                  >
+                    {item.label}
+                    <ArrowRight className="h-4 w-4 shrink-0 rtl:rotate-180" />
+                  </Link>
+                ) : item.kind === "condition" ? (
+                  <Link
+                    to="/conditions/$slug"
+                    params={{ slug: item.slug }}
+                    className="inline-flex items-center gap-2 font-semibold text-foreground underline decoration-primary/40 underline-offset-4 hover:text-primary"
+                  >
+                    {item.label}
+                    <ArrowRight className="h-4 w-4 shrink-0 rtl:rotate-180" />
+                  </Link>
+                ) : (
+                  <Link
+                    to={item.to}
+                    className="inline-flex items-center gap-2 font-semibold text-foreground underline decoration-primary/40 underline-offset-4 hover:text-primary"
+                  >
+                    {item.label}
+                    <ArrowRight className="h-4 w-4 shrink-0 rtl:rotate-180" />
+                  </Link>
+                )}
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                  {item.description}
+                </p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
       <PageCTA />
