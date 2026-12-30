@@ -10,9 +10,9 @@ import { Reveal } from "@/components/site/Reveal";
 import { pageMeta, canonical, breadcrumbLd } from "@/lib/seo";
 import { serviceImages } from "@/data/serviceImages";
 
-const TITLE = "Physical Therapy & Physiotherapy Services in Multan | PainFix";
+const TITLE = "Physiotherapy Services in Multan | PainFix Clinic";
 const DESCRIPTION =
-  "Physical therapy and physiotherapy in Multan for pain, injury, mobility and recovery. Explore services and home visits at PainFix.";
+  "Explore physiotherapy services in Multan for pain, injuries, mobility and recovery. Book an assessment at PainFix Physiotherapy Clinic.";
 
 export const Route = createFileRoute("/services/")({
   head: () => ({
@@ -33,10 +33,10 @@ function ServicesIndex() {
     <PageLayout>
       <PageHero
         eyebrow="Our Services"
-        title="Physical Therapy & Physiotherapy Services"
+        title="Physiotherapy Services in Multan"
         image={serviceImages["exercise-therapy"]}
         imageAlt="Physiotherapist guiding a patient through a supervised therapeutic exercise"
-        subtitle="Assessment-led physical therapy for pain, injury, mobility and recovery. Your plan may combine hands-on care, progressive exercise and practical guidance based on your condition and goals."
+        subtitle="Assessment-led physiotherapy for pain, injury, mobility and recovery. Your plan may combine hands-on care, progressive exercise and practical guidance based on your condition and goals."
         crumbs={[
           { label: "Home", path: "/" },
           { label: "Services", path: "/services" },
