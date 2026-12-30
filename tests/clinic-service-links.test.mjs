@@ -32,16 +32,29 @@ test("all 15 Google Business Profile services link to relevant existing PainFix 
     "Vertigo Management",
   ];
 
-  for (const label of labels) assert.ok(serviceLinks.includes(`label: "${label}"`), `Missing GBP service: ${label}`);
+  for (const label of labels) {
+    assert.ok(
+      serviceLinks.includes(`label: "${label}"`),
+      `Missing GBP service: ${label}`,
+    );
+  }
   assert.equal((serviceLinks.match(/label: "/g) ?? []).length, 15);
 
   const serviceSlugs = [...services.matchAll(/slug:\s*"([^"]+)"/g)].map((match) => match[1]);
   const conditionSlugs = [...conditions.matchAll(/slug:\s*"([^"]+)"/g)].map((match) => match[1]);
-  const mappedServiceSlugs = [...serviceLinks.matchAll(/kind: "service",[\s\S]*?slug: "([^"]+)"/g)].map((match) => match[1]);
-  const mappedConditionSlugs = [...serviceLinks.matchAll(/kind: "condition",[\s\S]*?slug: "([^"]+)"/g)].map((match) => match[1]);
+  const mappedServiceSlugs = [
+    ...serviceLinks.matchAll(/kind: "service",[\s\S]*?slug: "([^"]+)"/g),
+  ].map((match) => match[1]);
+  const mappedConditionSlugs = [
+    ...serviceLinks.matchAll(/kind: "condition",[\s\S]*?slug: "([^"]+)"/g),
+  ].map((match) => match[1]);
 
-  for (const slug of mappedServiceSlugs) assert.ok(serviceSlugs.includes(slug), `Unknown service page: ${slug}`);
-  for (const slug of mappedConditionSlugs) assert.ok(conditionSlugs.includes(slug), `Unknown condition page: ${slug}`);
+  for (const slug of mappedServiceSlugs) {
+    assert.ok(serviceSlugs.includes(slug), `Unknown service page: ${slug}`);
+  }
+  for (const slug of mappedConditionSlugs) {
+    assert.ok(conditionSlugs.includes(slug), `Unknown condition page: ${slug}`);
+  }
 
   assert.match(servicesIndex, /clinicServiceLinks\.map\(\(item\) =>/);
   assert.match(servicesIndex, /to="\/services\/\$slug"/);
