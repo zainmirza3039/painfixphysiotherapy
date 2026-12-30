@@ -185,9 +185,9 @@ export const conditions: Condition[] = [
     title: "Sciatica",
     summary: "Calm nerve pain radiating from the lower back down into the leg.",
     icon: "⚡",
-    metaTitle: "Sciatica & Sciatic Nerve Pain Treatment in Multan | PainFix",
+    metaTitle: "Sciatica & Nerve Pain Treatment in Multan | PainFix",
     metaDescription:
-      "Sciatica and sciatic nerve pain physiotherapy in Multan for pain travelling from the lower back or buttock into the leg. Learn about assessment, warning signs and rehabilitation at PainFix.",
+      "Sciatica (kamar se tang tak dard) treatment in Multan. Assessment-led care for leg pain, tingling and weakness at PainFix.",
     intro: [
       "Sciatica describes pain travelling from the lower back or buttock into the leg, often associated with irritation of a lumbosacral nerve root. People may describe it as kamar se tang tak jane wala dard or sciatic nerve pain. Hip and peripheral-nerve conditions can produce similar symptoms, so the distribution and clinical examination matter.",
       "Physiotherapy may help improve activity tolerance and function. Assessment considers symptom distribution, strength, sensation, reflexes when indicated, aggravating movements and any features that require medical referral.",
@@ -397,7 +397,7 @@ export const conditions: Condition[] = [
     icon: "🦴",
     metaTitle: "Knee Osteoarthritis Physiotherapy in Multan | PainFix",
     metaDescription:
-      "Knee osteoarthritis physiotherapy in Multan for pain, stiffness and difficulty walking, climbing stairs or standing. Build strength and improve function with an individual plan at PainFix.",
+      "Knee osteoarthritis physiotherapy in Multan for pain, stiffness and difficulty with stairs or walking. Individual care at PainFix.",
     intro: [
       "Knee osteoarthritis is a whole-joint condition involving cartilage, bone, synovium and surrounding tissues. It may cause pain, stiffness, swelling, reduced knee movement and difficulty with walking, stairs, sit-to-stand tasks or prolonged standing. Osteoarthritis can also affect the hip and other joints.",
       "Exercise-based rehabilitation, education and appropriate activity or weight management are central non-surgical options. The goal is to improve symptoms and function, not to promise cartilage regrowth or a cure.",
@@ -741,7 +741,7 @@ export const conditions: Condition[] = [
     icon: "🌀",
     metaTitle: "Vertigo & Balance Physiotherapy in Multan | PainFix",
     metaDescription:
-      "Vertigo, dizziness and balance physiotherapy in Multan. Assessment-led vestibular rehabilitation and fall-risk support at PainFix, based on the cause and clinical findings.",
+      "Vertigo and dizziness physiotherapy in Multan. Vestibular assessment, balance rehabilitation and fall-risk support at PainFix.",
     intro: [
       "Vertigo and dizziness can arise from inner-ear, neurological, cardiovascular, medication-related and other causes. A careful history and examination help distinguish likely vestibular problems from conditions that need medical assessment. Balance difficulties can also occur after stroke, illness or deconditioning.",
       "When physiotherapy is appropriate, treatment may include vestibular rehabilitation, gaze-stabilisation or balance exercises selected for the diagnosis and symptom response. Repositioning procedures are considered only for a confirmed positional vertigo presentation and when delivered by a suitably trained clinician.",
