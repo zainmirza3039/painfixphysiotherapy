@@ -33,10 +33,7 @@ test("all 15 Google Business Profile services link to relevant existing PainFix 
   ];
 
   for (const label of labels) {
-    assert.ok(
-      serviceLinks.includes(`label: "${label}"`),
-      `Missing GBP service: ${label}`,
-    );
+    assert.ok(serviceLinks.includes(`label: "${label}"`), `Missing GBP service: ${label}`);
   }
   assert.equal((serviceLinks.match(/label: "/g) ?? []).length, 15);
 
