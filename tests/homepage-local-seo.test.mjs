@@ -42,7 +42,9 @@ test("homepage hero communicates local clinic relevance and representative treat
 test("homepage hero keeps the primary local heading, booking actions and clinic context", () => {
   const hero = normalize(source("components/site/Hero.tsx"));
   assert.ok(hero.includes('className="home-hero__heading"'));
-  assert.ok(hero.includes('<span className="home-hero__title-line">Best Physiotherapy Options</span>'));
+  assert.ok(
+    hero.includes('<span className="home-hero__title-line">Best Physiotherapy Options</span>'),
+  );
   assert.ok(hero.includes('<span className="home-hero__accent">{" in Multan"}</span>'));
   assert.ok(hero.includes("Request a clinic appointment"));
   assert.ok(hero.includes('data-cta-location="homepage_hero_clinic"'));
