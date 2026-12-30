@@ -7,7 +7,7 @@ const normalize = (value) => value.replace(/\s+/g, " ").trim();
 
 test("homepage keeps the primary Multan physiotherapist keyword and canonical URL", () => {
   const home = source("routes/index.tsx");
-  const hero = source("components/site/Hero.tsx");
+  const hero = normalize(source("components/site/Hero.tsx"));
   assert.ok(
     home.includes('const TITLE = "Best Physiotherapist in Multan | PainFix Physiotherapy Clinic"'),
   );
