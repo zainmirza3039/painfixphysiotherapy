@@ -10,5 +10,8 @@ test("homepage meta description is concise and accurately identifies the clinic 
   assert.ok(match, "homepage DESCRIPTION constant should exist");
   assert.ok(match[1].length <= 160, `description is ${match[1].length} characters`);
   assert.match(match[1], /physiotherapy options in Multan/);
-  assert.equal(match[1], "Searching for the best physiotherapy options in Multan? PainFix offers tailored treatment for back pain, sports injuries, and more. Book your appointment today!");
+  assert.equal(
+    match[1],
+    "Searching for the best physiotherapy options in Multan? PainFix offers tailored treatment for back pain, sports injuries, and more. Book your appointment today!",
+  );
 });
