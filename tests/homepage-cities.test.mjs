@@ -53,7 +53,7 @@ test("homepage hero and metadata focus on Multan", async () => {
   assert.ok(hero.includes("Shalimar Colony, Multan"));
   assert.match(
     hero,
-/home-hero__title-line">Best Physiotherapy Options[\s\S]*home-hero__accent">\{" in Multan"\}/),
+    /home-hero__title-line">Best Physiotherapy Options[\s\S]*home-hero__accent">\{" in Multan"\}/),
   );
   assert.doesNotMatch(hero, /Rahim|Ariba/);
   assert.ok(route.includes("Best Physiotherapist in Multan | PainFix Physiotherapy Clinic"));
