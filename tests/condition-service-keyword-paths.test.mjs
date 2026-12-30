@@ -11,8 +11,11 @@ test("condition H1s reinforce existing Multan treatment intent without changing 
     "Back Pain Treatment in Multan",
     "Sciatica Treatment in Multan",
     "Knee Pain Treatment in Multan",
+    "Knee Osteoarthritis Physiotherapy in Multan",
     "Frozen Shoulder Treatment in Multan",
-    "Stroke Rehabilitation in Multan",
+    "Vertigo & Balance Physiotherapy in Multan",
+    "Stroke Recovery: Rehabilitation Guide",
+    "Recovery After Surgery: Rehabilitation Guide",
     "Slipped Disc Treatment in Multan",
   ]) {
     assert.ok(route.includes('"' + title + '"'));
@@ -68,7 +71,7 @@ test("existing condition keyword ownership and canonical route remain unchanged"
     ["frozen-shoulder", "Frozen Shoulder in Multan | PainFix Physiotherapy"],
     ["knee-pain", "Knee Pain Treatment in Multan | Physiotherapy — PainFix"],
     ["slipped-disc", "Slipped Disc Treatment in Multan | Physiotherapy — PainFix"],
-    ["stroke-rehabilitation", "Stroke Rehabilitation in Multan | Physiotherapy — PainFix"],
+    ["stroke-rehabilitation", "Stroke Recovery Guide | PainFix Multan"],
   ]) {
     assert.ok(conditions.includes('slug: "' + slug + '"'));
     assert.ok(conditions.includes('metaTitle: "' + title + '"'));
