@@ -99,7 +99,7 @@ test("dedicated condition pages retain canonical metadata and are included throu
   assert.ok(route.includes("canonical(path)"));
   assert.ok(sitemap.includes("...conditions.map((c)"));
   assert.ok(
-    data.includes('metaTitle: "Stroke Rehabilitation in Multan | Physiotherapy — PainFix"'),
+    data.includes('metaTitle: "Stroke Recovery Guide | PainFix Multan"'),
   );
   for (const slug of [
     "back-pain",
