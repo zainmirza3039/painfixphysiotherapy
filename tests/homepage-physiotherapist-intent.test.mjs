@@ -14,7 +14,9 @@ test("homepage owns the primary physiotherapist in Multan search intent", async 
     /const TITLE = "Best Physiotherapist in Multan [|] PainFix Physiotherapy Clinic"/,
   );
   assert.ok(hero.includes("home-hero__heading"));
-  assert.ok(hero.includes('<span className="home-hero__title-line">Best Physiotherapy Options</span>'));
+  assert.ok(
+    hero.includes('<span className="home-hero__title-line">Best Physiotherapy Options</span>'),
+  );
   assert.ok(hero.includes('<span className="home-hero__accent">{" in Multan"}</span>'));
   assert.ok(hero.includes("Request a clinic appointment"));
   assert.ok(hero.includes("Request a home visit"));
