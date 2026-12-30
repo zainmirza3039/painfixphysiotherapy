@@ -121,13 +121,6 @@ function HomeVisitPage() {
               <p className="mt-4 text-base leading-relaxed text-muted-foreground">
                 {hv.intro.body}
               </p>
-              <Link
-                to="/services/$slug"
-                params={{ slug: "home-physiotherapy" }}
-                className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline underline-offset-4"
-              >
-                View home physiotherapy service details
-              </Link>
             </Reveal>
           </div>
         </section>
