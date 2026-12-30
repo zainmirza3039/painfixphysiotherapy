@@ -25,12 +25,12 @@ export const conditions: Condition[] = [
     title: "Back Pain",
     summary: "Relief from aching, stiffness and pain that limits everyday movement.",
     icon: "🩺",
-    metaTitle: "Back Pain Treatment in Multan | Physiotherapy — PainFix",
+    metaTitle: "Back Pain & Kamar Dard Treatment in Multan | PainFix",
     metaDescription:
-      "Back pain and kamar dard assessment in Multan. Causes, warning signs and physiotherapy options at PainFix, guided by your symptoms and function.",
+      "Back pain and kamar dard physiotherapy in Multan. Understand common causes, warning signs and assessment-led treatment options at PainFix.",
     intro: [
       "Lower back pain can arise from several interacting factors, including muscle or connective-tissue strain, joint or disc-related pain, nerve irritation and changes in activity or load. Symptoms alone do not identify one exact structure.",
-      "Most episodes do not indicate serious spinal damage. Physiotherapy can help when the assessment supports it by improving confidence with movement, restoring activity and building strength. The plan should be based on symptoms, function, relevant medical history and examination findings.",
+      "Most episodes do not indicate serious spinal damage. At PainFix in Shalimar Colony, Multan, assessment considers symptom behaviour, neurological findings, relevant medical history and the activities affected. Physiotherapy may then combine practical pain-management strategies with graded movement, progressive strengthening and a return to everyday activity.",
     ],
     symptoms: [
       "Aching or stiffness along the spine",
@@ -60,10 +60,10 @@ export const conditions: Condition[] = [
       "An MRI is not routinely needed for uncomplicated low back pain; imaging decisions depend on red flags, neurological findings and whether results would change management.",
     ],
     howWeTreat: [
-      "Detailed assessment to identify the cause",
-      "Education and advice to remain active within tolerable limits",
-      "Manual therapy, when appropriate, as an adjunct to active rehabilitation",
-      "Progressive trunk, hip and lower-limb strengthening",
+      "History and physical examination, including neurological screening when indicated, to identify likely pain drivers and features requiring medical review",
+      "Clear advice on activity, pacing, positions and lifting based on the patient's symptoms and functional goals",
+      "Manual therapy when indicated to address short-term pain or movement limitations, alongside active rehabilitation rather than as a stand-alone treatment",
+      "Graded trunk, hip and lower-limb strengthening selected according to irritability, capacity and goals",
       "Graded return to lifting, work and daily activities",
     ],
     recovery:
@@ -185,11 +185,11 @@ export const conditions: Condition[] = [
     title: "Sciatica",
     summary: "Calm nerve pain radiating from the lower back down into the leg.",
     icon: "⚡",
-    metaTitle: "Sciatica Treatment in Multan | Physiotherapy — PainFix",
+    metaTitle: "Sciatica & Sciatic Nerve Pain Treatment in Multan | PainFix",
     metaDescription:
-      "Sciatica treatment in Multan for kamar se tang tak jane wala dard. Learn warning signs and assessment-led rehabilitation options at PainFix.",
+      "Sciatica and sciatic nerve pain physiotherapy in Multan for pain travelling from the lower back or buttock into the leg. Learn about assessment, warning signs and rehabilitation at PainFix.",
     intro: [
-      "Sciatica is a term commonly used for pain travelling from the lower back or buttock into the leg, often associated with irritation of a lumbosacral nerve root. Hip and peripheral-nerve conditions can produce similar symptoms, so the pattern and examination matter.",
+      "Sciatica describes pain travelling from the lower back or buttock into the leg, often associated with irritation of a lumbosacral nerve root. People may describe it as kamar se tang tak jane wala dard or sciatic nerve pain. Hip and peripheral-nerve conditions can produce similar symptoms, so the distribution and clinical examination matter.",
       "Physiotherapy may help improve activity tolerance and function. Assessment considers symptom distribution, strength, sensation, reflexes when indicated, aggravating movements and any features that require medical referral.",
     ],
     symptoms: [
@@ -219,10 +219,10 @@ export const conditions: Condition[] = [
       "A scan is not automatically required; imaging is considered when examination findings or the clinical course make the result likely to change management.",
     ],
     howWeTreat: [
-      "Assessment to locate the source of irritation",
-      "Education and activity modification based on symptom response",
-      "Manual therapy, if indicated, as an adjunct rather than a stand-alone treatment",
-      "Individually selected movement and nerve-mobility exercises when tolerated",
+      "Lumbar, hip and neurological assessment, including myotomes, dermatomes and reflexes when indicated, to identify likely sources and referral needs",
+      "Education, pacing and activity modification guided by symptom response and functional goals",
+      "Manual therapy only when clinically indicated, as an adjunct to active rehabilitation rather than a stand-alone treatment",
+      "Individually selected movement and neural mobilisation only when examination supports it and symptoms remain tolerable",
       "Progressive trunk, hip and lower-limb strengthening",
       "Monitoring of neurological signs and functional progress",
     ],
@@ -395,11 +395,11 @@ export const conditions: Condition[] = [
     title: "Osteoarthritis",
     summary: "Reduce joint pain and stiffness and stay active for longer.",
     icon: "🦴",
-    metaTitle: "Osteoarthritis Treatment in Multan | Physiotherapy — PainFix",
+    metaTitle: "Knee Osteoarthritis Physiotherapy in Multan | PainFix",
     metaDescription:
-      "Arthritis physiotherapy in Multan for joint pain, stiffness and reduced mobility. Improve movement and daily function with evidence-based care at PainFix.",
+      "Knee osteoarthritis physiotherapy in Multan for pain, stiffness and difficulty walking, climbing stairs or standing. Build strength and improve function with an individual plan at PainFix.",
     intro: [
-      "Osteoarthritis is a whole-joint condition involving changes in cartilage, bone, synovium and surrounding tissues. It commonly affects the knee and hip and may cause pain, stiffness, swelling and reduced function.",
+      "Knee osteoarthritis is a whole-joint condition involving cartilage, bone, synovium and surrounding tissues. It may cause pain, stiffness, swelling, reduced knee movement and difficulty with walking, stairs, sit-to-stand tasks or prolonged standing. Osteoarthritis can also affect the hip and other joints.",
       "Exercise-based rehabilitation, education and appropriate activity or weight management are central non-surgical options. The goal is to improve symptoms and function, not to promise cartilage regrowth or a cure.",
     ],
     symptoms: [
@@ -431,10 +431,10 @@ export const conditions: Condition[] = [
       "Loss of independence",
     ],
     howWeTreat: [
-      "Personalized exercise to strengthen the joint",
-      "Manual therapy to improve movement",
-      "Pain-relief modalities",
-      "Weight and activity guidance",
+      "Individualised quadriceps, hip and lower-limb strengthening, with aerobic and functional exercise progressed to the patient's tolerance",
+      "Manual therapy may be used as an adjunct for short-term pain or mobility goals when appropriate; it does not replace progressive exercise",
+      "Symptom-modulation strategies selected only when indicated and reviewed for meaningful benefit",
+      "Practical activity pacing and weight-management discussion when relevant to the patient's goals and preferences",
       "Education for long-term self-management",
     ],
     recovery:
@@ -736,15 +736,15 @@ export const conditions: Condition[] = [
   },
   {
     slug: "balance-disorders",
-    title: "Balance Disorders",
-    summary: "Improve stability, reduce dizziness and lower your risk of falls.",
+    title: "Vertigo & Balance Disorders",
+    summary: "Assessment-led care for vertigo, dizziness, unsteadiness and fall risk.",
     icon: "🌀",
-    metaTitle: "Balance Disorders in Multan | PainFix Physio",
+    metaTitle: "Vertigo & Balance Physiotherapy in Multan | PainFix",
     metaDescription:
-      "Balance and dizziness physiotherapy in Multan. Improve stability, reduce fall risk and regain confidence with targeted balance rehabilitation at PainFix.",
+      "Vertigo, dizziness and balance physiotherapy in Multan. Assessment-led vestibular rehabilitation and fall-risk support at PainFix, based on the cause and clinical findings.",
     intro: [
-      "Balance disorders cause unsteadiness, dizziness and an increased risk of falls, affecting confidence and independence — especially in older adults and after neurological conditions.",
-      "Physiotherapy improves balance, strength and stability, helping you move safely and confidently again.",
+      "Vertigo and dizziness can arise from inner-ear, neurological, cardiovascular, medication-related and other causes. A careful history and examination help distinguish likely vestibular problems from conditions that need medical assessment. Balance difficulties can also occur after stroke, illness or deconditioning.",
+      "When physiotherapy is appropriate, treatment may include vestibular rehabilitation, gaze-stabilisation or balance exercises selected for the diagnosis and symptom response. Repositioning procedures are considered only for a confirmed positional vertigo presentation and when delivered by a suitably trained clinician.",
     ],
     symptoms: [
       "Unsteadiness or dizziness",
@@ -778,19 +778,27 @@ export const conditions: Condition[] = [
       "Balance and fall-risk assessment",
       "Targeted balance training",
       "Strength and mobility exercises",
-      "Vestibular rehabilitation where relevant",
+      "Vestibular rehabilitation selected according to assessment findings, such as gaze-stabilisation, habituation or balance exercises when indicated",
       "Home safety and confidence building",
     ],
     recovery:
-      "With consistent balance training, most patients gain noticeable stability and confidence within weeks.",
+      "Progress depends on the underlying cause, symptom duration, medical factors and the person's starting balance and mobility. The plan is reviewed using dizziness response, gait, balance, falls risk and daily function; no fixed recovery timeline is promised.",
     faqs: [
       {
         q: "Can balance be improved at any age?",
         a: "Yes — targeted training improves balance and reduces fall risk at any age.",
       },
       {
+        q: "Does every type of vertigo need the same treatment?",
+        a: "No. Treatment depends on the cause. Some confirmed positional vertigo presentations may be suitable for a clinician-performed repositioning procedure, while other vestibular conditions may need different exercises or medical assessment.",
+      },
+      {
+        q: "When should dizziness be assessed urgently?",
+        a: "Sudden severe dizziness with new weakness, facial drooping, speech or vision changes, severe headache, chest pain, fainting or inability to walk safely needs urgent medical assessment. Do not assume these symptoms are an inner-ear problem.",
+      },
+      {
         q: "Do you offer home visits for this?",
-        a: "Yes, balance rehabilitation is available at home for patients who cannot travel.",
+        a: "Home visits may be available for suitable patients who cannot travel. The clinician first considers medical safety, transfer ability and the home environment.",
       },
     ],
     relatedServices: ["exercise-therapy", "home-physiotherapy", "stroke-rehabilitation"],
