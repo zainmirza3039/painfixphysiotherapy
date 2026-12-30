@@ -20,7 +20,7 @@ import painfixSign1800 from "@/assets/painfix-sign-1800.webp";
 
 const TITLE = "Best Physiotherapist in Multan | PainFix Physiotherapy Clinic";
 const DESCRIPTION =
-  "Looking for the best physiotherapy options in Multan? Visit PainFix Physiotherapy Clinic in Shalimar Colony for professional assessment, personalized treatment and rehabilitation. Book your appointment today.";
+  "Best physiotherapy options in Multan at PainFix, Shalimar Colony. Care for back pain, sciatica, sports injuries and stroke rehabilitation. Book today.";
 
 export const Route = createFileRoute("/")({
   loader: () => listPublicClinicians(),
