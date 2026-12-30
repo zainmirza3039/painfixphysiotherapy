@@ -72,3 +72,5 @@ test("all 15 Google Business Profile services link to relevant existing PainFix 
     "Keep the established home-physiotherapy redirect to the canonical home-visit page",
   );
 });
+
+// This test guards the GBP-to-page mapping against future route drift.
