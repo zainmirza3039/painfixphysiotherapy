@@ -23,10 +23,10 @@ test("homepage metadata identifies PainFix, its Shalimar Colony location and tre
       "Searching for the best physiotherapy options in Multan? PainFix offers tailored treatment for back pain, sports injuries, and more. Book your appointment today!",
     ),
   );
-  assert.ok(home.includes("sciatica"));
-  assert.ok(home.includes("Shalimar Colony"));
-  assert.ok(home.includes("sports injuries and stroke rehabilitation."));
-  assert.ok(home.includes("Book today."));
+  assert.ok(hero.includes("sciatica"));
+  assert.ok(hero.includes("Shalimar Colony"));
+  assert.ok(hero.includes("sports injuries and stroke rehabilitation."));
+  assert.ok(home.includes("Book your appointment today!"));
 });
 
 test("homepage hero communicates local clinic relevance and representative treatment scope", () => {
