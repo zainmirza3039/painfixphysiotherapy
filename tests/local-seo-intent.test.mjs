@@ -12,7 +12,7 @@ test("physiotherapist choice article targets informational intent, not the local
   const end = source.indexOf("\n  },", start);
   const article = source.slice(start, end);
 
-  assert.ok(article.includes('title: "How to Choose the Right /Best Physiotherapy Options in Multan/"'));
+  assert.ok(article.includes('title: "How to Choose the Right Physiotherapist in Multan"'));
   assert.ok(article.includes('seoTitle: "How to Choose a Physiotherapist in Multan | PainFix"'));
   assert.match(article, /updated: "2026-11-11"/);
   assert.match(article, /choose a physiotherapist in Multan/i);
