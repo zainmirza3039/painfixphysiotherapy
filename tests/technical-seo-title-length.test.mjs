@@ -32,7 +32,7 @@ test("titles flagged by the 30 November crawl are concise", async () => {
     [blog, "Electrotherapy: TENS & Ultrasound | PainFix"],
     [conditions, "Frozen Shoulder in Multan | PainFix Physiotherapy"],
     [conditions, "Plantar Fasciitis in Multan | PainFix Physiotherapy"],
-    [conditions, "Balance Disorders in Multan | PainFix Physio"],
+    [conditions, "Vertigo & Balance Physiotherapy in Multan | PainFix"],
     [conditions, "Post-Surgical Rehab in Multan | PainFix Physio"],
     [services, "Pain Management in Multan | PainFix Physiotherapy"],
     [services, "Post-Surgical Rehab in Multan | PainFix Physio"],
