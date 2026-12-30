@@ -810,7 +810,7 @@ export const conditions: Condition[] = [
     icon: "🩹",
     metaTitle: "Recovery After Surgery: Rehab Guide | PainFix",
     metaDescription:
-      "Learn about rehabilitation stages, movement precautions and returning to daily activities after surgery. Follow your surgeon’s guidance and seek individual advice at PainFix.",
+      "Learn about rehab stages, movement precautions and daily activity after surgery. Follow your surgeon’s guidance and ask PainFix about physiotherapy.",
     intro: [
       "Rehabilitation after surgery restores strength, movement and function while protecting the healing tissue. A structured programme helps you recover fully and avoid complications.",
       "We progress your recovery in stages, aligned with your surgeon's protocol and your individual progress.",
