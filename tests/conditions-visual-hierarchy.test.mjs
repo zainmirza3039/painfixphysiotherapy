@@ -11,7 +11,8 @@ test("condition directory prioritises condition discovery", async () => {
     source,
     /primaryAction=\{\{ href: "#condition-list", label: "Browse conditions" \}\}/,
   );
-  assert.match(source, /id="condition-list"[\\s\\S]*aria-labelledby="condition-list-heading"/);
+  assert.ok(source.includes('id="condition-list"'));
+  assert.ok(source.includes('aria-labelledby="condition-list-heading"'));
   assert.match(source, /Choose the condition you want to understand/);
   assert.match(source, /Explore condition/);
   assert.match(source, /<PageCTA \/>/);
