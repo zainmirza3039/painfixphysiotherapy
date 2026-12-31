@@ -29,3 +29,28 @@ test("footer patient links, secondary links and legal navigation have touch targ
   assert.match(source, /aria-label="Legal"/);
   assert.match(source, /focus-visible:ring-offset-brand-navy/);
 });
+
+test("footer social links wrap on narrow screens and retain adequate touch targets", async () => {
+  const source = await read("src/components/site/Footer.tsx");
+  assert.match(source, /flex flex-wrap gap-3/);
+  assert.match(source, /h-11 w-11 place-items-center/);
+});
+
+test("contact form provides autofill and mobile-appropriate input modes", async () => {
+  const source = await read("src/components/site/ContactForm.tsx");
+  assert.match(source, /autoComplete="name"/);
+  assert.match(source, /autoComplete="tel"/);
+  assert.match(source, /autoComplete="email"/);
+  assert.match(source, /inputMode="tel"/);
+  assert.match(source, /inputMode="email"/);
+});
+
+test("contact form prevents edits during submission and exposes accessible status", async () => {
+  const source = await read("src/components/site/ContactForm.tsx");
+  assert.match(source, /<fieldset disabled=\{submitting\} className="contents">/);
+  assert.match(source, /aria-busy=\{submitting\}/);
+  assert.match(source, /role="status" aria-live="polite"/);
+  assert.match(source, /min-h-12/);
+  assert.match(source, /focus-visible:ring-2/);
+  assert.match(source, /disabled=\{submitting\}/);
+});
