@@ -8,7 +8,7 @@ test("global navigation presents one appointment CTA and avoids competing floati
   const root = source("routes/__root.tsx");
   const navbar = source("components/site/Navbar.tsx");
   assert.ok(!root.includes("<HomeVisitFab />"));
-  assert.ok(!root.includes("<WhatsAppFab />"));
+  assert.ok(root.includes("<WhatsAppFab />"));
   assert.ok(!source("components/site/PageLayout.tsx").includes("<ConversionFab"));
   assert.ok(navbar.includes('to="/book-appointment"'));
   assert.ok(navbar.includes("Book appointment"));
@@ -105,4 +105,25 @@ test("homepage location strip keeps one directions action", () => {
   const navbar = source("components/site/Navbar.tsx");
   assert.equal((navbar.match(/href=\{MAP_DIRECTIONS_URL\}/g) ?? []).length, 1);
   assert.ok(!navbar.includes("Get Directions"));
+});
+
+test("global navigation keeps booking primary and restores WhatsApp as a discreet edge-mounted secondary action", () => {
+  const root = source("routes/__root.tsx");
+  const navbar = source("components/site/Navbar.tsx");
+  const whatsapp = source("components/site/WhatsAppFab.tsx");
+  assert.ok(root.includes("<WhatsAppFab />"));
+  assert.ok(root.includes('from "@/components/site/WhatsAppFab"'));
+  assert.ok(navbar.includes('to="/book-appointment"'));
+  assert.ok(navbar.includes("Book appointment"));
+  assert.ok(whatsapp.includes('data-cta-location="whatsapp_edge_tab"'));
+  assert.ok(whatsapp.includes("right-0 bottom-8"));
+  assert.ok(whatsapp.includes("translate-x-3"));
+  assert.ok(whatsapp.includes("hover:translate-x-0"));
+  assert.ok(whatsapp.includes("focus-visible:translate-x-0"));
+  assert.ok(whatsapp.includes("shadow-[0_0_16px_rgba(0,168,89,0.24)]"));
+  assert.ok(whatsapp.includes("hover:shadow-[0_0_22px_rgba(0,168,89,0.38)]"));
+  assert.ok(whatsapp.includes('aria-label="Chat with PainFix on WhatsApp"'));
+  assert.ok(whatsapp.includes('pathname === "/book-appointment"'));
+  assert.ok(!whatsapp.includes("rounded-full"));
+  assert.ok(!source("components/site/PageLayout.tsx").includes("<ConversionFab"));
 });
