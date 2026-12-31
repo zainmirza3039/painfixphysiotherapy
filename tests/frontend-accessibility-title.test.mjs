@@ -12,7 +12,7 @@ test("global navigation presents one appointment CTA and avoids competing floati
   assert.ok(navbar.includes('to="/book-appointment"'));
   assert.ok(navbar.includes("Book appointment"));
   assert.ok(navbar.includes("More from PainFix"));
-  assert.ok(navbar.includes("sm:hidden">Book</span>"));
+  assert.ok(navbar.includes('className="sm:hidden">Book</span>'));
 });
 
 test("footer prioritises patient routes and progressively discloses secondary destinations", () => {
