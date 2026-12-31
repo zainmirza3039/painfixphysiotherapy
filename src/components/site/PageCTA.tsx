@@ -24,7 +24,7 @@ export function PageCTA({
     <section className="py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal anim="up">
-          <div className="overflow-hidden rounded-md border-l-[5px] border-l-brand-green bg-[#032E61] px-6 py-12 text-center text-white sm:px-12 sm:py-14">
+          <div className="overflow-hidden rounded-md border-l-[5px] border-l-brand-green bg-brand-navy px-6 py-12 text-center text-white sm:px-12 sm:py-14">
             <h2 className="font-heading text-[clamp(1.75rem,3.2vw,2.5rem)] font-semibold leading-tight tracking-[-0.025em] text-white">
               {title}
             </h2>
@@ -38,14 +38,14 @@ export function PageCTA({
                   aria-label="Enquire with clinician on WhatsApp"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-12 items-center gap-2 rounded-md bg-white px-5 py-3 text-sm font-semibold text-[#032E61] transition-colors hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-glow focus-visible:ring-offset-2 focus-visible:ring-offset-[#032E61]"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-md bg-white px-5 py-3 text-sm font-semibold text-brand-navy transition-colors hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-glow focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
                 >
                   <MessageCircle className="h-4 w-4" /> Enquire on WhatsApp
                 </a>
               ) : (
                 <Link
                   to="/book-appointment"
-                  className="inline-flex min-h-12 items-center gap-2 rounded-md bg-white px-5 py-3 text-sm font-semibold text-[#032E61] transition-colors hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-glow focus-visible:ring-offset-2 focus-visible:ring-offset-[#032E61]"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-md bg-white px-5 py-3 text-sm font-semibold text-brand-navy transition-colors hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-glow focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
                 >
                   Book an appointment
                 </Link>
