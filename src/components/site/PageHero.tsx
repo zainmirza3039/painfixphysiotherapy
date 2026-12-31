@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import { MessageCircle, Phone } from "lucide-react";
+import { CalendarCheck } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { Reveal } from "./Reveal";
-import { WHATSAPP_CONSULT_URL, PHONE_TEL } from "./constants";
 import type { Crumb } from "@/lib/seo";
 
 interface PageHeroProps {
@@ -99,22 +99,15 @@ export function PageHero({
               />
             </div>
           )}
-          {showActions && (
-            <div className="public-page-hero__actions mt-8 flex flex-wrap gap-3">
-              <a
-                href={WHATSAPP_CONSULT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center gap-2 rounded-md bg-secondary px-5 py-3 text-sm font-semibold text-secondary-foreground transition-colors hover:bg-secondary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          {showActions && !primaryAction && (
+            <div className="public-page-hero__actions mt-8 flex justify-center">
+              <Link
+                to="/book-appointment"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
-                <MessageCircle className="h-4 w-4" /> WhatsApp Consultation
-              </a>
-              <a
-                href={PHONE_TEL}
-                className="inline-flex min-h-12 items-center gap-2 rounded-md border border-primary/25 bg-background px-5 py-3 text-sm font-semibold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-              >
-                <Phone className="h-4 w-4" /> Call Now
-              </a>
+                <CalendarCheck className="h-4 w-4" aria-hidden="true" />
+                Book an appointment
+              </Link>
             </div>
           )}
         </Reveal>
