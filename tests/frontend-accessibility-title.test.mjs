@@ -116,7 +116,7 @@ test("global navigation keeps booking primary and restores WhatsApp as a discree
   assert.ok(navbar.includes('to="/book-appointment"'));
   assert.ok(navbar.includes("Book appointment"));
   assert.ok(whatsapp.includes('data-cta-location="whatsapp_edge_tab"'));
-  assert.ok(whatsapp.includes("right-0 top-[42%]"));
+  assert.ok(whatsapp.includes("right-0 bottom-8"));
   assert.ok(whatsapp.includes("translate-x-3"));
   assert.ok(whatsapp.includes("hover:translate-x-0"));
   assert.ok(whatsapp.includes("focus-visible:translate-x-0"));
