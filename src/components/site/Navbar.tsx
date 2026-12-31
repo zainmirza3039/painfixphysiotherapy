@@ -908,9 +908,27 @@ export function Navbar({ onlineClinician }: { onlineClinician?: TeamMember }) {
                   More from PainFix
                 </summary>
                 <div className="grid gap-1 pb-2 pl-2">
-                  <Link to="/about" onClick={closeMobile} className="rounded-md px-3 py-2.5 text-sm text-muted-foreground hover:bg-accent hover:text-primary">About PainFix</Link>
-                  <Link to="/fitness" onClick={closeMobile} className="rounded-md px-3 py-2.5 text-sm text-muted-foreground hover:bg-accent hover:text-primary">Fitness</Link>
-                  <Link to="/gallery" onClick={closeMobile} className="rounded-md px-3 py-2.5 text-sm text-muted-foreground hover:bg-accent hover:text-primary">Clinic Gallery</Link>
+                  <Link
+                    to="/about"
+                    onClick={closeMobile}
+                    className="rounded-md px-3 py-2.5 text-sm text-muted-foreground hover:bg-accent hover:text-primary"
+                  >
+                    About PainFix
+                  </Link>
+                  <Link
+                    to="/fitness"
+                    onClick={closeMobile}
+                    className="rounded-md px-3 py-2.5 text-sm text-muted-foreground hover:bg-accent hover:text-primary"
+                  >
+                    Fitness
+                  </Link>
+                  <Link
+                    to="/gallery"
+                    onClick={closeMobile}
+                    className="rounded-md px-3 py-2.5 text-sm text-muted-foreground hover:bg-accent hover:text-primary"
+                  >
+                    Clinic Gallery
+                  </Link>
                 </div>
               </details>
 
