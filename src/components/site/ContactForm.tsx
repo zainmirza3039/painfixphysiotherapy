@@ -55,12 +55,12 @@ export function ContactForm() {
   };
 
   const inputCls =
-    "w-full rounded-xl border border-input bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20";
+    "min-h-12 w-full rounded-xl border border-input bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20";
   const labelCls = "mb-1.5 block text-sm font-semibold text-foreground";
 
   if (submitted) {
     return (
-      <div className="flex flex-col items-center rounded-2xl border border-border bg-surface p-8 text-center">
+      <div role="status" aria-live="polite" className="flex flex-col items-center rounded-2xl border border-border bg-surface p-8 text-center">
         <span className="grid h-14 w-14 place-items-center rounded-full bg-secondary/12 text-secondary">
           <CheckCircle2 className="h-7 w-7" />
         </span>
@@ -74,7 +74,7 @@ export function ContactForm() {
           <button
             type="button"
             onClick={() => setSubmitted(false)}
-            className="inline-flex items-center justify-center rounded-2xl border border-border bg-card px-5 py-3 text-sm font-semibold text-foreground transition-transform hover:scale-[1.03]"
+            className="inline-flex min-h-11 items-center justify-center rounded-2xl border border-border bg-card px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             Send another message
           </button>
@@ -162,7 +162,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="ripple inline-flex items-center justify-center gap-2 rounded-2xl bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-card transition-transform hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-70"
+        className="ripple inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-card transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
       >
         {submitting ? (
           <>
