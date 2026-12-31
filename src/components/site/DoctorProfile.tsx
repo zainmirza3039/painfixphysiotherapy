@@ -88,7 +88,7 @@ export function DoctorProfile({ doc }: { doc: TeamMember }) {
                 ))}
               </div>
               {doc.yearsExperience !== null && doc.yearsExperience !== undefined && (
-                <p className="mt-4 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <p className="mt-4 text-sm font-medium text-muted-foreground">
                   {doc.yearsExperience} {doc.yearsExperience === 1 ? "year" : "years"} of experience
                 </p>
               )}
