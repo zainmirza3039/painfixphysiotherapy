@@ -209,7 +209,10 @@ export function LocalLandingPage({
                     className="hover-lift group flex h-full items-center justify-between gap-3 rounded-2xl border border-border bg-card px-6 py-5 shadow-soft"
                   >
                     <span className="flex items-center gap-3">
-                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-md bg-secondary/10 text-secondary" aria-hidden="true">
+                      <span
+                        className="grid h-11 w-11 shrink-0 place-items-center rounded-md bg-secondary/10 text-secondary"
+                        aria-hidden="true"
+                      >
                         <c.icon className="h-6 w-6" />
                       </span>
                       <span className="font-heading font-bold text-foreground">{c.title}</span>
