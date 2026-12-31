@@ -66,6 +66,26 @@ test("priority back-pain articles display relevant authoritative clinical source
   assert.match(route, /citation: clinicalSources\.map/);
 });
 
+test("physiotherapy services guide answers core definition, terminology, types, safety and title questions", async () => {
+  const data = await read("src/data/blog.ts");
+  const index = data.indexOf('slug: "physiotherapy-services-explained-multan"');
+  assert.notEqual(index, -1, "The existing physiotherapy-services URL must be retained");
+  const nextRecord = data.indexOf("slug: ", index + 1);
+  const record = data.slice(index, nextRecord === -1 ? undefined : nextRecord);
+
+  assert.match(record, /What Is Physiotherapy\? Types, Benefits & Safety \| PainFix/);
+  assert.match(record, /What exactly does physiotherapy do\?/);
+  assert.match(record, /Is physiotherapy the same as physical therapy\?/);
+  assert.match(record, /What are the three main types of physiotherapy\?/);
+  assert.match(record, /Does physiotherapy have side effects\?/);
+  assert.match(record, /Are physiotherapists called doctors\?/);
+  assert.match(record, /musculoskeletal, neurological and cardiorespiratory physiotherapy/);
+  assert.match(record, /does not mean the holder is an MBBS physician/);
+  assert.match(record, /temporary muscle soreness, fatigue/i);
+  assert.match(record, /updated: "2026-12-26"/);
+  assert.match(record, /Which physiotherapy treatment is best for back pain\?/);
+});
+
 test("blog structured data connects static authors and reviewers to canonical profile URLs", async () => {
   const route = await read("src/routes/blog.$slug.tsx");
 
