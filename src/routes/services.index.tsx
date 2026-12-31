@@ -1,9 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { services } from "@/data/services";
 import { clinicServiceLinks } from "@/data/clinicServiceLinks";
 import { wellnessCards } from "@/data/wellnessCards";
-import { WHATSAPP_CONSULT_URL } from "@/components/site/constants";
 import { PageLayout } from "@/components/site/PageLayout";
 import { PageHero } from "@/components/site/PageHero";
 import { PageCTA } from "@/components/site/PageCTA";
@@ -38,13 +37,27 @@ function ServicesIndex() {
         image={serviceImages["exercise-therapy"]}
         imageAlt="Physiotherapist guiding a patient through a supervised therapeutic exercise"
         subtitle="Assessment-led physiotherapy for pain, injury, mobility and recovery. Your plan may combine hands-on care, progressive exercise and practical guidance based on your condition and goals."
+        primaryAction={{ href: "#service-list", label: "Browse services" }}
+        showActions={false}
         crumbs={[
           { label: "Home", path: "/" },
           { label: "Services", path: "/services" },
         ]}
       />
-      <section className="py-16 sm:py-20">
+      <section id="service-list" aria-labelledby="service-list-heading" className="py-14 sm:py-18">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 max-w-3xl">
+            <h2
+              id="service-list-heading"
+              className="font-heading text-2xl font-bold text-foreground sm:text-3xl"
+            >
+              Choose a physiotherapy service
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Compare the care options below. Each service page explains who it may help, how
+              assessment and treatment work, and what to expect.
+            </p>
+          </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service, i) => (
               <Reveal key={service.slug} anim="up" delay={(i % 3) * 70}>
@@ -82,7 +95,7 @@ function ServicesIndex() {
                         className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-primary/25 px-4 py-2 text-sm font-semibold text-primary transition-colors after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:border-primary hover:bg-primary hover:text-primary-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         aria-label={`Learn more about ${service.title}`}
                       >
-                        Learn More <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+                        Explore details <ArrowRight className="h-4 w-4 rtl:rotate-180" />
                       </Link>
                     ) : (
                       <Link
@@ -91,18 +104,9 @@ function ServicesIndex() {
                         className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-primary/25 px-4 py-2 text-sm font-semibold text-primary transition-colors after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:border-primary hover:bg-primary hover:text-primary-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         aria-label={`Learn more about ${service.title}`}
                       >
-                        Learn More <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+                        Explore details <ArrowRight className="h-4 w-4 rtl:rotate-180" />
                       </Link>
                     )}
-                    <a
-                      href={WHATSAPP_CONSULT_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="relative z-10 inline-flex min-h-11 items-center gap-1.5 rounded-md bg-secondary px-4 py-2 text-sm font-semibold text-secondary-foreground transition-colors hover:bg-secondary/90"
-                      aria-label={`Ask about ${service.title} on WhatsApp`}
-                    >
-                      <MessageCircle className="h-4 w-4" /> WhatsApp
-                    </a>
                   </div>
                 </article>
               </Reveal>
@@ -132,17 +136,8 @@ function ServicesIndex() {
                       className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-primary/25 px-4 py-2 text-sm font-semibold text-primary transition-colors after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:border-primary hover:bg-primary hover:text-primary-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       aria-label={`Learn more about ${c.title}`}
                     >
-                      Learn More <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+                      Explore details <ArrowRight className="h-4 w-4 rtl:rotate-180" />
                     </Link>
-                    <a
-                      href={WHATSAPP_CONSULT_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="relative z-10 inline-flex min-h-11 items-center gap-1.5 rounded-md bg-secondary px-4 py-2 text-sm font-semibold text-secondary-foreground transition-colors hover:bg-secondary/90"
-                      aria-label={`Ask about ${c.title} on WhatsApp`}
-                    >
-                      <MessageCircle className="h-4 w-4" /> WhatsApp
-                    </a>
                   </div>
                 </article>
               </Reveal>
