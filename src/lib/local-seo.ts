@@ -96,7 +96,7 @@ export function localPageHead(page: LocalPage) {
             image: `${SITE_URL}/painfix-logo.png`,
             address: {
               "@type": "PostalAddress",
-              streetAddress: CLINIC_ADDRESS,
+              streetAddress: "Usman Raja Market, Near Khair Ul Maarif School, Shalimar Colony",
               addressLocality: "Multan",
               addressRegion: "Punjab",
               addressCountry: "PK",
