@@ -104,7 +104,7 @@ export function Footer({ hideClinicDetails = false }: { hideClinicDetails?: bool
               </div>
             )}
 
-            <div className="mt-6 flex gap-3">
+            <div className="mt-6 flex flex-wrap gap-3" aria-label="Social media">
               {socials.map((s) => (
                 <a
                   key={s.label}
