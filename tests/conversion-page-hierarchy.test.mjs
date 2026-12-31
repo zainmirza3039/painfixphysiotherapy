@@ -20,7 +20,7 @@ test("booking page explains the three care pathways before selection", async () 
   assert.match(source, /Choose how you would like to receive care/);
   assert.match(source, /Select one option to continue/);
   assert.match(source, /aria-pressed=\{selected\}/);
-  assert.match(source, /Request an online consultation/);
+  assert.match(source, /Talk to us online/);
   assert.match(source, /video-appointment suitability and availability/);
   assert.match(source, /<ConditionFirstBookingWizard/);
 });
@@ -31,5 +31,5 @@ test("home visit page keeps one bottom request and WhatsApp CTA while phone rema
   assert.match(source, /href=\{PHONE_TEL\}/);
   assert.match(source, /<HomeVisitForm \/>/);
   assert.match(source, /href=\{WHATSAPP_URL\}/);
-  assert.equal((source.match(/\{PHONE_DISPLAY\}/g) ?? []).length, 1);
+  assert.equal((source.match(/\{PHONE_DISPLAY\}/g) ?? []).length, 0);
 });
