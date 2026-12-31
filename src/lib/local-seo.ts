@@ -2,7 +2,6 @@ import { pageMeta, canonical, breadcrumbLd, faqLd } from "@/lib/seo";
 import {
   SITE_URL,
   CLINIC_NAME,
-  CLINIC_ADDRESS,
   GOOGLE_BUSINESS_PROFILE_URL,
   SOCIAL_LINKS,
 } from "@/components/site/constants";
