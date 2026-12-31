@@ -148,10 +148,7 @@ function BookAppointmentPage() {
               )}
             </section>
           )}
-          <section
-            aria-labelledby="booking-method-heading"
-            className="space-y-2"
-          >
+          <section aria-labelledby="booking-method-heading" className="space-y-2">
             <h2
               id="booking-method-heading"
               className="font-heading text-xl font-bold text-foreground sm:text-2xl"
