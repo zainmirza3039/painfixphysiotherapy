@@ -196,7 +196,7 @@ export function ConditionFirstBookingWizard({
 
   return (
     <div className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-[0_18px_55px_-32px_rgba(3,46,97,0.35)]">
-      <div className="h-1 w-full bg-gradient-to-r from-primary via-primary to-secondary" />
+      <div className="h-1 w-full bg-secondary" aria-hidden="true" />
       <div className="p-4 sm:p-7 lg:p-8">
         <div className="mb-5">
           <h2 className="font-heading text-lg font-bold tracking-tight text-foreground sm:text-xl">
