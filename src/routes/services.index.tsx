@@ -47,10 +47,15 @@ function ServicesIndex() {
       <section id="service-list" aria-labelledby="service-list-heading" className="py-14 sm:py-18">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 max-w-3xl">
-            <h2 id="service-list-heading" className="font-heading text-2xl font-bold text-foreground sm:text-3xl">
+            <h2
+              id="service-list-heading"
+              className="font-heading text-2xl font-bold text-foreground sm:text-3xl"
+            >
               Choose a physiotherapy service
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
+            <p
+              className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base"
+            >
               Compare the care options below. Each service page explains who it may help, how assessment and treatment work, and what to expect.
             </p>
           </div>
