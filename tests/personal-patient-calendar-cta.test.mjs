@@ -48,12 +48,13 @@ test("calendar marks prevent accidentally scheduling on a blocked date", () => {
   assert.match(detail, /disabled=\{Boolean\(selectedDayBlock\)\}/);
 });
 
-test("homepage hero booking actions have clear labels and accessible contrast", () => {
-  assert.match(hero, /Request a clinic appointment/);
-  assert.match(hero, /Request a home visit/);
+test("homepage hero has one primary appointment action with accessible contrast", () => {
+  assert.match(hero, /Book an appointment/);
+  assert.match(hero, /href="\/book-appointment"/);
+  assert.doesNotMatch(hero, /Request a home visit|Request a clinic appointment/);
+  assert.equal((hero.match(/className="home-hero__appointment"/g) ?? []).length, 1);
   assert.match(
     styles,
     /\.home-hero__appointment[\s\S]*?background: var\(--brand-green-action\);[\s\S]*?color: #ffffff;/,
   );
-  assert.match(styles, /\.home-hero__home-visit[\s\S]*?border-color: rgb\(255 255 255 \/ 64%\)/);
 });

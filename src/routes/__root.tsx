@@ -15,8 +15,6 @@ import { Toaster } from "sonner";
 import appCss from "../styles.css?url";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
 import { ThemeProvider, THEME_INIT_SCRIPT } from "@/components/site/ThemeProvider";
-import { HomeVisitFab } from "@/components/site/HomeVisitFab";
-import { WhatsAppFab } from "@/components/site/WhatsAppFab";
 import { SITE_URL } from "@/components/site/constants";
 import { SERVICE_FEES } from "@/data/serviceFees";
 import type { AuthChangeEvent } from "@supabase/supabase-js";
@@ -400,8 +398,6 @@ function RootComponent() {
           <NavigationProgress />
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
           <Outlet />
-          <HomeVisitFab />
-          <WhatsAppFab />
           <Toaster position="top-center" richColors />
         </LanguageProvider>
       </ThemeProvider>

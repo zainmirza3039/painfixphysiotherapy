@@ -46,10 +46,11 @@ test("homepage hero keeps the primary local heading, booking actions and clinic 
     hero.includes('<span className="home-hero__title-line">Best Physiotherapy Options</span>'),
   );
   assert.ok(hero.includes('<span className="home-hero__accent">{" in Multan"}</span>'));
-  assert.ok(hero.includes("Request a clinic appointment"));
-  assert.ok(hero.includes('data-cta-location="homepage_hero_clinic"'));
-  assert.ok(hero.includes("Request a home visit"));
-  assert.ok(hero.includes('data-cta-location="homepage_hero_home_visit"'));
+  assert.ok(hero.includes("Book an appointment"));
+  assert.ok(hero.includes('data-cta-location="homepage_hero_booking"'));
+  assert.ok(hero.includes('href="/book-appointment"'));
+  assert.equal((hero.match(/className="home-hero__appointment"/g) ?? []).length, 1);
+  assert.doesNotMatch(hero, /Request a clinic appointment|Request a home visit/);
   assert.ok(hero.includes("Our team will confirm availability"));
   assert.ok(hero.includes("Shalimar Colony, Multan"));
   assert.ok(hero.includes("Mon–Sat, 11:00 AM–4:00 PM"));

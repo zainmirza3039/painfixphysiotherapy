@@ -313,8 +313,9 @@ test("homepage local-commercial metadata is clear while existing ownership and c
     /home-hero__title-line">Best Physiotherapy Options[\s\S]*home-hero__accent">{" in Multan"}/,
   );
   assert.match(hero, /Shalimar Colony, Multan/);
-  assert.match(hero, /Request a clinic appointment/);
-  assert.match(hero, /Request a home visit/);
+  assert.match(hero, /Book an appointment/);
+  assert.match(hero, /href="\/book-appointment"/);
+  assert.doesNotMatch(hero, /Request a clinic appointment|Request a home visit/);
   assert.match(homepage, /rel: "canonical"/);
   const config = JSON.parse(await read("vercel.json"));
   for (const source of ["/physiotherapy-in-multan", "/physiotherapy-clinic-in-multan"]) {
