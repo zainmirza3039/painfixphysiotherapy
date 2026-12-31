@@ -127,45 +127,45 @@ export function Footer({ hideClinicDetails = false }: { hideClinicDetails?: bool
             </h3>
             <ul className="mt-4 space-y-2 text-sm">
               <li>
-                  <Link
-                    to="/services"
-                    className="text-white/80 transition-colors hover:text-inverse-accent hover:underline"
-                  >
-                    Physiotherapy Services
-                  </Link>
-                </li>
+                <Link
+                  to="/services"
+                  className="text-white/80 transition-colors hover:text-inverse-accent hover:underline"
+                >
+                  Physiotherapy Services
+                </Link>
+              </li>
               <li>
-                  <Link
-                    to="/conditions"
-                    className="text-white/80 transition-colors hover:text-inverse-accent hover:underline"
-                  >
-                    Conditions We Treat
-                  </Link>
-                </li>
+                <Link
+                  to="/conditions"
+                  className="text-white/80 transition-colors hover:text-inverse-accent hover:underline"
+                >
+                  Conditions We Treat
+                </Link>
+              </li>
               <li>
-                  <Link
-                    to="/home-visit"
-                    className="text-white/80 transition-colors hover:text-inverse-accent hover:underline"
-                  >
-                    Home Physiotherapy
-                  </Link>
-                </li>
+                <Link
+                  to="/home-visit"
+                  className="text-white/80 transition-colors hover:text-inverse-accent hover:underline"
+                >
+                  Home Physiotherapy
+                </Link>
+              </li>
               <li>
-                  <Link
-                    to="/our-team"
-                    className="text-white/80 transition-colors hover:text-inverse-accent hover:underline"
-                  >
-                    Our Clinicians
-                  </Link>
-                </li>
+                <Link
+                  to="/our-team"
+                  className="text-white/80 transition-colors hover:text-inverse-accent hover:underline"
+                >
+                  Our Clinicians
+                </Link>
+              </li>
               <li>
-                  <Link
-                    to="/contact"
-                    className="text-white/80 transition-colors hover:text-inverse-accent hover:underline"
-                  >
-                    Contact &amp; Directions
-                  </Link>
-                </li>
+                <Link
+                  to="/contact"
+                  className="text-white/80 transition-colors hover:text-inverse-accent hover:underline"
+                >
+                  Contact &amp; Directions
+                </Link>
+              </li>
               <li>
                 <Link
                   to="/book-appointment"
