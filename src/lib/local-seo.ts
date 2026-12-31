@@ -45,7 +45,7 @@ export function localPageHead(page: LocalPage) {
           telephone: "+92-314-3039582",
           address: {
             "@type": "PostalAddress",
-            streetAddress: CLINIC_ADDRESS,
+            streetAddress: "Usman Raja Market, Near Khair Ul Maarif School, Shalimar Colony",
             addressLocality: "Multan",
             addressRegion: "Punjab",
             addressCountry: "PK",
