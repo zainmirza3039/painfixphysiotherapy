@@ -4,25 +4,39 @@ import test from "node:test";
 
 const source = (path) => readFileSync(new URL(`../src/${path}`, import.meta.url), "utf8");
 
-test("home-visit floating CTA uses its visible translated label and compact placement", () => {
-  const fab = source("components/site/HomeVisitFab.tsx");
-  assert.ok(fab.includes("aria-label={t.actions.bookHomeVisit}"));
-  assert.ok(fab.includes('<span className="sr-only">{t.actions.bookHomeVisit}</span>'));
-  assert.ok(fab.includes("h-12 w-12"));
-  assert.ok(fab.includes("rounded-full"));
-  assert.ok(fab.includes("right-[calc(env(safe-area-inset-right,0px)+1.25rem)]"));
-  assert.ok(fab.includes("bottom-[calc(env(safe-area-inset-bottom,0px)+6.5rem)]"));
-  assert.ok(fab.includes("floating-cta-glow"));
+test("global navigation presents one appointment CTA and avoids competing floating actions", () => {
+  const root = source("routes/__root.tsx");
+  const navbar = source("components/site/Navbar.tsx");
+  assert.ok(!root.includes("<HomeVisitFab />"));
+  assert.ok(!root.includes("<WhatsAppFab />"));
+  assert.ok(!source("components/site/PageLayout.tsx").includes("<ConversionFab"));
+  assert.ok(navbar.includes('to="/book-appointment"'));
+  assert.ok(navbar.includes("Book appointment"));
+  assert.ok(navbar.includes("More from PainFix"));
+  assert.ok(navbar.includes("Patient Guides &amp; Blog"));
+  assert.ok(navbar.includes("Clinic Gallery"));
+  assert.ok(navbar.includes('className="sm:hidden">Book</span>'));
+  const pageHero = source("components/site/PageHero.tsx");
+  assert.ok(pageHero.includes('to="/book-appointment"'));
+  assert.ok(pageHero.includes("showActions && !primaryAction"));
+  assert.ok(!pageHero.includes("WhatsApp Consultation"));
+  assert.ok(!pageHero.includes("Call Now"));
+  const pageCTA = source("components/site/PageCTA.tsx");
+  assert.ok(pageCTA.includes('to="/book-appointment"'));
+  assert.ok(pageCTA.includes("contactName && whatsappUrl"));
+  assert.ok(pageCTA.includes("whatsappUrl && !contactName"));
+  assert.ok(pageCTA.includes("text-white/80"));
+  assert.ok(!pageCTA.includes("WhatsApp Consultation"));
 });
 
-test("floating contact actions are mounted once at the root and remain compact", () => {
-  const root = source("routes/__root.tsx");
-  assert.ok(root.includes("<HomeVisitFab />"));
-  assert.ok(root.includes("<WhatsAppFab />"));
-  assert.ok(source("components/site/WhatsAppFab.tsx").includes("h-14 w-14"));
-  assert.ok(source("components/site/WhatsAppFab.tsx").includes("rounded-full"));
-  assert.ok(!source("routes/index.tsx").includes("<WhatsAppFab />"));
-  assert.ok(!source("routes/home-visit.tsx").includes("<WhatsAppFab />"));
+test("footer prioritises patient routes and progressively discloses secondary destinations", () => {
+  const footer = source("components/site/Footer.tsx");
+  assert.ok(footer.includes("Patient Care"));
+  assert.ok(footer.includes('to="/book-appointment"'));
+  assert.ok(footer.includes("<details"));
+  assert.ok(footer.includes("More from PainFix"));
+  assert.ok(footer.includes('to="/clinical-resources"'));
+  assert.ok(footer.includes('to="/health-calculators"'));
 });
 
 test("route transitions use a shared skeleton with a short anti-flash threshold", () => {
@@ -84,11 +98,7 @@ test("admin dashboard metrics use compact data-led cards", () => {
 test("mobile homepage hero keeps its heading and appointment actions inside the viewport", () => {
   const styles = source("styles.css");
   assert.match(styles, /\.home-hero__heading \{[\s\S]*font-size: clamp\(2\.7rem, 12vw, 4rem\)/);
-  assert.match(
-    styles,
-    /\.home-hero__appointment,[\s\S]*\.home-hero__home-visit \{[\s\S]*width: 100%;/,
-  );
-  assert.match(styles, /\.floating-cta-glow \{\s*animation: none;/);
+  assert.match(styles, /\.home-hero__appointment,\s*\.home-hero__home-visit \{[\s\S]*width: 100%;/);
 });
 
 test("homepage location strip keeps one directions action", () => {

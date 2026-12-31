@@ -55,12 +55,16 @@ export function ContactForm() {
   };
 
   const inputCls =
-    "w-full rounded-xl border border-input bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20";
+    "min-h-12 w-full rounded-xl border border-input bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20";
   const labelCls = "mb-1.5 block text-sm font-semibold text-foreground";
 
   if (submitted) {
     return (
-      <div className="flex flex-col items-center rounded-2xl border border-border bg-surface p-8 text-center">
+      <div
+        role="status"
+        aria-live="polite"
+        className="flex flex-col items-center rounded-2xl border border-border bg-surface p-8 text-center"
+      >
         <span className="grid h-14 w-14 place-items-center rounded-full bg-secondary/12 text-secondary">
           <CheckCircle2 className="h-7 w-7" />
         </span>
@@ -74,7 +78,7 @@ export function ContactForm() {
           <button
             type="button"
             onClick={() => setSubmitted(false)}
-            className="inline-flex items-center justify-center rounded-2xl border border-border bg-card px-5 py-3 text-sm font-semibold text-foreground transition-transform hover:scale-[1.03]"
+            className="inline-flex min-h-11 items-center justify-center rounded-2xl border border-border bg-card px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             Send another message
           </button>
@@ -85,95 +89,106 @@ export function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} aria-busy={submitting} className="grid gap-4">
-      <div className="grid gap-4 sm:grid-cols-2">
+      <fieldset disabled={submitting} className="contents">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label className={labelCls} htmlFor="c-name">
+              {c.name} *
+            </label>
+            <input
+              id="c-name"
+              name="name"
+              autoComplete="name"
+              className={inputCls}
+              value={values.name}
+              onChange={(e) => setValues((v) => ({ ...v, name: e.target.value }))}
+              required
+            />
+          </div>
+          <div>
+            <label className={labelCls} htmlFor="c-phone">
+              {c.phoneField} *
+            </label>
+            <input
+              id="c-phone"
+              name="phone"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              className={inputCls}
+              value={values.phone}
+              onChange={(e) => setValues((v) => ({ ...v, phone: e.target.value }))}
+              required
+            />
+          </div>
+        </div>
         <div>
-          <label className={labelCls} htmlFor="c-name">
-            {c.name} *
+          <label className={labelCls} htmlFor="c-email">
+            {c.email}
           </label>
           <input
-            id="c-name"
+            id="c-email"
+            name="email"
+            type="email"
+            inputMode="email"
+            autoComplete="email"
             className={inputCls}
-            value={values.name}
-            onChange={(e) => setValues((v) => ({ ...v, name: e.target.value }))}
-            required
+            value={values.email}
+            onChange={(e) => setValues((v) => ({ ...v, email: e.target.value }))}
           />
         </div>
         <div>
-          <label className={labelCls} htmlFor="c-phone">
-            {c.phoneField} *
+          <label className={labelCls} htmlFor="c-message">
+            {c.message} *
           </label>
-          <input
-            id="c-phone"
-            type="tel"
+          <textarea
+            id="c-message"
+            name="message"
+            rows={4}
             className={inputCls}
-            value={values.phone}
-            onChange={(e) => setValues((v) => ({ ...v, phone: e.target.value }))}
+            value={values.message}
+            onChange={(e) => setValues((v) => ({ ...v, message: e.target.value }))}
             required
           />
         </div>
-      </div>
-      <div>
-        <label className={labelCls} htmlFor="c-email">
-          {c.email}
-        </label>
-        <input
-          id="c-email"
-          type="email"
-          className={inputCls}
-          value={values.email}
-          onChange={(e) => setValues((v) => ({ ...v, email: e.target.value }))}
-        />
-      </div>
-      <div>
-        <label className={labelCls} htmlFor="c-message">
-          {c.message} *
-        </label>
-        <textarea
-          id="c-message"
-          rows={4}
-          className={inputCls}
-          value={values.message}
-          onChange={(e) => setValues((v) => ({ ...v, message: e.target.value }))}
-          required
-        />
-      </div>
-      {/* Honeypot: visually hidden, ignored by humans, filled by bots */}
-      <div
-        aria-hidden
-        className="absolute left-[-9999px] top-[-9999px] h-0 w-0 overflow-hidden"
-        tabIndex={-1}
-      >
-        <label htmlFor="c-website">Website</label>
-        <input
-          id="c-website"
-          name="website"
-          type="text"
+        {/* Honeypot: visually hidden, ignored by humans, filled by bots */}
+        <div
+          aria-hidden
+          className="absolute left-[-9999px] top-[-9999px] h-0 w-0 overflow-hidden"
           tabIndex={-1}
-          autoComplete="off"
-          value={botField}
-          onChange={(e) => setBotField(e.target.value)}
-        />
-      </div>
-      {submitting && (
-        <p role="status" aria-live="polite" className="text-sm text-muted-foreground">
-          Sending your message securely…
-        </p>
-      )}
-      <button
-        type="submit"
-        disabled={submitting}
-        className="ripple inline-flex items-center justify-center gap-2 rounded-2xl bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-card transition-transform hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-70"
-      >
-        {submitting ? (
-          <>
-            <Loader2 className="h-4 w-4 animate-spin" /> {t.actions.sending}
-          </>
-        ) : (
-          <>
-            <Send className="h-4 w-4" /> {t.actions.sendMessage}
-          </>
+        >
+          <label htmlFor="c-website">Website</label>
+          <input
+            id="c-website"
+            name="website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={botField}
+            onChange={(e) => setBotField(e.target.value)}
+          />
+        </div>
+        {submitting && (
+          <p role="status" aria-live="polite" className="text-sm text-muted-foreground">
+            Sending your message securely…
+          </p>
         )}
-      </button>
+        <button
+          type="submit"
+          disabled={submitting}
+          className="ripple inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-card transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
+        >
+          {submitting ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" /> {t.actions.sending}
+            </>
+          ) : (
+            <>
+              <Send className="h-4 w-4" /> {t.actions.sendMessage}
+            </>
+          )}
+        </button>
+      </fieldset>
     </form>
   );
 }

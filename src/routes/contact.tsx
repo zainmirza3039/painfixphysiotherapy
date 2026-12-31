@@ -31,7 +31,9 @@ function ContactPage() {
         title="Contact PainFix Physiotherapy Clinic, Multan."
         image={serviceImages["home-physiotherapy"]}
         imageAlt="Physiotherapist providing patient-centred care during a treatment session"
-        subtitle="Find the clinic, call or message the team, or send an enquiry using the existing contact form."
+        subtitle="Find the clinic, review opening hours, get directions or send the team an enquiry."
+        primaryAction={{ href: "#contact", label: "View contact details" }}
+        showActions={false}
         crumbs={[
           { label: "Home", path: "/" },
           { label: "Contact", path: "/contact" },

@@ -18,13 +18,14 @@ test("homepage owns the primary physiotherapist in Multan search intent", async 
     hero.includes('<span className="home-hero__title-line">Best Physiotherapy Options</span>'),
   );
   assert.ok(hero.includes('<span className="home-hero__accent">{" in Multan"}</span>'));
-  assert.ok(hero.includes("Request a clinic appointment"));
-  assert.ok(hero.includes("Request a home visit"));
+  assert.ok(hero.includes("Book an appointment"));
+  assert.ok(hero.includes('href="/book-appointment"'));
+  assert.equal((hero.match(/className="home-hero__appointment"/g) ?? []).length, 1);
+  assert.doesNotMatch(hero, /Request a clinic appointment|Request a home visit/);
   assert.ok(hero.includes("Shalimar Colony, Multan"));
   assert.ok(hero.includes("home-hero__description"));
   assert.ok(hero.includes("Get directions"));
-  assert.ok(hero.includes("homepage_hero_clinic"));
-  assert.ok(hero.includes("homepage_hero_home_visit"));
+  assert.ok(hero.includes("homepage_hero_booking"));
 });
 
 test("retired broad physiotherapist landing URL returns 404 while booking stays dedicated", async () => {

@@ -143,6 +143,7 @@ function ServiceDetail() {
           { label: "Services", path: "/services" },
           { label: service.title, path: `/services/${service.slug}` },
         ]}
+        showActions={false}
       />
 
       {/* Overview */}
