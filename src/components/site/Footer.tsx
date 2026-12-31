@@ -104,7 +104,7 @@ export function Footer({ hideClinicDetails = false }: { hideClinicDetails?: bool
               </div>
             )}
 
-            <div className="mt-6 flex gap-3">
+            <div className="mt-6 flex flex-wrap gap-3" aria-label="Social media">
               {socials.map((s) => (
                 <a
                   key={s.label}
@@ -129,7 +129,7 @@ export function Footer({ hideClinicDetails = false }: { hideClinicDetails?: bool
               <li>
                 <Link
                   to="/services"
-                  className="text-white/80 transition-colors hover:text-inverse-accent hover:underline"
+                  className="inline-flex min-h-11 items-center text-white/80 transition-colors hover:text-inverse-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inverse-accent focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
                 >
                   Physiotherapy Services
                 </Link>
@@ -137,7 +137,7 @@ export function Footer({ hideClinicDetails = false }: { hideClinicDetails?: bool
               <li>
                 <Link
                   to="/conditions"
-                  className="text-white/80 transition-colors hover:text-inverse-accent hover:underline"
+                  className="inline-flex min-h-11 items-center text-white/80 transition-colors hover:text-inverse-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inverse-accent focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
                 >
                   Conditions We Treat
                 </Link>
@@ -145,7 +145,7 @@ export function Footer({ hideClinicDetails = false }: { hideClinicDetails?: bool
               <li>
                 <Link
                   to="/home-visit"
-                  className="text-white/80 transition-colors hover:text-inverse-accent hover:underline"
+                  className="inline-flex min-h-11 items-center break-words text-white/80 transition-colors hover:text-inverse-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inverse-accent focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
                 >
                   Home Physiotherapy
                 </Link>
@@ -177,14 +177,14 @@ export function Footer({ hideClinicDetails = false }: { hideClinicDetails?: bool
             </ul>
 
             <details className="mt-6 border-t border-white/20 pt-4">
-              <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-white/90">
+              <summary className="inline-flex min-h-11 w-full cursor-pointer items-center py-2 text-sm font-semibold text-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inverse-accent focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy">
                 More from PainFix
               </summary>
               <ul className="grid gap-2 pb-2 pt-2 text-sm">
                 <li>
                   <Link
                     to="/about"
-                    className="text-white/75 transition-colors hover:text-inverse-accent hover:underline"
+                    className="inline-flex min-h-11 items-center text-white/75 transition-colors hover:text-inverse-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inverse-accent focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
                   >
                     About PainFix
                   </Link>
@@ -356,7 +356,7 @@ export function Footer({ hideClinicDetails = false }: { hideClinicDetails?: bool
           <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-5">
             <Link
               to="/privacy"
-              className="transition-colors hover:text-inverse-accent hover:underline"
+              className="inline-flex min-h-11 items-center transition-colors hover:text-inverse-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inverse-accent focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
             >
               Privacy Policy
             </Link>
