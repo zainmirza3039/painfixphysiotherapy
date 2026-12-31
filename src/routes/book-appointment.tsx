@@ -148,11 +148,14 @@ function BookAppointmentPage() {
             </section>
           )}
           <section aria-labelledby="booking-method-heading" className="space-y-2">
-            <h2 id="booking-method-heading" className="font-heading text-xl font-bold text-foreground sm:text-2xl">
+            <h2
+              id="booking-method-heading"
+              className="font-heading text-xl font-bold text-foreground sm:text-2xl"
+            >
               Choose how you would like to receive care
             </h2>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Select one option to continue. Your request is confirmed only after the PainFix team contacts you.
+              Select one option to continue. Your request is confirmed only after the PainFix team\n              contacts you.
             </p>
           </section>
           <div className="grid gap-4 sm:grid-cols-3">
