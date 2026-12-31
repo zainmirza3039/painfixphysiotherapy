@@ -56,7 +56,7 @@ function ServicesIndex() {
             <p
               className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base"
             >
-              Compare the care options below. Each service page explains who it may help, how assessment and treatment work, and what to expect.
+              Compare the care options below. Each service page explains who it may help, how assessment and treatment work,\n              and what to expect.
             </p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
