@@ -58,9 +58,7 @@ function ConditionsIndex() {
             >
               Choose the condition you want to understand
             </h2>
-            <p
-              className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base"
-            >
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
               Review common symptoms, possible causes, warning signs and relevant physiotherapy options on each\n              condition page.
             </p>
           </div>
