@@ -19,7 +19,8 @@ export function WhatsAppFab() {
       rel="noopener noreferrer"
       aria-label="Chat with PainFix on WhatsApp"
       title="Chat on WhatsApp"
-      className="floating-cta-glow fab-safe-area fixed z-50 grid h-14 w-14 place-items-center rounded-full border-2 border-white/90 bg-[#00A859] text-white shadow-[0_10px_28px_rgba(0,168,89,0.32)] transition-[transform,box-shadow] duration-200 hover:scale-105 hover:shadow-[0_14px_34px_rgba(0,168,89,0.4)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#032E61] focus-visible:ring-offset-2"
+      data-cta-location="whatsapp_edge_tab"
+      className="fixed right-0 top-[42%] z-50 grid h-[108px] w-14 translate-x-3 place-items-center rounded-l-xl border border-r-0 border-white/80 bg-[#00A859] text-white shadow-[0_0_16px_rgba(0,168,89,0.24)] transition-[transform,box-shadow] duration-200 hover:translate-x-0 hover:shadow-[0_0_22px_rgba(0,168,89,0.38)] focus-visible:translate-x-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#032E61] focus-visible:ring-offset-2 active:shadow-[0_0_24px_rgba(0,168,89,0.42)] motion-reduce:transition-none"
     >
       <svg
         viewBox="0 0 448 512"
