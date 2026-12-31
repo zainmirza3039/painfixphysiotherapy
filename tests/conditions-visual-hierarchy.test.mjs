@@ -3,8 +3,14 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 test("condition directory prioritises condition discovery", async () => {
-  const source = await readFile(new URL("../src/routes/conditions.index.tsx", import.meta.url), "utf8");
-  assert.match(source, /primaryAction=\{\{ href: "#condition-list", label: "Browse conditions" \}\}/);
+  const source = await readFile(
+    new URL("../src/routes/conditions.index.tsx", import.meta.url),
+    "utf8",
+  );
+  assert.match(
+    source,
+    /primaryAction=\{\{ href: "#condition-list", label: "Browse conditions" \}\}/,
+  );
   assert.match(source, /id="condition-list" aria-labelledby="condition-list-heading"/);
   assert.match(source, /Choose the condition you want to understand/);
   assert.match(source, /Explore condition/);
@@ -12,7 +18,10 @@ test("condition directory prioritises condition discovery", async () => {
 });
 
 test("condition detail pages prioritise clinical information before contact actions", async () => {
-  const source = await readFile(new URL("../src/routes/conditions.$slug.tsx", import.meta.url), "utf8");
+  const source = await readFile(
+    new URL("../src/routes/conditions.$slug.tsx", import.meta.url),
+    "utf8",
+  );
   assert.match(source, /showActions=\{false\}/);
   assert.match(source, /Symptoms, assessment and physiotherapy options/);
   assert.match(source, /When to seek urgent medical care/);
