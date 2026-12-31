@@ -67,9 +67,7 @@ export function DoctorProfile({ doc }: { doc: TeamMember }) {
               <h1 className="mt-3 font-heading text-3xl font-semibold leading-tight tracking-tight text-primary sm:text-4xl lg:text-5xl">
                 {doc.fullName}
               </h1>
-              <p className="mt-3 text-lg font-semibold text-foreground sm:text-xl">
-                {doc.role}
-              </p>
+              <p className="mt-3 text-lg font-semibold text-foreground sm:text-xl">{doc.role}</p>
               <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
                 <span>{doc.credentials}</span>
                 <span aria-hidden="true" className="text-secondary">
