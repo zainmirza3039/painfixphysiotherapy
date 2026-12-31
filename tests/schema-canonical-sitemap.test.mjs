@@ -13,7 +13,10 @@ test("site-wide clinic schema has one stable entity identifier and verified NAP"
 
   assert.match(root, /"@type": \["MedicalClinic", "LocalBusiness"\]/);
   assert.match(root, /"@id": SITE_URL \+ "\/#clinic"/);
-  assert.match(root, /streetAddress: "Usman Raja Market, Near Khair Ul Maarif School, Shalimar Colony"/);
+  assert.match(
+    root,
+    /streetAddress: "Usman Raja Market, Near Khair Ul Maarif School, Shalimar Colony"/,
+  );
   assert.match(root, /addressLocality: "Multan"/);
   assert.match(root, /addressRegion: "Punjab"/);
   assert.match(root, /addressCountry: "PK"/);
@@ -47,7 +50,10 @@ test("service, condition, blog and Hijama structured data reference the shared c
   assert.match(hijama, /links: canonical\(PATH\)/);
   assert.match(hijama, /provider: \{ "@id": \x60\$\{SITE_URL\}\/#clinic\x60 \}/);
   assert.match(localSeo, /"@id": SITE_URL \+ "\/#clinic"/);
-  assert.match(localSeo, /streetAddress: "Usman Raja Market, Near Khair Ul Maarif School, Shalimar Colony"/);
+  assert.match(
+    localSeo,
+    /streetAddress: "Usman Raja Market, Near Khair Ul Maarif School, Shalimar Colony"/,
+  );
 });
 
 test("homepage and dynamic detail pages declare self-referencing canonical URLs", async () => {
@@ -103,7 +109,9 @@ test("sitemap omits redirected aliases and retired landing pages", async () => {
   ]) {
     assert.ok(sitemap.includes('"' + source + '"'), "Missing sitemap exclusion for " + source);
     assert.ok(
-      config.redirects.some((redirect) => redirect.source === source && redirect.destination === destination),
+      config.redirects.some(
+        (redirect) => redirect.source === source && redirect.destination === destination,
+      ),
       "Missing redirect mapping for " + source,
     );
   }
