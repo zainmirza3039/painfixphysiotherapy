@@ -20,7 +20,7 @@ export function WhatsAppFab() {
       aria-label="Chat with PainFix on WhatsApp"
       title="Chat on WhatsApp"
       data-cta-location="whatsapp_edge_tab"
-      className="fixed right-0 top-[42%] z-50 grid h-[108px] w-14 translate-x-3 place-items-center rounded-l-xl border border-r-0 border-white/80 bg-[#00A859] text-white shadow-[0_0_16px_rgba(0,168,89,0.24)] transition-[transform,box-shadow] duration-200 hover:translate-x-0 hover:shadow-[0_0_22px_rgba(0,168,89,0.38)] focus-visible:translate-x-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#032E61] focus-visible:ring-offset-2 active:shadow-[0_0_24px_rgba(0,168,89,0.42)] motion-reduce:transition-none"
+      className="fixed right-0 bottom-8 z-50 grid h-[108px] w-14 translate-x-3 place-items-center rounded-l-xl border border-r-0 border-white/80 bg-[#00A859] text-white shadow-[0_0_16px_rgba(0,168,89,0.24)] transition-[transform,box-shadow] duration-200 hover:translate-x-0 hover:shadow-[0_0_22px_rgba(0,168,89,0.38)] focus-visible:translate-x-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#032E61] focus-visible:ring-offset-2 active:shadow-[0_0_24px_rgba(0,168,89,0.42)] motion-reduce:transition-none"
     >
       <svg
         viewBox="0 0 448 512"
