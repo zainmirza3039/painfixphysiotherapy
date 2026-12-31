@@ -391,12 +391,6 @@ function HomeVisitPage() {
                   >
                     <MessageCircle className="h-4 w-4" /> {t.actions.whatsapp}
                   </a>
-                  <a
-                    href={PHONE_TEL}
-                    className="inline-flex items-center gap-2 rounded-2xl border border-primary-foreground/40 px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
-                  >
-                    <Phone className="h-4 w-4" /> {PHONE_DISPLAY}
-                  </a>
                 </div>
               </div>
             </Reveal>

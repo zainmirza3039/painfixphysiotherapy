@@ -76,7 +76,8 @@ const SERVICE_OPTIONS: {
   {
     value: "online",
     label: "Talk to us online",
-    description: "Ask about a video consultation from home.",
+    description:
+      "Tell us your needs; the team will confirm video-appointment suitability and availability.",
     image:
       "https://vagsksstptqqcloccavs.supabase.co/storage/v1/object/public/site-media/c394dee6-c8ed-44dc-9cee-88b362d11dca-285382.jpg",
     imageAlt: "Online physiotherapy video consultation with a physiotherapist.",
@@ -147,6 +148,18 @@ function BookAppointmentPage() {
               )}
             </section>
           )}
+          <section aria-labelledby="booking-method-heading" className="space-y-2">
+            <h2
+              id="booking-method-heading"
+              className="font-heading text-xl font-bold text-foreground sm:text-2xl"
+            >
+              Choose how you would like to receive care
+            </h2>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Select one option to continue. Your request is confirmed only after the PainFix team
+              contacts you.
+            </p>
+          </section>
           <div className="grid gap-4 sm:grid-cols-3">
             {SERVICE_OPTIONS.map(({ value, label, description, image, imageAlt, icon: Icon }) => {
               const selected = selectedService === value;
