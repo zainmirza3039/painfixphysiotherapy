@@ -53,9 +53,7 @@ function ServicesIndex() {
             >
               Choose a physiotherapy service
             </h2>
-            <p
-              className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base"
-            >
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
               Compare the care options below. Each service page explains who it may help, how assessment and treatment work,\n              and what to expect.
             </p>
           </div>
