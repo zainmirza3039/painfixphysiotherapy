@@ -13,6 +13,8 @@ test("global navigation presents one appointment CTA and avoids competing floati
   assert.ok(navbar.includes('to="/book-appointment"'));
   assert.ok(navbar.includes("Book appointment"));
   assert.ok(navbar.includes("More from PainFix"));
+  assert.ok(navbar.includes("Patient Guides &amp; Blog"));
+  assert.ok(navbar.includes("Clinic Gallery"));
   assert.ok(navbar.includes('className="sm:hidden">Book</span>'));
   const pageHero = source("components/site/PageHero.tsx");
   assert.ok(pageHero.includes('to="/book-appointment"'));
