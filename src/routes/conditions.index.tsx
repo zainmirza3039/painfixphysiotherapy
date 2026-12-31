@@ -45,13 +45,22 @@ function ConditionsIndex() {
           { label: "Conditions", path: "/conditions" },
         ]}
       />
-      <section id="condition-list" aria-labelledby="condition-list-heading" className="py-14 sm:py-18">
+      <section
+        id="condition-list"
+        aria-labelledby="condition-list-heading"
+        className="py-14 sm:py-18"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 max-w-3xl">
-            <h2 id="condition-list-heading" className="font-heading text-2xl font-bold text-foreground sm:text-3xl">
+            <h2
+              id="condition-list-heading"
+              className="font-heading text-2xl font-bold text-foreground sm:text-3xl"
+            >
               Choose the condition you want to understand
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
+            <p
+              className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base"
+            >
               Review common symptoms, possible causes, warning signs and relevant physiotherapy options on each condition page.
             </p>
           </div>
