@@ -40,7 +40,7 @@ test("homepage has one booking entry while the booking page retains all appointm
     read("src/components/site/Hero.tsx"),
     read("src/routes/book-appointment.tsx"),
   ]);
-  assert.match(hero, /href="\\/book-appointment"/);
+  assert.match(hero, /href="\/book-appointment"/);
   assert.match(hero, /Book an appointment/);
   assert.match(booking, /Visit our clinic/);
   assert.match(booking, /Visit me at home/);
