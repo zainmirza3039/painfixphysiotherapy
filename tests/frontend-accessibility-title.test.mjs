@@ -9,6 +9,7 @@ test("global navigation presents one appointment CTA and avoids competing floati
   const navbar = source("components/site/Navbar.tsx");
   assert.ok(!root.includes("<HomeVisitFab />"));
   assert.ok(!root.includes("<WhatsAppFab />"));
+  assert.ok(!source("components/site/PageLayout.tsx").includes("<ConversionFab"));
   assert.ok(navbar.includes('to="/book-appointment"'));
   assert.ok(navbar.includes("Book appointment"));
   assert.ok(navbar.includes("More from PainFix"));
@@ -84,11 +85,7 @@ test("admin dashboard metrics use compact data-led cards", () => {
 test("mobile homepage hero keeps its heading and appointment actions inside the viewport", () => {
   const styles = source("styles.css");
   assert.match(styles, /\.home-hero__heading \{[\s\S]*font-size: clamp\(2\.7rem, 12vw, 4rem\)/);
-  assert.match(
-    styles,
-    /\.home-hero__appointment,[\s\S]*\.home-hero__home-visit \{[\s\S]*width: 100%;/,
-  );
-  assert.match(styles, /\.floating-cta-glow \{\s*animation: none;/);
+  assert.match(styles, /\\.home-hero__appointment \\{[\\s\\S]*width: 100%;/);
 });
 
 test("homepage location strip keeps one directions action", () => {
