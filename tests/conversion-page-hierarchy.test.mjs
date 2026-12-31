@@ -31,5 +31,5 @@ test("home visit page keeps one bottom request and WhatsApp CTA while phone rema
   assert.match(source, /href=\{PHONE_TEL\}/);
   assert.match(source, /<HomeVisitForm \/>/);
   assert.match(source, /href=\{WHATSAPP_URL\}/);
-  assert.equal((source.match(/\{PHONE_DISPLAY\}/g) ?? []).length, 0);
+  assert.equal((source.match(/\{PHONE_DISPLAY\}/g) ?? []).length, 1);
 });
