@@ -427,21 +427,6 @@ export function Navbar({ onlineClinician }: { onlineClinician?: TeamMember }) {
 
           {/* ---------- Desktop navigation ---------- */}
           <div className="hidden items-center gap-0.5 xl:flex">
-            <Link
-              to="/"
-              className={navClass("/")}
-              aria-current={pathname === "/" ? "page" : undefined}
-            >
-              Home
-            </Link>
-            <Link
-              to="/about"
-              className={navClass("/about")}
-              aria-current={isRouteActive("/about") ? "page" : undefined}
-            >
-              About
-            </Link>
-
             {/* Services dropdown */}
             <div
               className="relative"
@@ -790,23 +775,6 @@ export function Navbar({ onlineClinician }: { onlineClinician?: TeamMember }) {
 
           <div className="flex-1 overflow-y-auto px-4 py-4">
             <div className="grid gap-1">
-              <Link
-                to="/"
-                onClick={closeMobile}
-                className={mobileNavClass("/")}
-                aria-current={pathname === "/" ? "page" : undefined}
-              >
-                Home
-              </Link>
-              <Link
-                to="/about"
-                onClick={closeMobile}
-                className={mobileNavClass("/about")}
-                aria-current={isRouteActive("/about") ? "page" : undefined}
-              >
-                About
-              </Link>
-
               {/* Services accordion */}
               <div className="flex items-center gap-1">
                 <Link
@@ -920,28 +888,12 @@ export function Navbar({ onlineClinician }: { onlineClinician?: TeamMember }) {
                 Our Team
               </Link>
               <Link
-                to="/fitness"
-                onClick={closeMobile}
-                className={mobileNavClass("/fitness")}
-                aria-current={isRouteActive("/fitness") ? "page" : undefined}
-              >
-                Fitness
-              </Link>
-              <Link
                 to="/blog"
                 onClick={closeMobile}
                 className={mobileNavClass("/blog")}
                 aria-current={isRouteActive("/blog") ? "page" : undefined}
               >
                 Blog
-              </Link>
-              <Link
-                to="/gallery"
-                onClick={closeMobile}
-                className={mobileNavClass("/gallery")}
-                aria-current={isRouteActive("/gallery") ? "page" : undefined}
-              >
-                Gallery
               </Link>
               <Link
                 to="/contact"
@@ -951,6 +903,16 @@ export function Navbar({ onlineClinician }: { onlineClinician?: TeamMember }) {
               >
                 Contact
               </Link>
+              <details className="mt-1 rounded-lg border border-border/70 px-4 py-2">
+                <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-foreground/80">
+                  More from PainFix
+                </summary>
+                <div className="grid gap-1 pb-2 pl-2">
+                  <Link to="/about" onClick={closeMobile} className="rounded-md px-3 py-2.5 text-sm text-muted-foreground hover:bg-accent hover:text-primary">About PainFix</Link>
+                  <Link to="/fitness" onClick={closeMobile} className="rounded-md px-3 py-2.5 text-sm text-muted-foreground hover:bg-accent hover:text-primary">Fitness</Link>
+                  <Link to="/gallery" onClick={closeMobile} className="rounded-md px-3 py-2.5 text-sm text-muted-foreground hover:bg-accent hover:text-primary">Clinic Gallery</Link>
+                </div>
+              </details>
 
               <div className="my-2 border-t border-border" />
               <div className="px-4 py-2">
@@ -1011,13 +973,23 @@ export function Navbar({ onlineClinician }: { onlineClinician?: TeamMember }) {
             </div>
           </div>
 
-          {/* Single primary CTA pinned to the bottom */}
-          <div className="grid gap-2 border-t border-border p-4">
-            {!onlineOnly && (
+          {/* One primary action; alternative contact methods remain in page content and the footer. */}
+          <div className="border-t border-border p-4">
+            {onlineOnly && bookingUrl ? (
+              <a
+                href={bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={closeMobile}
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3.5 text-base font-semibold text-primary-foreground"
+              >
+                <MessageCircle className="h-5 w-5" /> {bookingLabel}
+              </a>
+            ) : (
               <Link
                 to="/book-appointment"
                 onClick={closeMobile}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3.5 text-base font-semibold text-primary-foreground shadow-soft"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3.5 text-base font-semibold text-primary-foreground"
                 aria-current={isRouteActive("/book-appointment") ? "page" : undefined}
               >
                 <CalendarCheck className="h-5 w-5" /> Book an appointment
