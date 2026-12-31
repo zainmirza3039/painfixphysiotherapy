@@ -4,25 +4,25 @@ import test from "node:test";
 
 const source = (path) => readFileSync(new URL(`../src/${path}`, import.meta.url), "utf8");
 
-test("home-visit floating CTA uses its visible translated label and compact placement", () => {
-  const fab = source("components/site/HomeVisitFab.tsx");
-  assert.ok(fab.includes("aria-label={t.actions.bookHomeVisit}"));
-  assert.ok(fab.includes('<span className="sr-only">{t.actions.bookHomeVisit}</span>'));
-  assert.ok(fab.includes("h-12 w-12"));
-  assert.ok(fab.includes("rounded-full"));
-  assert.ok(fab.includes("right-[calc(env(safe-area-inset-right,0px)+1.25rem)]"));
-  assert.ok(fab.includes("bottom-[calc(env(safe-area-inset-bottom,0px)+6.5rem)]"));
-  assert.ok(fab.includes("floating-cta-glow"));
+test("global navigation presents one appointment CTA and avoids competing floating actions", () => {
+  const root = source("routes/__root.tsx");
+  const navbar = source("components/site/Navbar.tsx");
+  assert.ok(!root.includes("<HomeVisitFab />"));
+  assert.ok(!root.includes("<WhatsAppFab />"));
+  assert.ok(navbar.includes('to="/book-appointment"'));
+  assert.ok(navbar.includes("Book appointment"));
+  assert.ok(navbar.includes("More from PainFix"));
+  assert.ok(navbar.includes("sm:hidden">Book</span>"));
 });
 
-test("floating contact actions are mounted once at the root and remain compact", () => {
-  const root = source("routes/__root.tsx");
-  assert.ok(root.includes("<HomeVisitFab />"));
-  assert.ok(root.includes("<WhatsAppFab />"));
-  assert.ok(source("components/site/WhatsAppFab.tsx").includes("h-14 w-14"));
-  assert.ok(source("components/site/WhatsAppFab.tsx").includes("rounded-full"));
-  assert.ok(!source("routes/index.tsx").includes("<WhatsAppFab />"));
-  assert.ok(!source("routes/home-visit.tsx").includes("<WhatsAppFab />"));
+test("footer prioritises patient routes and progressively discloses secondary destinations", () => {
+  const footer = source("components/site/Footer.tsx");
+  assert.ok(footer.includes("Patient Care"));
+  assert.ok(footer.includes('to="/book-appointment"'));
+  assert.ok(footer.includes("<details"));
+  assert.ok(footer.includes("More from PainFix"));
+  assert.ok(footer.includes('to="/clinical-resources"'));
+  assert.ok(footer.includes('to="/health-calculators"'));
 });
 
 test("route transitions use a shared skeleton with a short anti-flash threshold", () => {
