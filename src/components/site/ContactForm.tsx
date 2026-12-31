@@ -96,6 +96,8 @@ export function ContactForm() {
           </label>
           <input
             id="c-name"
+            name="name"
+            autoComplete="name"
             className={inputCls}
             value={values.name}
             onChange={(e) => setValues((v) => ({ ...v, name: e.target.value }))}
@@ -108,7 +110,10 @@ export function ContactForm() {
           </label>
           <input
             id="c-phone"
+            name="phone"
             type="tel"
+            inputMode="tel"
+            autoComplete="tel"
             className={inputCls}
             value={values.phone}
             onChange={(e) => setValues((v) => ({ ...v, phone: e.target.value }))}
@@ -122,7 +127,10 @@ export function ContactForm() {
         </label>
         <input
           id="c-email"
+          name="email"
           type="email"
+          inputMode="email"
+          autoComplete="email"
           className={inputCls}
           value={values.email}
           onChange={(e) => setValues((v) => ({ ...v, email: e.target.value }))}
@@ -134,6 +142,7 @@ export function ContactForm() {
         </label>
         <textarea
           id="c-message"
+          name="message"
           rows={4}
           className={inputCls}
           value={values.message}
