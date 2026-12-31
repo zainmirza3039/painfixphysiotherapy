@@ -19,6 +19,12 @@ test("global navigation presents one appointment CTA and avoids competing floati
   assert.ok(pageHero.includes("showActions && !primaryAction"));
   assert.ok(!pageHero.includes("WhatsApp Consultation"));
   assert.ok(!pageHero.includes("Call Now"));
+  const pageCTA = source("components/site/PageCTA.tsx");
+  assert.ok(pageCTA.includes('to="/book-appointment"'));
+  assert.ok(pageCTA.includes("contactName && whatsappUrl"));
+  assert.ok(pageCTA.includes("whatsappUrl && !contactName"));
+  assert.ok(pageCTA.includes("text-white/80"));
+  assert.ok(!pageCTA.includes("WhatsApp Consultation"));
 });
 
 test("footer prioritises patient routes and progressively discloses secondary destinations", () => {
