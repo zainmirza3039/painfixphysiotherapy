@@ -210,3 +210,51 @@ test("public shell and conversion pages avoid glass and gradient utility treatme
     assert.ok(!source.includes("bg-gradient-to-"), `${path} does not use gradient utility panels`);
   }
 });
+
+
+test("shared conversion and clinician surfaces use semantic brand and theme roles", () => {
+  const pageCta = readFileSync(
+    new URL("../src/components/site/PageCTA.tsx", import.meta.url),
+    "utf8",
+  );
+  const doctorProfile = readFileSync(
+    new URL("../src/components/site/DoctorProfile.tsx", import.meta.url),
+    "utf8",
+  );
+
+  assert.ok(pageCta.includes("bg-brand-navy"));
+  assert.ok(pageCta.includes("text-brand-navy"));
+  assert.ok(!/#[0-9A-Fa-f]{3,8}/.test(pageCta));
+
+  for (const token of [
+    "bg-surface",
+    "text-foreground",
+    "text-primary",
+    "text-secondary",
+    "text-muted-foreground",
+    "border-input",
+  ]) {
+    assert.ok(doctorProfile.includes(token), "clinician profile uses " + token);
+  }
+  assert.ok(!/#[0-9A-Fa-f]{3,8}/.test(doctorProfile));
+  assert.ok(!/text-slate-|bg-slate-|border-slate-/.test(doctorProfile));
+});
+
+test("booking wizard uses one semantic accent rather than a decorative gradient", () => {
+  const wizard = readFileSync(
+    new URL("../src/components/site/ConditionFirstBookingWizard.tsx", import.meta.url),
+    "utf8",
+  );
+  assert.ok(wizard.includes('className="h-1 w-full bg-secondary"'));
+  assert.ok(!wizard.includes("bg-gradient-to-"));
+});
+
+test("gallery caption overlay remains to preserve text readability on clinic photos", () => {
+  const gallery = readFileSync(
+    new URL("../src/components/site/Gallery.tsx", import.meta.url),
+    "utf8",
+  );
+  assert.ok(
+    gallery.includes("bg-gradient-to-t from-primary/80 via-primary/5 to-transparent"),
+  );
+});
