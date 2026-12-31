@@ -211,7 +211,6 @@ test("public shell and conversion pages avoid glass and gradient utility treatme
   }
 });
 
-
 test("shared conversion and clinician surfaces use semantic brand and theme roles", () => {
   const pageCta = readFileSync(
     new URL("../src/components/site/PageCTA.tsx", import.meta.url),
@@ -254,7 +253,5 @@ test("gallery caption overlay remains to preserve text readability on clinic pho
     new URL("../src/components/site/Gallery.tsx", import.meta.url),
     "utf8",
   );
-  assert.ok(
-    gallery.includes("bg-gradient-to-t from-primary/80 via-primary/5 to-transparent"),
-  );
+  assert.ok(gallery.includes("bg-gradient-to-t from-primary/80 via-primary/5 to-transparent"));
 });
