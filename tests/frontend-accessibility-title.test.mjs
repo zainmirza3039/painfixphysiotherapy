@@ -14,6 +14,11 @@ test("global navigation presents one appointment CTA and avoids competing floati
   assert.ok(navbar.includes("Book appointment"));
   assert.ok(navbar.includes("More from PainFix"));
   assert.ok(navbar.includes('className="sm:hidden">Book</span>'));
+  const pageHero = source("components/site/PageHero.tsx");
+  assert.ok(pageHero.includes('to="/book-appointment"'));
+  assert.ok(pageHero.includes("showActions && !primaryAction"));
+  assert.ok(!pageHero.includes("WhatsApp Consultation"));
+  assert.ok(!pageHero.includes("Call Now"));
 });
 
 test("footer prioritises patient routes and progressively discloses secondary destinations", () => {
