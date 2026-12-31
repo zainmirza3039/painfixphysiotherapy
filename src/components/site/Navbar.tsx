@@ -635,9 +635,24 @@ export function Navbar({ onlineClinician }: { onlineClinician?: TeamMember }) {
                 <ChevronDown className="ml-1 inline h-3.5 w-3.5" />
               </summary>
               <div className="absolute right-0 top-full z-50 mt-2 grid min-w-48 gap-1 rounded-lg border border-border bg-card p-2 shadow-md">
-                <Link to="/about" className="rounded-md px-3 py-2.5 text-sm text-foreground/80 hover:bg-accent hover:text-primary">About PainFix</Link>
-                <Link to="/fitness" className="rounded-md px-3 py-2.5 text-sm text-foreground/80 hover:bg-accent hover:text-primary">Fitness</Link>
-                <Link to="/gallery" className="rounded-md px-3 py-2.5 text-sm text-foreground/80 hover:bg-accent hover:text-primary">Clinic Gallery</Link>
+                <Link
+                  to="/about"
+                  className="rounded-md px-3 py-2.5 text-sm text-foreground/80 hover:bg-accent hover:text-primary"
+                >
+                  About PainFix
+                </Link>
+                <Link
+                  to="/fitness"
+                  className="rounded-md px-3 py-2.5 text-sm text-foreground/80 hover:bg-accent hover:text-primary"
+                >
+                  Fitness
+                </Link>
+                <Link
+                  to="/gallery"
+                  className="rounded-md px-3 py-2.5 text-sm text-foreground/80 hover:bg-accent hover:text-primary"
+                >
+                  Clinic Gallery
+                </Link>
               </div>
             </details>
           </div>
