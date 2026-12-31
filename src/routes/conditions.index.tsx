@@ -61,7 +61,7 @@ function ConditionsIndex() {
             <p
               className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base"
             >
-              Review common symptoms, possible causes, warning signs and relevant physiotherapy options on each condition page.
+              Review common symptoms, possible causes, warning signs and relevant physiotherapy options on each\n              condition page.
             </p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
