@@ -11,8 +11,11 @@ test("condition H1s reinforce existing Multan treatment intent without changing 
     "Back Pain Treatment in Multan",
     "Sciatica Treatment in Multan",
     "Knee Pain Treatment in Multan",
+    "Knee Osteoarthritis Physiotherapy in Multan",
     "Frozen Shoulder Treatment in Multan",
-    "Stroke Rehabilitation in Multan",
+    "Vertigo & Balance Physiotherapy in Multan",
+    "Stroke Recovery: Rehabilitation Guide",
+    "Recovery After Surgery: Rehabilitation Guide",
     "Slipped Disc Treatment in Multan",
   ]) {
     assert.ok(route.includes('"' + title + '"'));
@@ -49,7 +52,7 @@ test("sciatica page avoids claiming manual therapy physically reduces nerve comp
   assert.ok(!conditions.includes("Manual therapy to reduce nerve compression"));
   assert.ok(
     conditions.includes(
-      "Manual therapy, if indicated, as an adjunct rather than a stand-alone treatment",
+      "Manual therapy only when clinically indicated, as an adjunct to active rehabilitation rather than a stand-alone treatment",
     ),
   );
   assert.ok(
@@ -63,12 +66,12 @@ test("existing condition keyword ownership and canonical route remain unchanged"
   const conditions = source("data/conditions.ts");
   const route = source("routes/conditions.$slug.tsx");
   for (const [slug, title] of [
-    ["back-pain", "Back Pain Treatment in Multan | Physiotherapy — PainFix"],
-    ["sciatica", "Sciatica Treatment in Multan | Physiotherapy — PainFix"],
+    ["back-pain", "Back Pain & Kamar Dard Treatment in Multan | PainFix"],
+    ["sciatica", "Sciatica & Nerve Pain Treatment in Multan | PainFix"],
     ["frozen-shoulder", "Frozen Shoulder in Multan | PainFix Physiotherapy"],
     ["knee-pain", "Knee Pain Treatment in Multan | Physiotherapy — PainFix"],
     ["slipped-disc", "Slipped Disc Treatment in Multan | Physiotherapy — PainFix"],
-    ["stroke-rehabilitation", "Stroke Rehabilitation in Multan | Physiotherapy — PainFix"],
+    ["stroke-rehabilitation", "Stroke Recovery Guide | PainFix Multan"],
   ]) {
     assert.ok(conditions.includes('slug: "' + slug + '"'));
     assert.ok(conditions.includes('metaTitle: "' + title + '"'));

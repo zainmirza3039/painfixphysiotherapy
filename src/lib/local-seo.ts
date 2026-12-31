@@ -2,7 +2,6 @@ import { pageMeta, canonical, breadcrumbLd, faqLd } from "@/lib/seo";
 import {
   SITE_URL,
   CLINIC_NAME,
-  CLINIC_ADDRESS,
   GOOGLE_BUSINESS_PROFILE_URL,
   SOCIAL_LINKS,
 } from "@/components/site/constants";
@@ -45,7 +44,7 @@ export function localPageHead(page: LocalPage) {
           telephone: "+92-314-3039582",
           address: {
             "@type": "PostalAddress",
-            streetAddress: CLINIC_ADDRESS,
+            streetAddress: "Usman Raja Market, Near Khair Ul Maarif School, Shalimar Colony",
             addressLocality: "Multan",
             addressRegion: "Punjab",
             addressCountry: "PK",
@@ -97,7 +96,7 @@ export function localPageHead(page: LocalPage) {
             image: `${SITE_URL}/painfix-logo.png`,
             address: {
               "@type": "PostalAddress",
-              streetAddress: CLINIC_ADDRESS,
+              streetAddress: "Usman Raja Market, Near Khair Ul Maarif School, Shalimar Colony",
               addressLocality: "Multan",
               addressRegion: "Punjab",
               addressCountry: "PK",
