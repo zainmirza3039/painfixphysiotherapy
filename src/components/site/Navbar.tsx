@@ -715,15 +715,27 @@ export function Navbar({ onlineClinician }: { onlineClinician?: TeamMember }) {
             )}
 
             {/* Single primary CTA */}
-            {bookingUrl && (
+            {onlineOnly && bookingUrl ? (
               <a
                 href={bookingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden min-h-10 items-center gap-2 rounded-md bg-primary px-3.5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:inline-flex"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-md bg-primary px-2.5 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:gap-2 sm:px-3.5 sm:py-2.5 sm:text-sm"
               >
-                <MessageCircle className="h-4 w-4" /> {bookingLabel}
+                <MessageCircle className="h-4 w-4" />
+                <span className="sm:hidden">Enquire</span>
+                <span className="hidden sm:inline">{bookingLabel}</span>
               </a>
+            ) : (
+              <Link
+                to="/book-appointment"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-md bg-primary px-2.5 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:gap-2 sm:px-3.5 sm:py-2.5 sm:text-sm"
+                aria-current={isRouteActive("/book-appointment") ? "page" : undefined}
+              >
+                <CalendarCheck className="h-4 w-4" />
+                <span className="sm:hidden">Book</span>
+                <span className="hidden sm:inline">Book appointment</span>
+              </Link>
             )}
 
             <button
@@ -1010,17 +1022,6 @@ export function Navbar({ onlineClinician }: { onlineClinician?: TeamMember }) {
               >
                 <CalendarCheck className="h-5 w-5" /> Book an appointment
               </Link>
-            )}
-            {bookingUrl && (
-              <a
-                href={bookingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={closeMobile}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-secondary px-4 py-3.5 text-base font-semibold text-secondary-foreground shadow-soft"
-              >
-                <MessageCircle className="h-5 w-5" /> {bookingLabel}
-              </a>
             )}
           </div>
         </aside>
