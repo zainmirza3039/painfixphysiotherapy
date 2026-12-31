@@ -1,10 +1,23 @@
 import type { Faq } from "./services";
+import {
+  Activity,
+  Award,
+  Bone,
+  Brain,
+  Dumbbell,
+  Footprints,
+  Hand,
+  ShieldCheck,
+  Waves,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
 
 export interface Condition {
   slug: string;
   title: string;
   summary: string; // short description for cards
-  icon: string; // emoji marker for lightweight rendering
+  icon: LucideIcon;
   metaTitle: string;
   metaDescription: string;
   intro: string[];
@@ -24,7 +37,7 @@ export const conditions: Condition[] = [
     slug: "back-pain",
     title: "Back Pain",
     summary: "Relief from aching, stiffness and pain that limits everyday movement.",
-    icon: "🩺",
+    icon: Activity,
     metaTitle: "Back Pain & Kamar Dard Treatment in Multan | PainFix",
     metaDescription:
       "Back pain and kamar dard physiotherapy in Multan. Understand common causes, warning signs and assessment-led treatment options at PainFix.",
@@ -104,7 +117,7 @@ export const conditions: Condition[] = [
     slug: "neck-pain",
     title: "Neck Pain",
     summary: "Ease stiffness, headaches and pain caused by posture, strain or injury.",
-    icon: "🦴",
+    icon: Bone,
     metaTitle: "Neck Pain Treatment in Multan | Physiotherapy — PainFix",
     metaDescription:
       "Neck pain and gardan dard assessment in Multan. Explore possible causes, arm-symptom warning signs and individualised physiotherapy at PainFix.",
@@ -184,7 +197,7 @@ export const conditions: Condition[] = [
     slug: "sciatica",
     title: "Sciatica",
     summary: "Calm nerve pain radiating from the lower back down into the leg.",
-    icon: "⚡",
+    icon: Zap,
     metaTitle: "Sciatica & Nerve Pain Treatment in Multan | PainFix",
     metaDescription:
       "Sciatica (kamar se tang tak dard) treatment in Multan. Assessment-led care for leg pain, tingling and weakness at PainFix.",
@@ -258,7 +271,7 @@ export const conditions: Condition[] = [
     slug: "frozen-shoulder",
     title: "Frozen Shoulder",
     summary: "Restore movement and reduce the stiffness of a frozen shoulder.",
-    icon: "💪",
+    icon: Dumbbell,
     metaTitle: "Frozen Shoulder in Multan | PainFix Physiotherapy",
     metaDescription:
       "Frozen shoulder treatment in Multan. Restore shoulder movement and relieve stiffness and pain with expert physiotherapy at PainFix.",
@@ -319,7 +332,7 @@ export const conditions: Condition[] = [
     slug: "knee-pain",
     title: "Knee Pain",
     summary: "Rebuild strength and mobility after injury, arthritis or overuse.",
-    icon: "🦵",
+    icon: Footprints,
     metaTitle: "Knee Pain Treatment in Multan | Physiotherapy — PainFix",
     metaDescription:
       "Knee pain and ghutno ke dard ki physiotherapy in Multan. Assessment-led care for stiffness, swelling and difficulty walking or using stairs at PainFix.",
@@ -394,7 +407,7 @@ export const conditions: Condition[] = [
     slug: "osteoarthritis",
     title: "Osteoarthritis",
     summary: "Reduce joint pain and stiffness and stay active for longer.",
-    icon: "🦴",
+    icon: Bone,
     metaTitle: "Knee Osteoarthritis Physiotherapy in Multan | PainFix",
     metaDescription:
       "Knee osteoarthritis physiotherapy in Multan for pain, stiffness and difficulty with stairs or walking. Individual care at PainFix.",
@@ -469,7 +482,7 @@ export const conditions: Condition[] = [
     slug: "plantar-fasciitis",
     title: "Plantar Fasciitis",
     summary: "Assessment and rehabilitation for persistent heel pain and painful first steps.",
-    icon: "🦶",
+    icon: Footprints,
     metaTitle: "Plantar Fasciitis in Multan | PainFix Physiotherapy",
     metaDescription:
       "Heel pain and plantar fasciitis treatment in Multan. Get an assessment-led plan for load management, foot strength and walking at PainFix.",
@@ -545,7 +558,7 @@ export const conditions: Condition[] = [
     slug: "sports-injuries",
     title: "Sports Injuries",
     summary: "Recover safely and return to your sport stronger than before.",
-    icon: "🏅",
+    icon: Award,
     metaTitle: "Sports Injury Treatment in Multan | Physiotherapy — PainFix",
     metaDescription:
       "Sports injury physiotherapy in Multan for sprains and muscle strains. Rebuild strength and function with graded rehabilitation at PainFix.",
@@ -611,7 +624,7 @@ export const conditions: Condition[] = [
     slug: "stroke-rehabilitation",
     title: "Stroke Rehabilitation",
     summary: "Regain movement, strength and independence after a stroke.",
-    icon: "🧠",
+    icon: Brain,
     metaTitle: "Stroke Recovery Guide | PainFix Multan",
     metaDescription:
       "Understand movement, balance and daily-function changes after stroke (falij), rehab goals and when to seek physiotherapy assessment at PainFix in Multan.",
@@ -672,7 +685,7 @@ export const conditions: Condition[] = [
     slug: "cervical-radiculopathy",
     title: "Cervical Radiculopathy",
     summary: "Settle nerve pain, tingling and weakness spreading from the neck into the arm.",
-    icon: "⚡",
+    icon: Zap,
     metaTitle: "Cervical Radiculopathy Treatment in Multan | PainFix",
     metaDescription:
       "Cervical radiculopathy and gardan ki nas ke dard ka assessment in Multan. Learn about arm pain, tingling, weakness and when medical review is needed at PainFix.",
@@ -738,7 +751,7 @@ export const conditions: Condition[] = [
     slug: "balance-disorders",
     title: "Vertigo & Balance Disorders",
     summary: "Assessment-led care for vertigo, dizziness, unsteadiness and fall risk.",
-    icon: "🌀",
+    icon: Waves,
     metaTitle: "Vertigo & Balance Physiotherapy in Multan | PainFix",
     metaDescription:
       "Vertigo and dizziness physiotherapy in Multan. Vestibular assessment, balance rehabilitation and fall-risk support at PainFix.",
@@ -807,7 +820,7 @@ export const conditions: Condition[] = [
     slug: "post-surgical-rehabilitation",
     title: "Post Surgical Rehabilitation",
     summary: "Restore strength, movement and function safely after surgery.",
-    icon: "🩹",
+    icon: ShieldCheck,
     metaTitle: "Recovery After Surgery: Rehab Guide | PainFix",
     metaDescription:
       "Learn about rehab stages, movement precautions and daily activity after surgery. Follow your surgeon’s guidance and ask PainFix about physiotherapy.",
@@ -867,7 +880,7 @@ export const conditions: Condition[] = [
     slug: "slipped-disc",
     title: "Slipped Disc (Herniated Disc)",
     summary: "Understand disc-related back or leg pain and get an assessment-led recovery plan.",
-    icon: "🦴",
+    icon: Bone,
     metaTitle: "Slipped Disc Treatment in Multan | Physiotherapy — PainFix",
     metaDescription:
       "Slipped disc, disc bulge and herniated disc physiotherapy in Multan. Assessment-led care for back pain, sciatica and movement limitations at PainFix.",
@@ -938,7 +951,7 @@ export const conditions: Condition[] = [
     slug: "shoulder-pain",
     title: "Shoulder Pain",
     summary: "Assessment and rehabilitation for painful or restricted shoulder movement.",
-    icon: "💪",
+    icon: Dumbbell,
     metaTitle: "Shoulder Pain Treatment in Multan | Physiotherapy — PainFix",
     metaDescription:
       "Shoulder pain physiotherapy in Multan for painful movement, rotator cuff symptoms and stiffness. Request an individual assessment at PainFix.",
@@ -1008,7 +1021,7 @@ export const conditions: Condition[] = [
     slug: "tennis-elbow",
     title: "Tennis Elbow (Lateral Elbow Pain)",
     summary: "Assessment and progressive rehabilitation for pain on the outer side of the elbow.",
-    icon: "💪",
+    icon: Hand,
     metaTitle: "Tennis Elbow Treatment in Multan | PainFix Physiotherapy",
     metaDescription:
       "Tennis elbow physiotherapy in Multan for outer-elbow pain, gripping difficulty and loading intolerance. Assessment-led rehabilitation at PainFix.",
@@ -1082,7 +1095,7 @@ export const conditions: Condition[] = [
     title: "Bell's Palsy",
     summary:
       "Facial rehabilitation guidance following medical assessment for one-sided facial weakness.",
-    icon: "🧠",
+    icon: Brain,
     metaTitle: "Bell's Palsy Physiotherapy in Multan | PainFix",
     metaDescription:
       "Bell's palsy rehabilitation in Multan. Learn about facial weakness, urgent medical assessment, eye care and individualised facial rehabilitation at PainFix.",
