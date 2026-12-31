@@ -45,7 +45,7 @@ export function PageCTA({
               {phoneHref && (
                 <a
                   href={phoneHref}
-                  className="inline-flex min-h-12 items-center gap-2 rounded-md border border-white/40 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-glow focus-visible:ring-offset-2 focus-visible:ring-offset-[#032E61]"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-md border border-white/40 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-glow focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
                 >
                   <Phone className="h-4 w-4" /> Call {phoneDisplay || contactName}
                 </a>
