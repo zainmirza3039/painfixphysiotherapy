@@ -28,7 +28,7 @@ test("city section focuses on the Multan clinic while home visits remain in thei
   assert.match(source, /text-sm text-foreground/);
   assert.match(source, /text-foreground sm:text-base/);
   assert.match(source, /MAP_DIRECTIONS_URL/);
-  assert.match(source, /Request a clinic appointment/);
+  assert.match(source, /Book an appointment/);
   assert.doesNotMatch(
     source,
     /Clinic and home physiotherapy|Rahim Yar Khan|Ariba Babar|online physiotherapy/i,
