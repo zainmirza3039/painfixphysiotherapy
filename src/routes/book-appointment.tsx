@@ -75,7 +75,7 @@ const SERVICE_OPTIONS: {
   },
   {
     value: "online",
-    label: "Request an online consultation",
+    label: "Talk to us online",
     description: "Tell us your needs; the team will confirm video-appointment suitability and availability.",
     image:
       "https://vagsksstptqqcloccavs.supabase.co/storage/v1/object/public/site-media/c394dee6-c8ed-44dc-9cee-88b362d11dca-285382.jpg",
