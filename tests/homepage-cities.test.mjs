@@ -28,21 +28,23 @@ test("city section focuses on the Multan clinic while home visits remain in thei
   assert.match(source, /text-sm text-foreground/);
   assert.match(source, /text-foreground sm:text-base/);
   assert.match(source, /MAP_DIRECTIONS_URL/);
-  assert.match(source, /Book an appointment/);
+  assert.match(source, /Request a clinic appointment/);
   assert.doesNotMatch(
     source,
     /Clinic and home physiotherapy|Rahim Yar Khan|Ariba Babar|online physiotherapy/i,
   );
 });
 
-test("homepage booking links preselect a service without asking for a city", async () => {
-  const [hero, cities] = await Promise.all([
+test("homepage has one booking entry while the booking page retains all appointment routes", async () => {
+  const [hero, booking] = await Promise.all([
     read("src/components/site/Hero.tsx"),
-    read("src/components/site/CityServices.tsx"),
+    read("src/routes/book-appointment.tsx"),
   ]);
-  const source = `${hero}\n${cities}`;
-  for (const href of ["/book-appointment?service=clinic", "/book-appointment?service=home_visit"])
-    assert.match(source, new RegExp(href.replace(/[?&=]/g, "\\$&")));
+  assert.match(hero, /href="\\/book-appointment"/);
+  assert.match(hero, /Book an appointment/);
+  assert.match(booking, /Visit our clinic/);
+  assert.match(booking, /Visit me at home/);
+  assert.match(booking, /Talk to us online/);
 });
 
 test("homepage hero and metadata focus on Multan", async () => {
