@@ -1495,21 +1495,7 @@ function BlogArticle() {
           </aside>
         </div>
 
-        {/* Related posts */}
-        {related.length > 0 && (
-          <div className="mt-16">
-            <h2 className="font-heading text-2xl font-extrabold text-foreground">
-              Related Articles
-            </h2>
-            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {related.map((p, i) => (
-                <Reveal key={p.slug} anim="up" delay={i * 70}>
-                  <BlogCard post={p} />
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        )}
+        {/* Related articles remain in the approved desktop sidebar; avoid repeating the same list below the article. */}
       </div>
     </PageLayout>
   );
