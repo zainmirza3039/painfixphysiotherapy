@@ -89,6 +89,7 @@ export function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} aria-busy={submitting} className="grid gap-4">
+      <fieldset disabled={submitting} className="contents">
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label className={labelCls} htmlFor="c-name">
@@ -187,6 +188,7 @@ export function ContactForm() {
           </>
         )}
       </button>
+      </fieldset>
     </form>
   );
 }
