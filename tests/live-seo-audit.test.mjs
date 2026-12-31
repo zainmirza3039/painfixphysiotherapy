@@ -45,6 +45,25 @@ test("audit checks live technical and on-page SEO signals with URL-level evidenc
   assert.ok(audit.includes("recommendation:"));
 });
 
+test("live audit checks local medical-business schema and Multan location signals", () => {
+  const audit = source("src/admin/seo-audit.functions.ts");
+  for (const signal of [
+    "MedicalClinic",
+    "MedicalBusiness",
+    "MedicalOrganization",
+    "HealthAndBeautyBusiness",
+    "No LocalBusiness or medical-clinic structured data found",
+    "Local business schema is missing key NAP properties",
+    "Structured address does not identify Multan",
+    "Homepage lacks a visible Multan location signal",
+    "addressLocality",
+  ]) {
+    assert.ok(audit.includes(signal), "Missing local SEO check: " + signal);
+  }
+  assert.ok(audit.includes('type") ?? "").toLowerCase() === "application/ld+json"'));
+  assert.ok(audit.includes("JSON.parse(script[2])"));
+});
+
 test("analysis report exposes rescan controls and separates crawl data from Google metrics", () => {
   const page = source("src/routes/_authenticated/admin.reports.tsx");
   assert.ok(page.includes("Live Website SEO Audit"));
