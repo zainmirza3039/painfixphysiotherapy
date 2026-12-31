@@ -37,14 +37,32 @@ function ConditionsIndex() {
       <PageHero
         eyebrow="Conditions We Treat"
         title="Expert Care for a Wide Range of Conditions"
-        subtitle="Learn about the conditions we treat and how our physiotherapists can help you recover and move freely again."
+        subtitle="Learn about the conditions we assess and how physiotherapy may support movement, function and recovery."
+        primaryAction={{ href: "#condition-list", label: "Browse conditions" }}
+        showActions={false}
         crumbs={[
           { label: "Home", path: "/" },
           { label: "Conditions", path: "/conditions" },
         ]}
       />
-      <section className="py-16 sm:py-20">
+      <section
+        id="condition-list"
+        aria-labelledby="condition-list-heading"
+        className="py-14 sm:py-18"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 max-w-3xl">
+            <h2
+              id="condition-list-heading"
+              className="font-heading text-2xl font-bold text-foreground sm:text-3xl"
+            >
+              Choose the condition you want to understand
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Review common symptoms, possible causes, warning signs and relevant physiotherapy
+              options on each condition page.
+            </p>
+          </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {conditions.map((c, i) => (
               <Reveal key={c.slug} anim="up" delay={(i % 3) * 60}>
@@ -70,7 +88,7 @@ function ConditionsIndex() {
                       {c.summary}
                     </p>
                     <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
-                      Learn more{" "}
+                      Explore condition{" "}
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180" />
                     </span>
                   </div>

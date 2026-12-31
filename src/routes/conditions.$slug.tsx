@@ -161,6 +161,7 @@ function ConditionDetail() {
           { label: "Conditions", path: "/conditions" },
           { label: c.title, path: `/conditions/${c.slug}` },
         ]}
+        showActions={false}
       />
 
       <section className="clinical-condition-content py-14 sm:py-20">
