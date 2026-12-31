@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
-import { ConversionFab } from "./ConversionFab";
 import type { TeamMember } from "@/data/team";
 
 export function PageLayout({
@@ -16,7 +15,6 @@ export function PageLayout({
       <Navbar onlineClinician={onlineClinician} />
       <main>{children}</main>
       <Footer hideClinicDetails={Boolean(onlineClinician)} />
-      <ConversionFab onlineClinician={onlineClinician} />
     </div>
   );
 }
