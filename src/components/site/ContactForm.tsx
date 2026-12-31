@@ -60,7 +60,7 @@ export function ContactForm() {
 
   if (submitted) {
     return (
-      <div role="status" aria-live="polite" className="flex flex-col items-center rounded-2xl border border-border bg-surface p-8 text-center">
+      <div\n        role="status"\n        aria-live="polite"\n        className="flex flex-col items-center rounded-2xl border border-border bg-surface p-8 text-center"\n      >
         <span className="grid h-14 w-14 place-items-center rounded-full bg-secondary/12 text-secondary">
           <CheckCircle2 className="h-7 w-7" />
         </span>
