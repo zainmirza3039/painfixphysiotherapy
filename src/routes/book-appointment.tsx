@@ -76,7 +76,7 @@ const SERVICE_OPTIONS: {
   {
     value: "online",
     label: "Talk to us online",
-    description: "Tell us your needs; the team will confirm video-appointment suitability and availability.",
+    description:\n      "Tell us your needs; the team will confirm video-appointment suitability and availability.",
     image:
       "https://vagsksstptqqcloccavs.supabase.co/storage/v1/object/public/site-media/c394dee6-c8ed-44dc-9cee-88b362d11dca-285382.jpg",
     imageAlt: "Online physiotherapy video consultation with a physiotherapist.",
@@ -147,7 +147,7 @@ function BookAppointmentPage() {
               )}
             </section>
           )}
-          <section aria-labelledby="booking-method-heading" className="space-y-2">
+          <section\n            aria-labelledby="booking-method-heading"\n            className="space-y-2"\n          >
             <h2
               id="booking-method-heading"
               className="font-heading text-xl font-bold text-foreground sm:text-2xl"
