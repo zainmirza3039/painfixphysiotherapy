@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { MessageCircle, Phone } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { WHATSAPP_CONSULT_URL, PHONE_TEL, PHONE_DISPLAY } from "./constants";
@@ -12,8 +13,8 @@ interface PageCTAProps {
 }
 
 export function PageCTA({
-  title = "Have a question about your recovery?",
-  subtitle = "Chat with our physiotherapists on WhatsApp — ask anything, get honest advice, and book only when you're ready.",
+  title = "Ready to book a physiotherapy assessment?",
+  subtitle = "Tell us what you need help with. We will confirm appointment availability and explain the next step before your visit.",
   whatsappUrl = WHATSAPP_CONSULT_URL,
   phoneHref = PHONE_TEL,
   phoneDisplay = PHONE_DISPLAY,
@@ -30,26 +31,45 @@ export function PageCTA({
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
               {subtitle}
             </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              {whatsappUrl && (
+            <div className="mt-8 flex flex-col items-center gap-4">
+              {contactName && whatsappUrl ? (
                 <a
                   href={whatsappUrl}
-                  aria-label={contactName ? `Enquire with ${contactName} on WhatsApp` : undefined}
+                  aria-label="Enquire with clinician on WhatsApp"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-12 items-center gap-2 rounded-md bg-white px-5 py-3 text-sm font-semibold text-[#032E61] transition-colors hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-glow focus-visible:ring-offset-2 focus-visible:ring-offset-[#032E61]"
                 >
-                  <MessageCircle className="h-4 w-4" /> WhatsApp Consultation
+                  <MessageCircle className="h-4 w-4" /> Enquire on WhatsApp
                 </a>
-              )}
-              {phoneHref && (
-                <a
-                  href={phoneHref}
-                  className="inline-flex min-h-12 items-center gap-2 rounded-md border border-white/40 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-glow focus-visible:ring-offset-2 focus-visible:ring-offset-[#032E61]"
+              ) : (
+                <Link
+                  to="/book-appointment"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-md bg-white px-5 py-3 text-sm font-semibold text-[#032E61] transition-colors hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-glow focus-visible:ring-offset-2 focus-visible:ring-offset-[#032E61]"
                 >
-                  <Phone className="h-4 w-4" /> Call {phoneDisplay || contactName}
-                </a>
+                  Book an appointment
+                </Link>
               )}
+              <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-white/80">
+                {whatsappUrl && !contactName && (
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center gap-1.5 underline decoration-white/40 underline-offset-4 transition-colors hover:text-white"
+                  >
+                    <MessageCircle className="h-4 w-4" /> WhatsApp us
+                  </a>
+                )}
+                {phoneHref && (
+                  <a
+                    href={phoneHref}
+                    className="inline-flex min-h-11 items-center gap-1.5 underline decoration-white/40 underline-offset-4 transition-colors hover:text-white"
+                  >
+                    <Phone className="h-4 w-4" /> Call {phoneDisplay || contactName || "the clinic"}
+                  </a>
+                )}
+              </div>
             </div>
           </div>
         </Reveal>

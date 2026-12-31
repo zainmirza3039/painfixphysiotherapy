@@ -41,21 +41,12 @@ export function Hero() {
 
           <div className="home-hero__actions">
             <a
-              href="/book-appointment?service=clinic"
+              href="/book-appointment"
               className="home-hero__appointment"
-              data-cta-location="homepage_hero_clinic"
+              data-cta-location="homepage_hero_booking"
             >
               <CalendarDays className="h-4 w-4" aria-hidden="true" />
-              Request a clinic appointment
-              <ArrowUpRight className="home-hero__action-arrow h-4 w-4" aria-hidden="true" />
-            </a>
-            <a
-              href="/book-appointment?service=home_visit"
-              className="home-hero__home-visit"
-              data-cta-location="homepage_hero_home_visit"
-            >
-              <MapPin className="h-4 w-4" aria-hidden="true" />
-              Request a home visit
+              Book an appointment
               <ArrowUpRight className="home-hero__action-arrow h-4 w-4" aria-hidden="true" />
             </a>
           </div>

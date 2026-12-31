@@ -120,66 +120,18 @@ export function Footer({ hideClinicDetails = false }: { hideClinicDetails?: bool
             </div>
           </div>
 
-          {/* Explore */}
+          {/* Primary patient paths stay visible; secondary destinations are disclosed on demand. */}
           <div>
             <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-white/95">
-              Explore
+              Patient Care
             </h3>
             <ul className="mt-4 space-y-2 text-sm">
-              <li>
-                <Link
-                  to="/internships"
-                  className="text-white/80 transition-colors hover:text-inverse-accent hover:underline"
-                >
-                  Internship Programs
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/certificates"
-                  className="text-white/80 transition-colors hover:text-inverse-accent hover:underline"
-                >
-                  Certificates
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/verify-certificate"
-                  className="text-white/80 transition-colors hover:text-inverse-accent hover:underline"
-                >
-                  Verify a Certificate
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/clinical-resources"
-                  className="text-white/80 transition-colors hover:text-inverse-accent hover:underline"
-                >
-                  Clinical Resources
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/about"
-                  className="text-white/80 transition-colors hover:text-inverse-accent hover:underline"
-                >
-                  About PainFix
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/our-team"
-                  className="text-white/80 transition-colors hover:text-inverse-accent hover:underline"
-                >
-                  Our Team
-                </Link>
-              </li>
               <li>
                 <Link
                   to="/services"
                   className="text-white/80 transition-colors hover:text-inverse-accent hover:underline"
                 >
-                  All Services
+                  Physiotherapy Services
                 </Link>
               </li>
               <li>
@@ -187,47 +139,23 @@ export function Footer({ hideClinicDetails = false }: { hideClinicDetails?: bool
                   to="/conditions"
                   className="text-white/80 transition-colors hover:text-inverse-accent hover:underline"
                 >
-                  All Conditions
+                  Conditions We Treat
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/fitness-rehabilitation"
+                  to="/home-visit"
                   className="text-white/80 transition-colors hover:text-inverse-accent hover:underline"
                 >
-                  Fitness &amp; Rehabilitation
+                  Home Physiotherapy
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/fitness"
+                  to="/our-team"
                   className="text-white/80 transition-colors hover:text-inverse-accent hover:underline"
                 >
-                  Fitness Platform
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/health-calculators"
-                  className="text-white/80 transition-colors hover:text-inverse-accent hover:underline"
-                >
-                  Health Calculators
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/membership"
-                  className="text-white/80 transition-colors hover:text-inverse-accent hover:underline"
-                >
-                  Membership
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/gallery"
-                  className="text-white/80 transition-colors hover:text-inverse-accent hover:underline"
-                >
-                  Clinic Gallery
+                  Our Clinicians
                 </Link>
               </li>
               <li>
@@ -235,18 +163,106 @@ export function Footer({ hideClinicDetails = false }: { hideClinicDetails?: bool
                   to="/contact"
                   className="text-white/80 transition-colors hover:text-inverse-accent hover:underline"
                 >
-                  Contact
+                  Contact &amp; Directions
                 </Link>
               </li>
               <li>
                 <Link
                   to="/book-appointment"
-                  className="text-white/80 transition-colors hover:text-inverse-accent hover:underline"
+                  className="inline-flex min-h-11 items-center rounded-md bg-white px-4 py-2 text-sm font-semibold text-brand-navy transition-colors hover:bg-white/90"
                 >
                   Book an Appointment
                 </Link>
               </li>
             </ul>
+
+            <details className="mt-6 border-t border-white/20 pt-4">
+              <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-white/90">
+                More from PainFix
+              </summary>
+              <ul className="grid gap-2 pb-2 pt-2 text-sm">
+                <li>
+                  <Link
+                    to="/about"
+                    className="text-white/75 transition-colors hover:text-inverse-accent hover:underline"
+                  >
+                    About PainFix
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/internships"
+                    className="text-white/75 transition-colors hover:text-inverse-accent hover:underline"
+                  >
+                    Internship Programs
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/certificates"
+                    className="text-white/75 transition-colors hover:text-inverse-accent hover:underline"
+                  >
+                    Certificates
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/verify-certificate"
+                    className="text-white/75 transition-colors hover:text-inverse-accent hover:underline"
+                  >
+                    Verify a Certificate
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/clinical-resources"
+                    className="text-white/75 transition-colors hover:text-inverse-accent hover:underline"
+                  >
+                    Clinical Resources
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/fitness-rehabilitation"
+                    className="text-white/75 transition-colors hover:text-inverse-accent hover:underline"
+                  >
+                    Fitness &amp; Rehabilitation
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/fitness"
+                    className="text-white/75 transition-colors hover:text-inverse-accent hover:underline"
+                  >
+                    Fitness Platform
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/health-calculators"
+                    className="text-white/75 transition-colors hover:text-inverse-accent hover:underline"
+                  >
+                    Health Calculators
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/membership"
+                    className="text-white/75 transition-colors hover:text-inverse-accent hover:underline"
+                  >
+                    Membership
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/gallery"
+                    className="text-white/75 transition-colors hover:text-inverse-accent hover:underline"
+                  >
+                    Clinic Gallery
+                  </Link>
+                </li>
+              </ul>
+            </details>
           </div>
 
           {/* Latest Articles + Contact */}

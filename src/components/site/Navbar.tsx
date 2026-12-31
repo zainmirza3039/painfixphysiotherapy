@@ -427,21 +427,6 @@ export function Navbar({ onlineClinician }: { onlineClinician?: TeamMember }) {
 
           {/* ---------- Desktop navigation ---------- */}
           <div className="hidden items-center gap-0.5 xl:flex">
-            <Link
-              to="/"
-              className={navClass("/")}
-              aria-current={pathname === "/" ? "page" : undefined}
-            >
-              Home
-            </Link>
-            <Link
-              to="/about"
-              className={navClass("/about")}
-              aria-current={isRouteActive("/about") ? "page" : undefined}
-            >
-              About
-            </Link>
-
             {/* Services dropdown */}
             <div
               className="relative"
@@ -644,6 +629,32 @@ export function Navbar({ onlineClinician }: { onlineClinician?: TeamMember }) {
             >
               Contact
             </Link>
+            <details className="relative">
+              <summary className={`${linkClass} min-h-10 cursor-pointer list-none`}>
+                More
+                <ChevronDown className="ml-1 inline h-3.5 w-3.5" />
+              </summary>
+              <div className="absolute right-0 top-full z-50 mt-2 grid min-w-48 gap-1 rounded-lg border border-border bg-card p-2 shadow-md">
+                <Link
+                  to="/about"
+                  className="rounded-md px-3 py-2.5 text-sm text-foreground/80 hover:bg-accent hover:text-primary"
+                >
+                  About PainFix
+                </Link>
+                <Link
+                  to="/fitness"
+                  className="rounded-md px-3 py-2.5 text-sm text-foreground/80 hover:bg-accent hover:text-primary"
+                >
+                  Fitness
+                </Link>
+                <Link
+                  to="/gallery"
+                  className="rounded-md px-3 py-2.5 text-sm text-foreground/80 hover:bg-accent hover:text-primary"
+                >
+                  Clinic Gallery
+                </Link>
+              </div>
+            </details>
           </div>
 
           {/* ---------- Right controls ---------- */}
@@ -715,15 +726,27 @@ export function Navbar({ onlineClinician }: { onlineClinician?: TeamMember }) {
             )}
 
             {/* Single primary CTA */}
-            {bookingUrl && (
+            {onlineOnly && bookingUrl ? (
               <a
                 href={bookingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden min-h-10 items-center gap-2 rounded-md bg-primary px-3.5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:inline-flex"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-md bg-primary px-2.5 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:gap-2 sm:px-3.5 sm:py-2.5 sm:text-sm"
               >
-                <MessageCircle className="h-4 w-4" /> {bookingLabel}
+                <MessageCircle className="h-4 w-4" />
+                <span className="sm:hidden">Enquire</span>
+                <span className="hidden sm:inline">{bookingLabel}</span>
               </a>
+            ) : (
+              <Link
+                to="/book-appointment"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-md bg-primary px-2.5 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:gap-2 sm:px-3.5 sm:py-2.5 sm:text-sm"
+                aria-current={isRouteActive("/book-appointment") ? "page" : undefined}
+              >
+                <CalendarCheck className="h-4 w-4" />
+                <span className="sm:hidden">Book</span>
+                <span className="hidden sm:inline">Book appointment</span>
+              </Link>
             )}
 
             <button
@@ -778,23 +801,6 @@ export function Navbar({ onlineClinician }: { onlineClinician?: TeamMember }) {
 
           <div className="flex-1 overflow-y-auto px-4 py-4">
             <div className="grid gap-1">
-              <Link
-                to="/"
-                onClick={closeMobile}
-                className={mobileNavClass("/")}
-                aria-current={pathname === "/" ? "page" : undefined}
-              >
-                Home
-              </Link>
-              <Link
-                to="/about"
-                onClick={closeMobile}
-                className={mobileNavClass("/about")}
-                aria-current={isRouteActive("/about") ? "page" : undefined}
-              >
-                About
-              </Link>
-
               {/* Services accordion */}
               <div className="flex items-center gap-1">
                 <Link
@@ -908,30 +914,6 @@ export function Navbar({ onlineClinician }: { onlineClinician?: TeamMember }) {
                 Our Team
               </Link>
               <Link
-                to="/fitness"
-                onClick={closeMobile}
-                className={mobileNavClass("/fitness")}
-                aria-current={isRouteActive("/fitness") ? "page" : undefined}
-              >
-                Fitness
-              </Link>
-              <Link
-                to="/blog"
-                onClick={closeMobile}
-                className={mobileNavClass("/blog")}
-                aria-current={isRouteActive("/blog") ? "page" : undefined}
-              >
-                Blog
-              </Link>
-              <Link
-                to="/gallery"
-                onClick={closeMobile}
-                className={mobileNavClass("/gallery")}
-                aria-current={isRouteActive("/gallery") ? "page" : undefined}
-              >
-                Gallery
-              </Link>
-              <Link
                 to="/contact"
                 onClick={closeMobile}
                 className={mobileNavClass("/contact")}
@@ -939,6 +921,41 @@ export function Navbar({ onlineClinician }: { onlineClinician?: TeamMember }) {
               >
                 Contact
               </Link>
+              <details className="mt-1 rounded-lg border border-border/70 px-4 py-2">
+                <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-foreground/80">
+                  More from PainFix
+                </summary>
+                <div className="grid gap-1 pb-2 pl-2">
+                  <Link
+                    to="/about"
+                    onClick={closeMobile}
+                    className="rounded-md px-3 py-2.5 text-sm text-muted-foreground hover:bg-accent hover:text-primary"
+                  >
+                    About PainFix
+                  </Link>
+                  <Link
+                    to="/blog"
+                    onClick={closeMobile}
+                    className="rounded-md px-3 py-2.5 text-sm text-muted-foreground hover:bg-accent hover:text-primary"
+                  >
+                    Patient Guides &amp; Blog
+                  </Link>
+                  <Link
+                    to="/fitness"
+                    onClick={closeMobile}
+                    className="rounded-md px-3 py-2.5 text-sm text-muted-foreground hover:bg-accent hover:text-primary"
+                  >
+                    Fitness
+                  </Link>
+                  <Link
+                    to="/gallery"
+                    onClick={closeMobile}
+                    className="rounded-md px-3 py-2.5 text-sm text-muted-foreground hover:bg-accent hover:text-primary"
+                  >
+                    Clinic Gallery
+                  </Link>
+                </div>
+              </details>
 
               <div className="my-2 border-t border-border" />
               <div className="px-4 py-2">
@@ -999,28 +1016,27 @@ export function Navbar({ onlineClinician }: { onlineClinician?: TeamMember }) {
             </div>
           </div>
 
-          {/* Single primary CTA pinned to the bottom */}
-          <div className="grid gap-2 border-t border-border p-4">
-            {!onlineOnly && (
-              <Link
-                to="/book-appointment"
-                onClick={closeMobile}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3.5 text-base font-semibold text-primary-foreground shadow-soft"
-                aria-current={isRouteActive("/book-appointment") ? "page" : undefined}
-              >
-                <CalendarCheck className="h-5 w-5" /> Book an appointment
-              </Link>
-            )}
-            {bookingUrl && (
+          {/* One primary action; alternative contact methods remain in page content and the footer. */}
+          <div className="border-t border-border p-4">
+            {onlineOnly && bookingUrl ? (
               <a
                 href={bookingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={closeMobile}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-secondary px-4 py-3.5 text-base font-semibold text-secondary-foreground shadow-soft"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3.5 text-base font-semibold text-primary-foreground"
               >
                 <MessageCircle className="h-5 w-5" /> {bookingLabel}
               </a>
+            ) : (
+              <Link
+                to="/book-appointment"
+                onClick={closeMobile}
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3.5 text-base font-semibold text-primary-foreground"
+                aria-current={isRouteActive("/book-appointment") ? "page" : undefined}
+              >
+                <CalendarCheck className="h-5 w-5" /> Book an appointment
+              </Link>
             )}
           </div>
         </aside>
