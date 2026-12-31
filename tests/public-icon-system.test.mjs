@@ -2,8 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-const source = (path) =>
-  readFileSync(new URL("../src/" + path, import.meta.url), "utf8");
+const source = (path) => readFileSync(new URL("../src/" + path, import.meta.url), "utf8");
 
 test("condition icon data uses Lucide components instead of emoji strings", () => {
   const conditions = source("data/conditions.ts");
