@@ -15,6 +15,6 @@ test("article reading structure retains quick answer, section navigation and cli
   const source = await readFile(new URL("../src/routes/blog.$slug.tsx", import.meta.url), "utf8");
   assert.match(source, /Quick Answer/);
   assert.match(source, /aria-label="In this article"/);
-  assert.match(source, /Clinical sources/);
+  assert.match(source, /clinicalSources\.map\(\(source\)/);
   assert.match(source, /Medical disclaimer/);
 });
