@@ -3091,3 +3091,12 @@ body:has(.site-footer) :is(a[href], button, [role="button"], summary):focus-visi
     transition: none;
   }
 }
+
+/* Public-site icon system: consistent Lucide outline weight and alignment. */
+.painfix-public-site svg.lucide {
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
