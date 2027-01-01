@@ -76,6 +76,6 @@ test("exercise library page has canonical metadata and clinical safety context",
   assert.match(route, /canonical\(path\)/);
   assert.match(route, /CollectionPage/);
   const component = await read("src/components/site/ExerciseVideoLibrary.tsx");
-  assert.match(component, /not individual exercise\\s+prescriptions/);
+  assert.match(component, /not individual exercise\s+prescriptions/);
   assert.match(route, /do not diagnose the cause of pain/);
 });
