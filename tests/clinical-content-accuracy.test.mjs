@@ -111,7 +111,11 @@ test("Condition route loader returns serializable data without Lucide component 
   for (const condition of conditions) {
     const pageData = getConditionPageData(condition.slug);
     assert.ok(pageData, `Expected page data for ${condition.slug}`);
-    assert.equal("icon" in pageData, false, `Lucide icon must not be serialized for ${condition.slug}`);
+    assert.equal(
+      "icon" in pageData,
+      false,
+      `Lucide icon must not be serialized for ${condition.slug}`,
+    );
     assert.equal(pageData.slug, condition.slug);
   }
 });
