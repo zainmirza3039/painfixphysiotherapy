@@ -196,6 +196,7 @@ const categoryVideoIds: Record<string, string[]> = {
   "stroke-rehabilitation": ["3GbpbuwcWDk", "BM0P-iLSlbs"],
   "neurological-rehabilitation": ["3GbpbuwcWDk", "BM0P-iLSlbs"],
   "elderly-care": ["n8s-8KtfgFM"],
+  "elderly-care": ["n8s-8KtfgFM"],
 };
 
 export function getExerciseVideosForArticle(
@@ -209,7 +210,9 @@ export function getExerciseVideosForArticle(
       normalized,
     );
   const topicSpecificKeys =
-    /plantar fasciitis|plantar fascia|heel pain/i.test(normalized)
+    /bell.?s palsy|facial palsy|facial weakness/i.test(normalized)
+      ? ["og33hoO-8AQ"]
+      : /plantar fasciitis|plantar fascia|heel pain/i.test(normalized)
       ? ["7u3nFDfQgDw"]
       : /rotator cuff/i.test(normalized)
         ? ["qmYnoC0G9EQ"]
