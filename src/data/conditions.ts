@@ -1173,3 +1173,14 @@ export const conditionMap = Object.fromEntries(conditions.map((c) => [c.slug, c]
 export function getCondition(slug: string): Condition | undefined {
   return conditionMap[slug];
 }
+
+export type ConditionPageData = Omit<Condition, "icon">;
+
+export function getConditionPageData(slug: string): ConditionPageData | undefined {
+  const condition = getCondition(slug);
+  if (!condition) return undefined;
+
+  const { icon, ...pageData } = condition;
+  void icon;
+  return pageData;
+}
