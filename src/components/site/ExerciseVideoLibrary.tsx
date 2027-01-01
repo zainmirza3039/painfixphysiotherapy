@@ -196,7 +196,6 @@ const categoryVideoIds: Record<string, string[]> = {
   "stroke-rehabilitation": ["3GbpbuwcWDk", "BM0P-iLSlbs"],
   "neurological-rehabilitation": ["3GbpbuwcWDk", "BM0P-iLSlbs"],
   "elderly-care": ["n8s-8KtfgFM"],
-  "elderly-care": ["n8s-8KtfgFM"],
 };
 
 export function getExerciseVideosForArticle(
