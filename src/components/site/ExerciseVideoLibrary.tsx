@@ -71,7 +71,7 @@ export const exerciseVideos: ExerciseVideo[] = [
     sourceTitle: "Do these exercises for FAST sciatica pain relief",
     start: 18,
     safetyNote:
-     "Keep nerve-glide movements gentle; stop if leg pain, tingling or numbness increases.",
+      "Keep nerve-glide movements gentle; stop if leg pain, tingling or numbness increases.",
   },
   {
     id: "EffqyD8Dc2M",
@@ -109,7 +109,7 @@ export const exerciseVideos: ExerciseVideo[] = [
     channel: "SingHealth / Singapore General Hospital",
     sourceTitle: "Post-Stroke Exercises (Part 1: Upper Limb)",
     safetyNote:
-     "Use therapist or caregiver guidance. Support the affected arm and never pull on a weak shoulder.",
+      "Use therapist or caregiver guidance. Support the affected arm and never pull on a weak shoulder.",
   },
   {
     id: "BM0P-iLSlbs",
@@ -118,7 +118,7 @@ export const exerciseVideos: ExerciseVideo[] = [
     channel: "SingHealth / Singapore General Hospital",
     sourceTitle: "Post-Stroke Exercises (Part 2: Lower Limb)",
     safetyNote:
-     "Practise only with the support and guarding advised by the treating rehabilitation team.",
+      "Practise only with the support and guarding advised by the treating rehabilitation team.",
   },
   {
     id: "ivyANgfRbdE",
@@ -127,7 +127,7 @@ export const exerciseVideos: ExerciseVideo[] = [
     channel: "Shrewsbury and Telford Hospital NHS Trust",
     sourceTitle: "Return to exercise after birth",
     safetyNote:
-     "Follow postnatal recovery guidance and obtain individual advice if you have pain, wound concerns or pelvic-floor symptoms.",
+      "Follow postnatal recovery guidance and obtain individual advice if you have pain, wound concerns or pelvic-floor symptoms.",
   },
   {
     id: "n8s-8KtfgFM",
@@ -144,7 +144,7 @@ export const exerciseVideos: ExerciseVideo[] = [
     channel: "Worcestershire Acute Hospitals NHS Trust",
     sourceTitle: "Facial exercises and massage routine",
     safetyNote:
-     "Only follow facial exercises after assessment and recommendation by a facial rehabilitation therapist; forceful or unsuitable practice may be counterproductive.",
+      "Only follow facial exercises after assessment and recommendation by a facial rehabilitation therapist; forceful or unsuitable practice may be counterproductive.",
   },
 ];
 
@@ -277,12 +277,11 @@ export function ExerciseVideoEmbed({ video }: { video: ExerciseVideo }) {
 }
 
 export function ExerciseVideoGroup({ type }: { type: "mobility" | "strengthening" }) {
-  const videos = exerciseVideos.filter(
-    (video) =>
-      type === "mobility"
-        ? ["RZi6di5IjW8", "1UVIT5G1R2k"].includes(video.id) ||
-          (video.id === "HXSZHLGNSyU" && video.start === 10)
-        : ["Glute bridge", "Bird-dog", "Dead bug"].includes(video.name),
+  const videos = exerciseVideos.filter((video) =>
+    type === "mobility"
+      ? ["RZi6di5IjW8", "1UVIT5G1R2k"].includes(video.id) ||
+        (video.id === "HXSZHLGNSyU" && video.start === 10)
+      : ["Glute bridge", "Bird-dog", "Dead bug"].includes(video.name),
   );
 
   return (
