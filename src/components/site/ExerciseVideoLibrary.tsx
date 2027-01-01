@@ -164,8 +164,30 @@ function videoKey(video: ExerciseVideo) {
   return video.start ? `${video.id}:${video.start}` : video.id;
 }
 
-export function getExerciseVideosForArticle(slug: string): ExerciseVideo[] {
-  const keys = articleVideoIds[slug] ?? [];
+const categoryVideoIds: Record<string, string[]> = {
+  "back-pain": ["RZi6di5IjW8", "HXSZHLGNSyU:10", "HXSZHLGNSyU:183"],
+  "neck-pain": ["mgqvn7KoA1A"],
+  sciatica: ["YYExBDkFzcY"],
+  "frozen-shoulder": ["EffqyD8Dc2M"],
+  "knee-pain": ["oyMxWUWNou8"],
+  "stroke-rehabilitation": ["3GbpbuwcWDk", "BM0P-iLSlbs"],
+  "neurological-rehabilitation": ["3GbpbuwcWDk", "BM0P-iLSlbs"],
+};
+
+export function getExerciseVideosForArticle(
+  slug: string,
+  category?: string,
+  relevanceText = "",
+): ExerciseVideo[] {
+  const normalized = relevanceText.toLowerCase();
+  const isExerciseRelevant =
+    /exercise|rehab|rehabilitat|movement|mobility|strength|stretch|balance|gait|walking|postnatal|postpartum|rotator cuff|plantar fascia|sciatic/i.test(
+      normalized,
+    );
+  const keys =
+    articleVideoIds[slug] ??
+    (isExerciseRelevant && category ? categoryVideoIds[category] : undefined) ??
+    [];
   return keys
     .map((key) => exerciseVideos.find((video) => videoKey(video) === key))
     .filter((video): video is ExerciseVideo => Boolean(video));
