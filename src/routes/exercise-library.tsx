@@ -11,7 +11,7 @@ export const Route = createFileRoute("/exercise-library")({
     meta: pageMeta({
       title: "Physiotherapy Exercise Video Library | PainFix Multan",
       description:
-        "Watch selected physiotherapy exercise demonstrations for back pain and rehabilitation, with clinical guidance from PainFix Physiotherapy Clinic in Multan.",
+        "Watch selected exercise demonstrations for back pain, neck pain, sciatica, shoulder and knee rehabilitation, stroke recovery and postnatal exercise, alongside clinical guidance from PainFix Physiotherapy Clinic in Multan.",
       path,
     }),
     links: canonical(path),
