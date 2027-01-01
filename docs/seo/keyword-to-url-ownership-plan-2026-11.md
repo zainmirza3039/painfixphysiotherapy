@@ -8,7 +8,7 @@
 
 1. This is a keyword-to-URL map, not a keyword redirect plan. Google ranks pages for queries; keywords themselves cannot be redirected.
 2. Assign one preferred URL to each coherent intent cluster. Use natural headings, copy, FAQs and internal links; do not repeat exact-match phrases unnaturally.
-3. Keep informational articles when they satisfy a distinct informational intent. Link them to relevant condition/service pages. Do not redirect blogs merely because they mention the same condition.
+3. Keep informational articles when they satisfy a distinct informational intent. Link them to relevant condition/service pages. A blog may be consolidated only when its primary intent and substantive content duplicate a stronger canonical page, Search Console shows weak or overlapping URL ownership, useful unique information is preserved, and a permanent redirect plus internal-link updates are implemented.
 4. Do not create, redirect, canonicalise, delete or noindex a URL solely on the basis of this document.
 5. Keep unsupported/irrelevant SEMrush suggestions out of target copy (for example generic “Multan price list”, “Multan Pakistan”, and competitor brand “Multan Physiocare”).
 6. Pakistan-wide SEMrush volumes are not Multan search volumes. Treat them as relative discovery estimates, not local demand.
@@ -46,6 +46,7 @@
 | Broad physiotherapy service and local discovery terms | `/` | Homepage owns broad Multan and near-me discovery variants; explain actual services/modalities and link to dedicated service/condition pages |
 | Appointment scheduling | `/book-appointment` | Keep as conversion flow; do not force it to own local discovery |
 | Back pain / lumbar pain | `/conditions/back-pain` | Nonspecific lumbar and back-pain treatment intent |
+| Retired duplicate back-pain treatment blog | `/blog/back-pain-treatment-in-multan` → `/conditions/back-pain` | Consolidated because local treatment intent and core assessment/treatment content duplicated the condition page; useful home-visit information was retained and the old URL receives a 301 |
 | Slipped disc / disc bulge / herniated disc | `/conditions/slipped-disc` | Use the existing dedicated condition page; keep disc-specific content separate from general back-pain intent |
 | Sciatica / radiating leg pain | `/conditions/sciatica` | Condition/treatment intent; link to exercise education |
 | Neck pain / cervical pain | `/conditions/neck-pain` | Condition/treatment intent |
