@@ -20,6 +20,8 @@ test("exercise video library uses selected, named YouTube demonstrations", async
     "3GbpbuwcWDk",
     "BM0P-iLSlbs",
     "ivyANgfRbdE",
+    "n8s-8KtfgFM",
+    "og33hoO-8AQ",
   ]) {
     assert.ok(component.includes(id), `Expected selected YouTube video ${id}`);
   }
@@ -41,6 +43,8 @@ test("exercise video library uses selected, named YouTube demonstrations", async
     "stroke-rehabilitation-guide",
     "rotator-cuff-rehabilitation",
     "postnatal-physiotherapy",
+    "bells-palsy-physiotherapy",
+    "physiotherapy-for-elderly",
     "disc-herniation-treatment",
     "whiplash-injury",
     "text-neck-pain-from-mobile-phones",
