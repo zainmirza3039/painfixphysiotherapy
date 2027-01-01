@@ -130,7 +130,6 @@ test("every blog category receives a topic-matched related video, including non-
   assert.match(article, /<ArticleExerciseVideos videos=\{articleExerciseVideos\} \/>/);
 });
 
-
 test("every static article receives its mapped related video panel before the article navigation", async () => {
   const component = await read("src/components/site/ExerciseVideoLibrary.tsx");
   const article = await read("src/routes/blog.$slug.tsx");
@@ -138,17 +137,26 @@ test("every static article receives its mapped related video panel before the ar
   const postsSource = blogData.slice(blogData.indexOf("export const blogPosts"));
   const articleSlugs = [...postsSource.matchAll(/^\s+slug: "([^"]+)"/gm)].map((match) => match[1]);
   const mappingSource = component.match(/const articleVideoIds:[\s\S]*?= \{([\s\S]*?)\n\};/)?.[1] ?? "";
-  const mappedSlugs = new Set([...mappingSource.matchAll(/^\s+"([^"]+)":/gm)].map((match) => match[1]));
+  const mappedSlugs = new Set(
+    [...mappingSource.matchAll(/^\s+"([^"]+)":/gm)].map((match) => match[1]),
+  );
 
   assert.ok(articleSlugs.length > 0, "Expected static blog articles to be present");
   for (const slug of articleSlugs) {
     assert.ok(mappedSlugs.has(slug), `Expected a topic-matched video mapping for ${slug}`);
   }
 
-  const panelIndex = article.indexOf('<ArticleExerciseVideos videos={articleExerciseVideos} />');
+  const panelIndex = article.indexOf("<ArticleExerciseVideos videos={articleExerciseVideos} />");
   const navigationIndex = article.indexOf('aria-label="In this article"');
   assert.ok(panelIndex > -1, "Expected a related video panel in the article template");
   assert.ok(navigationIndex > -1, "Expected article navigation to remain");
-  assert.ok(panelIndex < navigationIndex, "Related videos should appear before long article sections");
-  assert.doesNotMatch(article, /exerciseSectionIndex/, "Video placement must not depend on exercise headings");
+  assert.ok(
+    panelIndex < navigationIndex,
+    "Related videos should appear before long article sections",
+  );
+  assert.doesNotMatch(
+    article,
+    /exerciseSectionIndex/,
+    "Video placement must not depend on exercise headings",
+  );
 });
