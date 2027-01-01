@@ -146,6 +146,88 @@ export const exerciseVideos: ExerciseVideo[] = [
     safetyNote:
       "Only follow facial exercises after assessment and recommendation by a facial rehabilitation therapist; forceful or unsuitable practice may be counterproductive.",
   },
+  {
+    id: "1dHe_kQV00A",
+    name: "Your first physiotherapy appointment",
+    focus: "What happens during an initial musculoskeletal physiotherapy assessment",
+    channel: "NHS Greater Glasgow and Clyde",
+    sourceTitle: "What to expect at your first MSK Physiotherapy appointment",
+    kind: "education",
+  },
+  {
+    id: "24P7cTOjsVM",
+    name: "Understanding and managing back pain",
+    focus: "Patient education on back pain and practical management",
+    channel: "NHS",
+    sourceTitle: "How to treat back pain",
+    kind: "education",
+  },
+  {
+    id: "7TAslg8p2Vo",
+    name: "ACL rehabilitation",
+    focus: "Early rehabilitation after ACL injury or reconstruction",
+    channel: "Matthew Boes, referenced by NHS Greater Glasgow and Clyde ACL guidance",
+    sourceTitle: "ACL Reconstruction Rehab",
+    kind: "exercise",
+  },
+  {
+    id: "YLo7hF-fU-A",
+    name: "Sports injury prevention and treatment",
+    focus: "Clinical discussion of common sports injuries, risk factors and prevention",
+    channel: "Hospital for Special Surgery",
+    sourceTitle: "Keeping Athletes in the Game: Injury Prevention, Identification and Treatment",
+    kind: "education",
+  },
+  {
+    id: "F8_ME4VwTiw",
+    name: "Ergonomic workstation setup",
+    focus: "Practical desk and workstation adjustments to reduce avoidable strain",
+    channel: "Hospital for Special Surgery",
+    sourceTitle: "Ergonomics Expert Explains How to Set Up Your Desk",
+    kind: "education",
+  },
+  {
+    id: "KbmWLB9ATjs",
+    name: "TENS machine: patient instruction",
+    focus: "How a TENS unit is operated and basic precautions",
+    channel: "NHS Tayside Pain Service",
+    sourceTitle: "TENS Operator Instruction",
+    kind: "education",
+  },
+  {
+    id: "PGVngcPArzc",
+    name: "Child movement and rolling",
+    focus: "A paediatric physiotherapy movement demonstration",
+    channel: "Fraser Valley Child Development Centre",
+    sourceTitle: "Rolling Demonstration",
+    kind: "exercise",
+  },
+  {
+    id: "NB6tb5J-r3w",
+    name: "Cupping therapy: types, benefits and side effects",
+    focus: "Patient-facing overview of cupping and potential adverse effects",
+    channel: "Tata 1mg",
+    sourceTitle: "What is Cupping Therapy? Benefits & Side Effects",
+    kind: "education",
+    safetyNote:
+      "This is general information, not a recommendation to undergo cupping. Evidence is limited and risks depend on the technique; use the PainFix article's safety guidance and seek individual clinical advice.",
+  },
+  {
+    id: "C_3phB93rvI",
+    name: "Understanding chronic pain",
+    focus: "How biological, social and psychological factors can influence persistent pain",
+    channel: "Meg Foundation",
+    sourceTitle: "Understanding Pain in less than 5 minutes",
+    kind: "education",
+  },
+  {
+    id: "DTYRUhstVdY",
+    name: "Joint mobilisation and manipulation",
+    focus: "An overview comparing two manual therapy approaches",
+    channel: "Dr. Robson Sitta Physiotherapy Clinic",
+    sourceTitle: "Manual Therapy: Mobilization vs Joint Manipulation",
+    kind: "education",
+  },
 ];
 
 const articleVideoIds: Record<string, string[]> = {
@@ -186,6 +268,29 @@ const articleVideoIds: Record<string, string[]> = {
     "HXSZHLGNSyU:401",
     "qmYnoC0G9EQ",
   ],
+  "best-physiotherapist-in-multan": ["1dHe_kQV00A"],
+  "causes-of-back-pain": ["24P7cTOjsVM"],
+  "can-physiotherapy-avoid-surgery": ["1dHe_kQV00A"],
+  "home-physiotherapy-benefits": ["1dHe_kQV00A"],
+  "how-many-physiotherapy-sessions-needed": ["1dHe_kQV00A"],
+  "office-ergonomics": ["F8_ME4VwTiw"],
+  "acl-rehabilitation": ["7TAslg8p2Vo", "YLo7hF-fU-A"],
+  "sports-injury-recovery": ["YLo7hF-fU-A"],
+  "balance-disorders-fall-prevention": ["n8s-8KtfgFM"],
+  "manual-therapy-explained": ["DTYRUhstVdY"],
+  "electrotherapy-in-physiotherapy": ["KbmWLB9ATjs"],
+  "pediatric-physiotherapy-guide": ["PGVngcPArzc"],
+  "improve-athletic-performance-physiotherapy": ["YLo7hF-fU-A"],
+  "how-long-does-physiotherapy-take-to-work": ["1dHe_kQV00A"],
+  "what-is-hijama-cupping-therapy": ["NB6tb5J-r3w"],
+  "is-hijama-safe-benefits-and-precautions": ["NB6tb5J-r3w"],
+  "musculoskeletal-problems-to-watch-in-2027": ["YLo7hF-fU-A"],
+  "kamar-dard-kab-serious-hota-hai": ["1dHe_kQV00A"],
+  "low-back-pain-physio-clinic-multan-options": ["1dHe_kQV00A"],
+  "first-physiotherapy-appointment-multan": ["1dHe_kQV00A"],
+  "chronic-pain-physiotherapy-without-surgery-multan": ["C_3phB93rvI"],
+  "physiotherapy-services-explained-multan": ["1dHe_kQV00A"],
+  "choosing-painfix-physiotherapy-clinic-multan": ["1dHe_kQV00A"],
 };
 
 function videoKey(video: ExerciseVideo) {
@@ -193,14 +298,26 @@ function videoKey(video: ExerciseVideo) {
 }
 
 const categoryVideoIds: Record<string, string[]> = {
-  "back-pain": ["RZi6di5IjW8", "HXSZHLGNSyU:10", "HXSZHLGNSyU:183"],
+  "back-pain": ["24P7cTOjsVM", "RZi6di5IjW8"],
   "neck-pain": ["mgqvn7KoA1A"],
   sciatica: ["YYExBDkFzcY"],
   "frozen-shoulder": ["EffqyD8Dc2M"],
   "knee-pain": ["oyMxWUWNou8"],
+  "sports-injuries": ["YLo7hF-fU-A", "7TAslg8p2Vo"],
   "stroke-rehabilitation": ["3GbpbuwcWDk", "BM0P-iLSlbs"],
+  posture: ["F8_ME4VwTiw"],
+  "exercise-therapy": ["HXSZHLGNSyU:10", "HXSZHLGNSyU:183"],
+  "manual-therapy": ["DTYRUhstVdY"],
+  electrotherapy: ["KbmWLB9ATjs"],
+  "home-physiotherapy": ["1dHe_kQV00A"],
+  "pediatric-physiotherapy": ["PGVngcPArzc"],
   "neurological-rehabilitation": ["3GbpbuwcWDk", "BM0P-iLSlbs"],
   "elderly-care": ["n8s-8KtfgFM"],
+  "womens-health": ["ivyANgfRbdE"],
+  "sports-performance": ["YLo7hF-fU-A"],
+  "recovery-tips": ["C_3phB93rvI"],
+  "patient-education": ["1dHe_kQV00A"],
+  hijama: ["NB6tb5J-r3w"],
 };
 
 export function getExerciseVideosForArticle(
@@ -209,10 +326,6 @@ export function getExerciseVideosForArticle(
   relevanceText = "",
 ): ExerciseVideo[] {
   const normalized = relevanceText.toLowerCase();
-  const isExerciseRelevant =
-    /exercise|rehab|rehabilitat|movement|mobility|strength|stretch|balance|gait|walking|postnatal|postpartum|rotator cuff|plantar fascia|sciatic/i.test(
-      normalized,
-    );
   let topicSpecificKeys: string[] | undefined;
   if (/bell.?s palsy|facial palsy|facial weakness/i.test(normalized)) {
     topicSpecificKeys = ["og33hoO-8AQ"];
@@ -224,16 +337,27 @@ export function getExerciseVideosForArticle(
     topicSpecificKeys = ["ivyANgfRbdE"];
   } else if (/stroke|falij/i.test(normalized)) {
     topicSpecificKeys = ["3GbpbuwcWDk", "BM0P-iLSlbs"];
+  } else if (/acl|anterior cruciate ligament/i.test(normalized)) {
+    topicSpecificKeys = ["7TAslg8p2Vo", "YLo7hF-fU-A"];
+  } else if (/hijama|cupping/i.test(normalized)) {
+    topicSpecificKeys = ["NB6tb5J-r3w"];
+  } else if (/electrotherapy|tens|ultrasound therapy/i.test(normalized)) {
+    topicSpecificKeys = ["KbmWLB9ATjs"];
+  } else if (/manual therapy|mobilisation|mobilization|manipulation/i.test(normalized)) {
+    topicSpecificKeys = ["DTYRUhstVdY"];
+  } else if (/chronic pain|persistent pain/i.test(normalized)) {
+    topicSpecificKeys = ["C_3phB93rvI"];
+  } else if (/ergonomic|workstation|desk setup/i.test(normalized)) {
+    topicSpecificKeys = ["F8_ME4VwTiw"];
+  } else if (/pediatric|paediatric|child development/i.test(normalized)) {
+    topicSpecificKeys = ["PGVngcPArzc"];
   }
-  let keys = articleVideoIds[slug];
-  if (!keys && isExerciseRelevant) {
-    if (topicSpecificKeys) {
-      keys = topicSpecificKeys;
-    } else if (category) {
-      keys = categoryVideoIds[category];
-    }
-  }
-  return (keys ?? [])
+  const keys =
+    articleVideoIds[slug] ??
+    topicSpecificKeys ??
+    categoryVideoIds[category ?? ""] ??
+    categoryVideoIds["patient-education"];
+  return keys
     .map((key) => exerciseVideos.find((video) => videoKey(video) === key))
     .filter((video): video is ExerciseVideo => Boolean(video));
 }
@@ -246,7 +370,7 @@ export function ExerciseVideoEmbed({ video }: { video: ExerciseVideo }) {
       <div className="relative aspect-video bg-black">
         <iframe
           src={src}
-          title={`${video.name} exercise demonstration by ${video.channel}`}
+          title={`${video.name} video by ${video.channel}`}
           loading="lazy"
           referrerPolicy="strict-origin-when-cross-origin"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -309,17 +433,17 @@ export function ArticleExerciseVideos({ videos }: { videos: ExerciseVideo[] }) {
   return (
     <section
       className="mt-7 rounded-xl border border-border bg-surface p-5 sm:p-6"
-      aria-label="Related exercise video demonstrations"
+      aria-label="Related videos for this article"
     >
       <div className="mb-4 max-w-3xl">
         <p className="text-xs font-bold uppercase tracking-[0.12em] text-secondary">
-          Exercise video demonstrations
+          Related videos for this topic
         </p>
-        <h3 className="mt-1 font-heading text-xl font-bold text-foreground">Watch the movements</h3>
+        <h3 className="mt-1 font-heading text-xl font-bold text-foreground">Watch related videos</h3>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          These selected videos demonstrate movements discussed in this article. Follow the written
-          PainFix guidance and your own clinician's advice; a video is not an individual exercise
-          prescription.
+          These videos provide topic-matched explanations or demonstrations to support this article.
+          Use the written PainFix guidance as your main reference; a video does not replace an
+          individual clinical assessment or treatment plan.
         </p>
       </div>
       <div className="grid gap-4 md:grid-cols-2">
@@ -351,9 +475,11 @@ export function ExerciseVideoLibrary() {
         </p>
       </div>
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {exerciseVideos.map((video) => (
-          <ExerciseVideoEmbed key={videoKey(video)} video={video} />
-        ))}
+        {exerciseVideos
+          .filter((video) => video.kind !== "education")
+          .map((video) => (
+            <ExerciseVideoEmbed key={videoKey(video)} video={video} />
+          ))}
       </div>
     </section>
   );
