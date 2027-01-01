@@ -123,14 +123,6 @@ export const Route = createFileRoute("/blog/$slug")({
       reviewerKey && reviewerKey !== post.authorKey ? getTeamMember(reviewerKey) : undefined;
     const socialVisual = getBlogVisual(post.category, post.heroImage, post.slug);
     const clinicalSources = getClinicalSourcesForArticle(post.slug);
-  const articleExerciseVideos = getExerciseVideosForArticle(
-    post.slug,
-    post.category,
-    [post.title, ...post.tags, ...post.sections.map((section) => section.heading ?? "")].join(" "),
-  );
-  const exerciseSectionIndex = post.sections.findIndex((section) =>
-    /exercise|rehab|mobility|strength|movement|balance|stretch|activity/i.test(section.heading ?? ""),
-  );
     return {
       meta: pageMeta({
         title: post.seoTitle,
@@ -294,6 +286,14 @@ function BlogArticle() {
   const shareUrl = `${SITE_URL}/blog/${post.slug}`;
   const visual = getBlogVisual(post.category, post.heroImage, post.slug);
   const clinicalSources = getClinicalSourcesForArticle(post.slug);
+  const articleExerciseVideos = getExerciseVideosForArticle(
+    post.slug,
+    post.category,
+    [post.title, ...post.tags, ...post.sections.map((section) => section.heading ?? "")].join(" "),
+  );
+  const exerciseSectionIndex = post.sections.findIndex((section) =>
+    /exercise|rehab|mobility|strength|movement|balance|stretch|activity/i.test(section.heading ?? ""),
+  );
   const articleWhatsAppUrl =
     post.slug === "best-exercises-for-lower-back-pain"
       ? `${WHATSAPP_URL}?text=${encodeURIComponent(
