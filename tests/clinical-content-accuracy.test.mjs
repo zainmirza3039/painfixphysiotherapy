@@ -147,10 +147,12 @@ test("Legacy causes article is consolidated into the current symptom and red-fla
     "The retired causes article must not remain in the blog archive or sitemap",
   );
   const item = post("kamar-dard-kab-serious-hota-hai");
-  const content = [item.quickAnswer, ...item.sections.flatMap((section) => [
-    section.heading ?? "",
-    ...section.paragraphs,
-  ])].join(" ").toLowerCase();
+  const content = [
+    item.quickAnswer,
+    ...item.sections.flatMap((section) => [section.heading ?? "", ...section.paragraphs]),
+  ]
+    .join(" ")
+    .toLowerCase();
   assert.match(content, /possible contributors/);
   assert.match(content, /joint or disc-related pain/);
   assert.match(content, /nerve irritation/);
