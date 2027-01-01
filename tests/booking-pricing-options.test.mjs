@@ -9,19 +9,20 @@ test("booking choices display the shared appointment fees and session durations"
   const booking = await read("src/routes/book-appointment.tsx");
   const fees = await read("src/data/serviceFees.ts");
 
-  assert.match(booking, /import \\{ SERVICE_FEES \\} from "@\\/data\\/serviceFees";/);
-  assert.match(booking, /price: SERVICE_FEES\\.clinic\\.displayPrice/);
-  assert.match(booking, /price: SERVICE_FEES\\.homeVisit\\.displayPrice/);
-  assert.match(booking, /price: SERVICE_FEES\\.video\\.displayPrice/);
-  assert.match(booking, /priceNote: SERVICE_FEES\\.homeVisit\\.description/);
-  assert.match(
-    booking,
-    /const SESSION_DURATION = "Initial assessment: 45–60 min · Follow-up: 30–45 min"/,
-  );
-  assert.match(booking, /\\{price\\}/);
-  assert.match(booking, /\\{duration\\}/);
+  for (const expected of [
+    'import { SERVICE_FEES } from "@/data/serviceFees";',
+    "price: SERVICE_FEES.clinic.displayPrice",
+    "price: SERVICE_FEES.homeVisit.displayPrice",
+    "price: SERVICE_FEES.video.displayPrice",
+    "priceNote: SERVICE_FEES.homeVisit.description",
+    'const SESSION_DURATION = "Initial assessment: 45–60 min · Follow-up: 30–45 min"',
+    "{price}",
+    "{duration}",
+  ]) {
+    assert.ok(booking.includes(expected), `Missing booking pricing content: ${expected}`);
+  }
 
-  assert.match(fees, /amount: 2000/);
-  assert.match(fees, /amount: 2500/);
-  assert.match(fees, /amount: 1000/);
+  for (const amount of ["amount: 2000", "amount: 2500", "amount: 1000"]) {
+    assert.ok(fees.includes(amount), `Missing shared fee: ${amount}`);
+  }
 });
