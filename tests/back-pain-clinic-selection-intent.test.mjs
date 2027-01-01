@@ -26,5 +26,7 @@ test("back-pain clinic-selection article has a distinct comparison intent", asyn
 
   assert.ok(map.includes("Clinic-selection intent:"));
   assert.ok(map.includes("low-back-pain-physio-clinic-multan-options"));
-  assert.ok(map.includes("do not retarget the clinic-selection article to generic treatment queries"));
+  assert.ok(
+    map.includes("do not retarget the clinic-selection article to generic treatment queries"),
+  );
 });
