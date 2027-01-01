@@ -2892,7 +2892,7 @@ export const blogPosts: BlogPost[] = [
     quickAnswer:
       "In 2027, the musculoskeletal problems most likely to place growing pressure on people and health services are low back pain, osteoarthritis, work-related neck and shoulder pain, weakness and falls in older adults, and injuries affected by inactivity. These are trends, not a diagnosis or a precise forecast for every individual.",
     date: "2026-11-03",
-    updated: "2027-01-02",
+    updated: "2026-11-03",
     authorKey: "ZA",
     medicalReviewerKey: "JD",
     sections: [
@@ -3277,7 +3277,7 @@ export const blogPosts: BlogPost[] = [
     quickAnswer:
       "When comparing physiotherapy clinics in Multan for low back pain, ask who will assess you, how findings guide treatment, how progress is measured, what the fee covers and when medical referral is needed. A suitable plan should be individualized, explain options clearly and avoid guaranteed-cure claims.",
     date: "2026-11-03",
-    updated: "2026-11-03",
+    updated: "2027-01-02",
     authorKey: "ZA",
     medicalReviewerKey: "JD",
     sections: [
