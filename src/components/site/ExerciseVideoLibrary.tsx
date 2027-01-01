@@ -440,7 +440,9 @@ export function ArticleExerciseVideos({ videos }: { videos: ExerciseVideo[] }) {
         <p className="text-xs font-bold uppercase tracking-[0.12em] text-secondary">
           Related videos for this topic
         </p>
-        <h3 className="mt-1 font-heading text-xl font-bold text-foreground">Watch related videos</h3>
+        <h3 className="mt-1 font-heading text-xl font-bold text-foreground">
+          Watch related videos
+        </h3>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           These videos provide topic-matched explanations or demonstrations to support this article.
           Use the written PainFix guidance as your main reference; a video does not replace an
