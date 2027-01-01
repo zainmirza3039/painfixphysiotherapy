@@ -124,6 +124,8 @@ Do not change the current H1 or canonical. The page already targets home physiot
 
 **Consolidation:** `/blog/back-pain-treatment-in-multan` duplicated the condition page's local treatment intent and overlapping assessment/treatment content. Its useful home-visit information is retained in the condition-page FAQ; the old blog URL permanently redirects to `/conditions/back-pain`. Do not recreate a second local back-pain treatment article.
 
+The older `/blog/causes-of-back-pain` article also duplicated the causes intent already covered by the medically reviewed symptoms/red-flags guide. It had no Pakistan-filtered impressions in the latest 30-day page report. Its useful, clinically supportable points are already covered in the current guide; the old URL permanently redirects to `/blog/kamar-dard-kab-serious-hota-hai`.
+
 **Anti-cannibalisation rule:** the exercise article answers how to move/exercise; the symptoms article answers causes, symptom patterns and red flags; the condition page explains assessment and treatment. Keep links between them contextual and descriptive.
 
 ### D. Neck pain and cervical nerve symptoms
