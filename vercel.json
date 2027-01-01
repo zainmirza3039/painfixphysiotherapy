@@ -32,6 +32,11 @@
       "source": "/blog/back-pain-treatment-in-multan",
       "destination": "/conditions/back-pain",
       "statusCode": 301
+    },
+    {
+      "source": "/blog/causes-of-back-pain",
+      "destination": "/blog/kamar-dard-kab-serious-hota-hai",
+      "statusCode": 301
     }
   ]
 }
