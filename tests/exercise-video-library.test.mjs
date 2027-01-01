@@ -22,6 +22,16 @@ test("exercise video library uses selected, named YouTube demonstrations", async
     "ivyANgfRbdE",
     "n8s-8KtfgFM",
     "og33hoO-8AQ",
+    "1dHe_kQV00A",
+    "24P7cTOjsVM",
+    "7TAslg8p2Vo",
+    "YLo7hF-fU-A",
+    "F8_ME4VwTiw",
+    "KbmWLB9ATjs",
+    "PGVngcPArzc",
+    "NB6tb5J-r3w",
+    "C_3phB93rvI",
+    "DTYRUhstVdY",
   ]) {
     assert.ok(component.includes(id), `Expected selected YouTube video ${id}`);
   }
@@ -78,4 +88,41 @@ test("exercise library page has canonical metadata and clinical safety context",
   const component = await read("src/components/site/ExerciseVideoLibrary.tsx");
   assert.match(component, /not individual exercise\s+prescriptions/);
   assert.match(route, /do not diagnose the cause of pain/);
+});
+
+test("every blog category receives a topic-matched related video, including non-exercise articles", async () => {
+  const component = await read("src/components/site/ExerciseVideoLibrary.tsx");
+  const article = await read("src/routes/blog.$slug.tsx");
+
+  for (const category of [
+    "back-pain",
+    "neck-pain",
+    "sciatica",
+    "frozen-shoulder",
+    "knee-pain",
+    "sports-injuries",
+    "stroke-rehabilitation",
+    "posture",
+    "exercise-therapy",
+    "manual-therapy",
+    "electrotherapy",
+    "home-physiotherapy",
+    "pediatric-physiotherapy",
+    "neurological-rehabilitation",
+    "elderly-care",
+    "womens-health",
+    "sports-performance",
+    "recovery-tips",
+    "patient-education",
+    "hijama",
+  ]) {
+    assert.match(component, new RegExp(`"${category}": \\\\[`), `Expected related videos for ${category}`);
+  }
+
+  assert.match(component, /categoryVideoIds\[category \?\? ""\] \?\? categoryVideoIds\["patient-education"\]/);
+  assert.doesNotMatch(component, /if \(!keys && isExerciseRelevant\)/);
+  assert.match(component, /kind\?: "exercise" \| "education"/);
+  assert.match(component, /Related videos for this topic/);
+  assert.match(article, /getExerciseVideosForArticle\(/);
+  assert.match(article, /<ArticleExerciseVideos videos=\{articleExerciseVideos\} \/>/);
 });
