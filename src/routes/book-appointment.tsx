@@ -174,64 +174,81 @@ function BookAppointmentPage() {
           </section>
           <div className="grid gap-4 sm:grid-cols-3">
             {SERVICE_OPTIONS.map(
-              ({ value, label, description, image, imageAlt, price, duration, priceNote, icon: Icon }) => {
-              const selected = selectedService === value;
-              return (
-                <button
-                  key={value}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => setSelectedService(value)}
-                  className={`group overflow-hidden rounded-xl border bg-card text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
-                    selected
-                      ? "border-primary ring-2 ring-primary/20"
-                      : "border-border hover:border-primary/50"
-                  }`}
-                >
-                  <img
-                    src={image}
-                    alt={imageAlt}
-                    width={800}
-                    height={600}
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-[16/9] w-full object-cover"
-                  />
-                  <span className="flex min-h-[104px] items-start gap-3 p-4">
-                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-base font-semibold text-foreground">{label}</span>
-                      <span className="mt-1 block text-sm leading-5 text-muted-foreground">
-                        {description}
-                      </span>
-                      <span className="mt-3 block border-t border-border pt-3">
-                        <span className="block text-lg font-bold text-foreground">{price}</span>
-                        <span className="mt-1 block text-xs leading-5 text-muted-foreground">
-                          {duration}
-                        </span>
-                        {priceNote && (
-                          <span className="mt-1 block text-xs leading-5 text-muted-foreground">
-                            {priceNote}
-                          </span>
-                        )}
-                      </span>
-                    </span>
-                    <span
-                      className={`mt-1 h-4 w-4 shrink-0 rounded-full border-2 ${
-                        selected
-                          ? "border-primary bg-primary ring-2 ring-primary/15"
-                          : "border-muted-foreground/40"
-                      }`}
-                      aria-hidden="true"
+              ({
+                value,
+                label,
+                description,
+                image,
+                imageAlt,
+                price,
+                duration,
+                priceNote,
+                icon: Icon,
+              }) => {
+                const selected = selectedService === value;
+                return (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => setSelectedService(value)}
+                    className={`group overflow-hidden rounded-xl border bg-card text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+                      selected
+                        ? "border-primary ring-2 ring-primary/20"
+                        : "border-border hover:border-primary/50"
+                    }`}
+                  >
+                    <img
+                      src={image}
+                      alt={imageAlt}
+                      width={800}
+                      height={600}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[16/9] w-full object-cover"
                     />
-                  </span>
-                </button>
-              );
+                    <span className="flex min-h-[104px] items-start gap-3 p-4">
+                      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-base font-semibold text-foreground">
+                          {label}
+                        </span>
+                        <span className="mt-1 block text-sm leading-5 text-muted-foreground">
+                          {description}
+                        </span>
+                        <span className="mt-3 block border-t border-border pt-3">
+                          <span className="block text-lg font-bold text-foreground">{price}</span>
+                          <span className="mt-1 block text-xs leading-5 text-muted-foreground">
+                            {duration}
+                          </span>
+                          {priceNote && (
+                            <span className="mt-1 block text-xs leading-5 text-muted-foreground">
+                              {priceNote}
+                            </span>
+                          )}
+                        </span>
+                      </span>
+                      <span
+                        className={`mt-1 h-4 w-4 shrink-0 rounded-full border-2 ${
+                          selected
+                            ? "border-primary bg-primary ring-2 ring-primary/15"
+                            : "border-muted-foreground/40"
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </button>
+                );
               },
             )}
           </div>
+
+          <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+            Fees are per appointment type, not an hourly tariff. Session length depends on clinical
+            needs.
+          </p>
 
           {selectedService && (
             <div className="mt-6">
