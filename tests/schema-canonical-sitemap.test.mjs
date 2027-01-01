@@ -107,6 +107,7 @@ test("sitemap omits redirected aliases and retired landing pages", async () => {
     ["/physiotherapy-clinic-in-multan", "/"],
     ["/services/home-physiotherapy", "/home-visit"],
     ["/blog/back-pain-treatment-in-multan", "/conditions/back-pain"],
+    ["/blog/causes-of-back-pain", "/blog/kamar-dard-kab-serious-hota-hai"],
   ]) {
     assert.ok(sitemap.includes('"' + source + '"'), "Missing sitemap exclusion for " + source);
     assert.ok(
