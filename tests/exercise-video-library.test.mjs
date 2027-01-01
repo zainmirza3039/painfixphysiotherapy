@@ -31,6 +31,7 @@ test("exercise video library uses selected, named YouTube demonstrations", async
   assert.match(component, /Children's Hospital Colorado/);
   assert.match(component, /getExerciseVideosForArticle/);
   assert.match(component, /articleVideoIds/);
+  assert.match(component, /safetyNote/);
   for (const slug of [
     "best-exercises-for-neck-pain",
     "how-physiotherapy-helps-sciatica",
@@ -57,7 +58,7 @@ test("lower-back pain article retains its GIF guide and adds contextual video gr
   assert.match(article, /<LowerBackExerciseGallery \/>/);
   assert.match(article, /<ExerciseVideoGroup type="mobility" \/>/);
   assert.match(article, /<ExerciseVideoGroup type="strengthening" \/>/);
-  assert.match(article, /getExerciseVideosForArticle\(post\.slug\)/);
+  assert.match(article, /getExerciseVideosForArticle\(\s*post\.slug,/);
   assert.match(article, /<ArticleExerciseVideos videos=\{articleExerciseVideos\} \/>/);
   assert.match(article, /to="\/exercise-library"/);
   assert.match(gallery, /Pelvic tilts/);
