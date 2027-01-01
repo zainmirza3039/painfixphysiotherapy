@@ -38,6 +38,7 @@ import { PageLayout } from "@/components/site/PageLayout";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { AuthorCard } from "@/components/site/AuthorCard";
 import { LowerBackExerciseGallery } from "@/components/site/LowerBackExerciseGallery";
+import { ExerciseVideoGroup } from "@/components/site/ExerciseVideoLibrary";
 import { Reveal } from "@/components/site/Reveal";
 import { pageMeta, canonical, breadcrumbLd, faqLd } from "@/lib/seo";
 import {
@@ -884,6 +885,14 @@ function BlogArticle() {
                         ))}
                       </ul>
                     )}
+                    {post.slug === "best-exercises-for-lower-back-pain" &&
+                      s.heading?.toLowerCase().includes("mobility") && (
+                        <ExerciseVideoGroup type="mobility" />
+                      )}
+                    {post.slug === "best-exercises-for-lower-back-pain" &&
+                      s.heading?.toLowerCase().includes("strengthen") && (
+                        <ExerciseVideoGroup type="strengthening" />
+                      )}
                   </section>
                 </Reveal>
               ))}
@@ -1000,6 +1009,18 @@ function BlogArticle() {
               <div className="mt-10">
                 <LowerBackExerciseGallery />
               </div>
+            )}
+            {post.slug === "best-exercises-for-lower-back-pain" && (
+              <p className="mt-6 text-sm text-muted-foreground">
+                Explore more selected demonstrations in the{" "}
+                <Link
+                  to="/exercise-library"
+                  className="font-semibold text-primary underline underline-offset-4"
+                >
+                  PainFix Exercise Video Library
+                </Link>
+                .
+              </p>
             )}
 
             {post.slug === "kamar-dard-kab-serious-hota-hai" && (
