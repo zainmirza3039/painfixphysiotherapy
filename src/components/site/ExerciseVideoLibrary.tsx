@@ -70,7 +70,8 @@ export const exerciseVideos: ExerciseVideo[] = [
     channel: "Doctor O'Donovan with physiotherapist Ella Boys",
     sourceTitle: "Do these exercises for FAST sciatica pain relief",
     start: 18,
-    safetyNote: "Keep nerve-glide movements gentle; stop if leg pain, tingling or numbness increases.",
+    safetyNote:
+     "Keep nerve-glide movements gentle; stop if leg pain, tingling or numbness increases.",
   },
   {
     id: "EffqyD8Dc2M",
@@ -107,7 +108,8 @@ export const exerciseVideos: ExerciseVideo[] = [
     focus: "Supported upper-limb range of motion and movement practice",
     channel: "SingHealth / Singapore General Hospital",
     sourceTitle: "Post-Stroke Exercises (Part 1: Upper Limb)",
-    safetyNote: "Use therapist or caregiver guidance. Support the affected arm and never pull on a weak shoulder.",
+    safetyNote:
+     "Use therapist or caregiver guidance. Support the affected arm and never pull on a weak shoulder.",
   },
   {
     id: "BM0P-iLSlbs",
@@ -115,7 +117,8 @@ export const exerciseVideos: ExerciseVideo[] = [
     focus: "Lower-limb movement practice after stroke",
     channel: "SingHealth / Singapore General Hospital",
     sourceTitle: "Post-Stroke Exercises (Part 2: Lower Limb)",
-    safetyNote: "Practise only with the support and guarding advised by the treating rehabilitation team.",
+    safetyNote:
+     "Practise only with the support and guarding advised by the treating rehabilitation team.",
   },
   {
     id: "ivyANgfRbdE",
@@ -123,7 +126,8 @@ export const exerciseVideos: ExerciseVideo[] = [
     focus: "Postnatal return-to-exercise guidance",
     channel: "Shrewsbury and Telford Hospital NHS Trust",
     sourceTitle: "Return to exercise after birth",
-    safetyNote: "Follow postnatal recovery guidance and obtain individual advice if you have pain, wound concerns or pelvic-floor symptoms.",
+    safetyNote:
+     "Follow postnatal recovery guidance and obtain individual advice if you have pain, wound concerns or pelvic-floor symptoms.",
   },
   {
     id: "n8s-8KtfgFM",
@@ -139,7 +143,8 @@ export const exerciseVideos: ExerciseVideo[] = [
     focus: "Gentle facial movement practice",
     channel: "Worcestershire Acute Hospitals NHS Trust",
     sourceTitle: "Facial exercises and massage routine",
-    safetyNote: "Only follow facial exercises after assessment and recommendation by a facial rehabilitation therapist; forceful or unsuitable practice may be counterproductive.",
+    safetyNote:
+     "Only follow facial exercises after assessment and recommendation by a facial rehabilitation therapist; forceful or unsuitable practice may be counterproductive.",
   },
 ];
 
@@ -208,18 +213,18 @@ export function getExerciseVideosForArticle(
     /exercise|rehab|rehabilitat|movement|mobility|strength|stretch|balance|gait|walking|postnatal|postpartum|rotator cuff|plantar fascia|sciatic/i.test(
       normalized,
     );
-  const topicSpecificKeys =
-    /bell.?s palsy|facial palsy|facial weakness/i.test(normalized)
-      ? ["og33hoO-8AQ"]
-      : /plantar fasciitis|plantar fascia|heel pain/i.test(normalized)
-      ? ["7u3nFDfQgDw"]
-      : /rotator cuff/i.test(normalized)
-        ? ["qmYnoC0G9EQ"]
-        : /postnatal|postpartum|pelvic floor/i.test(normalized)
-          ? ["ivyANgfRbdE"]
-          : /stroke|falij/i.test(normalized)
-            ? ["3GbpbuwcWDk", "BM0P-iLSlbs"]
-            : undefined;
+  let topicSpecificKeys: string[] | undefined;
+  if (/bell.?s palsy|facial palsy|facial weakness/i.test(normalized)) {
+    topicSpecificKeys = ["og33hoO-8AQ"];
+  } else if (/plantar fasciitis|plantar fascia|heel pain/i.test(normalized)) {
+    topicSpecificKeys = ["7u3nFDfQgDw"];
+  } else if (/rotator cuff/i.test(normalized)) {
+    topicSpecificKeys = ["qmYnoC0G9EQ"];
+  } else if (/postnatal|postpartum|pelvic floor/i.test(normalized)) {
+    topicSpecificKeys = ["ivyANgfRbdE"];
+  } else if (/stroke|falij/i.test(normalized)) {
+    topicSpecificKeys = ["3GbpbuwcWDk", "BM0P-iLSlbs"];
+  }
   let keys = articleVideoIds[slug];
   if (!keys && isExerciseRelevant) {
     if (topicSpecificKeys) {
@@ -264,29 +269,21 @@ export function ExerciseVideoEmbed({ video }: { video: ExerciseVideo }) {
           </a>
         </p>
         {video.safetyNote && (
-          <p className="text-xs leading-relaxed text-muted-foreground">
-            {video.safetyNote}
-          </p>
+          <p className="text-xs leading-relaxed text-muted-foreground">{video.safetyNote}</p>
         )}
       </figcaption>
     </figure>
   );
 }
 
-export function ExerciseVideoGroup({
-  type,
-}: {
-  type: "mobility" | "strengthening";
-}) {
-  const videos =
-    type === "mobility"
-      ? exerciseVideos.filter((video) =>
-          ["RZi6di5IjW8", "1UVIT5G1R2k"].includes(video.id) ||
-          (video.id === "HXSZHLGNSyU" && video.start === 10),
-        )
-      : exerciseVideos.filter((video) =>
-          ["Glute bridge", "Bird-dog", "Dead bug"].includes(video.name),
-        );
+export function ExerciseVideoGroup({ type }: { type: "mobility" | "strengthening" }) {
+  const videos = exerciseVideos.filter(
+    (video) =>
+      type === "mobility"
+        ? ["RZi6di5IjW8", "1UVIT5G1R2k"].includes(video.id) ||
+          (video.id === "HXSZHLGNSyU" && video.start === 10)
+        : ["Glute bridge", "Bird-dog", "Dead bug"].includes(video.name),
+  );
 
   return (
     <div
@@ -297,9 +294,7 @@ export function ExerciseVideoGroup({
           : "Strengthening exercise video demonstrations"
       }
     >
-      <h3 className="mb-3 text-lg font-bold text-foreground">
-        Watch the exercise demonstrations
-      </h3>
+      <h3 className="mb-3 text-lg font-bold text-foreground">Watch the exercise demonstrations</h3>
       <div className="grid gap-4 md:grid-cols-2">
         {videos.map((video) => (
           <ExerciseVideoEmbed key={video.name} video={video} />
@@ -321,13 +316,11 @@ export function ArticleExerciseVideos({ videos }: { videos: ExerciseVideo[] }) {
         <p className="text-xs font-bold uppercase tracking-[0.12em] text-secondary">
           Exercise video demonstrations
         </p>
-        <h3 className="mt-1 font-heading text-xl font-bold text-foreground">
-          Watch the movements
-        </h3>
+        <h3 className="mt-1 font-heading text-xl font-bold text-foreground">Watch the movements</h3>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          These selected videos demonstrate movements discussed in this article. Follow the
-          written PainFix guidance and your own clinician's advice; a video is not an individual
-          exercise prescription.
+          These selected videos demonstrate movements discussed in this article. Follow the written
+          PainFix guidance and your own clinician's advice; a video is not an individual exercise
+          prescription.
         </p>
       </div>
       <div className="grid gap-4 md:grid-cols-2">
@@ -354,8 +347,8 @@ export function ExerciseVideoLibrary() {
         </h2>
         <p className="mt-3 leading-relaxed text-muted-foreground">
           Follow the written guidance in each PainFix article alongside these selected
-          demonstrations. Videos are educational references, not individual exercise
-          prescriptions. Choose movements according to symptoms and clinical assessment.
+          demonstrations. Videos are educational references, not individual exercise prescriptions.
+          Choose movements according to symptoms and clinical assessment.
         </p>
       </div>
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
