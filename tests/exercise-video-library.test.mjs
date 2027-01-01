@@ -29,7 +29,7 @@ test("exercise video library uses selected, named YouTube demonstrations", async
     "F8_ME4VwTiw",
     "KbmWLB9ATjs",
     "PGVngcPArzc",
-    "NB6tb5J-r3w",
+    "1tuC05eMScU",
     "C_3phB93rvI",
     "DTYRUhstVdY",
   ]) {
