@@ -96,7 +96,7 @@ test("dedicated condition pages retain canonical metadata and are included throu
   const route = source("routes/conditions.$slug.tsx");
   const sitemap = source("routes/sitemap[.]xml.ts");
   const data = source("data/conditions.ts");
-  assert.ok(route.includes("getCondition(params.slug)"));
+  assert.ok(route.includes("getConditionPageData(params.slug)"));
   assert.ok(route.includes("canonical(path)"));
   assert.ok(sitemap.includes("...conditions.map((c)"));
   assert.ok(data.includes('metaTitle: "Stroke Recovery Guide | PainFix Multan"'));
