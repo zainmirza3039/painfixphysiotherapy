@@ -292,7 +292,9 @@ function BlogArticle() {
     [post.title, ...post.tags, ...post.sections.map((section) => section.heading ?? "")].join(" "),
   );
   const exerciseSectionIndex = post.sections.findIndex((section) =>
-    /exercise|rehab|mobility|strength|movement|balance|stretch|activity/i.test(section.heading ?? ""),
+    /exercise|rehab|mobility|strength|movement|balance|stretch|activity/i.test(
+      section.heading ?? "",
+    ),
   );
   const articleWhatsAppUrl =
     post.slug === "best-exercises-for-lower-back-pain"
