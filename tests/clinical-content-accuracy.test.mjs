@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { blogPosts } from "../src/data/blog.ts";
-import { conditions } from "../src/data/conditions.ts";
+import { conditions, getConditionPageData } from "../src/data/conditions.ts";
 
 const post = (slug) => {
   const found = blogPosts.find((item) => item.slug === slug);
@@ -105,6 +105,15 @@ test("Home-physiotherapy and ergonomics copy avoids universal prescriptions", ()
   assert.match(home, /available equipment may differ from a clinic/);
   assert.match(office, /no universal break interval/);
   assert.doesNotMatch(office, /elbows at about 90 degrees/);
+});
+
+test("Condition route loader returns serializable data without Lucide component references", () => {
+  for (const condition of conditions) {
+    const pageData = getConditionPageData(condition.slug);
+    assert.ok(pageData, `Expected page data for ${condition.slug}`);
+    assert.equal("icon" in pageData, false, `Lucide icon must not be serialized for ${condition.slug}`);
+    assert.equal(pageData.slug, condition.slug);
+  }
 });
 
 test("Canonical back-pain condition page prioritises active rehabilitation and preserves home-visit information", () => {
