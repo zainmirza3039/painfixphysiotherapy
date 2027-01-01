@@ -47,6 +47,7 @@
 | Appointment scheduling | `/book-appointment` | Keep as conversion flow; do not force it to own local discovery |
 | Back pain / lumbar pain | `/conditions/back-pain` | Nonspecific lumbar and back-pain treatment intent |
 | Retired duplicate back-pain treatment blog | `/blog/back-pain-treatment-in-multan` → `/conditions/back-pain` | Consolidated because local treatment intent and core assessment/treatment content duplicated the condition page; useful home-visit information was retained and the old URL receives a 301 |
+| Retired duplicate back-pain causes blog | `/blog/causes-of-back-pain` → `/blog/kamar-dard-kab-serious-hota-hai` | Consolidated because the current medically reviewed symptoms/red-flags guide already owns causes intent; old page had no impressions in the latest 30-day Pakistan-filtered page report |
 | Slipped disc / disc bulge / herniated disc | `/conditions/slipped-disc` | Use the existing dedicated condition page; keep disc-specific content separate from general back-pain intent |
 | Sciatica / radiating leg pain | `/conditions/sciatica` | Condition/treatment intent; link to exercise education |
 | Neck pain / cervical pain | `/conditions/neck-pain` | Condition/treatment intent |
