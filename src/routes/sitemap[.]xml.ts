@@ -175,11 +175,13 @@ export const Route = createFileRoute("/sitemap.xml")({
           ...cmsBlogEntries,
         ];
 
-        // Redirected root-level SEO landing pages must not be advertised as canonical URLs.
+        // Redirected URLs must not be advertised as canonical sitemap destinations.
         const redirectedLandingPaths = new Set([
           "/physiotherapy-in-multan",
           "/physiotherapy-clinic-in-multan",
           "/services/home-physiotherapy",
+          "/blog/back-pain-treatment-in-multan",
+          "/blog/causes-of-back-pain",
         ]);
         const canonicalEntries = entries.filter((entry) => !redirectedLandingPaths.has(entry.path));
 

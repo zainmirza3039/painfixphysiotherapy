@@ -5,6 +5,7 @@ import { ConditionFirstBookingWizard } from "@/components/site/ConditionFirstBoo
 import { PageHero } from "@/components/site/PageHero";
 import { PageLayout } from "@/components/site/PageLayout";
 import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_CONSULT_URL } from "@/components/site/constants";
+import { SERVICE_FEES } from "@/data/serviceFees";
 import { parseBookingSearch } from "@/lib/city-booking";
 import { getPublicClinicianBySlug } from "@/lib/public-clinicians";
 import { toClinicianView } from "@/lib/clinician-view";
@@ -13,6 +14,7 @@ import { breadcrumbLd, canonical, pageMeta } from "@/lib/seo";
 
 const DESCRIPTION =
   "Book a physiotherapy appointment in Multan with PainFix. Choose a clinic visit, request home physiotherapy, or enquire about an online consultation.";
+const SESSION_DURATION = "Initial assessment: 45–60 min · Follow-up: 30–45 min";
 
 export const Route = createFileRoute("/book-appointment")({
   validateSearch: parseBookingSearch,
@@ -53,6 +55,9 @@ const SERVICE_OPTIONS: {
   description: string;
   image: string;
   imageAlt: string;
+  price: string;
+  duration: string;
+  priceNote?: string;
   icon: typeof Building2;
 }[] = [
   {
@@ -62,6 +67,8 @@ const SERVICE_OPTIONS: {
     image:
       "https://vagsksstptqqcloccavs.supabase.co/storage/v1/object/public/site-media/38eeb31e-b843-479d-813c-b6d0c2d39a5b-285388.jpg",
     imageAlt: "PainFix physiotherapist providing in-clinic treatment.",
+    price: SERVICE_FEES.clinic.displayPrice,
+    duration: SESSION_DURATION,
     icon: Building2,
   },
   {
@@ -71,6 +78,9 @@ const SERVICE_OPTIONS: {
     image:
       "https://vagsksstptqqcloccavs.supabase.co/storage/v1/object/public/site-media/f8642de4-7586-4026-8b5a-cb57628813f0-285387.jpg",
     imageAlt: "PainFix physiotherapist providing a home rehabilitation visit.",
+    price: SERVICE_FEES.homeVisit.displayPrice,
+    duration: SESSION_DURATION,
+    priceNote: SERVICE_FEES.homeVisit.description,
     icon: House,
   },
   {
@@ -81,6 +91,8 @@ const SERVICE_OPTIONS: {
     image:
       "https://vagsksstptqqcloccavs.supabase.co/storage/v1/object/public/site-media/c394dee6-c8ed-44dc-9cee-88b362d11dca-285382.jpg",
     imageAlt: "Online physiotherapy video consultation with a physiotherapist.",
+    price: SERVICE_FEES.video.displayPrice,
+    duration: SESSION_DURATION,
     icon: Video,
   },
 ];
@@ -161,52 +173,82 @@ function BookAppointmentPage() {
             </p>
           </section>
           <div className="grid gap-4 sm:grid-cols-3">
-            {SERVICE_OPTIONS.map(({ value, label, description, image, imageAlt, icon: Icon }) => {
-              const selected = selectedService === value;
-              return (
-                <button
-                  key={value}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => setSelectedService(value)}
-                  className={`group overflow-hidden rounded-xl border bg-card text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
-                    selected
-                      ? "border-primary ring-2 ring-primary/20"
-                      : "border-border hover:border-primary/50"
-                  }`}
-                >
-                  <img
-                    src={image}
-                    alt={imageAlt}
-                    width={800}
-                    height={600}
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-[16/9] w-full object-cover"
-                  />
-                  <span className="flex min-h-[104px] items-start gap-3 p-4">
-                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-base font-semibold text-foreground">{label}</span>
-                      <span className="mt-1 block text-sm leading-5 text-muted-foreground">
-                        {description}
-                      </span>
-                    </span>
-                    <span
-                      className={`mt-1 h-4 w-4 shrink-0 rounded-full border-2 ${
-                        selected
-                          ? "border-primary bg-primary ring-2 ring-primary/15"
-                          : "border-muted-foreground/40"
-                      }`}
-                      aria-hidden="true"
+            {SERVICE_OPTIONS.map(
+              ({
+                value,
+                label,
+                description,
+                image,
+                imageAlt,
+                price,
+                duration,
+                priceNote,
+                icon: Icon,
+              }) => {
+                const selected = selectedService === value;
+                return (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => setSelectedService(value)}
+                    className={`group overflow-hidden rounded-xl border bg-card text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+                      selected
+                        ? "border-primary ring-2 ring-primary/20"
+                        : "border-border hover:border-primary/50"
+                    }`}
+                  >
+                    <img
+                      src={image}
+                      alt={imageAlt}
+                      width={800}
+                      height={600}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[16/9] w-full object-cover"
                     />
-                  </span>
-                </button>
-              );
-            })}
+                    <span className="flex min-h-[104px] items-start gap-3 p-4">
+                      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-base font-semibold text-foreground">
+                          {label}
+                        </span>
+                        <span className="mt-1 block text-sm leading-5 text-muted-foreground">
+                          {description}
+                        </span>
+                        <span className="mt-3 block border-t border-border pt-3">
+                          <span className="block text-lg font-bold text-foreground">{price}</span>
+                          <span className="mt-1 block text-xs leading-5 text-muted-foreground">
+                            {duration}
+                          </span>
+                          {priceNote && (
+                            <span className="mt-1 block text-xs leading-5 text-muted-foreground">
+                              {priceNote}
+                            </span>
+                          )}
+                        </span>
+                      </span>
+                      <span
+                        className={`mt-1 h-4 w-4 shrink-0 rounded-full border-2 ${
+                          selected
+                            ? "border-primary bg-primary ring-2 ring-primary/15"
+                            : "border-muted-foreground/40"
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </button>
+                );
+              },
+            )}
           </div>
+
+          <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+            Fees are per appointment type, not an hourly tariff. Session length depends on clinical
+            needs.
+          </p>
 
           {selectedService && (
             <div className="mt-6">

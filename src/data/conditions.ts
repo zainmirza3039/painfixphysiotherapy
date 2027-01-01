@@ -104,6 +104,10 @@ export const conditions: Condition[] = [
         q: "When is back pain an emergency?",
         a: "New bladder or bowel control changes, inability to pass urine with saddle numbness, or rapidly progressive leg weakness require emergency medical assessment.",
       },
+      {
+        q: "Can I get back pain physiotherapy at home in Multan?",
+        a: "PainFix offers home physiotherapy visits across Multan, subject to address, clinician availability and whether your condition can be managed safely at home. Confirm the visit fee and arrangements before booking.",
+      },
     ],
     relatedServices: [
       "manual-therapy",
@@ -1168,4 +1172,15 @@ export const conditionMap = Object.fromEntries(conditions.map((c) => [c.slug, c]
 
 export function getCondition(slug: string): Condition | undefined {
   return conditionMap[slug];
+}
+
+export type ConditionPageData = Omit<Condition, "icon">;
+
+export function getConditionPageData(slug: string): ConditionPageData | undefined {
+  const condition = getCondition(slug);
+  if (!condition) return undefined;
+
+  const { icon, ...pageData } = condition;
+  void icon;
+  return pageData;
 }

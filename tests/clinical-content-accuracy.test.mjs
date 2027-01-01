@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { blogPosts } from "../src/data/blog.ts";
+import { conditions, getConditionPageData } from "../src/data/conditions.ts";
 
 const post = (slug) => {
   const found = blogPosts.find((item) => item.slug === slug);
@@ -25,7 +26,6 @@ const articleText = (slug) => {
 
 test("P3.1 articles retain their SEO slugs and updated dates", () => {
   const slugs = [
-    "back-pain-treatment-in-multan",
     "how-physiotherapy-helps-sciatica",
     "disc-herniation-treatment",
     "can-physiotherapy-avoid-surgery",
@@ -107,11 +107,29 @@ test("Home-physiotherapy and ergonomics copy avoids universal prescriptions", ()
   assert.doesNotMatch(office, /elbows at about 90 degrees/);
 });
 
-test("Manual therapy is an adjunct to active low-back rehabilitation", () => {
-  const text = articleText("back-pain-treatment-in-multan").toLowerCase();
-  assert.match(text, /manual therapy may be an adjunct/);
-  assert.match(text, /active rehabilitation/);
-  assert.doesNotMatch(text, /manual therapy.*first-line treatment/);
+test("Condition route loader returns serializable data without Lucide component references", () => {
+  for (const condition of conditions) {
+    const pageData = getConditionPageData(condition.slug);
+    assert.ok(pageData, `Expected page data for ${condition.slug}`);
+    assert.equal(
+      "icon" in pageData,
+      false,
+      `Lucide icon must not be serialized for ${condition.slug}`,
+    );
+    assert.equal(pageData.slug, condition.slug);
+  }
+});
+
+test("Canonical back-pain condition page prioritises active rehabilitation and preserves home-visit information", () => {
+  const item = conditions.find((condition) => condition.slug === "back-pain");
+  assert.ok(item, "Expected the canonical back-pain condition page");
+  const text = [...item.intro, ...item.howWeTreat, ...item.faqs.flatMap((faq) => [faq.q, faq.a])]
+    .join(" ")
+    .toLowerCase();
+  assert.match(text, /manual therapy.*alongside active rehabilitation/);
+  assert.match(text, /graded trunk, hip and lower-limb strengthening/);
+  assert.match(text, /home physiotherapy visits across multan/);
+  assert.match(text, /clinician availability/);
 });
 
 test("Surgery-avoidance copy does not generalise outcomes across diagnoses", () => {
@@ -133,6 +151,24 @@ test("Cervical radiculopathy guidance avoids universal traction and recovery pro
   assert.doesNotMatch(text, /most cases respond well to physiotherapy/);
   assert.doesNotMatch(text, /most people improve substantially within 6–12 weeks/);
   assert.doesNotMatch(text, /treatment relieves the pressure/);
+});
+
+test("Legacy causes article is consolidated into the current symptom and red-flag guide", () => {
+  assert.equal(
+    blogPosts.some((item) => item.slug === "causes-of-back-pain"),
+    false,
+    "The retired causes article must not remain in the blog archive or sitemap",
+  );
+  const item = post("kamar-dard-kab-serious-hota-hai");
+  const content = [
+    item.quickAnswer,
+    ...item.sections.flatMap((section) => [section.heading ?? "", ...section.paragraphs]),
+  ]
+    .join(" ")
+    .toLowerCase();
+  assert.match(content, /possible contributors/);
+  assert.match(content, /joint or disc-related pain/);
+  assert.match(content, /nerve irritation/);
 });
 
 test("Back-pain symptoms article surfaces the causes query without changing its intent", () => {

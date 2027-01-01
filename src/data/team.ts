@@ -172,12 +172,12 @@ export const team: TeamMember[] = [
   {
     name: "Dr. Fatima Iqbal",
     fullName: "Dr. Fatima Iqbal PT",
-    role: "Doctor of Physical Therapy (DPT)",
+    role: "Clinical Physiotherapist",
     title: "Physiotherapist in Multan | DPT",
     credentials: "DPT (Doctor of Physical Therapy)",
-    bio: "Dr. Fatima Iqbal is a Doctor of Physical Therapy (DPT) at PainFix Physiotherapy Clinic in Multan. Contact the clinic to ask about appointments and discuss your physiotherapy needs.",
+    bio: "Dr. Fatima Iqbal PT is a Clinical Physiotherapist at PainFix Physiotherapy Clinic in Multan. Contact the clinic to ask about appointments and discuss your physiotherapy needs.",
     seoBio:
-      "Dr. Fatima Iqbal is a Doctor of Physical Therapy (DPT) at PainFix Physiotherapy Clinic in Multan. Contact the clinic to ask about appointments and discuss your physiotherapy needs.",
+      "Dr. Fatima Iqbal PT is a DPT-qualified Clinical Physiotherapist at PainFix Physiotherapy Clinic in Multan. Contact the clinic to ask about appointments and discuss your physiotherapy needs.",
     specialties: [],
     tags: [],
     initials: "FI",
@@ -190,7 +190,7 @@ export const team: TeamMember[] = [
       metaDescription:
         "Meet Dr. Fatima Iqbal, Doctor of Physical Therapy (DPT) at PainFix Physiotherapy Clinic in Multan. Contact the clinic to ask about appointments.",
       intro: [
-        "Dr. Fatima Iqbal is a Doctor of Physical Therapy (DPT) at PainFix Physiotherapy Clinic in Multan. Contact the clinic to ask about appointments and discuss your physiotherapy needs.",
+        "Dr. Fatima Iqbal PT is a DPT-qualified Clinical Physiotherapist at PainFix Physiotherapy Clinic in Multan. Contact the clinic to ask about appointments and discuss your physiotherapy needs.",
       ],
       qualifications: ["Doctor of Physical Therapy (DPT)"],
       expertise: [],

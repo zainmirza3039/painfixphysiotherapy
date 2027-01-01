@@ -296,206 +296,6 @@ export const blogPosts: BlogPost[] = [
     relatedConditions: ["back-pain", "neck-pain", "knee-pain"],
   },
   {
-    slug: "back-pain-treatment-in-multan",
-    title: "Back Pain Treatment in Multan | Kamar Dard Ka Ilaj",
-    seoTitle: "Back Pain Treatment in Multan | Kamar Dard Ka Ilaj — PainFix",
-    metaDescription:
-      "Back pain treatment in Multan: causes, warning signs and how evidence-based physiotherapy supports recovery and reduces recurrence.",
-    category: "back-pain",
-    tags: [
-      "back pain",
-      "kamar dard",
-      "kamar dard ka ilaj",
-      "Multan",
-      "lower back",
-      "physiotherapy",
-    ],
-    excerpt:
-      "Learn how back pain is assessed and how education, activity and individualised rehabilitation may support recovery at our Multan clinic.",
-    quickAnswer:
-      "Back pain treatment in Multan (kamar dard ka ilaj) starts with a clinical assessment and a plan matched to symptoms, function and goals. Advice to stay active and a suitable exercise programme are central; manual therapy may be added when appropriate to support short-term symptom relief. Many episodes improve over time without surgery, but recovery varies and depends on the individual presentation.",
-    date: "2026-06-28",
-    updated: "2026-11-12",
-    authorKey: "ZA",
-    featured: true,
-    popular: true,
-    sections: [
-      {
-        paragraphs: [
-          "Back pain is one of the most common reasons people seek physiotherapy in Multan. It ranges from a dull, constant ache to a sudden, sharp pain, and can affect work, sleep and everyday movement. Many episodes are non-specific and improve with appropriate self-management and activity, although a smaller number have specific causes that need medical assessment.",
-        ],
-      },
-      {
-        heading: "Kamar Dard Ka Ilaj — Back Pain Treatment in Multan",
-        paragraphs: [
-          "Agar aap Multan mein kamar dard (back pain) ka ilaj talash kar rahe hain, pehla qadam proper assessment hai. PainFix Physiotherapy Clinic mein plan symptoms, function aur clinical findings ke mutabiq banaya jata hai. Is mein education, suitable exercises aur zaroorat par manual therapy shamil ho sakti hai; manual therapy active rehabilitation ka replacement nahi.",
-        ],
-      },
-      {
-        heading: "Common symptoms",
-        paragraphs: ["Back pain presents in several ways, and the pattern helps guide treatment."],
-        list: [
-          "Aching or stiffness along the spine",
-          "Sharp or shooting pain with movement",
-          "Pain that worsens with bending, lifting or prolonged sitting",
-          "Muscle tightness or spasm",
-          "Reduced flexibility and range of motion",
-        ],
-      },
-      {
-        heading: "What causes back pain",
-        paragraphs: [
-          "Back pain can have several contributors, including physical loading, activity patterns, health conditions and psychosocial factors. The assessment helps identify the most relevant factors and whether medical review is needed.",
-        ],
-        list: [
-          "Muscle or ligament strain",
-          "Prolonged or unvaried positions may aggravate symptoms in some people",
-          "Disc-related conditions in some presentations",
-          "Sudden or repeated lifting loads, depending on capacity",
-          "Reduced strength or activity tolerance, which may be a modifiable factor rather than the sole cause",
-        ],
-      },
-      {
-        heading: "How we treat back pain at PainFix",
-        paragraphs: [
-          "Treatment begins with assessment, education and advice to remain as active as is reasonably comfortable. A progressive exercise programme is selected around your capacity and goals. Manual therapy may be used as an adjunct for short-term relief or to help movement, alongside exercise rather than instead of it.",
-        ],
-        list: [
-          "Detailed assessment to identify the cause",
-          "Manual therapy for pain and stiffness relief",
-          "Personalized core and back strengthening",
-          "Posture and ergonomic correction",
-          "Education to prevent future episodes",
-        ],
-      },
-      {
-        heading: "When to see a physiotherapist",
-        paragraphs: [
-          "See a physiotherapist if pain lasts more than a few days, radiates into the legs, or is accompanied by numbness, tingling or weakness. Seek urgent medical care for loss of bladder or bowel control, or severe pain after significant trauma.",
-        ],
-      },
-    ],
-    faqs: [
-      {
-        q: "Should I rest or stay active with back pain?",
-        a: "Gentle activity is usually better than bed rest. Prolonged rest can stiffen the spine and slow recovery. Your physiotherapist will guide safe movement.",
-      },
-      {
-        q: "Can physiotherapy cure back pain?",
-        a: "Physiotherapy can help many people with back pain improve movement, strength and daily function. It cannot guarantee a cure or prevent every recurrence; ongoing self-management and appropriate activity may reduce the impact of future episodes.",
-      },
-      {
-        q: "How long does back pain take to recover?",
-        a: "Some people improve within a few weeks, while others need longer. There is no reliable fixed timeline; progress is reviewed against symptoms, function and individual goals.",
-      },
-      {
-        q: "Do I need an MRI for back pain?",
-        a: "Most back pain does not require an MRI. Imaging is reserved for specific warning signs, which your physiotherapist will screen for.",
-      },
-      {
-        q: "Is back pain a sign of something serious?",
-        a: "Rarely. But red flags like unexplained weight loss, fever, or leg weakness need medical review — we screen for these at assessment.",
-      },
-      {
-        q: "Can I get back pain treatment at home in Multan?",
-        a: "Yes, PainFix provides home physiotherapy across Multan for patients who cannot travel comfortably.",
-      },
-      {
-        q: "Will I need surgery for back pain?",
-        a: "Most people with non-specific low back pain do not need surgery. Advice, staying active and exercise-based care are common first steps; referral or surgical opinion depends on the diagnosis, neurological findings and response to appropriate care.",
-      },
-    ],
-    keyTakeaways: [
-      "Most non-specific low back pain improves without surgery, but individual causes and recovery vary.",
-      "Stay active within tolerance and use an exercise plan matched to your capacity.",
-      "Manual therapy may be an adjunct to an active rehabilitation plan when appropriate.",
-      "Seek urgent assessment for new bladder or bowel dysfunction, saddle numbness or progressive weakness.",
-    ],
-    relatedServices: ["manual-therapy", "exercise-therapy", "pain-management"],
-    relatedConditions: ["back-pain", "sciatica"],
-  },
-  {
-    slug: "causes-of-back-pain",
-    title: "Causes of Back Pain Explained | Kamar Dard Ki Wajuhat",
-    seoTitle: "Causes of Back Pain | Kamar Dard Ki Wajuhat — PainFix Multan",
-    metaDescription:
-      "Kamar dard ki wajuhat: common causes include muscle strain, posture and disc problems. Learn when assessment and physiotherapy may help.",
-    category: "back-pain",
-    tags: ["back pain", "kamar dard", "causes", "disc", "posture"],
-    excerpt:
-      "From muscle strain to disc problems, understanding what causes your back pain (kamar dard) is the first step to treating it properly.",
-    quickAnswer:
-      "The most common causes of back pain (kamar dard ki wajuhat) are muscle or ligament strain, poor posture and prolonged sitting, disc problems, incorrect lifting, and weak core muscles. Most causes are mechanical and improve with physiotherapy. A detailed assessment identifies the exact cause so treatment can target it directly.",
-    date: "2026-06-24",
-    updated: "2026-07-05",
-    authorKey: "ZA",
-    sections: [
-      {
-        paragraphs: [
-          "Back pain rarely has a single cause. Understanding what is driving your pain allows physiotherapy to be precise and effective. Below are the most common causes we see and how each is treated.",
-        ],
-      },
-      {
-        heading: "Muscle and ligament strain",
-        paragraphs: [
-          "Lifting something heavy, an awkward twist, or a sudden movement can strain the muscles and ligaments of the back. This is the single most common cause of acute back pain and usually settles with movement, manual therapy and a graded return to activity.",
-        ],
-      },
-      {
-        heading: "Poor posture and prolonged sitting",
-        paragraphs: [
-          "Hours of sitting with a rounded back places sustained load on the spine and weakens supporting muscles. Correcting posture and building endurance in the core and back muscles is central to lasting relief.",
-        ],
-      },
-      {
-        heading: "Disc problems",
-        paragraphs: [
-          "Discs can bulge or herniate and irritate nearby nerves, sometimes causing pain that travels into the leg (sciatica). Most disc-related pain improves with physiotherapy rather than surgery.",
-        ],
-      },
-      {
-        heading: "Weak core and deconditioning",
-        paragraphs: [
-          "When the deep stabilising muscles of the trunk are weak, the spine is less protected during daily tasks. A progressive strengthening programme restores this support and reduces recurrence.",
-        ],
-      },
-    ],
-    faqs: [
-      {
-        q: "What is the most common cause of back pain?",
-        a: "Muscle or ligament strain is the most common cause, usually triggered by lifting, twisting or a sudden movement.",
-      },
-      {
-        q: "Can sitting too much cause back pain?",
-        a: "Yes. Prolonged sitting with poor posture loads the spine and weakens supporting muscles, a very common contributor to back pain.",
-      },
-      {
-        q: "How do I know if my back pain is from a disc?",
-        a: "Disc-related pain often travels into the leg and may cause numbness or tingling. A physiotherapy assessment can identify this pattern.",
-      },
-      {
-        q: "Is back pain caused by weak muscles?",
-        a: "A weak core and back muscles reduce spinal support and increase strain, contributing to pain and recurrence.",
-      },
-      {
-        q: "Can stress cause back pain?",
-        a: "Stress increases muscle tension and can worsen or trigger back pain, which is why we address movement, activity and habits together.",
-      },
-      {
-        q: "When should I worry about back pain?",
-        a: "Seek review for pain with leg weakness, numbness, unexplained weight loss, fever, or bladder/bowel changes.",
-      },
-    ],
-    keyTakeaways: [
-      "Most back pain is mechanical, not sinister.",
-      "Muscle strain and posture are the leading causes.",
-      "Disc pain usually improves without surgery.",
-      "Strengthening the core prevents recurrence.",
-    ],
-    relatedServices: ["manual-therapy", "exercise-therapy", "posture-ergonomic-assessment"],
-    relatedConditions: ["back-pain", "sciatica"],
-  },
-  {
     slug: "how-physiotherapy-helps-sciatica",
     title: "How Physiotherapy Helps Sciatica | Tang Ke Nerve Pain Ka Ilaj",
     seoTitle: "Sciatica Treatment | Tang Ke Nerve Pain Ka Ilaj — PainFix",
@@ -3460,24 +3260,24 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "low-back-pain-physio-clinic-multan-options",
-    title: "Low Back Pain Treatment in Multan: Choosing a Physiotherapy Clinic",
-    seoTitle: "Low Back Pain Treatment in Multan | PainFix",
+    title: "How to Choose a Physiotherapy Clinic for Back Pain in Multan",
+    seoTitle: "Choose a Back Pain Physio Clinic in Multan | PainFix",
     metaDescription:
-      "Multan mein kamar dard ke liye physiotherapy options, first assessment, treatment planning aur urgent medical red flags ko samjhein.",
+      "Compare physiotherapy clinics in Multan for back pain: assessment quality, communication, safety, fees and realistic rehabilitation planning.",
     category: "back-pain",
     tags: [
-      "low back pain treatment Multan",
-      "kamar dard ka ilaj",
+      "choosing physiotherapy clinic Multan",
+      "back pain clinic Multan",
       "physiotherapy clinic",
       "Multan",
       "Roman Urdu",
     ],
     excerpt:
-      "Multan mein kamar dard ke liye physiotherapy clinic choose karte waqt assessment, communication, treatment plan aur safety ko compare karein.",
+      "Compare assessment, communication, safety, treatment planning and fees when choosing a physiotherapy clinic for back pain in Multan.",
     quickAnswer:
-      "A good low back pain physiotherapy appointment in Multan should start with a history and movement assessment, explain likely contributors without overpromising, and set functional goals. Treatment may include education, progressive exercise, manual techniques or work advice when suitable. Urgent red flags should be assessed medically rather than sent to routine physiotherapy.",
+      "When comparing physiotherapy clinics in Multan for low back pain, ask who will assess you, how findings guide treatment, how progress is measured, what the fee covers and when medical referral is needed. A suitable plan should be individualized, explain options clearly and avoid guaranteed-cure claims.",
     date: "2026-11-03",
-    updated: "2026-11-03",
+    updated: "2027-01-02",
     authorKey: "ZA",
     medicalReviewerKey: "JD",
     sections: [
@@ -3517,6 +3317,10 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     faqs: [
+      {
+        q: "What should I look for when choosing a physiotherapy clinic for back pain?",
+        a: "Look for a relevant clinical assessment, clear explanations, an individualized plan, progress reviews, transparent fees and appropriate referral when warning signs are present. Be cautious of guaranteed-cure claims.",
+      },
       {
         q: "Is physiotherapy a suitable first option for low back pain in Multan?",
         a: "Many people may benefit from physiotherapy assessment and rehabilitation, but suitability depends on symptoms, health history, neurological signs and red flags. Some cases need medical referral first.",
