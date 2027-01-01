@@ -27,6 +27,11 @@
       "source": "/services/home-physiotherapy",
       "destination": "/home-visit",
       "permanent": true
+    },
+    {
+      "source": "/blog/back-pain-treatment-in-multan",
+      "destination": "/conditions/back-pain",
+      "statusCode": 301
     }
   ]
 }
