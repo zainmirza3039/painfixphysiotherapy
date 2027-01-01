@@ -22,6 +22,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DrFatimaIqbalDptMultanRouteImport } from './routes/dr-fatima-iqbal-dpt-multan'
 import { Route as DrJalalUdDinPtMultanRouteImport } from './routes/dr-jalal-ud-din-pt-multan'
 import { Route as DrZainUlAbideenPtMultanRouteImport } from './routes/dr-zain-ul-abideen-pt-multan'
+import { Route as ExerciseLibraryRouteImport } from './routes/exercise-library'
 import { Route as FitnessAssessmentRouteImport } from './routes/fitness-assessment'
 import { Route as FitnessRehabilitationRouteImport } from './routes/fitness-rehabilitation'
 import { Route as FitnessResourcesRouteImport } from './routes/fitness-resources'
@@ -145,6 +146,11 @@ const DrJalalUdDinPtMultanRoute = DrJalalUdDinPtMultanRouteImport.update({
 const DrZainUlAbideenPtMultanRoute = DrZainUlAbideenPtMultanRouteImport.update({
   id: '/dr-zain-ul-abideen-pt-multan',
   path: '/dr-zain-ul-abideen-pt-multan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExerciseLibraryRoute = ExerciseLibraryRouteImport.update({
+  id: '/exercise-library',
+  path: '/exercise-library',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FitnessAssessmentRoute = FitnessAssessmentRouteImport.update({
@@ -477,6 +483,7 @@ export interface FileRoutesByFullPath {
   '/dr-fatima-iqbal-dpt-multan': typeof DrFatimaIqbalDptMultanRoute
   '/dr-jalal-ud-din-pt-multan': typeof DrJalalUdDinPtMultanRoute
   '/dr-zain-ul-abideen-pt-multan': typeof DrZainUlAbideenPtMultanRoute
+  '/exercise-library': typeof ExerciseLibraryRoute
   '/fitness-assessment': typeof FitnessAssessmentRoute
   '/fitness-rehabilitation': typeof FitnessRehabilitationRoute
   '/fitness-resources': typeof FitnessResourcesRoute
@@ -551,6 +558,7 @@ export interface FileRoutesByTo {
   '/dr-fatima-iqbal-dpt-multan': typeof DrFatimaIqbalDptMultanRoute
   '/dr-jalal-ud-din-pt-multan': typeof DrJalalUdDinPtMultanRoute
   '/dr-zain-ul-abideen-pt-multan': typeof DrZainUlAbideenPtMultanRoute
+  '/exercise-library': typeof ExerciseLibraryRoute
   '/fitness-assessment': typeof FitnessAssessmentRoute
   '/fitness-rehabilitation': typeof FitnessRehabilitationRoute
   '/fitness-resources': typeof FitnessResourcesRoute
@@ -624,6 +632,7 @@ export interface FileRoutesById {
   '/dr-fatima-iqbal-dpt-multan': typeof DrFatimaIqbalDptMultanRoute
   '/dr-jalal-ud-din-pt-multan': typeof DrJalalUdDinPtMultanRoute
   '/dr-zain-ul-abideen-pt-multan': typeof DrZainUlAbideenPtMultanRoute
+  '/exercise-library': typeof ExerciseLibraryRoute
   '/fitness-assessment': typeof FitnessAssessmentRoute
   '/fitness-rehabilitation': typeof FitnessRehabilitationRoute
   '/fitness-resources': typeof FitnessResourcesRoute
@@ -699,6 +708,7 @@ export interface FileRouteTypes {
     | '/dr-fatima-iqbal-dpt-multan'
     | '/dr-jalal-ud-din-pt-multan'
     | '/dr-zain-ul-abideen-pt-multan'
+    | '/exercise-library'
     | '/fitness-assessment'
     | '/fitness-rehabilitation'
     | '/fitness-resources'
@@ -771,6 +781,7 @@ export interface FileRouteTypes {
     | '/dr-fatima-iqbal-dpt-multan'
     | '/dr-jalal-ud-din-pt-multan'
     | '/dr-zain-ul-abideen-pt-multan'
+    | '/exercise-library'
     | '/fitness-assessment'
     | '/fitness-rehabilitation'
     | '/fitness-resources'
@@ -843,6 +854,7 @@ export interface FileRouteTypes {
     | '/dr-fatima-iqbal-dpt-multan'
     | '/dr-jalal-ud-din-pt-multan'
     | '/dr-zain-ul-abideen-pt-multan'
+    | '/exercise-library'
     | '/fitness-assessment'
     | '/fitness-rehabilitation'
     | '/fitness-resources'
@@ -917,6 +929,7 @@ export interface RootRouteChildren {
   DrFatimaIqbalDptMultanRoute: typeof DrFatimaIqbalDptMultanRoute
   DrJalalUdDinPtMultanRoute: typeof DrJalalUdDinPtMultanRoute
   DrZainUlAbideenPtMultanRoute: typeof DrZainUlAbideenPtMultanRoute
+  ExerciseLibraryRoute: typeof ExerciseLibraryRoute
   FitnessAssessmentRoute: typeof FitnessAssessmentRoute
   FitnessRehabilitationRoute: typeof FitnessRehabilitationRoute
   FitnessResourcesRoute: typeof FitnessResourcesRoute
@@ -1044,6 +1057,13 @@ declare module '@tanstack/react-router' {
       path: '/dr-zain-ul-abideen-pt-multan'
       fullPath: '/dr-zain-ul-abideen-pt-multan'
       preLoaderRoute: typeof DrZainUlAbideenPtMultanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exercise-library': {
+      id: '/exercise-library'
+      path: '/exercise-library'
+      fullPath: '/exercise-library'
+      preLoaderRoute: typeof ExerciseLibraryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/fitness-assessment': {
@@ -1561,6 +1581,7 @@ const rootRouteChildren: RootRouteChildren = {
   DrFatimaIqbalDptMultanRoute: DrFatimaIqbalDptMultanRoute,
   DrJalalUdDinPtMultanRoute: DrJalalUdDinPtMultanRoute,
   DrZainUlAbideenPtMultanRoute: DrZainUlAbideenPtMultanRoute,
+  ExerciseLibraryRoute: ExerciseLibraryRoute,
   FitnessAssessmentRoute: FitnessAssessmentRoute,
   FitnessRehabilitationRoute: FitnessRehabilitationRoute,
   FitnessResourcesRoute: FitnessResourcesRoute,

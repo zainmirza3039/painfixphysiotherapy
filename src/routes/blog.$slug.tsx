@@ -38,6 +38,11 @@ import { PageLayout } from "@/components/site/PageLayout";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { AuthorCard } from "@/components/site/AuthorCard";
 import { LowerBackExerciseGallery } from "@/components/site/LowerBackExerciseGallery";
+import {
+  ArticleExerciseVideos,
+  ExerciseVideoGroup,
+  getExerciseVideosForArticle,
+} from "@/components/site/ExerciseVideoLibrary";
 import { Reveal } from "@/components/site/Reveal";
 import { pageMeta, canonical, breadcrumbLd, faqLd } from "@/lib/seo";
 import {
@@ -281,6 +286,11 @@ function BlogArticle() {
   const shareUrl = `${SITE_URL}/blog/${post.slug}`;
   const visual = getBlogVisual(post.category, post.heroImage, post.slug);
   const clinicalSources = getClinicalSourcesForArticle(post.slug);
+  const articleExerciseVideos = getExerciseVideosForArticle(
+    post.slug,
+    post.category,
+    [post.title, ...post.tags, ...post.sections.map((section) => section.heading ?? "")].join(" "),
+  );
   const articleWhatsAppUrl =
     post.slug === "best-exercises-for-lower-back-pain"
       ? `${WHATSAPP_URL}?text=${encodeURIComponent(
@@ -819,6 +829,11 @@ function BlogArticle() {
               </section>
             )}
 
+            {post.slug !== "best-exercises-for-lower-back-pain" &&
+              articleExerciseVideos.length > 0 && (
+                <ArticleExerciseVideos videos={articleExerciseVideos} />
+              )}
+
             {/* Scannable article navigation preserves the original section content and anchors. */}
             {post.sections.some((section) => section.heading) && (
               <nav className="clinical-section-nav mt-7" aria-label="In this article">
@@ -884,11 +899,18 @@ function BlogArticle() {
                         ))}
                       </ul>
                     )}
+                    {post.slug === "best-exercises-for-lower-back-pain" &&
+                      s.heading?.toLowerCase().includes("mobility") && (
+                        <ExerciseVideoGroup type="mobility" />
+                      )}
+                    {post.slug === "best-exercises-for-lower-back-pain" &&
+                      s.heading?.toLowerCase().includes("strengthen") && (
+                        <ExerciseVideoGroup type="strengthening" />
+                      )}
                   </section>
                 </Reveal>
               ))}
             </div>
-
             {post.slug === "best-exercises-for-lower-back-pain" && (
               <section className="mt-10" aria-labelledby="exercise-dose-reference">
                 <h2
@@ -1000,6 +1022,18 @@ function BlogArticle() {
               <div className="mt-10">
                 <LowerBackExerciseGallery />
               </div>
+            )}
+            {post.slug === "best-exercises-for-lower-back-pain" && (
+              <p className="mt-6 text-sm text-muted-foreground">
+                Explore more selected demonstrations in the{" "}
+                <Link
+                  to="/exercise-library"
+                  className="font-semibold text-primary underline underline-offset-4"
+                >
+                  PainFix Exercise Video Library
+                </Link>
+                .
+              </p>
             )}
 
             {post.slug === "kamar-dard-kab-serious-hota-hai" && (
