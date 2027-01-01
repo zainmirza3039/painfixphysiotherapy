@@ -9,7 +9,7 @@ import {
   TrendingUp,
   ArrowRight,
 } from "lucide-react";
-import { getCondition, type Condition } from "@/data/conditions";
+import { getConditionPageData } from "@/data/conditions";
 import { serviceMap } from "@/data/services";
 import { conditionImageGallery } from "@/data/conditionImageGallery";
 import {
@@ -27,7 +27,7 @@ import { SITE_URL } from "@/components/site/constants";
 
 export const Route = createFileRoute("/conditions/$slug")({
   loader: ({ params }) => {
-    const condition = getCondition(params.slug);
+    const condition = getConditionPageData(params.slug);
     if (!condition) throw notFound();
     return condition;
   },
@@ -146,7 +146,7 @@ const blocks = [
 ] as const;
 
 function ConditionDetail() {
-  const c: Condition = Route.useLoaderData();
+  const c = Route.useLoaderData();
   const related = c.relatedServices.map((s) => serviceMap[s]).filter(Boolean);
   const visualReferences = conditionImageGallery[c.slug] ?? [];
 
