@@ -14,14 +14,17 @@ test("back-pain clinic-selection article has a distinct comparison intent", asyn
   assert.notEqual(end, -1);
   const article = blog.slice(start, end);
 
-  assert.match(article, /title: "How to Choose a Physiotherapy Clinic for Back Pain in Multan"/);
-  assert.match(article, /seoTitle: "Choose a Back Pain Physio Clinic in Multan \\| PainFix"/);
-  assert.match(article, /Compare physiotherapy clinics in Multan for back pain/);
-  assert.match(article, /When comparing physiotherapy clinics in Multan for low back pain/);
-  assert.match(
-    article,
-    /What should I look for when choosing a physiotherapy clinic for back pain\\?/,
-  );
-  assert.match(map, /Clinic-selection intent:.*low-back-pain-physio-clinic-multan-options/);
-  assert.match(map, /do not retarget the clinic-selection article to generic treatment queries/);
+  for (const expected of [
+    'title: "How to Choose a Physiotherapy Clinic for Back Pain in Multan"',
+    'seoTitle: "Choose a Back Pain Physio Clinic in Multan | PainFix"',
+    "Compare physiotherapy clinics in Multan for back pain",
+    "When comparing physiotherapy clinics in Multan for low back pain",
+    "What should I look for when choosing a physiotherapy clinic for back pain?",
+  ]) {
+    assert.ok(article.includes(expected), `Missing clinic-selection content: ${expected}`);
+  }
+
+  assert.ok(map.includes("Clinic-selection intent:"));
+  assert.ok(map.includes("low-back-pain-physio-clinic-multan-options"));
+  assert.ok(map.includes("do not retarget the clinic-selection article to generic treatment queries"));
 });
