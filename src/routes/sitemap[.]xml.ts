@@ -181,6 +181,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           "/physiotherapy-clinic-in-multan",
           "/services/home-physiotherapy",
           "/blog/back-pain-treatment-in-multan",
+          "/blog/causes-of-back-pain",
         ]);
         const canonicalEntries = entries.filter((entry) => !redirectedLandingPaths.has(entry.path));
 
