@@ -7,6 +7,7 @@ export type ExerciseVideo = {
   channel: string;
   sourceTitle: string;
   start?: number;
+  safetyNote?: string;
 };
 
 export const exerciseVideos: ExerciseVideo[] = [
@@ -69,6 +70,7 @@ export const exerciseVideos: ExerciseVideo[] = [
     channel: "Doctor O'Donovan with physiotherapist Ella Boys",
     sourceTitle: "Do these exercises for FAST sciatica pain relief",
     start: 18,
+    safetyNote: "Keep nerve-glide movements gentle; stop if leg pain, tingling or numbness increases.",
   },
   {
     id: "EffqyD8Dc2M",
@@ -105,6 +107,7 @@ export const exerciseVideos: ExerciseVideo[] = [
     focus: "Supported upper-limb range of motion and movement practice",
     channel: "SingHealth / Singapore General Hospital",
     sourceTitle: "Post-Stroke Exercises (Part 1: Upper Limb)",
+    safetyNote: "Use therapist or caregiver guidance. Support the affected arm and never pull on a weak shoulder.",
   },
   {
     id: "BM0P-iLSlbs",
@@ -112,6 +115,7 @@ export const exerciseVideos: ExerciseVideo[] = [
     focus: "Lower-limb movement practice after stroke",
     channel: "SingHealth / Singapore General Hospital",
     sourceTitle: "Post-Stroke Exercises (Part 2: Lower Limb)",
+    safetyNote: "Practise only with the support and guarding advised by the treating rehabilitation team.",
   },
   {
     id: "ivyANgfRbdE",
@@ -119,6 +123,7 @@ export const exerciseVideos: ExerciseVideo[] = [
     focus: "Postnatal return-to-exercise guidance",
     channel: "Shrewsbury and Telford Hospital NHS Trust",
     sourceTitle: "Return to exercise after birth",
+    safetyNote: "Follow postnatal recovery guidance and obtain individual advice if you have pain, wound concerns or pelvic-floor symptoms.",
   },
 ];
 
@@ -184,9 +189,19 @@ export function getExerciseVideosForArticle(
     /exercise|rehab|rehabilitat|movement|mobility|strength|stretch|balance|gait|walking|postnatal|postpartum|rotator cuff|plantar fascia|sciatic/i.test(
       normalized,
     );
+  const topicSpecificKeys =
+    /plantar fasciitis|plantar fascia|heel pain/i.test(normalized)
+      ? ["7u3nFDfQgDw"]
+      : /rotator cuff/i.test(normalized)
+        ? ["qmYnoC0G9EQ"]
+        : /postnatal|postpartum|pelvic floor/i.test(normalized)
+          ? ["ivyANgfRbdE"]
+          : /stroke|falij/i.test(normalized)
+            ? ["3GbpbuwcWDk", "BM0P-iLSlbs"]
+            : undefined;
   const keys =
     articleVideoIds[slug] ??
-    (isExerciseRelevant && category ? categoryVideoIds[category] : undefined) ??
+    (isExerciseRelevant ? topicSpecificKeys ?? (category ? categoryVideoIds[category] : undefined) : undefined) ??
     [];
   return keys
     .map((key) => exerciseVideos.find((video) => videoKey(video) === key))
@@ -223,7 +238,7 @@ export function ExerciseVideoEmbed({ video }: { video: ExerciseVideo }) {
             Watch on YouTube
           </a>
         </p>
-      </figcaption>
+        {video.safetyNote && (\n          <p className="text-xs leading-relaxed text-muted-foreground">{video.safetyNote}</p>\n        )}\n      </figcaption>
     </figure>
   );
 }
