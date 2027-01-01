@@ -204,11 +204,11 @@ export const exerciseVideos: ExerciseVideo[] = [
     kind: "exercise",
   },
   {
-    id: "NB6tb5J-r3w",
-    name: "Cupping therapy: types, benefits and side effects",
+    id: "1tuC05eMScU",
+    name: "Cupping therapy: evidence, benefits and safety",
     focus: "Patient-facing overview of cupping and potential adverse effects",
-    channel: "Tata 1mg",
-    sourceTitle: "What is Cupping Therapy? Benefits & Side Effects",
+    channel: "Prof. Dr. Muhammed Keskin",
+    sourceTitle: "Cupping Therapy: a medical and scientific overview",
     kind: "education",
     safetyNote:
       "This is general information, not a recommendation to undergo cupping. Evidence is limited and risks depend on the technique; use the PainFix article's safety guidance and seek individual clinical advice.",
@@ -283,8 +283,8 @@ const articleVideoIds: Record<string, string[]> = {
   "pediatric-physiotherapy-guide": ["PGVngcPArzc"],
   "improve-athletic-performance-physiotherapy": ["YLo7hF-fU-A"],
   "how-long-does-physiotherapy-take-to-work": ["1dHe_kQV00A"],
-  "what-is-hijama-cupping-therapy": ["NB6tb5J-r3w"],
-  "is-hijama-safe-benefits-and-precautions": ["NB6tb5J-r3w"],
+  "what-is-hijama-cupping-therapy": ["1tuC05eMScU"],
+  "is-hijama-safe-benefits-and-precautions": ["1tuC05eMScU"],
   "musculoskeletal-problems-to-watch-in-2027": ["YLo7hF-fU-A"],
   "kamar-dard-kab-serious-hota-hai": ["1dHe_kQV00A"],
   "low-back-pain-physio-clinic-multan-options": ["1dHe_kQV00A"],
@@ -318,7 +318,7 @@ const categoryVideoIds: Record<string, string[]> = {
   "sports-performance": ["YLo7hF-fU-A"],
   "recovery-tips": ["C_3phB93rvI"],
   "patient-education": ["1dHe_kQV00A"],
-  hijama: ["NB6tb5J-r3w"],
+  hijama: ["1tuC05eMScU"],
 };
 
 export function getExerciseVideosForArticle(
@@ -341,7 +341,7 @@ export function getExerciseVideosForArticle(
   } else if (/acl|anterior cruciate ligament/i.test(normalized)) {
     topicSpecificKeys = ["7TAslg8p2Vo", "YLo7hF-fU-A"];
   } else if (/hijama|cupping/i.test(normalized)) {
-    topicSpecificKeys = ["NB6tb5J-r3w"];
+    topicSpecificKeys = ["1tuC05eMScU"];
   } else if (/electrotherapy|tens|ultrasound therapy/i.test(normalized)) {
     topicSpecificKeys = ["KbmWLB9ATjs"];
   } else if (/manual therapy|mobilisation|mobilization|manipulation/i.test(normalized)) {
@@ -383,7 +383,7 @@ export function ExerciseVideoEmbed({ video }: { video: ExerciseVideo }) {
         <h3 className="font-semibold text-foreground">{video.name}</h3>
         <p className="text-sm text-muted-foreground">{video.focus}</p>
         <p className="text-xs text-muted-foreground">
-          Demonstration: {video.channel}.{" "}
+          Source: {video.channel}.{" "}
           <a
             href={`https://www.youtube.com/watch?v=${video.id}${video.start ? `&t=${video.start}s` : ""}`}
             target="_blank"
