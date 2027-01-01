@@ -38,7 +38,7 @@ import { PageLayout } from "@/components/site/PageLayout";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { AuthorCard } from "@/components/site/AuthorCard";
 import { LowerBackExerciseGallery } from "@/components/site/LowerBackExerciseGallery";
-import { ExerciseVideoGroup } from "@/components/site/ExerciseVideoLibrary";
+import { ArticleExerciseVideos, ExerciseVideoGroup, getExerciseVideosForArticle } from "@/components/site/ExerciseVideoLibrary";
 import { Reveal } from "@/components/site/Reveal";
 import { pageMeta, canonical, breadcrumbLd, faqLd } from "@/lib/seo";
 import {
@@ -893,10 +893,20 @@ function BlogArticle() {
                       s.heading?.toLowerCase().includes("strengthen") && (
                         <ExerciseVideoGroup type="strengthening" />
                       )}
+                    {post.slug !== "best-exercises-for-lower-back-pain" &&
+                      i === exerciseSectionIndex &&
+                      articleExerciseVideos.length > 0 && (
+                        <ArticleExerciseVideos videos={articleExerciseVideos} />
+                      )}
                   </section>
                 </Reveal>
               ))}
             </div>
+            {post.slug !== "best-exercises-for-lower-back-pain" &&
+              exerciseSectionIndex < 0 &&
+              articleExerciseVideos.length > 0 && (
+                <ArticleExerciseVideos videos={articleExerciseVideos} />
+              )}
 
             {post.slug === "best-exercises-for-lower-back-pain" && (
               <section className="mt-10" aria-labelledby="exercise-dose-reference">
