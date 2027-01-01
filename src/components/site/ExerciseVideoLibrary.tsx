@@ -55,10 +55,121 @@ export const exerciseVideos: ExerciseVideo[] = [
     channel: "Children's Hospital Colorado",
     sourceTitle: "Core Exercise: Dead Bug",
   },
+  {
+    id: "mgqvn7KoA1A",
+    name: "Neck mobility and strengthening",
+    focus: "Gentle cervical movement and neck muscle control",
+    channel: "Doctor O'Donovan with physiotherapist Ella Boys",
+    sourceTitle: "Do these 9 exercises to relieve neck pain",
+  },
+  {
+    id: "YYExBDkFzcY",
+    name: "Sciatic nerve glides",
+    focus: "Seated, standing and lying nerve-glide options",
+    channel: "Doctor O'Donovan with physiotherapist Ella Boys",
+    sourceTitle: "Do these exercises for FAST sciatica pain relief",
+    start: 18,
+  },
+  {
+    id: "EffqyD8Dc2M",
+    name: "Frozen shoulder exercises",
+    focus: "Condition-specific shoulder mobility",
+    channel: "British Elbow & Shoulder Society",
+    sourceTitle: "Exercises for Frozen Shoulder",
+  },
+  {
+    id: "oyMxWUWNou8",
+    name: "Knee strengthening exercises",
+    focus: "Quadriceps activation and knee control",
+    channel: "Royal United Hospitals Bath NHS Foundation Trust",
+    sourceTitle: "Knee Osteoarthritis exercise series",
+  },
+  {
+    id: "7u3nFDfQgDw",
+    name: "Plantar fascia and calf exercises",
+    focus: "Foot-sole and calf mobility and strengthening",
+    channel: "Samsung Medical Center (Samsung Seoul Hospital)",
+    sourceTitle: "Guide to Plantar Fasciitis Exercises",
+    start: 51,
+  },
+  {
+    id: "qmYnoC0G9EQ",
+    name: "Rotator cuff exercises",
+    focus: "Shoulder cuff strengthening",
+    channel: "Active Rehabilitation Physiotherapy South Brisbane",
+    sourceTitle: "Rotator Cuff Exercises",
+  },
+  {
+    id: "3GbpbuwcWDk",
+    name: "Post-stroke upper-limb exercises",
+    focus: "Supported upper-limb range of motion and movement practice",
+    channel: "SingHealth / Singapore General Hospital",
+    sourceTitle: "Post-Stroke Exercises (Part 1: Upper Limb)",
+  },
+  {
+    id: "BM0P-iLSlbs",
+    name: "Post-stroke lower-limb exercises",
+    focus: "Lower-limb movement practice after stroke",
+    channel: "SingHealth / Singapore General Hospital",
+    sourceTitle: "Post-Stroke Exercises (Part 2: Lower Limb)",
+  },
+  {
+    id: "ivyANgfRbdE",
+    name: "Return to exercise after birth",
+    focus: "Postnatal return-to-exercise guidance",
+    channel: "Shrewsbury and Telford Hospital NHS Trust",
+    sourceTitle: "Return to exercise after birth",
+  },
 ];
 
-const mobilityIds = ["RZi6di5IjW8", "HXSZHLGNSyU", "1UVIT5G1R2k"];
-const strengtheningNames = ["Glute bridge", "Bird-dog", "Dead bug"];
+const articleVideoIds: Record<string, string[]> = {
+  "best-exercises-for-lower-back-pain": [
+    "RZi6di5IjW8",
+    "HXSZHLGNSyU:10",
+    "1UVIT5G1R2k",
+    "HXSZHLGNSyU:183",
+    "HXSZHLGNSyU:401",
+    "g_BYB0R-4Ws",
+  ],
+  "back-pain-treatment-in-multan": ["RZi6di5IjW8", "HXSZHLGNSyU:10", "HXSZHLGNSyU:183"],
+  "how-physiotherapy-helps-sciatica": ["YYExBDkFzcY"],
+  "best-exercises-for-neck-pain": ["mgqvn7KoA1A"],
+  "frozen-shoulder-recovery-timeline": ["EffqyD8Dc2M"],
+  "knee-pain-after-walking": ["oyMxWUWNou8"],
+  "plantar-fasciitis-treatment": ["7u3nFDfQgDw"],
+  "stroke-rehabilitation-guide": ["3GbpbuwcWDk", "BM0P-iLSlbs"],
+  "disc-herniation-treatment": ["YYExBDkFzcY", "HXSZHLGNSyU:10"],
+  "rotator-cuff-rehabilitation": ["qmYnoC0G9EQ"],
+  "whiplash-injury": ["mgqvn7KoA1A"],
+  "postnatal-physiotherapy": ["ivyANgfRbdE"],
+  "text-neck-pain-from-mobile-phones": ["mgqvn7KoA1A"],
+  "cervical-radiculopathy-treatment": ["mgqvn7KoA1A"],
+  "kamar-dard-vs-sciatica-slipped-disc-nishaniyan": ["YYExBDkFzcY"],
+  "safe-kamar-dard-exercises": [
+    "RZi6di5IjW8",
+    "HXSZHLGNSyU:10",
+    "HXSZHLGNSyU:183",
+    "HXSZHLGNSyU:401",
+  ],
+  "office-back-pain-movement-breaks-multan": ["RZi6di5IjW8", "HXSZHLGNSyU:10"],
+  "movement-based-physiotherapy-approach-multan": [
+    "HXSZHLGNSyU:10",
+    "HXSZHLGNSyU:183",
+    "HXSZHLGNSyU:401",
+    "qmYnoC0G9EQ",
+  ],
+};
+
+function videoKey(video: ExerciseVideo) {
+  return video.start ? `${video.id}:${video.start}` : video.id;
+}
+
+export function getExerciseVideosForArticle(slug: string): ExerciseVideo[] {
+  const keys = articleVideoIds[slug] ?? [];
+  return keys
+    .map((key) => exerciseVideos.find((video) => videoKey(video) === key))
+    .filter((video): video is ExerciseVideo => Boolean(video));
+}
 
 export function ExerciseVideoEmbed({ video }: { video: ExerciseVideo }) {
   const src = `https://www.youtube-nocookie.com/embed/${video.id}${video.start ? `?start=${video.start}` : ""}`;
@@ -95,21 +206,69 @@ export function ExerciseVideoEmbed({ video }: { video: ExerciseVideo }) {
   );
 }
 
-export function ExerciseVideoGroup({ type }: { type: "mobility" | "strengthening" }) {
+export function ExerciseVideoGroup({
+  type,
+}: {
+  type: "mobility" | "strengthening";
+}) {
   const videos =
     type === "mobility"
-      ? exerciseVideos.filter((video) => mobilityIds.includes(video.id) && video.name !== "Glute bridge" && video.name !== "Bird-dog")
-      : exerciseVideos.filter((video) => strengtheningNames.includes(video.name));
+      ? exerciseVideos.filter((video) =>
+          ["RZi6di5IjW8", "1UVIT5G1R2k"].includes(video.id) ||
+          (video.id === "HXSZHLGNSyU" && video.start === 10),
+        )
+      : exerciseVideos.filter((video) =>
+          ["Glute bridge", "Bird-dog", "Dead bug"].includes(video.name),
+        );
 
   return (
-    <div className="mt-6" aria-label={type === "mobility" ? "Mobility exercise video demonstrations" : "Strengthening exercise video demonstrations"}>
-      <h3 className="mb-3 text-lg font-bold text-foreground">Watch the exercise demonstrations</h3>
+    <div
+      className="mt-6"
+      aria-label={
+        type === "mobility"
+          ? "Mobility exercise video demonstrations"
+          : "Strengthening exercise video demonstrations"
+      }
+    >
+      <h3 className="mb-3 text-lg font-bold text-foreground">
+        Watch the exercise demonstrations
+      </h3>
       <div className="grid gap-4 md:grid-cols-2">
         {videos.map((video) => (
           <ExerciseVideoEmbed key={video.name} video={video} />
         ))}
       </div>
     </div>
+  );
+}
+
+export function ArticleExerciseVideos({ videos }: { videos: ExerciseVideo[] }) {
+  if (!videos.length) return null;
+
+  return (
+    <section
+      className="mt-7 rounded-xl border border-border bg-surface p-5 sm:p-6"
+      aria-label="Related exercise video demonstrations"
+    >
+      <div className="mb-4 max-w-3xl">
+        <p className="text-xs font-bold uppercase tracking-[0.12em] text-secondary">
+          Exercise video demonstrations
+        </p>
+        <h3 className="mt-1 font-heading text-xl font-bold text-foreground">
+          Watch the movements
+        </h3>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          These selected videos demonstrate movements discussed in this article. Follow the
+          written PainFix guidance and your own clinician's advice; a video is not an individual
+          exercise prescription.
+        </p>
+      </div>
+      <div className="grid gap-4 md:grid-cols-2">
+        {videos.map((video) => (
+          <ExerciseVideoEmbed key={videoKey(video)} video={video} />
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -120,18 +279,21 @@ export function ExerciseVideoLibrary() {
         <p className="text-sm font-semibold uppercase tracking-[0.14em] text-secondary">
           PainFix exercise library
         </p>
-        <h2 id="exercise-video-library" className="mt-2 font-heading text-2xl font-extrabold text-foreground">
-          Lower back pain exercise demonstrations
+        <h2
+          id="exercise-video-library"
+          className="mt-2 font-heading text-2xl font-extrabold text-foreground"
+        >
+          Exercise demonstrations for common conditions
         </h2>
         <p className="mt-3 leading-relaxed text-muted-foreground">
-          Follow the written guidance in each PainFix article alongside these selected demonstrations.
-          Videos are educational references, not individual exercise prescriptions. Choose movements
-          according to symptoms and clinical assessment.
+          Follow the written guidance in each PainFix article alongside these selected
+          demonstrations. Videos are educational references, not individual exercise
+          prescriptions. Choose movements according to symptoms and clinical assessment.
         </p>
       </div>
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {exerciseVideos.map((video) => (
-          <ExerciseVideoEmbed key={video.name} video={video} />
+          <ExerciseVideoEmbed key={videoKey(video)} video={video} />
         ))}
       </div>
     </section>
