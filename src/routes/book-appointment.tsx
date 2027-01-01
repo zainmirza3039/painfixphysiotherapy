@@ -14,6 +14,7 @@ import { breadcrumbLd, canonical, pageMeta } from "@/lib/seo";
 
 const DESCRIPTION =
   "Book a physiotherapy appointment in Multan with PainFix. Choose a clinic visit, request home physiotherapy, or enquire about an online consultation.";
+const SESSION_DURATION = "Initial assessment: 45–60 min · Follow-up: 30–45 min";
 
 export const Route = createFileRoute("/book-appointment")({
   validateSearch: parseBookingSearch,
@@ -67,7 +68,7 @@ const SERVICE_OPTIONS: {
       "https://vagsksstptqqcloccavs.supabase.co/storage/v1/object/public/site-media/38eeb31e-b843-479d-813c-b6d0c2d39a5b-285388.jpg",
     imageAlt: "PainFix physiotherapist providing in-clinic treatment.",
     price: SERVICE_FEES.clinic.displayPrice,
-    duration: "Initial assessment: 45–60 min · Follow-up: 30–45 min",
+    duration: SESSION_DURATION,
     icon: Building2,
   },
   {
@@ -78,7 +79,7 @@ const SERVICE_OPTIONS: {
       "https://vagsksstptqqcloccavs.supabase.co/storage/v1/object/public/site-media/f8642de4-7586-4026-8b5a-cb57628813f0-285387.jpg",
     imageAlt: "PainFix physiotherapist providing a home rehabilitation visit.",
     price: SERVICE_FEES.homeVisit.displayPrice,
-    duration: "Initial assessment: 45–60 min · Follow-up: 30–45 min",
+    duration: SESSION_DURATION,
     priceNote: SERVICE_FEES.homeVisit.description,
     icon: House,
   },
@@ -91,7 +92,7 @@ const SERVICE_OPTIONS: {
       "https://vagsksstptqqcloccavs.supabase.co/storage/v1/object/public/site-media/c394dee6-c8ed-44dc-9cee-88b362d11dca-285382.jpg",
     imageAlt: "Online physiotherapy video consultation with a physiotherapist.",
     price: SERVICE_FEES.video.displayPrice,
-    duration: "Initial assessment: 45–60 min · Follow-up: 30–45 min",
+    duration: SESSION_DURATION,
     icon: Video,
   },
 ];
@@ -172,7 +173,8 @@ function BookAppointmentPage() {
             </p>
           </section>
           <div className="grid gap-4 sm:grid-cols-3">
-            {SERVICE_OPTIONS.map(({ value, label, description, image, imageAlt, price, duration, priceNote, icon: Icon }) => {
+            {SERVICE_OPTIONS.map(
+              ({ value, label, description, image, imageAlt, price, duration, priceNote, icon: Icon }) => {
               const selected = selectedService === value;
               return (
                 <button
@@ -227,7 +229,8 @@ function BookAppointmentPage() {
                   </span>
                 </button>
               );
-            })}
+              },
+            )}
           </div>
 
           {selectedService && (
