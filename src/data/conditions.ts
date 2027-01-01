@@ -104,6 +104,10 @@ export const conditions: Condition[] = [
         q: "When is back pain an emergency?",
         a: "New bladder or bowel control changes, inability to pass urine with saddle numbness, or rapidly progressive leg weakness require emergency medical assessment.",
       },
+      {
+        q: "Can I get back pain physiotherapy at home in Multan?",
+        a: "PainFix offers home physiotherapy visits across Multan, subject to address, clinician availability and whether your condition can be managed safely at home. Confirm the visit fee and arrangements before booking.",
+      },
     ],
     relatedServices: [
       "manual-therapy",
