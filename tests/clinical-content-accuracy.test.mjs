@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { blogPosts } from "../src/data/blog.ts";
+import { conditions } from "../src/data/conditions.ts";
 
 const post = (slug) => {
   const found = blogPosts.find((item) => item.slug === slug);
@@ -25,7 +26,6 @@ const articleText = (slug) => {
 
 test("P3.1 articles retain their SEO slugs and updated dates", () => {
   const slugs = [
-    "back-pain-treatment-in-multan",
     "how-physiotherapy-helps-sciatica",
     "disc-herniation-treatment",
     "can-physiotherapy-avoid-surgery",
@@ -107,11 +107,18 @@ test("Home-physiotherapy and ergonomics copy avoids universal prescriptions", ()
   assert.doesNotMatch(office, /elbows at about 90 degrees/);
 });
 
-test("Manual therapy is an adjunct to active low-back rehabilitation", () => {
-  const text = articleText("back-pain-treatment-in-multan").toLowerCase();
-  assert.match(text, /manual therapy may be an adjunct/);
-  assert.match(text, /active rehabilitation/);
-  assert.doesNotMatch(text, /manual therapy.*first-line treatment/);
+test("Canonical back-pain condition page prioritises active rehabilitation and preserves home-visit information", () => {
+  const item = conditions.find((condition) => condition.slug === "back-pain");
+  assert.ok(item, "Expected the canonical back-pain condition page");
+  const text = [
+    ...item.intro,
+    ...item.howWeTreat,
+    ...item.faqs.flatMap((faq) => [faq.q, faq.a]),
+  ].join(" ").toLowerCase();
+  assert.match(text, /manual therapy.*alongside active rehabilitation/);
+  assert.match(text, /graded trunk, hip and lower-limb strengthening/);
+  assert.match(text, /home physiotherapy visits across multan/);
+  assert.match(text, /clinician availability/);
 });
 
 test("Surgery-avoidance copy does not generalise outcomes across diagnoses", () => {
