@@ -137,8 +137,8 @@ test("every static article receives its mapped related video panel before the ar
   const blogData = await read("src/data/blog.ts");
   const postsSource = blogData.slice(blogData.indexOf("export const blogPosts"));
   const articleSlugs = [...postsSource.matchAll(/^\s+slug: "([^"]+)"/gm)].map((match) => match[1]);
-  const mappingSource = component.match(/const articleVideoIds:[\\s\\S]*?= \\{([\\s\\S]*?)\\n\\};/)?.[1] ?? "";
-  const mappedSlugs = new Set([...mappingSource.matchAll(/^\\s+"([^"]+)":/gm)].map((match) => match[1]));
+  const mappingSource = component.match(/const articleVideoIds:[\s\S]*?= \{([\s\S]*?)\n\};/)?.[1] ?? "";
+  const mappedSlugs = new Set([...mappingSource.matchAll(/^\s+"([^"]+)":/gm)].map((match) => match[1]));
 
   assert.ok(articleSlugs.length > 0, "Expected static blog articles to be present");
   for (const slug of articleSlugs) {
