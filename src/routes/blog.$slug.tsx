@@ -38,7 +38,11 @@ import { PageLayout } from "@/components/site/PageLayout";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { AuthorCard } from "@/components/site/AuthorCard";
 import { LowerBackExerciseGallery } from "@/components/site/LowerBackExerciseGallery";
-import { ArticleExerciseVideos, ExerciseVideoGroup, getExerciseVideosForArticle } from "@/components/site/ExerciseVideoLibrary";
+import {
+  ArticleExerciseVideos,
+  ExerciseVideoGroup,
+  getExerciseVideosForArticle,
+} from "@/components/site/ExerciseVideoLibrary";
 import { Reveal } from "@/components/site/Reveal";
 import { pageMeta, canonical, breadcrumbLd, faqLd } from "@/lib/seo";
 import {
