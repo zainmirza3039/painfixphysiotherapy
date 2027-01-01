@@ -1243,15 +1243,7 @@ function BlogArticle() {
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                   Exercises can support recovery, but persistent or recurring kamar dard needs an
-                  assessment to identify the cause and choose the right treatment. Read our
-                  <Link
-                    to="/blog/$slug"
-                    params={{ slug: "back-pain-treatment-in-multan" }}
-                    className="mx-1 font-semibold text-primary underline underline-offset-4"
-                  >
-                    back pain treatment guide for Multan
-                  </Link>
-                  or review the
+                  assessment to identify the cause and choose the right treatment. Review the
                   <Link
                     to="/conditions/$slug"
                     params={{ slug: "back-pain" }}
