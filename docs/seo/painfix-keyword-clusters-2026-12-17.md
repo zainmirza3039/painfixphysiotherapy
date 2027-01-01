@@ -102,6 +102,7 @@ Do not change the current H1 or canonical. The page already targets home physiot
 **Treatment intent:** `/conditions/back-pain` (includes the retired `/blog/back-pain-treatment-in-multan` via 301)  
 **Exercise intent:** `/blog/best-exercises-for-lower-back-pain`  
 **Symptoms, causes and red flags:** `/blog/kamar-dard-kab-serious-hota-hai`  
+**Clinic-selection intent:** `/blog/low-back-pain-physio-clinic-multan-options` (how to evaluate assessment quality, communication, safety, fees and treatment planning; not a second treatment landing page)  
 **Disc-specific intent:** `/conditions/slipped-disc`  
 **Sciatica intent:** `/conditions/sciatica`
 
@@ -126,7 +127,7 @@ Do not change the current H1 or canonical. The page already targets home physiot
 
 The older `/blog/causes-of-back-pain` article also duplicated the causes intent already covered by the medically reviewed symptoms/red-flags guide. It had no Pakistan-filtered impressions in the latest 30-day page report. Its useful, clinically supportable points are already covered in the current guide; the old URL permanently redirects to `/blog/kamar-dard-kab-serious-hota-hai`.
 
-**Anti-cannibalisation rule:** the exercise article answers how to move/exercise; the symptoms article answers causes, symptom patterns and red flags; the condition page explains assessment and treatment. Keep links between them contextual and descriptive.
+**Anti-cannibalisation rule:** the exercise article answers how to move/exercise; the symptoms article answers causes, symptom patterns and red flags; the condition page explains assessment and treatment; the clinic-selection article helps patients evaluate a provider. Keep links between them contextual and descriptive, and do not retarget the clinic-selection article to generic treatment queries.
 
 ### D. Neck pain and cervical nerve symptoms
 
