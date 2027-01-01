@@ -9,7 +9,7 @@ test("back-pain clinic-selection article has a distinct comparison intent", asyn
   const blog = await read("src/data/blog.ts");
   const map = await read("docs/seo/painfix-keyword-clusters-2026-12-17.md");
   const start = blog.indexOf('slug: "low-back-pain-physio-clinic-multan-options"');
-  const end = blog.indexOf('  },', start);
+  const end = blog.indexOf('\n  {\n    slug:', start + 1);
   assert.notEqual(start, -1);
   assert.notEqual(end, -1);
   const article = blog.slice(start, end);
