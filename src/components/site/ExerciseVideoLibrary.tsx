@@ -264,7 +264,12 @@ export function ExerciseVideoEmbed({ video }: { video: ExerciseVideo }) {
             Watch on YouTube
           </a>
         </p>
-        {video.safetyNote && (\n          <p className="text-xs leading-relaxed text-muted-foreground">{video.safetyNote}</p>\n        )}\n      </figcaption>
+        {video.safetyNote && (
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            {video.safetyNote}
+          </p>
+        )}
+      </figcaption>
     </figure>
   );
 }
