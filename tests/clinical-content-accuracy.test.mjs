@@ -140,6 +140,22 @@ test("Cervical radiculopathy guidance avoids universal traction and recovery pro
   assert.doesNotMatch(text, /treatment relieves the pressure/);
 });
 
+test("Legacy causes article is consolidated into the current symptom and red-flag guide", () => {
+  assert.equal(
+    blogPosts.some((item) => item.slug === "causes-of-back-pain"),
+    false,
+    "The retired causes article must not remain in the blog archive or sitemap",
+  );
+  const item = post("kamar-dard-kab-serious-hota-hai");
+  const content = [item.quickAnswer, ...item.sections.flatMap((section) => [
+    section.heading ?? "",
+    ...section.paragraphs,
+  ])].join(" ").toLowerCase();
+  assert.match(content, /possible contributors/);
+  assert.match(content, /joint or disc-related pain/);
+  assert.match(content, /nerve irritation/);
+});
+
 test("Back-pain symptoms article surfaces the causes query without changing its intent", () => {
   const item = post("kamar-dard-kab-serious-hota-hai");
   assert.equal(item.updated, "2026-12-26");
