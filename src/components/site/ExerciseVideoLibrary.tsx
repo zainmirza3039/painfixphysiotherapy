@@ -8,6 +8,7 @@ export type ExerciseVideo = {
   sourceTitle: string;
   start?: number;
   safetyNote?: string;
+  kind?: "exercise" | "education";
 };
 
 export const exerciseVideos: ExerciseVideo[] = [
