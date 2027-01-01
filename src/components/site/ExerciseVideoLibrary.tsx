@@ -125,6 +125,22 @@ export const exerciseVideos: ExerciseVideo[] = [
     sourceTitle: "Return to exercise after birth",
     safetyNote: "Follow postnatal recovery guidance and obtain individual advice if you have pain, wound concerns or pelvic-floor symptoms.",
   },
+  {
+    id: "n8s-8KtfgFM",
+    name: "Strength and balance for older adults",
+    focus: "Supported lower-limb strength and balance practice",
+    channel: "Chartered Society of Physiotherapy",
+    sourceTitle: "Stay Active at Home - Strength and balance exercises for older adults",
+    safetyNote: "Use a stable support and choose a level appropriate to balance and falls risk.",
+  },
+  {
+    id: "og33hoO-8AQ",
+    name: "Facial palsy exercise programme",
+    focus: "Gentle facial movement practice",
+    channel: "Worcestershire Acute Hospitals NHS Trust",
+    sourceTitle: "Facial exercises and massage routine",
+    safetyNote: "Only follow facial exercises after assessment and recommendation by a facial rehabilitation therapist; forceful or unsuitable practice may be counterproductive.",
+  },
 ];
 
 const articleVideoIds: Record<string, string[]> = {
@@ -147,6 +163,8 @@ const articleVideoIds: Record<string, string[]> = {
   "rotator-cuff-rehabilitation": ["qmYnoC0G9EQ"],
   "whiplash-injury": ["mgqvn7KoA1A"],
   "postnatal-physiotherapy": ["ivyANgfRbdE"],
+  "bells-palsy-physiotherapy": ["og33hoO-8AQ"],
+  "physiotherapy-for-elderly": ["n8s-8KtfgFM"],
   "text-neck-pain-from-mobile-phones": ["mgqvn7KoA1A"],
   "cervical-radiculopathy-treatment": ["mgqvn7KoA1A"],
   "kamar-dard-vs-sciatica-slipped-disc-nishaniyan": ["YYExBDkFzcY"],
@@ -177,6 +195,7 @@ const categoryVideoIds: Record<string, string[]> = {
   "knee-pain": ["oyMxWUWNou8"],
   "stroke-rehabilitation": ["3GbpbuwcWDk", "BM0P-iLSlbs"],
   "neurological-rehabilitation": ["3GbpbuwcWDk", "BM0P-iLSlbs"],
+  "elderly-care": ["n8s-8KtfgFM"],
 };
 
 export function getExerciseVideosForArticle(
