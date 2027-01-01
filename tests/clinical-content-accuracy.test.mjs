@@ -110,11 +110,9 @@ test("Home-physiotherapy and ergonomics copy avoids universal prescriptions", ()
 test("Canonical back-pain condition page prioritises active rehabilitation and preserves home-visit information", () => {
   const item = conditions.find((condition) => condition.slug === "back-pain");
   assert.ok(item, "Expected the canonical back-pain condition page");
-  const text = [
-    ...item.intro,
-    ...item.howWeTreat,
-    ...item.faqs.flatMap((faq) => [faq.q, faq.a]),
-  ].join(" ").toLowerCase();
+  const text = [...item.intro, ...item.howWeTreat, ...item.faqs.flatMap((faq) => [faq.q, faq.a])]
+    .join(" ")
+    .toLowerCase();
   assert.match(text, /manual therapy.*alongside active rehabilitation/);
   assert.match(text, /graded trunk, hip and lower-limb strengthening/);
   assert.match(text, /home physiotherapy visits across multan/);
