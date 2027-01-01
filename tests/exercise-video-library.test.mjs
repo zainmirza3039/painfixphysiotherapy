@@ -11,6 +11,15 @@ test("exercise video library uses selected, named YouTube demonstrations", async
     "HXSZHLGNSyU",
     "1UVIT5G1R2k",
     "g_BYB0R-4Ws",
+    "mgqvn7KoA1A",
+    "YYExBDkFzcY",
+    "EffqyD8Dc2M",
+    "oyMxWUWNou8",
+    "7u3nFDfQgDw",
+    "qmYnoC0G9EQ",
+    "3GbpbuwcWDk",
+    "BM0P-iLSlbs",
+    "ivyANgfRbdE",
   ]) {
     assert.ok(component.includes(id), `Expected selected YouTube video ${id}`);
   }
@@ -20,6 +29,26 @@ test("exercise video library uses selected, named YouTube demonstrations", async
   assert.match(component, /Nottingham University Hospitals NHS Trust/);
   assert.match(component, /Hospital for Special Surgery/);
   assert.match(component, /Children's Hospital Colorado/);
+  assert.match(component, /getExerciseVideosForArticle/);
+  assert.match(component, /articleVideoIds/);
+  for (const slug of [
+    "best-exercises-for-neck-pain",
+    "how-physiotherapy-helps-sciatica",
+    "frozen-shoulder-recovery-timeline",
+    "knee-pain-after-walking",
+    "plantar-fasciitis-treatment",
+    "stroke-rehabilitation-guide",
+    "rotator-cuff-rehabilitation",
+    "postnatal-physiotherapy",
+    "disc-herniation-treatment",
+    "whiplash-injury",
+    "text-neck-pain-from-mobile-phones",
+    "cervical-radiculopathy-treatment",
+    "safe-kamar-dard-exercises",
+    "office-back-pain-movement-breaks-multan",
+  ]) {
+    assert.ok(component.includes(`"${slug}"`), `Expected article mapping for ${slug}`);
+  }
 });
 
 test("lower-back pain article retains its GIF guide and adds contextual video groups", async () => {
@@ -28,6 +57,8 @@ test("lower-back pain article retains its GIF guide and adds contextual video gr
   assert.match(article, /<LowerBackExerciseGallery \/>/);
   assert.match(article, /<ExerciseVideoGroup type="mobility" \/>/);
   assert.match(article, /<ExerciseVideoGroup type="strengthening" \/>/);
+  assert.match(article, /getExerciseVideosForArticle\(post\.slug\)/);
+  assert.match(article, /<ArticleExerciseVideos videos=\{articleExerciseVideos\} \/>/);
   assert.match(article, /to="\/exercise-library"/);
   assert.match(gallery, /Pelvic tilts/);
   assert.match(gallery, /loading="lazy"/);
