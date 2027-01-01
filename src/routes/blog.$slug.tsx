@@ -291,11 +291,6 @@ function BlogArticle() {
     post.category,
     [post.title, ...post.tags, ...post.sections.map((section) => section.heading ?? "")].join(" "),
   );
-  const exerciseSectionIndex = post.sections.findIndex((section) =>
-    /exercise|rehab|mobility|strength|movement|balance|stretch|activity/i.test(
-      section.heading ?? "",
-    ),
-  );
   const articleWhatsAppUrl =
     post.slug === "best-exercises-for-lower-back-pain"
       ? `${WHATSAPP_URL}?text=${encodeURIComponent(
@@ -834,6 +829,11 @@ function BlogArticle() {
               </section>
             )}
 
+            {post.slug !== "best-exercises-for-lower-back-pain" &&
+              articleExerciseVideos.length > 0 && (
+                <ArticleExerciseVideos videos={articleExerciseVideos} />
+              )}
+
             {/* Scannable article navigation preserves the original section content and anchors. */}
             {post.sections.some((section) => section.heading) && (
               <nav className="clinical-section-nav mt-7" aria-label="In this article">
@@ -907,21 +907,10 @@ function BlogArticle() {
                       s.heading?.toLowerCase().includes("strengthen") && (
                         <ExerciseVideoGroup type="strengthening" />
                       )}
-                    {post.slug !== "best-exercises-for-lower-back-pain" &&
-                      i === exerciseSectionIndex &&
-                      articleExerciseVideos.length > 0 && (
-                        <ArticleExerciseVideos videos={articleExerciseVideos} />
-                      )}
                   </section>
                 </Reveal>
               ))}
             </div>
-            {post.slug !== "best-exercises-for-lower-back-pain" &&
-              exerciseSectionIndex < 0 &&
-              articleExerciseVideos.length > 0 && (
-                <ArticleExerciseVideos videos={articleExerciseVideos} />
-              )}
-
             {post.slug === "best-exercises-for-lower-back-pain" && (
               <section className="mt-10" aria-labelledby="exercise-dose-reference">
                 <h2
