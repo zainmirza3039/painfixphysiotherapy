@@ -221,11 +221,15 @@ export function getExerciseVideosForArticle(
           : /stroke|falij/i.test(normalized)
             ? ["3GbpbuwcWDk", "BM0P-iLSlbs"]
             : undefined;
-  const keys =
-    articleVideoIds[slug] ??
-    (isExerciseRelevant ? topicSpecificKeys ?? (category ? categoryVideoIds[category] : undefined) : undefined) ??
-    [];
-  return keys
+  let keys = articleVideoIds[slug];
+  if (!keys && isExerciseRelevant) {
+    if (topicSpecificKeys) {
+      keys = topicSpecificKeys;
+    } else if (category) {
+      keys = categoryVideoIds[category];
+    }
+  }
+  return (keys ?? [])
     .map((key) => exerciseVideos.find((video) => videoKey(video) === key))
     .filter((video): video is ExerciseVideo => Boolean(video));
 }
