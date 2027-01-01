@@ -5,6 +5,7 @@ import { ConditionFirstBookingWizard } from "@/components/site/ConditionFirstBoo
 import { PageHero } from "@/components/site/PageHero";
 import { PageLayout } from "@/components/site/PageLayout";
 import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_CONSULT_URL } from "@/components/site/constants";
+import { SERVICE_FEES } from "@/data/serviceFees";
 import { parseBookingSearch } from "@/lib/city-booking";
 import { getPublicClinicianBySlug } from "@/lib/public-clinicians";
 import { toClinicianView } from "@/lib/clinician-view";
@@ -53,6 +54,9 @@ const SERVICE_OPTIONS: {
   description: string;
   image: string;
   imageAlt: string;
+  price: string;
+  duration: string;
+  priceNote?: string;
   icon: typeof Building2;
 }[] = [
   {
@@ -62,6 +66,8 @@ const SERVICE_OPTIONS: {
     image:
       "https://vagsksstptqqcloccavs.supabase.co/storage/v1/object/public/site-media/38eeb31e-b843-479d-813c-b6d0c2d39a5b-285388.jpg",
     imageAlt: "PainFix physiotherapist providing in-clinic treatment.",
+    price: SERVICE_FEES.clinic.displayPrice,
+    duration: "Initial assessment: 45–60 min · Follow-up: 30–45 min",
     icon: Building2,
   },
   {
@@ -71,6 +77,9 @@ const SERVICE_OPTIONS: {
     image:
       "https://vagsksstptqqcloccavs.supabase.co/storage/v1/object/public/site-media/f8642de4-7586-4026-8b5a-cb57628813f0-285387.jpg",
     imageAlt: "PainFix physiotherapist providing a home rehabilitation visit.",
+    price: SERVICE_FEES.homeVisit.displayPrice,
+    duration: "Initial assessment: 45–60 min · Follow-up: 30–45 min",
+    priceNote: SERVICE_FEES.homeVisit.description,
     icon: House,
   },
   {
@@ -81,6 +90,8 @@ const SERVICE_OPTIONS: {
     image:
       "https://vagsksstptqqcloccavs.supabase.co/storage/v1/object/public/site-media/c394dee6-c8ed-44dc-9cee-88b362d11dca-285382.jpg",
     imageAlt: "Online physiotherapy video consultation with a physiotherapist.",
+    price: SERVICE_FEES.video.displayPrice,
+    duration: "Initial assessment: 45–60 min · Follow-up: 30–45 min",
     icon: Video,
   },
 ];
@@ -161,7 +172,7 @@ function BookAppointmentPage() {
             </p>
           </section>
           <div className="grid gap-4 sm:grid-cols-3">
-            {SERVICE_OPTIONS.map(({ value, label, description, image, imageAlt, icon: Icon }) => {
+            {SERVICE_OPTIONS.map(({ value, label, description, image, imageAlt, price, duration, priceNote, icon: Icon }) => {
               const selected = selectedService === value;
               return (
                 <button
@@ -192,6 +203,17 @@ function BookAppointmentPage() {
                       <span className="block text-base font-semibold text-foreground">{label}</span>
                       <span className="mt-1 block text-sm leading-5 text-muted-foreground">
                         {description}
+                      </span>
+                      <span className="mt-3 block border-t border-border pt-3">
+                        <span className="block text-lg font-bold text-foreground">{price}</span>
+                        <span className="mt-1 block text-xs leading-5 text-muted-foreground">
+                          {duration}
+                        </span>
+                        {priceNote && (
+                          <span className="mt-1 block text-xs leading-5 text-muted-foreground">
+                            {priceNote}
+                          </span>
+                        )}
                       </span>
                     </span>
                     <span
