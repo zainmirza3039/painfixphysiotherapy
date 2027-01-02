@@ -41,3 +41,8 @@ The live published profiles identify the three remaining portraits in the Supaba
 ## Regression checks
 
 The added tests cover lazy review loading, intrinsic portrait dimensions, CTA token mapping, WhatsApp accessible names, deferred GA4 loading, Vercel headers/cache policy, existing honeypot behavior, and preservation of current font/clinic-entity setup.
+
+
+## Optimistic admin interactions
+
+Appointment creation and editing now update the admin appointment list cache immediately while the Supabase mutation is pending. A rejected save restores the exact previous list snapshot, surfaces the server error, and the list is revalidated. The appointment is only treated as persisted after Supabase confirms the write. Existing optimistic status/delete flows for appointments, home visits, messages, patients, media, gallery, users, blog posts and fitness content remain in place.
