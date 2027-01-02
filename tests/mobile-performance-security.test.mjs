@@ -41,7 +41,10 @@ test("WhatsApp links in clinic, home visit and footer contexts have descriptive 
   ]);
   assert.match(contact, /aria-label="Message PainFix clinic reception on WhatsApp"/);
   assert.match(homeVisit, /aria-label="Ask about a home physiotherapy visit on WhatsApp"/);
-  assert.match(homeVisit, /aria-label="Message PainFix to confirm home-visit availability on WhatsApp"/);
+  assert.match(
+    homeVisit,
+    /aria-label="Message PainFix to confirm home-visit availability on WhatsApp"/,
+  );
   assert.match(footer, /aria-label="Message PainFix about physiotherapy appointments on WhatsApp"/);
 });
 
@@ -64,14 +67,24 @@ test("Vercel response headers include security controls and preserve asset cachi
   const assets = config.headers.find((entry) => entry.source === "/assets/(.*)");
   const clinicians = config.headers.find((entry) => entry.source === "/clinicians/(.*)");
   assert.ok(global);
-  const header = (name) => global.headers.find((item) => item.key.toLowerCase() === name.toLowerCase())?.value;
-  assert.match(header("Strict-Transport-Security"), /max-age=63072000; includeSubDomains; preload/);
+  const header = (name) =>
+    global.headers.find((item) => item.key.toLowerCase() === name.toLowerCase())?.value;
+  assert.match(
+    header("Strict-Transport-Security"),
+    /max-age=63072000; includeSubDomains; preload/,
+  );
   assert.equal(header("X-Frame-Options"), "SAMEORIGIN");
   assert.equal(header("Cross-Origin-Opener-Policy"), "same-origin-allow-popups");
   assert.equal(header("X-Content-Type-Options"), "nosniff");
   assert.equal(header("Referrer-Policy"), "strict-origin-when-cross-origin");
-  assert.equal(assets.headers.find((item) => item.key === "Cache-Control")?.value, "public, max-age=31536000, immutable");
-  assert.equal(clinicians.headers.find((item) => item.key === "Cache-Control")?.value, "public, max-age=86400, stale-while-revalidate=604800");
+  assert.equal(
+    assets.headers.find((item) => item.key === "Cache-Control")?.value,
+    "public, max-age=31536000, immutable",
+  );
+  assert.equal(
+    clinicians.headers.find((item) => item.key === "Cache-Control")?.value,
+    "public, max-age=86400, stale-while-revalidate=604800",
+  );
 });
 
 test("existing contact and home-visit honeypots stay hidden and untabbable", async () => {
@@ -79,8 +92,14 @@ test("existing contact and home-visit honeypots stay hidden and untabbable", asy
     read("src/components/site/ContactForm.tsx"),
     read("src/components/site/HomeVisitForm.tsx"),
   ]);
-  assert.match(contact, /aria-hidden[\s\S]*?className="absolute left-\[-9999px\][\s\S]*?tabIndex=\{-1\}/);
-  assert.match(homeVisit, /aria-hidden="true"[\s\S]*?className="absolute left-\[-9999px\][\s\S]*?tabIndex=\{-1\}/);
+  assert.match(
+    contact,
+    /aria-hidden[\s\S]*?className="absolute left-\[-9999px\][\s\S]*?tabIndex=\{-1\}/,
+  );
+  assert.match(
+    homeVisit,
+    /aria-hidden="true"[\s\S]*?className="absolute left-\[-9999px\][\s\S]*?tabIndex=\{-1\}/,
+  );
 });
 
 test("existing font and clinic structured-data configuration remains intact", async () => {
