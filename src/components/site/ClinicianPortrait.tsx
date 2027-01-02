@@ -18,6 +18,8 @@ export function ClinicianPortrait({
     return (
       <img
         src={photo}
+        width={400}
+        height={500}
         alt={`Professional portrait of ${name}, ${role} at PainFix Physiotherapy`}
         loading={loading}
         decoding="async"

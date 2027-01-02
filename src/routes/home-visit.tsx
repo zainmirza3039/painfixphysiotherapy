@@ -83,6 +83,7 @@ function HomeVisitPage() {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Ask about a home physiotherapy visit on WhatsApp"
                   className="inline-flex min-h-12 items-center gap-2 rounded-md border border-secondary/60 bg-background px-5 py-3 text-sm font-semibold text-secondary transition-colors hover:border-secondary hover:bg-secondary hover:text-secondary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 >
                   <MessageCircle className="h-4 w-4" /> {t.actions.whatsapp}
@@ -387,6 +388,7 @@ function HomeVisitPage() {
                     href={WHATSAPP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label="Message PainFix to confirm home-visit availability on WhatsApp"
                     className="inline-flex items-center gap-2 rounded-2xl border border-primary-foreground/40 px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
                   >
                     <MessageCircle className="h-4 w-4" /> {t.actions.whatsapp}

@@ -145,14 +145,40 @@ function AppointmentsPage() {
         if (error) throw error;
       }
     },
+    onMutate: async () => {
+      const optimisticAppointment = {
+        id: editing?.id ?? `optimistic-${Date.now()}`,
+        patient_id: editing?.patient_id ?? null,
+        patient_name: form.patient_name.trim(),
+        phone: form.phone.trim() || null,
+        email: form.email.trim() || null,
+        service: form.service.trim() || null,
+        appointment_at: form.appointment_at ? new Date(form.appointment_at).toISOString() : null,
+        assigned_therapist: form.assigned_therapist.trim() || null,
+        status: form.status,
+        notes: form.notes.trim() || null,
+        source: editing?.source ?? "admin",
+        created_at: editing?.created_at ?? new Date().toISOString(),
+        updated_at: editing?.updated_at ?? new Date().toISOString(),
+      } as Appointment;
+
+      return updateListOptimistically<Appointment>(qc, ["admin", "appointments"], (current) =>
+        editing
+          ? current.map((appointment) =>
+              appointment.id === editing.id ? optimisticAppointment : appointment,
+            )
+          : [optimisticAppointment, ...current],
+      );
+    },
     onSuccess: async () => {
       await draft.clearDraft();
-      qc.invalidateQueries({ queryKey: ["admin", "appointments"] });
-      qc.invalidateQueries({ queryKey: ["admin", "dashboard"] });
+      void qc.invalidateQueries({ queryKey: ["admin", "appointments"] });
+      void qc.invalidateQueries({ queryKey: ["admin", "dashboard"] });
       setDialogOpen(false);
       toast.success(editing ? "Appointment updated" : "Appointment created");
     },
-    onError: (e) => {
+    onError: (e, _variables, context) => {
+      rollbackOptimisticList(qc, ["admin", "appointments"], context);
       // Extract Supabase error details
       const error =
         e && typeof e === "object"

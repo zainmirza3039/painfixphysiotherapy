@@ -96,6 +96,7 @@ export function Contact() {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Message PainFix clinic reception on WhatsApp"
               className="home-contact-item"
             >
               <MessageCircle

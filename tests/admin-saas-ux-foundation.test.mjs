@@ -106,6 +106,15 @@ test("messages workspace supports status filtering and safe bulk status actions"
   assert.match(page, /\.in\("id", ids\)/);
 });
 
+test("appointment create and edit updates are optimistic and roll back on server errors", () => {
+  const page = source("routes/_authenticated/admin.appointments.tsx");
+  assert.match(page, /onMutate: async \(\) =>/);
+  assert.match(page, /id: editing\?\.id \?\? `optimistic-\$\{Date\.now\(\)\}`/);
+  assert.match(page, /updateListOptimistically<Appointment>\(qc, \["admin", "appointments"\]/);
+  assert.match(page, /rollbackOptimisticList\(qc, \["admin", "appointments"\], context\)/);
+  assert.match(page, /void qc\.invalidateQueries\(\{ queryKey: \["admin", "appointments"\] \}\)/);
+});
+
 test("blog editor keeps an explicit local autosave and restore workflow", () => {
   const editor = source("routes/_authenticated/admin.blog-editor.tsx");
   assert.match(editor, /localStorage\.setItem/);
