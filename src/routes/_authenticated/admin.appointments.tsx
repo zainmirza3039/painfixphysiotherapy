@@ -153,9 +153,7 @@ function AppointmentsPage() {
         phone: form.phone.trim() || null,
         email: form.email.trim() || null,
         service: form.service.trim() || null,
-        appointment_at: form.appointment_at
-          ? new Date(form.appointment_at).toISOString()
-          : null,
+        appointment_at: form.appointment_at ? new Date(form.appointment_at).toISOString() : null,
         assigned_therapist: form.assigned_therapist.trim() || null,
         status: form.status,
         notes: form.notes.trim() || null,
