@@ -5,6 +5,7 @@ import { GoogleReviewButton, GoogleG } from "./GoogleReviewButton";
 import { GOOGLE_BUSINESS_PROFILE_URL } from "./constants";
 
 const GOOGLE_REVIEWS_WIDGET_SRC = "https://grwidget.com/v1/grwidget.js";
+const GOOGLE_REVIEW_PARTNER_LABEL = "Google’s review partner";
 
 export function GoogleReviews() {
   const widgetRef = useRef<HTMLDivElement>(null);
@@ -53,8 +54,8 @@ export function GoogleReviews() {
             <h2 className="home-section-title mt-4">Feedback on Google.</h2>
           </div>
           <p className="max-w-2xl text-base leading-7 text-muted-foreground">
-            Read patient feedback on our Google Business Profile. The live feed from
-            Google’s review partner loads as you approach this section. The profile link is
+            Read patient feedback on our Google Business Profile. The live feed from{" "}
+            {GOOGLE_REVIEW_PARTNER_LABEL} loads as you approach this section. The profile link is
             available immediately if you prefer to read the current reviews directly on Google.
           </p>
         </div>
