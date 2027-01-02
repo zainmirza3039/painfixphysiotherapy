@@ -1,9 +1,41 @@
+import { useEffect, useRef } from "react";
 import { ExternalLink } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { GoogleReviewButton, GoogleG } from "./GoogleReviewButton";
 import { GOOGLE_BUSINESS_PROFILE_URL } from "./constants";
 
+const GOOGLE_REVIEWS_WIDGET_SRC = "https://grwidget.com/v1/grwidget.js";
+
 export function GoogleReviews() {
+  const widgetRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const target = widgetRef.current;
+    if (!target) return;
+    let requested = false;
+    const loadWidget = () => {
+      if (requested) return;
+      requested = true;
+      if (document.querySelector('script[src="' + GOOGLE_REVIEWS_WIDGET_SRC + '"]')) return;
+      const script = document.createElement("script");
+      script.src = GOOGLE_REVIEWS_WIDGET_SRC;
+      script.async = true;
+      script.dataset.wpmeteorNooptimize = "true";
+      document.body.appendChild(script);
+    };
+    if (!("IntersectionObserver" in window)) {
+      loadWidget();
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        loadWidget();
+        observer.disconnect();
+      }
+    }, { rootMargin: "320px 0px", threshold: 0 });
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, []);
   return (
     <section
       id="testimonials"
@@ -18,9 +50,9 @@ export function GoogleReviews() {
             <h2 className="home-section-title mt-4">Feedback on Google.</h2>
           </div>
           <p className="max-w-2xl text-base leading-7 text-muted-foreground">
-            Read patient feedback on our Google Business Profile. The live review feed is provided
-            by Google’s review partner; if it does not load on your device, use the profile link to
-            see the current reviews directly on Google.
+            Read patient feedback on our Google Business Profile. The live review feed loads as you
+            approach this section; the profile link is available immediately if you prefer to read
+            the current reviews directly on Google.
           </p>
         </div>
 
@@ -36,16 +68,12 @@ export function GoogleReviews() {
               </div>
             </div>
 
-            <script
-              src="https://grwidget.com/v1/grwidget.js"
-              async
-              defer
-              data-wpmeteor-nooptimize="true"
-            />
             <div
+              ref={widgetRef}
               className="grwidget-embed mt-6 w-full"
               data-grwidget-key="swUmP1Xp4nnfkHNj3Ie8f2GW"
-              aria-label="Live Google patient reviews"
+              role="region"
+              aria-label="Live Google patient reviews, loaded when this section is near the screen"
             />
             <p className="mt-3 text-xs leading-5 text-muted-foreground">
               Review availability and displayed content are controlled by Google and the review feed

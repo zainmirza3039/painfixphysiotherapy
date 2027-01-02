@@ -42,7 +42,7 @@ export function CityServices() {
               <a
                 href="/book-appointment?service=clinic"
                 data-cta-location="homepage_clinic_location"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-brand-green px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-secondary px-4 py-2.5 text-sm font-semibold text-secondary-foreground transition-colors hover:bg-secondary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 Request a clinic appointment <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>

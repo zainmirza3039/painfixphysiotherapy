@@ -340,6 +340,7 @@ export function Footer({ hideClinicDetails = false }: { hideClinicDetails?: bool
                     href={WHATSAPP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label="Message PainFix about physiotherapy appointments on WhatsApp"
                     className="inline-flex items-center gap-2 rounded-full min-h-11 bg-white px-4 py-2 text-sm font-semibold text-brand-navy transition-transform hover:scale-105"
                   >
                     <MessageCircle className="h-4 w-4" /> WhatsApp
