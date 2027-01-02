@@ -148,6 +148,7 @@ function AppointmentsPage() {
     onMutate: async () => {
       const optimisticAppointment = {
         id: editing?.id ?? `optimistic-${Date.now()}`,
+        patient_id: editing?.patient_id ?? null,
         patient_name: form.patient_name.trim(),
         phone: form.phone.trim() || null,
         email: form.email.trim() || null,
