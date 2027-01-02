@@ -69,10 +69,7 @@ test("Vercel response headers include security controls and preserve asset cachi
   assert.ok(global);
   const header = (name) =>
     global.headers.find((item) => item.key.toLowerCase() === name.toLowerCase())?.value;
-  assert.match(
-    header("Strict-Transport-Security"),
-    /max-age=63072000; includeSubDomains; preload/,
-  );
+  assert.match(header("Strict-Transport-Security"), /max-age=63072000; includeSubDomains; preload/);
   assert.equal(header("X-Frame-Options"), "SAMEORIGIN");
   assert.equal(header("Cross-Origin-Opener-Policy"), "same-origin-allow-popups");
   assert.equal(header("X-Content-Type-Options"), "nosniff");

@@ -27,12 +27,15 @@ export function GoogleReviews() {
       loadWidget();
       return;
     }
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        loadWidget();
-        observer.disconnect();
-      }
-    }, { rootMargin: "320px 0px", threshold: 0 });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          loadWidget();
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "320px 0px", threshold: 0 },
+    );
     observer.observe(target);
     return () => observer.disconnect();
   }, []);
